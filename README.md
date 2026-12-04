@@ -834,9 +834,9 @@ has not changed. The **toolchain tests** assert it is valid — running the real
 `flatc` and `capnp` over every emitted file, because a schema can be byte-stable
 and still not compile.
 
-CI runs the same checks (`Test`, `Lint`), and Dependabot pull requests merge
-themselves once all of them pass — see [.github/AUTOMATION.md](.github/AUTOMATION.md)
-for how that gate works and why it does not use GitHub's native auto-merge.
+CI runs the same checks (`Test`, `Lint`). Dependabot pull requests are not
+auto-merged: walle (the tpp-walle GitHub App) routes them to Infra & Devops, and
+a person merges once CI is green. See [.github/AUTOMATION.md](.github/AUTOMATION.md).
 
 Both the vocabulary and the examples pass
 [api-linter](https://github.com/googleapis/api-linter) with no rules disabled: a
