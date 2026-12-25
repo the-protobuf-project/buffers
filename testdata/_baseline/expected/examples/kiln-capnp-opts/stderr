@@ -1,0 +1,2 @@
+protoc-gen-buffers: warning: lint: sensors/v1/enums.proto: sensors/v1/enums.proto declares only enums, and capnpc-go emits capnp.EnumList without the matching import for such a file — the generated Go will not compile (undefined: capnp)
+    fix: an upstream capnpc-go defect, not a problem with this schema; move one message into the file, or generate this file's Go with a patched capnpc-go

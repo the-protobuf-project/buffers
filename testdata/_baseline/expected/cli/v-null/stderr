@@ -1,0 +1,4 @@
+Error: buffers.yaml: 3 problem(s):
+  - generate is empty; name at least one target to render
+  - proto needs either paths (directories of .proto files) or descriptor_set (a prebuilt FileDescriptorSet)
+  - version is required ("v1" is the only supported value)

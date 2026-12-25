@@ -1,0 +1,2 @@
+--buffers_out: parse buffers.lock: yaml: unmarshal errors:
+  line 2: field bogus not found in type buffers.Lock

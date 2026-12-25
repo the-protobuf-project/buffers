@@ -1,0 +1,5 @@
+--buffers_out: 2 schema problem(s):
+  - ordinal: probe.rm.v1.COLOR_BLUE: buffers.lock records ordinal 3 for enum value 3, but this build derives 2; the ledger wins
+    fix: an enum value was probably removed; Cap'n Proto enumerants are positional, so removing one moves every later value
+  - ordinal: probe.rm.v1.Svc.Third: buffers.lock records method ordinal 2, but this build derives 1; the ledger wins
+    fix: a method was inserted or removed above this one; Cap'n Proto method ordinals are positional

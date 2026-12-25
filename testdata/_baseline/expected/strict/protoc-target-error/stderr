@@ -1,0 +1,3 @@
+--buffers_out: 1 schema problem(s):
+  - target: probe.rm.v1.Svc.Push: client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message
+    fix: model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip

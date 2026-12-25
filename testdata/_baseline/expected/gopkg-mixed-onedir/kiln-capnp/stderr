@@ -1,0 +1,135 @@
+protoc-gen-buffers: invalid Go import path "v1" for "v1/a.proto"
+
+The import path must contain at least one period ('.') or forward slash ('/') character.
+
+See https://protobuf.dev/reference/go/go-generated#package for more information.
+
+error[kiln::generator-failed]: protoc-gen-buffers did not finish: exit status 1
+
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/b/v1/b.proto:2:1
+  |
+2 | package probe.mix.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message B { string y = 1; }
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "BProto"`.
+ --> probe/b/v1/b.proto:2:1
+  |
+2 | package probe.mix.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_outer_classname = "BProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message B { string y = 1; }
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/b/v1/b.proto:2:1
+  |
+2 | package probe.mix.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_package = "com.probe.mix.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message B { string y = 1; }
+
+warning[core::0191::proto-package]: Proto package and directory structure mismatch: The proto package must match the proto directory structure.
+ --> probe/b/v1/b.proto:2:1
+  |
+2 | package probe.mix.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/proto-package
+
+warning[core::0190::message-case]: Message name "B" must use UpperCamelCase.
+ --> probe/b/v1/b.proto:3:9
+  |
+3 | message B { string y = 1; }
+  |         ^
+  = help: see https://linter.aip.dev/190/message-case
+
+warning[core::0192::has-comments]: Missing comment over "B".
+ --> probe/b/v1/b.proto:3:9
+  |
+3 | message B { string y = 1; }
+  |         ^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "y".
+ --> probe/b/v1/b.proto:3:20
+  |
+3 | message B { string y = 1; }
+  |                    ^
+
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> v1/a.proto:2:1
+  |
+2 | package probe.mix.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message A { string x = 1; }
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "AProto"`.
+ --> v1/a.proto:2:1
+  |
+2 | package probe.mix.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_outer_classname = "AProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message A { string x = 1; }
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> v1/a.proto:2:1
+  |
+2 | package probe.mix.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_package = "com.probe.mix.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message A { string x = 1; }
+
+warning[core::0191::proto-package]: Proto package and directory structure mismatch: The proto package must match the proto directory structure.
+ --> v1/a.proto:2:1
+  |
+2 | package probe.mix.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+
+warning[core::0190::message-case]: Message name "A" must use UpperCamelCase.
+ --> v1/a.proto:3:9
+  |
+3 | message A { string x = 1; }
+  |         ^
+
+warning[core::0192::has-comments]: Missing comment over "A".
+ --> v1/a.proto:3:9
+  |
+3 | message A { string x = 1; }
+  |         ^
+
+warning[core::0192::has-comments]: Missing comment over "x".
+ --> v1/a.proto:3:20
+  |
+3 | message A { string x = 1; }
+  |                    ^
+
+14 warnings, 1 error

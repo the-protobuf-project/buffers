@@ -1,0 +1,2 @@
+Error: buffers.yaml: 1 problem(s):
+  - generate is empty; name at least one target to render

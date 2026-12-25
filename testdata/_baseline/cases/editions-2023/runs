@@ -1,0 +1,14 @@
+protoc-flatbuffers protoc target=flatbuffers
+protoc-capnp protoc target=capnp
+protoc-thrift protoc target=thrift
+protoc-ros protoc target=ros
+protoc-wire protoc target=wire
+buf-capnp buf target=capnp
+kiln-flatbuffers kiln target=flatbuffers
+kiln-capnp kiln target=capnp
+kiln-thrift kiln target=thrift
+kiln-ros kiln target=ros
+kiln-wire kiln target=wire
+cli-generate cli generate
+cli-generate-dry cli generate --dry-run
+cli-verify cli verify

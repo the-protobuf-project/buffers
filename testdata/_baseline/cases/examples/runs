@@ -1,0 +1,29 @@
+protoc-flatbuffers protoc target=flatbuffers
+protoc-capnp protoc target=capnp
+protoc-thrift protoc target=thrift
+protoc-ros protoc target=ros
+protoc-wire protoc target=wire
+protoc-flatbuffers-opts protoc target=flatbuffers,lock=buffers.lock,strict=ordinal:error,lang=cpp,lang=go,lang=rust,lang=python,lang=java,lang=kotlin,lang=swift,lang=dart
+protoc-capnp-opts protoc target=capnp,lock=buffers.lock,strict=ordinal:error,lang=c++,lang=go,go_module=github.com/the-protobuf-project/buffers/examples/generated/_lang/capnp/go
+protoc-thrift-opts protoc target=thrift,lock=buffers.lock,strict=ordinal:error,lang=go,lang=py,go_module=github.com/the-protobuf-project/buffers/examples/generated/_lang/thrift/go
+protoc-ros-opts protoc target=ros,lock=buffers.lock
+protoc-wire-opts protoc target=wire,lock=buffers.lock
+buf-flatbuffers-opts buf target=flatbuffers,lock=buffers.lock,strict=ordinal:error,lang=cpp,lang=go,lang=rust,lang=python,lang=java,lang=kotlin,lang=swift,lang=dart
+buf-capnp-opts buf target=capnp,lock=buffers.lock,strict=ordinal:error,lang=c++,lang=go,go_module=github.com/the-protobuf-project/buffers/examples/generated/_lang/capnp/go
+buf-thrift-opts buf target=thrift,lock=buffers.lock,strict=ordinal:error,lang=go,lang=py,go_module=github.com/the-protobuf-project/buffers/examples/generated/_lang/thrift/go
+buf-ros-opts buf target=ros,lock=buffers.lock
+buf-wire-opts buf target=wire,lock=buffers.lock
+kiln-flatbuffers-opts kiln target=flatbuffers,lock=buffers.lock,strict=ordinal:error,lang=cpp,lang=go,lang=rust,lang=python,lang=java,lang=kotlin,lang=swift,lang=dart
+kiln-capnp-opts kiln target=capnp,lock=buffers.lock,strict=ordinal:error,lang=c++,lang=go,go_module=github.com/the-protobuf-project/buffers/examples/generated/_lang/capnp/go
+kiln-thrift-opts kiln target=thrift,lock=buffers.lock,strict=ordinal:error,lang=go,lang=py,go_module=github.com/the-protobuf-project/buffers/examples/generated/_lang/thrift/go
+kiln-ros-opts kiln target=ros,lock=buffers.lock
+kiln-wire-opts kiln target=wire,lock=buffers.lock
+cli-generate cli generate
+cli-generate-paths cli generate -c buffers.paths.yaml
+cli-generate-dry cli generate --dry-run
+cli-generate-target cli generate --target capnp
+cli-generate-target-two cli generate -t ros -t wire
+cli-verify cli verify
+cli-verify-moved cli verify
+cli-verify-nolock cli verify
+cli-verify-paths cli verify -c buffers.paths.yaml

@@ -1,0 +1,1 @@
+Failure: plugin "@BIN@/protoc-gen-buffers" does not support feature "supports editions" which is required by "probe/ed23/v1/ed.proto"

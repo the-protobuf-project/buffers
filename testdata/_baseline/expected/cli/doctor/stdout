@@ -1,0 +1,40 @@
+platform: darwin/arm64
+
+TARGET       COMPILER  STATUS
+flatbuffers  flatc     NOT INSTALLED
+capnp        capnp     NOT INSTALLED
+thrift       thrift    NOT INSTALLED
+ros          —         driven by colcon in the consuming build
+wire         —         driven by Gradle in the consuming build
+
+flatbuffers (flatc):
+  install: see https://flatbuffers.dev/flatbuffers_guide_building.html
+           Go output additionally wants flatbuffers 23.1.4 or newer; see capability.go.
+           no package manager recognized here; the recipes this build knows:
+             apk     sudo apk add flatbuffers
+             apt     sudo apt-get install -y flatbuffers-compiler
+             brew    brew install flatbuffers
+             dnf     sudo dnf install -y flatbuffers-compiler
+             pacman  sudo pacman -S flatbuffers
+             port    sudo port install flatbuffers
+
+capnp (capnp):
+  install: see https://capnproto.org/install.html
+           Only the C++ generator ships with capnp; every other language is a separate capnpc-<lang> binary. Run `buffers doctor` for those.
+           no package manager recognized here; the recipes this build knows:
+             apk     sudo apk add capnproto capnproto-dev
+             apt     sudo apt-get install -y capnproto libcapnp-dev
+             brew    brew install capnp
+             dnf     sudo dnf install -y capnproto capnproto-devel
+             pacman  sudo pacman -S capnproto
+             port    sudo port install capnproto
+
+thrift (thrift):
+  install: see https://thrift.apache.org/docs/install/
+           no package manager recognized here; the recipes this build knows:
+             apk     sudo apk add thrift
+             apt     sudo apt-get install -y thrift-compiler
+             brew    brew install thrift
+             dnf     sudo dnf install -y thrift
+             pacman  sudo pacman -S thrift
+             port    sudo port install thrift

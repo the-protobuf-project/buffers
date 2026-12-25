@@ -1,0 +1,2 @@
+Error: parse buffers.yaml: yaml: unmarshal errors:
+  line 2: cannot unmarshal !!str `x` into []config.Entry

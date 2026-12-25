@@ -1,0 +1,8 @@
+Write a starter buffers.yaml
+
+Usage:
+  buffers init [flags]
+
+Flags:
+      --force   overwrite an existing config
+  -h, --help    help for init

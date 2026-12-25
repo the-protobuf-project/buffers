@@ -1,0 +1,4 @@
+protoc-gen-buffers: warning: lint: probe.opt.v1.Svc.Publish: declared TRANSPORT_TOPIC on a unary method; its response will be published once per call rather than streamed
+    fix: add the `stream` keyword to the response, or use TRANSPORT_CALL
+protoc-gen-buffers: warning: target: probe.opt.v1.Svc.Act: TRANSPORT_ACTION needs a goal, result and feedback payload, which is derivable only from an AIP-151 long-running method returning google.longrunning.Operation
+    fix: return an Operation, or use TRANSPORT_CALL

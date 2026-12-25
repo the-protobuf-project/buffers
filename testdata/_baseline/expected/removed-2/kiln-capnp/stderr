@@ -1,0 +1,271 @@
+protoc-gen-buffers: warning: ordinal: probe.rm.v1.COLOR_BLUE: buffers.lock records ordinal 3 for enum value 3, but this build derives 2; the ledger wins
+    fix: an enum value was probably removed; Cap'n Proto enumerants are positional, so removing one moves every later value
+protoc-gen-buffers: warning: ordinal: probe.rm.v1.Item: field numbers 3 are unused and not reserved, so ordinals are assigned as if they never existed
+    fix: if a field was removed there, add `reserved 3;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one
+protoc-gen-buffers: warning: ordinal: probe.rm.v1.Item.d: buffers.lock records ordinal 3 for field number 4, but this build derives 2; the ledger wins, because a consumer compiled against 3 is still reading it
+    fix: a field was probably removed without a `reserved` declaration — add it, and the two will agree again
+protoc-gen-buffers: warning: ordinal: probe.rm.v1.Item.e: buffers.lock records ordinal 4 for field number 5, but this build derives 3; the ledger wins, because a consumer compiled against 4 is still reading it
+    fix: a field was probably removed without a `reserved` declaration — add it, and the two will agree again
+protoc-gen-buffers: warning: ordinal: probe.rm.v1.Item.f: ordinal 4 is already taken by probe.rm.v1.Item.e
+    fix: two fields on one slot cannot both be read; remove one of the (buffers.v1.field).ordinal pins
+protoc-gen-buffers: warning: ordinal: probe.rm.v1.Svc.Third: buffers.lock records method ordinal 2, but this build derives 1; the ledger wins
+    fix: a method was inserted or removed above this one; Cap'n Proto method ordinals are positional
+protoc-gen-buffers: warning: ordinal: probe.rm.v1.Item: Cap'n Proto requires ordinals 0..4 with no gaps; [2] is unused
+    fix: an explicit (buffers.v1.field).ordinal left a hole; remove the pin and let the ordinal be derived
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/rm/v1/rm.proto:2:1
+  |
+2 | package probe.rm.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 |
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "RmProto"`.
+ --> probe/rm/v1/rm.proto:2:1
+  |
+2 | package probe.rm.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_outer_classname = "RmProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 |
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/rm/v1/rm.proto:2:1
+  |
+2 | package probe.rm.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_package = "com.probe.rm.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 |
+
+warning[core::0192::has-comments]: Missing comment over "Item".
+ --> probe/rm/v1/rm.proto:4:9
+  |
+4 | message Item {
+  |         ^^^^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "a".
+ --> probe/rm/v1/rm.proto:5:10
+  |
+5 |   string a = 1;
+  |          ^
+
+warning[core::0192::has-comments]: Missing comment over "b".
+ --> probe/rm/v1/rm.proto:6:10
+  |
+6 |   string b = 2;
+  |          ^
+
+warning[core::0192::has-comments]: Missing comment over "d".
+ --> probe/rm/v1/rm.proto:7:10
+  |
+7 |   string d = 4;
+  |          ^
+
+warning[core::0192::has-comments]: Missing comment over "e".
+ --> probe/rm/v1/rm.proto:8:9
+  |
+8 |   int32 e = 5;
+  |         ^
+
+warning[core::0192::has-comments]: Missing comment over "f".
+ --> probe/rm/v1/rm.proto:9:10
+  |
+9 |   string f = 6;
+  |          ^
+
+warning[core::0191::file-layout]: Messages should precede all top-level enums.
+  --> probe/rm/v1/rm.proto:11:6
+   |
+11 | enum Color {
+   |      ^^^^^
+   = help: see https://linter.aip.dev/191/file-layout
+
+warning[core::0192::has-comments]: Missing comment over "Color".
+  --> probe/rm/v1/rm.proto:11:6
+   |
+11 | enum Color {
+   |      ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "COLOR_UNSPECIFIED".
+  --> probe/rm/v1/rm.proto:12:3
+   |
+12 |   COLOR_UNSPECIFIED = 0;
+   |   ^^^^^^^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "COLOR_RED".
+  --> probe/rm/v1/rm.proto:13:3
+   |
+13 |   COLOR_RED = 1;
+   |   ^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "COLOR_BLUE".
+  --> probe/rm/v1/rm.proto:14:3
+   |
+14 |   COLOR_BLUE = 3;
+   |   ^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Req".
+  --> probe/rm/v1/rm.proto:16:9
+   |
+16 | message Req { string n = 1; }
+   |         ^^^
+
+warning[core::0192::has-comments]: Missing comment over "n".
+  --> probe/rm/v1/rm.proto:16:22
+   |
+16 | message Req { string n = 1; }
+   |                      ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "n" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/rm/v1/rm.proto:16:22
+   |
+16 | message Req { string n = 1; }
+   |                      ^
+   = help: see https://linter.aip.dev/203/field-behavior-required
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "n" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/rm/v1/rm.proto:16:22
+   |
+16 | message Req { string n = 1; }
+   |                      ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "n" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/rm/v1/rm.proto:16:22
+   |
+16 | message Req { string n = 1; }
+   |                      ^
+
+warning[core::0191::file-layout]: Services should precede all messages.
+  --> probe/rm/v1/rm.proto:17:9
+   |
+17 | service Svc {
+   |         ^^^
+
+warning[core::0192::has-comments]: Missing comment over "Svc".
+  --> probe/rm/v1/rm.proto:17:9
+   |
+17 | service Svc {
+   |         ^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/rm/v1/rm.proto:18:7
+   |
+18 |   rpc First(Req) returns (Item);
+   |       ^^^^^
+   = help: see https://linter.aip.dev/127/http-annotation
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/rm/v1/rm.proto:18:7
+   |
+18 |   rpc First(Req) returns (Item);
+   |       ^^^^^
+   = help: see https://linter.aip.dev/136/verb-noun
+
+warning[core::0192::has-comments]: Missing comment over "First".
+  --> probe/rm/v1/rm.proto:18:7
+   |
+18 |   rpc First(Req) returns (Item);
+   |       ^^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "FirstRequest".
+  --> probe/rm/v1/rm.proto:18:13
+   |
+18 |   rpc First(Req) returns (Item);
+   |             ^^^
+   = help: see https://linter.aip.dev/136/request-message-name
+help: use FirstRequest (maybe-incorrect)
+   |
+18 |   rpc First(FirstRequest) returns (Item);
+   |             ~~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Item".
+  --> probe/rm/v1/rm.proto:18:27
+   |
+18 |   rpc First(Req) returns (Item);
+   |                           ^^^^
+   = help: see https://linter.aip.dev/136/response-message-name
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/rm/v1/rm.proto:19:7
+   |
+19 |   rpc Third(Req) returns (Item);
+   |       ^^^^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/rm/v1/rm.proto:19:7
+   |
+19 |   rpc Third(Req) returns (Item);
+   |       ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Third".
+  --> probe/rm/v1/rm.proto:19:7
+   |
+19 |   rpc Third(Req) returns (Item);
+   |       ^^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "ThirdRequest".
+  --> probe/rm/v1/rm.proto:19:13
+   |
+19 |   rpc Third(Req) returns (Item);
+   |             ^^^
+help: use ThirdRequest (maybe-incorrect)
+   |
+19 |   rpc Third(ThirdRequest) returns (Item);
+   |             ~~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Item".
+  --> probe/rm/v1/rm.proto:19:27
+   |
+19 |   rpc Third(Req) returns (Item);
+   |                           ^^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/rm/v1/rm.proto:20:7
+   |
+20 |   rpc Fourth(Req) returns (Item);
+   |       ^^^^^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/rm/v1/rm.proto:20:7
+   |
+20 |   rpc Fourth(Req) returns (Item);
+   |       ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Fourth".
+  --> probe/rm/v1/rm.proto:20:7
+   |
+20 |   rpc Fourth(Req) returns (Item);
+   |       ^^^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "FourthRequest".
+  --> probe/rm/v1/rm.proto:20:14
+   |
+20 |   rpc Fourth(Req) returns (Item);
+   |              ^^^
+help: use FourthRequest (maybe-incorrect)
+   |
+20 |   rpc Fourth(FourthRequest) returns (Item);
+   |              ~~~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Item".
+  --> probe/rm/v1/rm.proto:20:28
+   |
+20 |   rpc Fourth(Req) returns (Item);
+   |                            ^^^^
+
+36 warnings

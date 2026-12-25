@@ -1,0 +1,30 @@
+syntax = "proto3";
+package probe.opt.v1;
+import "buffers/v1/annotations.proto";
+
+import "probe/opt/v1/opt.proto";
+option (buffers.v1.file) = {ros_package: "opt_pkg"};
+message In { string a = 1; }
+message Out { string b = 1; }
+message Ev { string c = 1; Level level = 2; Flags flags = 3; Pt pt = 4; Root r = 5; }
+service Svc {
+  option (buffers.v1.service) = {capnp_interface: true capnp_id: 1311768467294899697};
+  rpc Call(In) returns (Out) { option (buffers.v1.method) = {ordinal: 3 transport: TRANSPORT_CALL}; }
+  rpc Publish(In) returns (Out) { option (buffers.v1.method) = {transport: TRANSPORT_TOPIC topic: "/opt/pub" ros_type: "std_msgs/String"}; }
+  rpc Act(In) returns (Ev) { option (buffers.v1.method) = {transport: TRANSPORT_ACTION ordinal: 9}; }
+  rpc Hidden(In) returns (Out) { option (buffers.v1.method) = {skip: true}; }
+  rpc OnlyRos(In) returns (Out) { option (buffers.v1.method) = {targets: ["ros"]}; }
+  rpc Plain(In) returns (Out);
+}
+service RosSvc {
+  option (buffers.v1.service) = {ros_service: true targets: ["ros", "capnp"]};
+  rpc RosDo(In) returns (Out);
+}
+service NoIface {
+  option (buffers.v1.service) = {capnp_interface: false};
+  rpc NoDo(In) returns (Out);
+}
+service SkipSvc {
+  option (buffers.v1.service) = {skip: true};
+  rpc SkDo(In) returns (Out);
+}

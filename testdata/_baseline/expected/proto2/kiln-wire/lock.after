@@ -1,0 +1,117 @@
+# buffers.lock — the ordinal ledger. Generated; commit it.
+#
+# Every field, enum value and method this plugin has assigned a target slot to is
+# recorded here by its proto field number. A later build that would assign a
+# different slot reports the disagreement instead of shipping it.
+#
+# That matters because the slot is a wire format. A consumer compiled against a
+# schema where a field sat at ordinal 5 reads ordinal 5 forever, and if a rebuild
+# moves something else there, nothing — not protoc, not capnp, not flatc, not the
+# consumer — reports an error. It just reads the wrong field.
+#
+# Do not edit by hand, and do not resolve a merge conflict in this file textually.
+# A conflict here means two branches each assigned a slot; deciding which one wins
+# is a compatibility decision, so .gitattributes marks the file -merge to keep git
+# from guessing.
+version: 1
+messages:
+  - message: probe.legacy.v1.Holder
+    fields:
+      - number: 1
+        ordinal: 0
+        name: held
+  - message: probe.legacy.v1.Legacy
+    fields:
+      - number: 1
+        ordinal: 0
+        name: id
+      - number: 2
+        ordinal: 1
+        name: count
+      - number: 3
+        ordinal: 2
+        name: label
+      - number: 4
+        ordinal: 3
+        name: nums
+      - number: 5
+        ordinal: 4
+        name: body
+      - number: 6
+        ordinal: 5
+        name: color
+  - message: probe.legacy.v1.Legacy.Body
+    fields:
+      - number: 1
+        ordinal: 0
+        name: text
+  - message: probe.legacy.v1.Legacy2
+    fields:
+      - number: 1
+        ordinal: 0
+        name: a
+      - number: 2
+        ordinal: 1
+        name: blob
+      - number: 3
+        ordinal: 2
+        name: flag
+      - number: 4
+        ordinal: 3
+        name: d
+      - number: 5
+        ordinal: 4
+        name: inf
+      - number: 6
+        ordinal: 5
+        name: kids
+      - number: 7
+        ordinal: 6
+        name: opt
+      - number: 8
+        ordinal: 7
+        name: items
+      - number: 9
+        ordinal: 8
+        name: s
+      - number: 10
+        ordinal: 9
+        name: g
+      - number: 11
+        ordinal: 10
+        name: name
+      - number: 12
+        ordinal: 11
+        name: level
+  - message: probe.legacy.v1.Legacy2.G
+    fields:
+      - number: 1
+        ordinal: 0
+        name: z
+  - message: probe.legacy.v1.Legacy2.Items
+    fields:
+      - number: 1
+        ordinal: 0
+        name: "n"
+  - message: probe.legacy.v1.Legacy2.Opt
+    fields:
+      - number: 1
+        ordinal: 0
+        name: v
+enums:
+  - enum: probe.legacy.v1.Color
+    values:
+      - number: 1
+        ordinal: 0
+        name: RED
+      - number: 2
+        ordinal: 1
+        name: GREEN
+  - enum: probe.legacy.v1.Legacy2.Level
+    values:
+      - number: 0
+        ordinal: 0
+        name: LOW
+      - number: 1
+        ordinal: 1
+        name: HIGH

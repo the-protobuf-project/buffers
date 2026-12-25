@@ -1,0 +1,2 @@
+protoc-gen-buffers: warning: target: sensors.v1.SensorService.StreamReadings: StreamReadings has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+    fix: carry the stream on a transport that has one, and keep this method for the request/response half

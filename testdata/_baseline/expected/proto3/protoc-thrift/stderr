@@ -1,0 +1,21 @@
+proto/probe/p3/v1/scalars.proto:3:1: warning: Import buffers/v1/annotations.proto is unused.
+protoc-gen-buffers: warning: ordinal: probe.v1.Node: field numbers 12 to 27 are unused and not reserved, so ordinals are assigned as if they never existed
+    fix: if a field was removed there, add `reserved 12 to 27;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one
+protoc-gen-buffers: warning: target: probe.v1.NodeService.Chat: client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message
+    fix: model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip
+protoc-gen-buffers: warning: target: probe.v1.NodeService.Push: client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message
+    fix: model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip
+protoc-gen-buffers: warning: target: probe.p3.v1.Scalars.f_uint32: uint32 has no Thrift equivalent; it is emitted as i32, which reinterprets every value above the signed maximum as negative
+    fix: use the signed proto type if the values fit it, so the reinterpretation is at least declared on both sides
+protoc-gen-buffers: warning: target: probe.p3.v1.Scalars.f_uint64: uint64 has no Thrift equivalent; it is emitted as i64, which reinterprets every value above the signed maximum as negative
+    fix: use the signed proto type if the values fit it, so the reinterpretation is at least declared on both sides
+protoc-gen-buffers: warning: target: probe.p3.v1.Scalars.f_fixed32: fixed32 has no Thrift equivalent; it is emitted as i32, which reinterprets every value above the signed maximum as negative
+    fix: use the signed proto type if the values fit it, so the reinterpretation is at least declared on both sides
+protoc-gen-buffers: warning: target: probe.p3.v1.Scalars.f_fixed64: fixed64 has no Thrift equivalent; it is emitted as i64, which reinterprets every value above the signed maximum as negative
+    fix: use the signed proto type if the values fit it, so the reinterpretation is at least declared on both sides
+protoc-gen-buffers: warning: target: probe.v1.NodeService.Watch: Watch has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+    fix: carry the stream on a transport that has one, and keep this method for the request/response half
+protoc-gen-buffers: warning: target: probe.v1.NodeService.Push: Push has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+    fix: carry the stream on a transport that has one, and keep this method for the request/response half
+protoc-gen-buffers: warning: target: probe.v1.NodeService.Chat: Chat has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+    fix: carry the stream on a transport that has one, and keep this method for the request/response half

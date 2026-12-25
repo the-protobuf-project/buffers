@@ -1,0 +1,7 @@
+version: v1
+proto:
+  paths: [proto]
+  imports: [inc]
+out: out
+generate:
+  - target: nosuch

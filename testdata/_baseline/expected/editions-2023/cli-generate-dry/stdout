@@ -1,0 +1,14 @@
+  would write out/flatbuffers/probe/ed23/v1/ed.fbs (500 bytes)
+flatbuffers  -> out/flatbuffers (1 files)
+  would write out/capnp/probe/ed23/v1/ed.capnp (751 bytes)
+capnp        -> out/capnp (1 files)
+  would write out/thrift/probe/ed23/v1/ed.thrift (493 bytes)
+thrift       -> out/thrift (1 files)
+  would write out/ros/probe_ed23_v1/msg/Ed.msg (450 bytes)
+  would write out/ros/probe_ed23_v1/msg/Mode.msg (557 bytes)
+ros          -> out/ros (2 files)
+  would write out/wire/wire.gradle.kts (1478 bytes)
+wire         -> out/wire (1 files)
+  would write buffers.lock (1372 bytes)
+
+dry run: 6 files would be written

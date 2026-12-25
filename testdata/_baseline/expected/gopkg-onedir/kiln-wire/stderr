@@ -1,0 +1,68 @@
+protoc-gen-buffers: invalid Go import path "v1" for "v1/all.proto"
+
+The import path must contain at least one period ('.') or forward slash ('/') character.
+
+See https://protobuf.dev/reference/go/go-generated#package for more information.
+
+error[kiln::generator-failed]: protoc-gen-buffers did not finish: exit status 1
+
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> v1/all.proto:2:1
+  |
+2 | package probe.one.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message All { string x = 1; }
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "AllProto"`.
+ --> v1/all.proto:2:1
+  |
+2 | package probe.one.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_outer_classname = "AllProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message All { string x = 1; }
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> v1/all.proto:2:1
+  |
+2 | package probe.one.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_package = "com.probe.one.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message All { string x = 1; }
+
+warning[core::0191::proto-package]: Proto package and directory structure mismatch: The proto package must match the proto directory structure.
+ --> v1/all.proto:2:1
+  |
+2 | package probe.one.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/proto-package
+
+warning[core::0192::has-comments]: Missing comment over "All".
+ --> v1/all.proto:3:9
+  |
+3 | message All { string x = 1; }
+  |         ^^^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "x".
+ --> v1/all.proto:3:22
+  |
+3 | message All { string x = 1; }
+  |                      ^
+
+6 warnings, 1 error

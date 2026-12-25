@@ -1,0 +1,1 @@
+--buffers_out: strict: "ordinal" is not "rule:severity" (valid rules: layout, lint, ordinal, target)

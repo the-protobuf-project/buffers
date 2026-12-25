@@ -1,0 +1,1 @@
+Error: compile: probe/ed24/v1/ed.proto:1:11: edition value "2024" not recognized; should be one of ["2023"]

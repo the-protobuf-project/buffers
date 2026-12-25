@@ -1,0 +1,60 @@
+# buffers.lock — the ordinal ledger. Generated; commit it.
+#
+# Every field, enum value and method this plugin has assigned a target slot to is
+# recorded here by its proto field number. A later build that would assign a
+# different slot reports the disagreement instead of shipping it.
+#
+# That matters because the slot is a wire format. A consumer compiled against a
+# schema where a field sat at ordinal 5 reads ordinal 5 forever, and if a rebuild
+# moves something else there, nothing — not protoc, not capnp, not flatc, not the
+# consumer — reports an error. It just reads the wrong field.
+#
+# Do not edit by hand, and do not resolve a merge conflict in this file textually.
+# A conflict here means two branches each assigned a slot; deciding which one wins
+# is a compatibility decision, so .gitattributes marks the file -merge to keep git
+# from guessing.
+version: 1
+messages:
+  - message: probe.rm.v1.Item
+    fields:
+      - number: 1
+        ordinal: 0
+        name: a
+      - number: 2
+        ordinal: 1
+        name: b
+      - number: 4
+        ordinal: 3
+        name: d
+      - number: 5
+        ordinal: 4
+        name: e
+      - number: 6
+        ordinal: 5
+        name: f
+  - message: probe.rm.v1.Req
+    fields:
+      - number: 1
+        ordinal: 0
+        name: "n"
+enums:
+  - enum: probe.rm.v1.Color
+    values:
+      - number: 0
+        ordinal: 0
+        name: COLOR_UNSPECIFIED
+      - number: 1
+        ordinal: 1
+        name: COLOR_RED
+      - number: 3
+        ordinal: 3
+        name: COLOR_BLUE
+services:
+  - service: probe.rm.v1.Svc
+    methods:
+      - name: First
+        ordinal: 0
+      - name: Third
+        ordinal: 2
+      - name: Fourth
+        ordinal: 2

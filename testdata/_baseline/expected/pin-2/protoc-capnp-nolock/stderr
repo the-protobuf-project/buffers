@@ -1,0 +1,4 @@
+protoc-gen-buffers: warning: ordinal: probe.pin.v1.Pair.c: ordinal 2 is already taken by probe.pin.v1.Pair.a
+    fix: two fields on one slot cannot both be read; remove one of the (buffers.v1.field).ordinal pins
+protoc-gen-buffers: warning: ordinal: probe.pin.v1.Pair: Cap'n Proto requires ordinals 0..2 with no gaps; [0] is unused
+    fix: an explicit (buffers.v1.field).ordinal left a hole; remove the pin and let the ordinal be derived

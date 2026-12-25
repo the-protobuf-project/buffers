@@ -1,0 +1,14 @@
+syntax = "proto2";
+package probe.legacy.v1;
+import "buffers/v1/annotations.proto";
+message Legacy {
+  required string id = 1;
+  optional int32 count = 2 [default = 7];
+  optional string label = 3 [default = "x y"];
+  repeated int32 nums = 4 [packed = true];
+  optional group Body = 5 { optional string text = 1; }
+  extensions 100 to 199;
+  optional Color color = 6 [default = RED, (buffers.v1.field) = {max_len: 4}];
+}
+enum Color { RED = 1; GREEN = 2; }
+extend Legacy { optional string ext_note = 100; }

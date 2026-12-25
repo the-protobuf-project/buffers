@@ -1,0 +1,2 @@
+protoc-gen-buffers: warning: ordinal: probe.rm.v1.Item: field numbers 3 are unused and not reserved, so ordinals are assigned as if they never existed
+    fix: if a field was removed there, add `reserved 3;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one

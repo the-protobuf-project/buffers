@@ -1,0 +1,99 @@
+# buffers.lock — the ordinal ledger. Generated; commit it.
+#
+# Every field, enum value and method this plugin has assigned a target slot to is
+# recorded here by its proto field number. A later build that would assign a
+# different slot reports the disagreement instead of shipping it.
+#
+# That matters because the slot is a wire format. A consumer compiled against a
+# schema where a field sat at ordinal 5 reads ordinal 5 forever, and if a rebuild
+# moves something else there, nothing — not protoc, not capnp, not flatc, not the
+# consumer — reports an error. It just reads the wrong field.
+#
+# Do not edit by hand, and do not resolve a merge conflict in this file textually.
+# A conflict here means two branches each assigned a slot; deciding which one wins
+# is a compatibility decision, so .gitattributes marks the file -merge to keep git
+# from guessing.
+version: 1
+messages:
+  - message: probe.maps.v1.Holder
+    fields:
+      - number: 1
+        ordinal: 0
+        name: by_inner
+      - number: 2
+        ordinal: 1
+        name: by_holder
+      - number: 3
+        ordinal: 2
+        name: by_kind
+      - number: 4
+        ordinal: 3
+        name: nested
+  - message: probe.maps.v1.Holder.Nested
+    fields:
+      - number: 1
+        ordinal: 0
+        name: numbered
+  - message: probe.maps.v1.Labels
+    fields:
+      - number: 1
+        ordinal: 0
+        name: labels
+      - number: 2
+        ordinal: 1
+        name: annotations
+  - message: probe.maps.v1.Odd
+    fields:
+      - number: 1
+        ordinal: 0
+        name: my_map_
+      - number: 2
+        ordinal: 1
+        name: Camel_Case
+      - number: 3
+        ordinal: 2
+        name: _lead
+      - number: 4
+        ordinal: 3
+        name: x1_y2
+      - number: 5
+        ordinal: 4
+        name: a__b
+      - number: 6
+        ordinal: 5
+        name: URL
+      - number: 7
+        ordinal: 6
+        name: entries
+      - number: 8
+        ordinal: 7
+        name: map
+      - number: 9
+        ordinal: 8
+        name: entry
+      - number: 10
+        ordinal: 9
+        name: v2_3d
+      - number: 11
+        ordinal: 10
+        name: already_entry
+      - number: 12
+        ordinal: 11
+        name: HTTPServer
+  - message: probe.maps.v1.Odd.Inner
+    fields:
+      - number: 1
+        ordinal: 0
+        name: v
+      - number: 2
+        ordinal: 1
+        name: labels
+enums:
+  - enum: probe.maps.v1.Odd.Kind
+    values:
+      - number: 0
+        ordinal: 0
+        name: KIND_ZERO
+      - number: 1
+        ordinal: 1
+        name: KIND_ONE

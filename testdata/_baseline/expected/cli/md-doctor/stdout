@@ -1,0 +1,22 @@
+platform: darwin/arm64   package manager: brew
+
+TARGET       COMPILER  STATUS
+flatbuffers  flatc     ok — flatc version 26.12.11
+capnp        capnp     ok — Cap'n Proto version 1.6.1
+thrift       thrift    ok — Thrift version 0.25.0
+ros          —         driven by colcon in the consuming build
+wire         —         driven by Gradle in the consuming build
+
+CAPNP GENERATOR  BINARY            STATUS         INSTALL
+c++              built into capnp  ok             
+csharp           capnpc-csharp     NOT INSTALLED  see https://github.com/c80k/capnproto-dotnet
+go               capnpc-go         ok             
+java             capnpc-java       NOT INSTALLED  see https://github.com/capnproto/capnproto-java
+kotlin           capnpc-java       NOT INSTALLED  see https://github.com/capnproto/capnproto-java
+rust             capnpc-rust       ok             
+ts               capnpc-ts         NOT INSTALLED  npm install -g capnpc-ts
+
+A missing capnp generator only matters for the language it produces; the
+schema is emitted either way.
+
+python needs no generator at all: pycapnp loads the .capnp at run time rather than generating code, so the emitted schema is the whole deliverable: `capnp.load("<path>.capnp")`

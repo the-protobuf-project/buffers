@@ -1,0 +1,4 @@
+syntax = "proto3";
+package probe.one.v1;
+option go_package = "example.com/probe/one/v1;onev1";
+message All { string x = 1; }

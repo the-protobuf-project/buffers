@@ -1,0 +1,298 @@
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/nested/v1/nested.proto:2:1
+  |
+2 | package probe.nested.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "NestedProto"`.
+ --> probe/nested/v1/nested.proto:2:1
+  |
+2 | package probe.nested.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_outer_classname = "NestedProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/nested/v1/nested.proto:2:1
+  |
+2 | package probe.nested.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_package = "com.probe.nested.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[proto::unused-import]: import "buffers/v1/annotations.proto" not used
+ --> probe/nested/v1/nested.proto:3:1
+  |
+3 | import "buffers/v1/annotations.proto";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: delete it
+  |
+3 |
+
+warning[core::0192::has-comments]: Missing comment over "Outer".
+ --> probe/nested/v1/nested.proto:5:9
+  |
+5 | message Outer {
+  |         ^^^^^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "Mid".
+ --> probe/nested/v1/nested.proto:6:11
+  |
+6 |   message Mid {
+  |           ^^^
+
+warning[core::0192::has-comments]: Missing comment over "Inner".
+ --> probe/nested/v1/nested.proto:7:13
+  |
+7 |     message Inner {
+  |             ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "E".
+ --> probe/nested/v1/nested.proto:8:12
+  |
+8 |       enum E { E0 = 0; E1 = 1; }
+  |            ^
+
+warning[core::0126::unspecified]: The first enum value should be "E_UNSPECIFIED"
+ --> probe/nested/v1/nested.proto:8:16
+  |
+8 |       enum E { E0 = 0; E1 = 1; }
+  |                ^^
+  = help: see https://linter.aip.dev/126/unspecified
+help: rename it to E_UNSPECIFIED (maybe-incorrect)
+  |
+8 |       enum E { E_UNSPECIFIED = 0; E1 = 1; }
+  |                ~~~~~~~~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "E0".
+ --> probe/nested/v1/nested.proto:8:16
+  |
+8 |       enum E { E0 = 0; E1 = 1; }
+  |                ^^
+
+warning[core::0192::has-comments]: Missing comment over "E1".
+ --> probe/nested/v1/nested.proto:8:24
+  |
+8 |       enum E { E0 = 0; E1 = 1; }
+  |                        ^^
+
+warning[core::0192::has-comments]: Missing comment over "Leaf".
+ --> probe/nested/v1/nested.proto:9:15
+  |
+9 |       message Leaf { int32 v = 1; }
+  |               ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "v".
+ --> probe/nested/v1/nested.proto:9:28
+  |
+9 |       message Leaf { int32 v = 1; }
+  |                            ^
+
+warning[core::0192::has-comments]: Missing comment over "e".
+  --> probe/nested/v1/nested.proto:10:9
+   |
+10 |       E e = 1;
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "leaf".
+  --> probe/nested/v1/nested.proto:11:12
+   |
+11 |       Leaf leaf = 2;
+   |            ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "EM".
+  --> probe/nested/v1/nested.proto:13:10
+   |
+13 |     enum EM { EM0 = 0; }
+   |          ^^
+
+warning[core::0126::unspecified]: The first enum value should be "EM_UNSPECIFIED"
+  --> probe/nested/v1/nested.proto:13:15
+   |
+13 |     enum EM { EM0 = 0; }
+   |               ^^^
+help: rename it to EM_UNSPECIFIED (maybe-incorrect)
+   |
+13 |     enum EM { EM_UNSPECIFIED = 0; }
+   |               ~~~~~~~~~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "EM0".
+  --> probe/nested/v1/nested.proto:13:15
+   |
+13 |     enum EM { EM0 = 0; }
+   |               ^^^
+
+warning[core::0192::has-comments]: Missing comment over "inner".
+  --> probe/nested/v1/nested.proto:14:11
+   |
+14 |     Inner inner = 1;
+   |           ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "other".
+  --> probe/nested/v1/nested.proto:15:17
+   |
+15 |     Other.Inner other = 2;
+   |                 ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "e".
+  --> probe/nested/v1/nested.proto:16:8
+   |
+16 |     EM e = 3;
+   |        ^
+
+warning[core::0192::has-comments]: Missing comment over "Other".
+  --> probe/nested/v1/nested.proto:18:11
+   |
+18 |   message Other {
+   |           ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Inner".
+  --> probe/nested/v1/nested.proto:19:13
+   |
+19 |     message Inner { string s = 1; }
+   |             ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "s".
+  --> probe/nested/v1/nested.proto:19:28
+   |
+19 |     message Inner { string s = 1; }
+   |                            ^
+
+warning[core::0192::has-comments]: Missing comment over "Status".
+  --> probe/nested/v1/nested.proto:21:8
+   |
+21 |   enum Status { STATUS_UNSPECIFIED = 0; STATUS_OK = 1; }
+   |        ^^^^^^
+
+warning[core::0216::synonyms]: Prefer "State" over "Status" for lifecycle state enums.
+  --> probe/nested/v1/nested.proto:21:8
+   |
+21 |   enum Status { STATUS_UNSPECIFIED = 0; STATUS_OK = 1; }
+   |        ^^^^^^
+   = help: see https://linter.aip.dev/216/synonyms
+help: rename it to State (maybe-incorrect)
+   |
+21 |   enum State { STATUS_UNSPECIFIED = 0; STATUS_OK = 1; }
+   |        ~~~~~
+...
+26 |   State status = 5;
+   |   ~~~~~
+...
+32 |   Outer.State st = 3;
+   |         ~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "STATUS_UNSPECIFIED".
+  --> probe/nested/v1/nested.proto:21:17
+   |
+21 |   enum Status { STATUS_UNSPECIFIED = 0; STATUS_OK = 1; }
+   |                 ^^^^^^^^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "STATUS_OK".
+  --> probe/nested/v1/nested.proto:21:41
+   |
+21 |   enum Status { STATUS_UNSPECIFIED = 0; STATUS_OK = 1; }
+   |                                         ^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "mid".
+  --> probe/nested/v1/nested.proto:22:7
+   |
+22 |   Mid mid = 1;
+   |       ^^^
+
+warning[core::0192::has-comments]: Missing comment over "deep".
+  --> probe/nested/v1/nested.proto:23:13
+   |
+23 |   Mid.Inner deep = 2;
+   |             ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "leaf".
+  --> probe/nested/v1/nested.proto:24:18
+   |
+24 |   Mid.Inner.Leaf leaf = 3;
+   |                  ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "other".
+  --> probe/nested/v1/nested.proto:25:9
+   |
+25 |   Other other = 4;
+   |         ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "status".
+  --> probe/nested/v1/nested.proto:26:10
+   |
+26 |   Status status = 5;
+   |          ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Sibling".
+  --> probe/nested/v1/nested.proto:29:9
+   |
+29 | message Sibling {
+   |         ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "e".
+  --> probe/nested/v1/nested.proto:30:21
+   |
+30 |   Outer.Mid.Inner.E e = 1;
+   |                     ^
+
+warning[core::0192::has-comments]: Missing comment over "o".
+  --> probe/nested/v1/nested.proto:31:21
+   |
+31 |   Outer.Other.Inner o = 2;
+   |                     ^
+
+warning[core::0192::has-comments]: Missing comment over "st".
+  --> probe/nested/v1/nested.proto:32:16
+   |
+32 |   Outer.Status st = 3;
+   |                ^^
+
+warning[core::0192::has-comments]: Missing comment over "Inner".
+  --> probe/nested/v1/nested.proto:35:9
+   |
+35 | message Inner { string top = 1; }
+   |         ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "top".
+  --> probe/nested/v1/nested.proto:35:24
+   |
+35 | message Inner { string top = 1; }
+   |                        ^^^
+
+warning[core::0192::has-comments]: Missing comment over "Uses".
+  --> probe/nested/v1/nested.proto:36:9
+   |
+36 | message Uses { Inner i = 1; Outer.Mid.Inner j = 2; }
+   |         ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "i".
+  --> probe/nested/v1/nested.proto:36:22
+   |
+36 | message Uses { Inner i = 1; Outer.Mid.Inner j = 2; }
+   |                      ^
+
+warning[core::0192::has-comments]: Missing comment over "j".
+  --> probe/nested/v1/nested.proto:36:45
+   |
+36 | message Uses { Inner i = 1; Outer.Mid.Inner j = 2; }
+   |                                             ^
+
+42 warnings

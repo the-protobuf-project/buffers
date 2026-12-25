@@ -1,0 +1,45 @@
+syntax = "proto3";
+package probe.p3.v1;
+import "buffers/v1/annotations.proto";
+
+// Every scalar type, repeated, optional and mapped.
+message Scalars {
+  double f_double = 1;
+  float f_float = 2;
+  int32 f_int32 = 3;
+  int64 f_int64 = 4;
+  uint32 f_uint32 = 5;
+  uint64 f_uint64 = 6;
+  sint32 f_sint32 = 7;
+  sint64 f_sint64 = 8;
+  fixed32 f_fixed32 = 9;
+  fixed64 f_fixed64 = 10;
+  sfixed32 f_sfixed32 = 11;
+  sfixed64 f_sfixed64 = 12;
+  bool f_bool = 13;
+  string f_string = 14;
+  bytes f_bytes = 15;
+  repeated int32 r_int32 = 16;
+  repeated string r_string = 17;
+  repeated bytes r_bytes = 18;
+  repeated Mode r_mode = 19;
+  optional int64 o_int64 = 20;
+  optional string o_string = 21;
+  optional Mode o_mode = 22;
+  optional Inner o_inner = 23;
+  Inner inner = 24;
+  repeated Inner inners = 25;
+  Mode mode = 26;
+  map<string, int32> m_int = 27;
+  map<int64, Inner> m_inner = 28;
+}
+
+message Inner {
+  string name = 1;
+}
+
+enum Mode {
+  MODE_UNSPECIFIED = 0;
+  MODE_A = 1;
+  MODE_B = 2;
+}

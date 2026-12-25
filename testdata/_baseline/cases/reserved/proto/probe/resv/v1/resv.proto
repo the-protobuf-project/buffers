@@ -1,0 +1,34 @@
+syntax = "proto3";
+package probe.resv.v1;
+import "buffers/v1/annotations.proto";
+
+message R {
+  reserved 2, 4 to 6, 100 to 200, 1000 to max;
+  reserved "gone", "also_gone";
+  int32 a = 1;
+  int32 b = 3;
+  int32 c = 7;
+  int32 d = 99;
+  int32 e = 201;
+}
+enum RE {
+  reserved 3, 5 to 7;
+  reserved "OLD";
+  RE_ZERO = 0;
+  RE_ONE = 1;
+  RE_TWO = 2;
+  RE_EIGHT = 8;
+}
+message OnlyReserved { reserved 1 to 10; }
+message Adjacent {
+  reserved 1, 2, 3;
+  reserved 4 to 5;
+  int32 x = 6;
+}
+message Holes {
+  int32 a = 1;
+  int32 b = 5;
+  int32 c = 6;
+  int32 d = 20;
+}
+message Everything { reserved 1 to max; }

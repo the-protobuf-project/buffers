@@ -1,0 +1,25 @@
+syntax = "proto3";
+package probe.recur.v1;
+import "buffers/v1/annotations.proto";
+
+message Node {
+  Node next = 1;
+  repeated Node children = 2;
+  map<string, Node> by_name = 3;
+  oneof v {
+    Node left = 4;
+    Leaf leaf = 5;
+  }
+  optional Node maybe = 6;
+}
+message Leaf { Tree tree = 1; }
+message Tree {
+  repeated Leaf leaves = 1;
+  Tree parent = 2;
+}
+message A { B b = 1; }
+message B { C c = 1; }
+message C {
+  A a = 1;
+  repeated A as = 2;
+}

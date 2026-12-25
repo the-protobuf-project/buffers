@@ -1,0 +1,17 @@
+proto/probe/stream/v1/stream.proto:3:1: warning: Import buffers/v1/annotations.proto is unused.
+protoc-gen-buffers: warning: target: probe.stream.v1.OnlyClient.Upload: client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message
+    fix: model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip
+protoc-gen-buffers: warning: target: probe.stream.v1.Stream.Bidi: client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message
+    fix: model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip
+protoc-gen-buffers: warning: target: probe.stream.v1.Stream.ClientStream: client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message
+    fix: model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip
+protoc-gen-buffers: warning: target: probe.stream.v1.Stream.ClientStream: ClientStream has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+    fix: carry the stream on a transport that has one, and keep this method for the request/response half
+protoc-gen-buffers: warning: target: probe.stream.v1.Stream.ServerStream: ServerStream has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+    fix: carry the stream on a transport that has one, and keep this method for the request/response half
+protoc-gen-buffers: warning: target: probe.stream.v1.Stream.Bidi: Bidi has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+    fix: carry the stream on a transport that has one, and keep this method for the request/response half
+protoc-gen-buffers: warning: target: probe.stream.v1.OnlyServer.Watch: Watch has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+    fix: carry the stream on a transport that has one, and keep this method for the request/response half
+protoc-gen-buffers: warning: target: probe.stream.v1.OnlyClient.Upload: Upload has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+    fix: carry the stream on a transport that has one, and keep this method for the request/response half

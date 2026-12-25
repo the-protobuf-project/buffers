@@ -1,0 +1,1 @@
+Failure: plugin @BIN@/protoc-gen-buffers: unknown target "nosuch" — valid targets: capnp, flatbuffers, ros, thrift, wire

@@ -1,0 +1,105 @@
+# buffers.lock — the ordinal ledger. Generated; commit it.
+#
+# Every field, enum value and method this plugin has assigned a target slot to is
+# recorded here by its proto field number. A later build that would assign a
+# different slot reports the disagreement instead of shipping it.
+#
+# That matters because the slot is a wire format. A consumer compiled against a
+# schema where a field sat at ordinal 5 reads ordinal 5 forever, and if a rebuild
+# moves something else there, nothing — not protoc, not capnp, not flatc, not the
+# consumer — reports an error. It just reads the wrong field.
+#
+# Do not edit by hand, and do not resolve a merge conflict in this file textually.
+# A conflict here means two branches each assigned a slot; deciding which one wins
+# is a compatibility decision, so .gitattributes marks the file -merge to keep git
+# from guessing.
+version: 1
+messages:
+  - message: probe.oneofs.v1.Mixed
+    fields:
+      - number: 1
+        ordinal: 0
+        name: before
+      - number: 2
+        ordinal: 1
+        name: m1
+      - number: 3
+        ordinal: 2
+        name: m2
+      - number: 4
+        ordinal: 3
+        name: after
+      - number: 5
+        ordinal: 4
+        name: l1
+      - number: 6
+        ordinal: 5
+        name: l2
+      - number: 7
+        ordinal: 6
+        name: opt_a
+      - number: 8
+        ordinal: 7
+        name: opt_b
+  - message: probe.oneofs.v1.OnlyOneof
+    fields:
+      - number: 1
+        ordinal: 0
+        name: x
+  - message: probe.oneofs.v1.Shapes
+    fields:
+      - number: 1
+        ordinal: 0
+        name: circle
+      - number: 2
+        ordinal: 1
+        name: square
+      - number: 3
+        ordinal: 2
+        name: side
+      - number: 4
+        ordinal: 3
+        name: h1
+      - number: 5
+        ordinal: 4
+        name: h2
+      - number: 6
+        ordinal: 5
+        name: p1
+      - number: 7
+        ordinal: 6
+        name: p2
+      - number: 8
+        ordinal: 7
+        name: maybe
+      - number: 9
+        ordinal: 8
+        name: k
+      - number: 10
+        ordinal: 9
+        name: self
+      - number: 11
+        ordinal: 10
+        name: nested
+  - message: probe.oneofs.v1.Shapes.Nested
+    fields:
+      - number: 1
+        ordinal: 0
+        name: a
+      - number: 2
+        ordinal: 1
+        name: b
+  - message: probe.oneofs.v1.Shapes.Square
+    fields:
+      - number: 1
+        ordinal: 0
+        name: side
+enums:
+  - enum: probe.oneofs.v1.Kind
+    values:
+      - number: 0
+        ordinal: 0
+        name: KIND_UNSPECIFIED
+      - number: 1
+        ordinal: 1
+        name: KIND_ONE

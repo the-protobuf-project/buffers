@@ -1,0 +1,5 @@
+flatbuffers  -> out/flatbuffers (1 files)
+capnp        -> out/capnp (1 files)
+thrift       -> out/thrift (1 files)
+ros          -> out/ros (1 files)
+wire         -> out/wire (1 files)

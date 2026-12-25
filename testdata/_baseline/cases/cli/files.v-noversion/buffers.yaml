@@ -1,0 +1,5 @@
+proto:
+  paths: [proto]
+out: out
+generate:
+  - target: capnp

@@ -1,0 +1,6 @@
+version: v1
+proto:
+  paths: [proto]
+bogus: 1
+generate:
+  - target: capnp

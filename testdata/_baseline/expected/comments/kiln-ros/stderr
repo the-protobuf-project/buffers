@@ -1,0 +1,314 @@
+protoc-gen-buffers: warning: target: probe.c.v1.A.pick: oneof "pick" has no ROS equivalent; its arms are emitted as ordinary fields with a PICK_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/c/v1/c.proto:2:1
+  |
+2 | package probe.c.v1;
+  | ^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 |
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "CProto"`.
+ --> probe/c/v1/c.proto:2:1
+  |
+2 | package probe.c.v1;
+  | ^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_outer_classname = "CProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 |
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/c/v1/c.proto:2:1
+  |
+2 | package probe.c.v1;
+  | ^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_package = "com.probe.c.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 |
+
+warning[core::0190::message-case]: Message name "A" must use UpperCamelCase.
+  --> probe/c/v1/c.proto:10:9
+   |
+10 | message A {
+   |         ^
+   = help: see https://linter.aip.dev/190/message-case
+
+warning[core::0192::only-leading-comments]: "A" has comments with empty lines between the comment and "A".
+  --> probe/c/v1/c.proto:10:9
+   |
+10 | message A {
+   |         ^
+   = help: see https://linter.aip.dev/192/only-leading-comments
+
+warning[core::0192::only-leading-comments]: "b" should have only leading (not trailing) public comments.
+  --> probe/c/v1/c.proto:15:10
+   |
+15 |   string b = 2; // trailing b
+   |          ^
+
+warning[core::0192::has-comments]: Missing comment over "y".
+  --> probe/c/v1/c.proto:22:11
+   |
+22 |     int32 y = 5;
+   |           ^
+   = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/c/v1/crlf.proto:4:1
+  |
+4 | package probe.c.v1;
+  | ^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+5 |
+6 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+7 | // Message with CRLF.
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "CrlfProto"`.
+ --> probe/c/v1/crlf.proto:4:1
+  |
+4 | package probe.c.v1;
+  | ^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+5 |
+6 | option java_outer_classname = "CrlfProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+7 | // Message with CRLF.
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/c/v1/crlf.proto:4:1
+  |
+4 | package probe.c.v1;
+  | ^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+5 |
+6 | option java_package = "com.probe.c.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+7 | // Message with CRLF.
+
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+  --> probe/c/v1/shapes.proto:7:1
+   |
+ 7 | package probe.c.v1;
+   | ^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+   |
+ 9 |
+10 | option java_multiple_files = true;
+   | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+11 |
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "ShapesProto"`.
+  --> probe/c/v1/shapes.proto:7:1
+   |
+ 7 | package probe.c.v1;
+   | ^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+   |
+ 9 |
+10 | option java_outer_classname = "ShapesProto";
+   | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+11 |
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+  --> probe/c/v1/shapes.proto:7:1
+   |
+ 7 | package probe.c.v1;
+   | ^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+   |
+ 9 |
+10 | option java_package = "com.probe.c.v1";
+   | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+11 |
+
+warning[proto::unused-import]: import "buffers/v1/annotations.proto" not used
+ --> probe/c/v1/shapes.proto:8:1
+  |
+8 | import "buffers/v1/annotations.proto";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: delete it
+  |
+8 |
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "a" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/c/v1/shapes.proto:16:10
+   |
+16 |   string a = 1;
+   |          ^
+   = help: see https://linter.aip.dev/203/field-behavior-required
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "a" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/c/v1/shapes.proto:16:10
+   |
+16 |   string a = 1;
+   |          ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "b" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/c/v1/shapes.proto:17:23
+   |
+17 |   /* inline */ string b = 2;
+   |                       ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "b" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/c/v1/shapes.proto:17:23
+   |
+17 |   /* inline */ string b = 2;
+   |                       ^
+
+warning[core::0192::has-comments]: Missing comment over "a".
+  --> probe/c/v1/shapes.proto:25:10
+   |
+25 |   string a = 1;
+   |          ^
+
+warning[core::0192::has-comments]: Missing comment over "a".
+  --> probe/c/v1/shapes.proto:30:10
+   |
+30 |   string a = 1; /* trailing block */
+   |          ^
+
+warning[core::0192::only-leading-comments]: "a" should have only leading (not trailing) public comments.
+  --> probe/c/v1/shapes.proto:30:10
+   |
+30 |   string a = 1; /* trailing block */
+   |          ^
+
+warning[core::0192::has-comments]: Missing comment over "b".
+  --> probe/c/v1/shapes.proto:31:10
+   |
+31 |   string b = 2;
+   |          ^
+
+warning[core::0192::only-leading-comments]: "b" should have only leading (not trailing) public comments.
+  --> probe/c/v1/shapes.proto:31:10
+   |
+31 |   string b = 2;
+   |          ^
+
+warning[core::0192::has-comments]: Missing comment over "c".
+  --> probe/c/v1/shapes.proto:34:10
+   |
+34 |   string c = 3;
+   |          ^
+
+warning[core::0192::has-comments]: Missing comment over "a".
+  --> probe/c/v1/shapes.proto:45:10
+   |
+45 |   string a = 1;
+   |          ^
+
+warning[core::0191::file-layout]: Messages should precede all top-level enums.
+  --> probe/c/v1/shapes.proto:49:6
+   |
+49 | enum Mode {
+   |      ^^^^
+   = help: see https://linter.aip.dev/191/file-layout
+
+warning[core::0192::only-leading-comments]: "MODE_UNSPECIFIED" should have only leading (not trailing) public comments.
+  --> probe/c/v1/shapes.proto:51:3
+   |
+51 |   MODE_UNSPECIFIED = 0; // trailing zero
+   |   ^^^^^^^^^^^^^^^^
+
+warning[core::0191::file-layout]: Services should precede all messages.
+  --> probe/c/v1/shapes.proto:58:9
+   |
+58 | service Svc {
+   |         ^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/c/v1/shapes.proto:62:7
+   |
+62 |   rpc Do(Block) returns (Blanks);
+   |       ^^
+   = help: see https://linter.aip.dev/127/http-annotation
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/c/v1/shapes.proto:62:7
+   |
+62 |   rpc Do(Block) returns (Blanks);
+   |       ^^
+   = help: see https://linter.aip.dev/136/verb-noun
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "DoRequest".
+  --> probe/c/v1/shapes.proto:62:10
+   |
+62 |   rpc Do(Block) returns (Blanks);
+   |          ^^^^^
+   = help: see https://linter.aip.dev/136/request-message-name
+help: use DoRequest (maybe-incorrect)
+   |
+62 |   rpc Do(DoRequest) returns (Blanks);
+   |          ~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Blanks".
+  --> probe/c/v1/shapes.proto:62:26
+   |
+62 |   rpc Do(Block) returns (Blanks);
+   |                          ^^^^^^
+   = help: see https://linter.aip.dev/136/response-message-name
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/c/v1/shapes.proto:64:7
+   |
+64 |   rpc Other(Block) returns (Blanks) {
+   |       ^^^^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/c/v1/shapes.proto:64:7
+   |
+64 |   rpc Other(Block) returns (Blanks) {
+   |       ^^^^^
+
+warning[core::0192::only-leading-comments]: "Other" should have only leading (not trailing) public comments.
+  --> probe/c/v1/shapes.proto:64:7
+   |
+64 |   rpc Other(Block) returns (Blanks) {
+   |       ^^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "OtherRequest".
+  --> probe/c/v1/shapes.proto:64:13
+   |
+64 |   rpc Other(Block) returns (Blanks) {
+   |             ^^^^^
+help: use OtherRequest (maybe-incorrect)
+   |
+64 |   rpc Other(OtherRequest) returns (Blanks) {
+   |             ~~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Blanks".
+  --> probe/c/v1/shapes.proto:64:29
+   |
+64 |   rpc Other(Block) returns (Blanks) {
+   |                             ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Mapped".
+  --> probe/c/v1/shapes.proto:69:9
+   |
+69 | message Mapped {
+   |         ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Nested".
+  --> probe/c/v1/shapes.proto:76:11
+   |
+76 |   message Nested {
+   |           ^^^^^^
+
+39 warnings

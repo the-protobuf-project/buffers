@@ -1,0 +1,6 @@
+syntax = "proto3";
+package probe.col.v1;
+message In { string a = 1; }
+message Out { string b = 1; }
+service First { rpc Do(In) returns (Out); }
+service Second { rpc Do(In) returns (Out); }

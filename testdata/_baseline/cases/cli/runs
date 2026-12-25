@@ -1,0 +1,77 @@
+generate cli generate
+generate-dry cli generate --dry-run
+generate-target cli generate --target capnp
+generate-target-many cli generate -t capnp,ros
+generate-target-unknown cli generate -t nosuch
+generate-lang cli generate --lang go
+generate-lang-unknown cli generate --lang cobol
+generate-config-flag cli generate --config buffers.yaml
+generate-config-missing cli generate --config nosuch.yaml
+generate-config-dir cli generate -c proto
+generate-twice cli generate
+verify-nolock cli verify
+verify-ok cli verify
+verify-moved cli verify
+verify-lock-off cli verify
+verify-malformed cli verify
+verify-empty-lock cli verify
+init cli init
+init-existing cli init
+init-force cli init --force
+init-extra-arg cli init foo
+targets cli targets
+doctor cli doctor
+doctor-strict cli doctor --strict
+md-targets cli targets
+md-doctor cli doctor
+md-doctor-strict cli doctor --strict
+md-generate-lang cli generate --lang go
+md-generate-lang-fb cli generate --lang cpp -t flatbuffers
+help-none cli
+help-flag cli --help
+help-short cli -h
+help-cmd cli help
+help-generate cli generate --help
+help-verify cli verify --help
+help-init cli init --help
+help-targets cli targets --help
+help-doctor cli doctor --help
+help-completion cli completion --help
+help-help cli help help
+help-generate-via-help cli help generate
+version cli --version
+version-short cli -v
+version-subcommand cli version
+unknown-flag cli --bogus
+unknown-command cli bogus
+unknown-flag-generate cli generate --bogus
+missing-config cli generate
+missing-config-verify cli verify
+completion-bash cli completion bash
+completion-unknown cli completion nosuch
+kiln-capnp kiln target=capnp,lock=
+plugin-version plugin --version
+plugin-version-short plugin -version
+v-noversion cli generate
+v-badversion cli generate
+v-noproto cli generate
+v-both cli generate
+v-nogenerate cli generate
+v-emptytarget cli generate
+v-dup cli generate
+v-dup-out cli generate
+v-multi cli generate
+v-unknownkey cli generate
+v-badyaml cli generate
+v-empty cli generate
+v-null cli generate
+v-wrongtype cli generate
+v-unknown-target cli generate
+v-nopaths-dir cli generate
+v-bad-descriptor cli generate
+v-lock-off cli generate
+v-strict-bad cli generate
+v-version-q cli generate
+v-ver-only-space cli generate
+v-generate-filter cli generate
+v-verify-multi cli verify

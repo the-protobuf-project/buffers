@@ -1,0 +1,4 @@
+protoc-gen-buffers: warning: lint: probe.opt.v1.Svc.Publish: declared TRANSPORT_TOPIC on a unary method; its response will be published once per call rather than streamed
+    fix: add the `stream` keyword to the response, or use TRANSPORT_CALL
+protoc-gen-buffers: warning: lint: probe.opt.v1: proto package probe.opt.v1 maps to two JVM packages (com.opt and probe.opt.v1); Wire generates one package per proto package and the last one wins
+    fix: set the same (buffers.v1.file).jvm_package on every file of the package

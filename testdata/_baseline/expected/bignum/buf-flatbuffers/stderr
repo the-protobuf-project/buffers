@@ -1,0 +1,8 @@
+protoc-gen-buffers: warning: ordinal: probe.big.v1.Big: field numbers 2 to 17 are unused and not reserved, so ordinals are assigned as if they never existed
+    fix: if a field was removed there, add `reserved 2 to 17;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one
+protoc-gen-buffers: warning: ordinal: probe.big.v1.Big: reserved ranges would occupy more than 8192 ordinals, so they were not expanded; ordinals are derived from the live fields alone and cannot reconstruct a deleted field's slot
+    fix: narrow the reserved ranges to the numbers actually used, or rely on buffers.lock to hold the slots
+protoc-gen-buffers: warning: ordinal: probe.big.v1.Dense: field numbers 11 to 26 are unused and not reserved, so ordinals are assigned as if they never existed
+    fix: if a field was removed there, add `reserved 11 to 26;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one
+protoc-gen-buffers: warning: ordinal: probe.big.v1.Span: reserved ranges would occupy more than 8192 ordinals, so they were not expanded; ordinals are derived from the live fields alone and cannot reconstruct a deleted field's slot
+    fix: narrow the reserved ranges to the numbers actually used, or rely on buffers.lock to hold the slots

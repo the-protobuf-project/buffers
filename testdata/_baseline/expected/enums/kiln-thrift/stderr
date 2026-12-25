@@ -1,0 +1,530 @@
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/enums/v1/enums.proto:2:1
+  |
+2 | package probe.enums.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "EnumsProto"`.
+ --> probe/enums/v1/enums.proto:2:1
+  |
+2 | package probe.enums.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_outer_classname = "EnumsProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/enums/v1/enums.proto:2:1
+  |
+2 | package probe.enums.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_package = "com.probe.enums.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[proto::unused-import]: import "buffers/v1/annotations.proto" not used
+ --> probe/enums/v1/enums.proto:3:1
+  |
+3 | import "buffers/v1/annotations.proto";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: delete it
+  |
+3 |
+
+warning[core::0191::file-layout]: Messages should precede all top-level enums.
+ --> probe/enums/v1/enums.proto:5:6
+  |
+5 | enum Aliased {
+  |      ^^^^^^^
+  = help: see https://linter.aip.dev/191/file-layout
+
+warning[core::0192::has-comments]: Missing comment over "Aliased".
+ --> probe/enums/v1/enums.proto:5:6
+  |
+5 | enum Aliased {
+  |      ^^^^^^^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0126::unspecified]: The first enum value should be "ALIASED_UNSPECIFIED"
+ --> probe/enums/v1/enums.proto:7:3
+  |
+7 |   N_ZERO = 0;
+  |   ^^^^^^
+  = help: see https://linter.aip.dev/126/unspecified
+help: rename it to ALIASED_UNSPECIFIED (maybe-incorrect)
+  |
+7 |   ALIASED_UNSPECIFIED = 0;
+  |   ~~~~~~~~~~~~~~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "N_ZERO".
+ --> probe/enums/v1/enums.proto:7:3
+  |
+7 |   N_ZERO = 0;
+  |   ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "A1".
+ --> probe/enums/v1/enums.proto:8:3
+  |
+8 |   A1 = 1;
+  |   ^^
+
+warning[core::0192::has-comments]: Missing comment over "A1_ALT".
+ --> probe/enums/v1/enums.proto:9:3
+  |
+9 |   A1_ALT = 1;
+  |   ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "A2".
+  --> probe/enums/v1/enums.proto:10:3
+   |
+10 |   A2 = 2;
+   |   ^^
+
+warning[core::0192::has-comments]: Missing comment over "A3".
+  --> probe/enums/v1/enums.proto:11:3
+   |
+11 |   A3 = 3;
+   |   ^^
+
+warning[core::0192::has-comments]: Missing comment over "A3_B".
+  --> probe/enums/v1/enums.proto:12:3
+   |
+12 |   A3_B = 3;
+   |   ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "A3_C".
+  --> probe/enums/v1/enums.proto:13:3
+   |
+13 |   A3_C = 3;
+   |   ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "A4".
+  --> probe/enums/v1/enums.proto:14:3
+   |
+14 |   A4 = 4;
+   |   ^^
+
+warning[core::0192::has-comments]: Missing comment over "V_TEN".
+  --> probe/enums/v1/enums.proto:15:3
+   |
+15 |   V_TEN = 10;
+   |   ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "V_FIVE".
+  --> probe/enums/v1/enums.proto:16:3
+   |
+16 |   V_FIVE = 5;
+   |   ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "V_TEN_B".
+  --> probe/enums/v1/enums.proto:17:3
+   |
+17 |   V_TEN_B = 10;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "V_FIVE_B".
+  --> probe/enums/v1/enums.proto:18:3
+   |
+18 |   V_FIVE_B = 5;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "V_SEVEN".
+  --> probe/enums/v1/enums.proto:19:3
+   |
+19 |   V_SEVEN = 7;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "V_SEVEN_B".
+  --> probe/enums/v1/enums.proto:20:3
+   |
+20 |   V_SEVEN_B = 7;
+   |   ^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "N_ZERO_B".
+  --> probe/enums/v1/enums.proto:21:3
+   |
+21 |   N_ZERO_B = 0;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "V_NEG".
+  --> probe/enums/v1/enums.proto:22:3
+   |
+22 |   V_NEG = -3;
+   |   ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "V_NEG_B".
+  --> probe/enums/v1/enums.proto:23:3
+   |
+23 |   V_NEG_B = -3;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "V_BIG".
+  --> probe/enums/v1/enums.proto:24:3
+   |
+24 |   V_BIG = 1000;
+   |   ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "V_BIG_B".
+  --> probe/enums/v1/enums.proto:25:3
+   |
+25 |   V_BIG_B = 1000;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "V_LAST".
+  --> probe/enums/v1/enums.proto:26:3
+   |
+26 |   V_LAST = 11;
+   |   ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Plain".
+  --> probe/enums/v1/enums.proto:28:6
+   |
+28 | enum Plain {
+   |      ^^^^^
+
+warning[core::0126::unspecified]: The first enum value should be "PLAIN_UNSPECIFIED"
+  --> probe/enums/v1/enums.proto:29:3
+   |
+29 |   PLAIN_0 = 0;
+   |   ^^^^^^^
+help: rename it to PLAIN_UNSPECIFIED (maybe-incorrect)
+   |
+29 |   PLAIN_UNSPECIFIED = 0;
+   |   ~~~~~~~~~~~~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_0".
+  --> probe/enums/v1/enums.proto:29:3
+   |
+29 |   PLAIN_0 = 0;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_1".
+  --> probe/enums/v1/enums.proto:30:3
+   |
+30 |   PLAIN_1 = 8;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_2".
+  --> probe/enums/v1/enums.proto:31:3
+   |
+31 |   PLAIN_2 = 15;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_3".
+  --> probe/enums/v1/enums.proto:32:3
+   |
+32 |   PLAIN_3 = 22;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_4".
+  --> probe/enums/v1/enums.proto:33:3
+   |
+33 |   PLAIN_4 = 6;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_5".
+  --> probe/enums/v1/enums.proto:34:3
+   |
+34 |   PLAIN_5 = 13;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_6".
+  --> probe/enums/v1/enums.proto:35:3
+   |
+35 |   PLAIN_6 = 20;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_7".
+  --> probe/enums/v1/enums.proto:36:3
+   |
+36 |   PLAIN_7 = 4;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_8".
+  --> probe/enums/v1/enums.proto:37:3
+   |
+37 |   PLAIN_8 = 11;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_9".
+  --> probe/enums/v1/enums.proto:38:3
+   |
+38 |   PLAIN_9 = 18;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_10".
+  --> probe/enums/v1/enums.proto:39:3
+   |
+39 |   PLAIN_10 = 2;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_11".
+  --> probe/enums/v1/enums.proto:40:3
+   |
+40 |   PLAIN_11 = 9;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_12".
+  --> probe/enums/v1/enums.proto:41:3
+   |
+41 |   PLAIN_12 = 16;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_13".
+  --> probe/enums/v1/enums.proto:42:3
+   |
+42 |   PLAIN_13 = 23;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_14".
+  --> probe/enums/v1/enums.proto:43:3
+   |
+43 |   PLAIN_14 = 7;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_15".
+  --> probe/enums/v1/enums.proto:44:3
+   |
+44 |   PLAIN_15 = 14;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_16".
+  --> probe/enums/v1/enums.proto:45:3
+   |
+45 |   PLAIN_16 = 21;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_17".
+  --> probe/enums/v1/enums.proto:46:3
+   |
+46 |   PLAIN_17 = 5;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_18".
+  --> probe/enums/v1/enums.proto:47:3
+   |
+47 |   PLAIN_18 = 12;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PLAIN_19".
+  --> probe/enums/v1/enums.proto:48:3
+   |
+48 |   PLAIN_19 = 19;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "UsesEnums".
+  --> probe/enums/v1/enums.proto:50:9
+   |
+50 | message UsesEnums {
+   |         ^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "a".
+  --> probe/enums/v1/enums.proto:51:11
+   |
+51 |   Aliased a = 1;
+   |           ^
+
+warning[core::0192::has-comments]: Missing comment over "p".
+  --> probe/enums/v1/enums.proto:52:9
+   |
+52 |   Plain p = 2;
+   |         ^
+
+warning[core::0140::reserved-words]: "as" is a reserved word in a common language and should not be used.
+  --> probe/enums/v1/enums.proto:53:20
+   |
+53 |   repeated Aliased as = 3;
+   |                    ^^
+   = help: see https://linter.aip.dev/140/reserved-words
+
+warning[core::0192::has-comments]: Missing comment over "as".
+  --> probe/enums/v1/enums.proto:53:20
+   |
+53 |   repeated Aliased as = 3;
+   |                    ^^
+
+warning[core::0192::has-comments]: Missing comment over "op".
+  --> probe/enums/v1/enums.proto:54:18
+   |
+54 |   optional Plain op = 4;
+   |                  ^^
+
+warning[core::0192::has-comments]: Missing comment over "d".
+  --> probe/enums/v1/enums.proto:55:15
+   |
+55 |   Nested.Deep d = 5;
+   |               ^
+
+warning[core::0192::has-comments]: Missing comment over "Nested".
+  --> probe/enums/v1/enums.proto:56:11
+   |
+56 |   message Nested { enum Deep { option allow_alias = true; DEEP_ZERO = 0; DEEP_ONE = 1; DEEP_UNO = 1; } }
+   |           ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Deep".
+  --> probe/enums/v1/enums.proto:56:25
+   |
+56 |   message Nested { enum Deep { option allow_alias = true; DEEP_ZERO = 0; DEEP_ONE = 1; DEEP_UNO = 1; } }
+   |                         ^^^^
+
+warning[core::0126::unspecified]: The first enum value should be "DEEP_UNSPECIFIED"
+  --> probe/enums/v1/enums.proto:56:59
+   |
+56 |   message Nested { enum Deep { option allow_alias = true; DEEP_ZERO = 0; DEEP_ONE = 1; DEEP_UNO = 1; } }
+   |                                                           ^^^^^^^^^
+help: rename it to DEEP_UNSPECIFIED (maybe-incorrect)
+   |
+56 |   message Nested { enum Deep { option allow_alias = true; DEEP_UNSPECIFIED = 0; DEEP_ONE = 1; DEEP_UNO = 1; } }
+   |                                                           ~~~~~~~~~~~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "DEEP_ZERO".
+  --> probe/enums/v1/enums.proto:56:59
+   |
+56 |   message Nested { enum Deep { option allow_alias = true; DEEP_ZERO = 0; DEEP_ONE = 1; DEEP_UNO = 1; } }
+   |                                                           ^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "DEEP_ONE".
+  --> probe/enums/v1/enums.proto:56:74
+   |
+56 |   message Nested { enum Deep { option allow_alias = true; DEEP_ZERO = 0; DEEP_ONE = 1; DEEP_UNO = 1; } }
+   |                                                                          ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "DEEP_UNO".
+  --> probe/enums/v1/enums.proto:56:88
+   |
+56 |   message Nested { enum Deep { option allow_alias = true; DEEP_ZERO = 0; DEEP_ONE = 1; DEEP_UNO = 1; } }
+   |                                                                                        ^^^^^^^^
+
+warning[core::0191::proto-version]: All API proto files must use proto3 syntax.
+ --> probe/enums/v1/legacy.proto:1:1
+  |
+1 | syntax = "proto2";
+  | ^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/proto-version
+help: use syntax = "proto3"; (maybe-incorrect)
+  |
+1 | syntax = "proto3";
+  | ~~~~~~~~~~~~~~~~~~
+
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/enums/v1/legacy.proto:2:1
+  |
+2 | package probe.enums.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | enum Old {
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "LegacyProto"`.
+ --> probe/enums/v1/legacy.proto:2:1
+  |
+2 | package probe.enums.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_outer_classname = "LegacyProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | enum Old {
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/enums/v1/legacy.proto:2:1
+  |
+2 | package probe.enums.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_package = "com.probe.enums.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | enum Old {
+
+warning[core::0191::file-layout]: Messages should precede all top-level enums.
+ --> probe/enums/v1/legacy.proto:3:6
+  |
+3 | enum Old {
+  |      ^^^
+
+warning[core::0192::has-comments]: Missing comment over "Old".
+ --> probe/enums/v1/legacy.proto:3:6
+  |
+3 | enum Old {
+  |      ^^^
+
+warning[core::0126::unspecified]: The first enum value should be "OLD_UNSPECIFIED"
+ --> probe/enums/v1/legacy.proto:5:3
+  |
+5 |   OLD_ONE = 1;
+  |   ^^^^^^^
+help: rename it to OLD_UNSPECIFIED (maybe-incorrect)
+  |
+5 |   OLD_UNSPECIFIED = 1;
+  |   ~~~~~~~~~~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "OLD_ONE".
+ --> probe/enums/v1/legacy.proto:5:3
+  |
+5 |   OLD_ONE = 1;
+  |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "OLD_UNO".
+ --> probe/enums/v1/legacy.proto:6:3
+  |
+6 |   OLD_UNO = 1;
+  |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "OLD_NEG".
+ --> probe/enums/v1/legacy.proto:7:3
+  |
+7 |   OLD_NEG = -1;
+  |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "OLD_TWO".
+ --> probe/enums/v1/legacy.proto:8:3
+  |
+8 |   OLD_TWO = 2;
+  |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "OLD_DOS".
+ --> probe/enums/v1/legacy.proto:9:3
+  |
+9 |   OLD_DOS = 2;
+  |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "OldUser".
+  --> probe/enums/v1/legacy.proto:11:9
+   |
+11 | message OldUser { optional Old o = 1 [default = OLD_UNO]; required Old r = 2; }
+   |         ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "o".
+  --> probe/enums/v1/legacy.proto:11:32
+   |
+11 | message OldUser { optional Old o = 1 [default = OLD_UNO]; required Old r = 2; }
+   |                                ^
+
+warning[core::0192::has-comments]: Missing comment over "r".
+  --> probe/enums/v1/legacy.proto:11:72
+   |
+11 | message OldUser { optional Old o = 1 [default = OLD_UNO]; required Old r = 2; }
+   |                                                                        ^
+
+77 warnings

@@ -1,0 +1,80 @@
+// Detached file comment.
+
+// Leading comment on syntax.
+syntax = "proto3";
+
+// Leading comment on package.
+package probe.c.v1;
+import "buffers/v1/annotations.proto";
+
+/* Block leading on a message. */
+message Block {
+  /*
+   * Multi-line block
+   *   with an indented line.
+   */
+  string a = 1;
+  /* inline */ string b = 2;
+}
+
+//
+// Starts and ends with blank comment lines.
+//
+message Blanks {
+  //
+  string a = 1;
+}
+
+//Tight leading
+message Tight {
+  string a = 1; /* trailing block */
+  string b = 2;
+  // detached between
+
+  string c = 3;
+}
+
+// Unicode: é ü 日本語 and punctuation: `code` *bold* <tag> & "quotes" 'single' \ backslash.
+message Unicode {
+  // Very long line: word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word
+  string long_field = 1;
+}
+
+	// Tab-indented comment
+message Tabbed {
+  string a = 1;
+}
+
+// Enum comment.
+enum Mode {
+  // Zero comment.
+  MODE_UNSPECIFIED = 0; // trailing zero
+  // One comment
+  // across two lines.
+  MODE_ONE = 1;
+}
+
+// Service comment.
+service Svc {
+  // Method comment.
+  //
+  // With a paragraph.
+  rpc Do(Block) returns (Blanks);
+  // Second.
+  rpc Other(Block) returns (Blanks) {
+    // Inside the body.
+  }
+}
+
+message Mapped {
+  // Map comment.
+  map<string, string> m = 1;
+  // Repeated comment.
+  repeated string r = 2;
+  // Optional comment.
+  optional string o = 3;
+  message Nested {
+    // Nested field comment.
+    string x = 1;
+  }
+}

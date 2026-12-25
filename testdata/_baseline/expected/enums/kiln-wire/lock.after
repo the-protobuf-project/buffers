@@ -1,0 +1,195 @@
+# buffers.lock — the ordinal ledger. Generated; commit it.
+#
+# Every field, enum value and method this plugin has assigned a target slot to is
+# recorded here by its proto field number. A later build that would assign a
+# different slot reports the disagreement instead of shipping it.
+#
+# That matters because the slot is a wire format. A consumer compiled against a
+# schema where a field sat at ordinal 5 reads ordinal 5 forever, and if a rebuild
+# moves something else there, nothing — not protoc, not capnp, not flatc, not the
+# consumer — reports an error. It just reads the wrong field.
+#
+# Do not edit by hand, and do not resolve a merge conflict in this file textually.
+# A conflict here means two branches each assigned a slot; deciding which one wins
+# is a compatibility decision, so .gitattributes marks the file -merge to keep git
+# from guessing.
+version: 1
+messages:
+  - message: probe.enums.v1.OldUser
+    fields:
+      - number: 1
+        ordinal: 0
+        name: o
+      - number: 2
+        ordinal: 1
+        name: r
+  - message: probe.enums.v1.UsesEnums
+    fields:
+      - number: 1
+        ordinal: 0
+        name: a
+      - number: 2
+        ordinal: 1
+        name: p
+      - number: 3
+        ordinal: 2
+        name: as
+      - number: 4
+        ordinal: 3
+        name: op
+      - number: 5
+        ordinal: 4
+        name: d
+enums:
+  - enum: probe.enums.v1.Aliased
+    values:
+      - number: -3
+        ordinal: 0
+        name: V_NEG_B
+      - number: -3
+        ordinal: 0
+        name: V_NEG
+      - number: 0
+        ordinal: 1
+        name: N_ZERO_B
+      - number: 0
+        ordinal: 1
+        name: N_ZERO
+      - number: 1
+        ordinal: 2
+        name: A1
+      - number: 1
+        ordinal: 2
+        name: A1_ALT
+      - number: 2
+        ordinal: 3
+        name: A2
+      - number: 3
+        ordinal: 4
+        name: A3_B
+      - number: 3
+        ordinal: 4
+        name: A3_C
+      - number: 3
+        ordinal: 4
+        name: A3
+      - number: 4
+        ordinal: 5
+        name: A4
+      - number: 5
+        ordinal: 6
+        name: V_FIVE
+      - number: 5
+        ordinal: 6
+        name: V_FIVE_B
+      - number: 7
+        ordinal: 7
+        name: V_SEVEN
+      - number: 7
+        ordinal: 7
+        name: V_SEVEN_B
+      - number: 10
+        ordinal: 8
+        name: V_TEN
+      - number: 10
+        ordinal: 8
+        name: V_TEN_B
+      - number: 11
+        ordinal: 9
+        name: V_LAST
+      - number: 1000
+        ordinal: 10
+        name: V_BIG
+      - number: 1000
+        ordinal: 10
+        name: V_BIG_B
+  - enum: probe.enums.v1.Old
+    values:
+      - number: -1
+        ordinal: 0
+        name: OLD_NEG
+      - number: 1
+        ordinal: 1
+        name: OLD_ONE
+      - number: 1
+        ordinal: 1
+        name: OLD_UNO
+      - number: 2
+        ordinal: 2
+        name: OLD_TWO
+      - number: 2
+        ordinal: 2
+        name: OLD_DOS
+  - enum: probe.enums.v1.Plain
+    values:
+      - number: 0
+        ordinal: 0
+        name: PLAIN_0
+      - number: 2
+        ordinal: 1
+        name: PLAIN_10
+      - number: 4
+        ordinal: 2
+        name: PLAIN_7
+      - number: 5
+        ordinal: 3
+        name: PLAIN_17
+      - number: 6
+        ordinal: 4
+        name: PLAIN_4
+      - number: 7
+        ordinal: 5
+        name: PLAIN_14
+      - number: 8
+        ordinal: 6
+        name: PLAIN_1
+      - number: 9
+        ordinal: 7
+        name: PLAIN_11
+      - number: 11
+        ordinal: 8
+        name: PLAIN_8
+      - number: 12
+        ordinal: 9
+        name: PLAIN_18
+      - number: 13
+        ordinal: 10
+        name: PLAIN_5
+      - number: 14
+        ordinal: 11
+        name: PLAIN_15
+      - number: 15
+        ordinal: 12
+        name: PLAIN_2
+      - number: 16
+        ordinal: 13
+        name: PLAIN_12
+      - number: 18
+        ordinal: 14
+        name: PLAIN_9
+      - number: 19
+        ordinal: 15
+        name: PLAIN_19
+      - number: 20
+        ordinal: 16
+        name: PLAIN_6
+      - number: 21
+        ordinal: 17
+        name: PLAIN_16
+      - number: 22
+        ordinal: 18
+        name: PLAIN_3
+      - number: 23
+        ordinal: 19
+        name: PLAIN_13
+  - enum: probe.enums.v1.UsesEnums.Nested.Deep
+    values:
+      - number: 0
+        ordinal: 0
+        name: DEEP_ZERO
+      - number: 1
+        ordinal: 1
+        name: DEEP_ONE
+      - number: 1
+        ordinal: 1
+        name: DEEP_UNO

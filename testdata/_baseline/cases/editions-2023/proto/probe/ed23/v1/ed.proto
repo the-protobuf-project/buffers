@@ -1,0 +1,12 @@
+edition = "2023";
+package probe.ed23.v1;
+import "buffers/v1/annotations.proto";
+option features.field_presence = IMPLICIT;
+message Ed {
+  string a = 1;
+  int32 b = 2 [features.field_presence = EXPLICIT, default = 3];
+  Ed child = 3 [features.message_encoding = DELIMITED];
+  repeated int32 xs = 4 [features.repeated_field_encoding = EXPANDED];
+  Mode mode = 5 [features.field_presence = EXPLICIT, (buffers.v1.field) = {max_len: 2}];
+}
+enum Mode { option features.enum_type = CLOSED; MODE_ONE = 1; MODE_TWO = 2; }

@@ -1,0 +1,9 @@
+// CRLF leading comment.
+// Second line.
+syntax = "proto3";
+package probe.c.v1;
+// Message with CRLF.
+message Crlf {
+  // Field with CRLF.
+  string a = 1;
+}

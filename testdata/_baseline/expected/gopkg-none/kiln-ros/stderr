@@ -1,0 +1,185 @@
+warning[core::0191::file-option-consistency]: Option "go_package" should be consistent throughout the package.
+ --> probe/gp/v1/a.proto:2:1
+  |
+2 | package probe.gp.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/file-option-consistency
+
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/gp/v1/a.proto:2:1
+  |
+2 | package probe.gp.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 | message A { string x = 1; B b = 2; }
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "AProto"`.
+ --> probe/gp/v1/a.proto:2:1
+  |
+2 | package probe.gp.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_outer_classname = "AProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 | message A { string x = 1; B b = 2; }
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/gp/v1/a.proto:2:1
+  |
+2 | package probe.gp.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_package = "com.probe.gp.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 | message A { string x = 1; B b = 2; }
+
+warning[core::0190::message-case]: Message name "A" must use UpperCamelCase.
+ --> probe/gp/v1/a.proto:4:9
+  |
+4 | message A { string x = 1; B b = 2; }
+  |         ^
+  = help: see https://linter.aip.dev/190/message-case
+
+warning[core::0192::has-comments]: Missing comment over "A".
+ --> probe/gp/v1/a.proto:4:9
+  |
+4 | message A { string x = 1; B b = 2; }
+  |         ^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "x".
+ --> probe/gp/v1/a.proto:4:20
+  |
+4 | message A { string x = 1; B b = 2; }
+  |                    ^
+
+warning[core::0192::has-comments]: Missing comment over "b".
+ --> probe/gp/v1/a.proto:4:29
+  |
+4 | message A { string x = 1; B b = 2; }
+  |                             ^
+
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/gp/v1/b.proto:2:1
+  |
+2 | package probe.gp.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+4 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message B { string y = 1; }
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "BProto"`.
+ --> probe/gp/v1/b.proto:2:1
+  |
+2 | package probe.gp.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+4 | option java_outer_classname = "BProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message B { string y = 1; }
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/gp/v1/b.proto:2:1
+  |
+2 | package probe.gp.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+4 | option java_package = "com.probe.gp.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message B { string y = 1; }
+
+warning[core::0190::message-case]: Message name "B" must use UpperCamelCase.
+ --> probe/gp/v1/b.proto:4:9
+  |
+4 | message B { string y = 1; }
+  |         ^
+
+warning[core::0192::has-comments]: Missing comment over "B".
+ --> probe/gp/v1/b.proto:4:9
+  |
+4 | message B { string y = 1; }
+  |         ^
+
+warning[core::0192::has-comments]: Missing comment over "y".
+ --> probe/gp/v1/b.proto:4:20
+  |
+4 | message B { string y = 1; }
+  |                    ^
+
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/gp/v2/c.proto:2:1
+  |
+2 | package probe.gp.v2;
+  | ^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 | message C { probe.gp.v1.A a = 1; }
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "CProto"`.
+ --> probe/gp/v2/c.proto:2:1
+  |
+2 | package probe.gp.v2;
+  | ^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_outer_classname = "CProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 | message C { probe.gp.v1.A a = 1; }
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/gp/v2/c.proto:2:1
+  |
+2 | package probe.gp.v2;
+  | ^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_package = "com.probe.gp.v2";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 | message C { probe.gp.v1.A a = 1; }
+
+warning[core::0190::message-case]: Message name "C" must use UpperCamelCase.
+ --> probe/gp/v2/c.proto:4:9
+  |
+4 | message C { probe.gp.v1.A a = 1; }
+  |         ^
+
+warning[core::0192::has-comments]: Missing comment over "C".
+ --> probe/gp/v2/c.proto:4:9
+  |
+4 | message C { probe.gp.v1.A a = 1; }
+  |         ^
+
+warning[core::0192::has-comments]: Missing comment over "a".
+ --> probe/gp/v2/c.proto:4:27
+  |
+4 | message C { probe.gp.v1.A a = 1; }
+  |                           ^
+
+warning[core::0215::foreign-type-reference]: foreign type referenced, current field in "probe.gp.v2" message in "probe.gp.v1"
+ --> probe/gp/v2/c.proto:4:27
+  |
+4 | message C { probe.gp.v1.A a = 1; }
+  |                           ^
+  = help: see https://linter.aip.dev/215/foreign-type-reference
+
+21 warnings

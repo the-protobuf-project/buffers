@@ -1,0 +1,9 @@
+edition = "2024";
+package probe.ed24.v1;
+import "buffers/v1/annotations.proto";
+message Ed {
+  string a = 1;
+  int32 b = 2;
+  Ed child = 3;
+}
+enum Mode { MODE_UNSPECIFIED = 0; MODE_TWO = 2; }

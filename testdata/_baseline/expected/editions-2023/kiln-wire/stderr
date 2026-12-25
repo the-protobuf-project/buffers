@@ -1,0 +1,113 @@
+error[kiln::generator-failed]: protoc-gen-buffers does not support editions, which probe/ed23/v1/ed.proto uses
+
+warning[core::0191::proto-version]: All API proto files must use proto3 syntax.
+ --> probe/ed23/v1/ed.proto:1:1
+  |
+1 | edition = "2023";
+  | ^^^^^^^^^^^^^^^^^
+  = help: use syntax = "proto3";
+  = help: see https://linter.aip.dev/191/proto-version
+
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/ed23/v1/ed.proto:2:1
+  |
+2 | package probe.ed23.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+5 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 | message Ed {
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "EdProto"`.
+ --> probe/ed23/v1/ed.proto:2:1
+  |
+2 | package probe.ed23.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+5 | option java_outer_classname = "EdProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 | message Ed {
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/ed23/v1/ed.proto:2:1
+  |
+2 | package probe.ed23.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+5 | option java_package = "com.probe.ed23.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 | message Ed {
+
+warning[core::0192::has-comments]: Missing comment over "Ed".
+ --> probe/ed23/v1/ed.proto:5:9
+  |
+5 | message Ed {
+  |         ^^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "a".
+ --> probe/ed23/v1/ed.proto:6:10
+  |
+6 |   string a = 1;
+  |          ^
+
+warning[core::0192::has-comments]: Missing comment over "b".
+ --> probe/ed23/v1/ed.proto:7:9
+  |
+7 |   int32 b = 2 [features.field_presence = EXPLICIT, default = 3];
+  |         ^
+
+warning[core::0192::has-comments]: Missing comment over "child".
+ --> probe/ed23/v1/ed.proto:8:6
+  |
+8 |   Ed child = 3 [features.message_encoding = DELIMITED];
+  |      ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "xs".
+ --> probe/ed23/v1/ed.proto:9:18
+  |
+9 |   repeated int32 xs = 4 [features.repeated_field_encoding = EXPANDED];
+  |                  ^^
+
+warning[core::0192::has-comments]: Missing comment over "mode".
+  --> probe/ed23/v1/ed.proto:10:8
+   |
+10 |   Mode mode = 5 [features.field_presence = EXPLICIT, (buffers.v1.field) = {max_len: 2}];
+   |        ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Mode".
+  --> probe/ed23/v1/ed.proto:12:6
+   |
+12 | enum Mode { option features.enum_type = CLOSED; MODE_ONE = 1; MODE_TWO = 2; }
+   |      ^^^^
+
+warning[core::0126::unspecified]: The first enum value should be "MODE_UNSPECIFIED"
+  --> probe/ed23/v1/ed.proto:12:49
+   |
+12 | enum Mode { option features.enum_type = CLOSED; MODE_ONE = 1; MODE_TWO = 2; }
+   |                                                 ^^^^^^^^
+   = help: see https://linter.aip.dev/126/unspecified
+help: rename it to MODE_UNSPECIFIED (maybe-incorrect)
+   |
+12 | enum Mode { option features.enum_type = CLOSED; MODE_UNSPECIFIED = 1; MODE_TWO = 2; }
+   |                                                 ~~~~~~~~~~~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "MODE_ONE".
+  --> probe/ed23/v1/ed.proto:12:49
+   |
+12 | enum Mode { option features.enum_type = CLOSED; MODE_ONE = 1; MODE_TWO = 2; }
+   |                                                 ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "MODE_TWO".
+  --> probe/ed23/v1/ed.proto:12:63
+   |
+12 | enum Mode { option features.enum_type = CLOSED; MODE_ONE = 1; MODE_TWO = 2; }
+   |                                                               ^^^^^^^^
+
+14 warnings, 1 error

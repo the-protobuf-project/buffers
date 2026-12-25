@@ -1,0 +1,3 @@
+syntax = "proto3";
+package probe.one.v1;
+message All { string x = 1; }

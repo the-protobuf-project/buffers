@@ -1,0 +1,14 @@
+protoc-gen-buffers: warning: target: probe.oneofs.v1.Shapes.shape: oneof "shape" has no ROS equivalent; its arms are emitted as ordinary fields with a SHAPE_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+protoc-gen-buffers: warning: target: probe.oneofs.v1.Shapes.plain: oneof "plain" has no ROS equivalent; its arms are emitted as ordinary fields with a PLAIN_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+protoc-gen-buffers: warning: target: probe.oneofs.v1.Shapes.tail: oneof "tail" has no ROS equivalent; its arms are emitted as ordinary fields with a TAIL_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+protoc-gen-buffers: warning: target: probe.oneofs.v1.Shapes.Nested.inner: oneof "inner" has no ROS equivalent; its arms are emitted as ordinary fields with a INNER_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+protoc-gen-buffers: warning: target: probe.oneofs.v1.OnlyOneof.which: oneof "which" has no ROS equivalent; its arms are emitted as ordinary fields with a WHICH_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+protoc-gen-buffers: warning: target: probe.oneofs.v1.Mixed.mid: oneof "mid" has no ROS equivalent; its arms are emitted as ordinary fields with a MID_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+protoc-gen-buffers: warning: target: probe.oneofs.v1.Mixed.last: oneof "last" has no ROS equivalent; its arms are emitted as ordinary fields with a LAST_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case

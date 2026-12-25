@@ -1,0 +1,16 @@
+Rebuilds the ordinal ledger from the current protos and compares it to the
+committed buffers.lock.
+
+Run it in CI. A field's slot in an emitted schema is a wire format: a consumer
+compiled against a schema where a field sat at ordinal 5 reads slot 5 forever,
+and if a rebuild puts something else there, nothing — not protoc, not capnp, not
+flatc, not the consumer — reports an error. It reads the wrong field.
+
+Exits non-zero when the ledger would change, and prints what moved.
+
+Usage:
+  buffers verify [flags]
+
+Flags:
+  -c, --config string   path to buffers.yaml (default "buffers.yaml")
+  -h, --help            help for verify

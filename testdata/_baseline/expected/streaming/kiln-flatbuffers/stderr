@@ -1,0 +1,356 @@
+protoc-gen-buffers: warning: target: probe.stream.v1.OnlyClient.Upload: client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message
+    fix: model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip
+protoc-gen-buffers: warning: target: probe.stream.v1.Stream.Bidi: client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message
+    fix: model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip
+protoc-gen-buffers: warning: target: probe.stream.v1.Stream.ClientStream: client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message
+    fix: model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/stream/v1/stream.proto:2:1
+  |
+2 | package probe.stream.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "StreamProto"`.
+ --> probe/stream/v1/stream.proto:2:1
+  |
+2 | package probe.stream.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_outer_classname = "StreamProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/stream/v1/stream.proto:2:1
+  |
+2 | package probe.stream.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_package = "com.probe.stream.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[proto::unused-import]: import "buffers/v1/annotations.proto" not used
+ --> probe/stream/v1/stream.proto:3:1
+  |
+3 | import "buffers/v1/annotations.proto";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: delete it
+  |
+3 |
+
+warning[core::0192::has-comments]: Missing comment over "Req".
+ --> probe/stream/v1/stream.proto:5:9
+  |
+5 | message Req { string n = 1; }
+  |         ^^^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "n".
+ --> probe/stream/v1/stream.proto:5:22
+  |
+5 | message Req { string n = 1; }
+  |                      ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "n" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/stream/v1/stream.proto:5:22
+  |
+5 | message Req { string n = 1; }
+  |                      ^
+  = help: see https://linter.aip.dev/203/field-behavior-required
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "n" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/stream/v1/stream.proto:5:22
+  |
+5 | message Req { string n = 1; }
+  |                      ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "n" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/stream/v1/stream.proto:5:22
+  |
+5 | message Req { string n = 1; }
+  |                      ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "n" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/stream/v1/stream.proto:5:22
+  |
+5 | message Req { string n = 1; }
+  |                      ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "n" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/stream/v1/stream.proto:5:22
+  |
+5 | message Req { string n = 1; }
+  |                      ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "n" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/stream/v1/stream.proto:5:22
+  |
+5 | message Req { string n = 1; }
+  |                      ^
+
+warning[core::0192::has-comments]: Missing comment over "Resp".
+ --> probe/stream/v1/stream.proto:6:9
+  |
+6 | message Resp { string v = 1; }
+  |         ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "v".
+ --> probe/stream/v1/stream.proto:6:23
+  |
+6 | message Resp { string v = 1; }
+  |                       ^
+
+warning[core::0191::file-layout]: Services should precede all messages.
+ --> probe/stream/v1/stream.proto:7:9
+  |
+7 | service Stream {
+  |         ^^^^^^
+  = help: see https://linter.aip.dev/191/file-layout
+
+warning[core::0192::has-comments]: Missing comment over "Stream".
+ --> probe/stream/v1/stream.proto:7:9
+  |
+7 | service Stream {
+  |         ^^^^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+ --> probe/stream/v1/stream.proto:8:7
+  |
+8 |   rpc Unary(Req) returns (Resp);
+  |       ^^^^^
+  = help: see https://linter.aip.dev/127/http-annotation
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+ --> probe/stream/v1/stream.proto:8:7
+  |
+8 |   rpc Unary(Req) returns (Resp);
+  |       ^^^^^
+  = help: see https://linter.aip.dev/136/verb-noun
+
+warning[core::0192::has-comments]: Missing comment over "Unary".
+ --> probe/stream/v1/stream.proto:8:7
+  |
+8 |   rpc Unary(Req) returns (Resp);
+  |       ^^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "UnaryRequest".
+ --> probe/stream/v1/stream.proto:8:13
+  |
+8 |   rpc Unary(Req) returns (Resp);
+  |             ^^^
+  = help: see https://linter.aip.dev/136/request-message-name
+help: use UnaryRequest (maybe-incorrect)
+  |
+8 |   rpc Unary(UnaryRequest) returns (Resp);
+  |             ~~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Resp".
+ --> probe/stream/v1/stream.proto:8:27
+  |
+8 |   rpc Unary(Req) returns (Resp);
+  |                           ^^^^
+  = help: see https://linter.aip.dev/136/response-message-name
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+ --> probe/stream/v1/stream.proto:9:7
+  |
+9 |   rpc ClientStream(stream Req) returns (Resp);
+  |       ^^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "ClientStream".
+ --> probe/stream/v1/stream.proto:9:7
+  |
+9 |   rpc ClientStream(stream Req) returns (Resp);
+  |       ^^^^^^^^^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "ClientStreamRequest".
+ --> probe/stream/v1/stream.proto:9:27
+  |
+9 |   rpc ClientStream(stream Req) returns (Resp);
+  |                           ^^^
+help: use ClientStreamRequest (maybe-incorrect)
+  |
+9 |   rpc ClientStream(stream ClientStreamRequest) returns (Resp);
+  |                           ~~~~~~~~~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Resp".
+ --> probe/stream/v1/stream.proto:9:41
+  |
+9 |   rpc ClientStream(stream Req) returns (Resp);
+  |                                         ^^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/stream/v1/stream.proto:10:7
+   |
+10 |   rpc ServerStream(Req) returns (stream Resp);
+   |       ^^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "ServerStream".
+  --> probe/stream/v1/stream.proto:10:7
+   |
+10 |   rpc ServerStream(Req) returns (stream Resp);
+   |       ^^^^^^^^^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "ServerStreamRequest".
+  --> probe/stream/v1/stream.proto:10:20
+   |
+10 |   rpc ServerStream(Req) returns (stream Resp);
+   |                    ^^^
+help: use ServerStreamRequest (maybe-incorrect)
+   |
+10 |   rpc ServerStream(ServerStreamRequest) returns (stream Resp);
+   |                    ~~~~~~~~~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Resp".
+  --> probe/stream/v1/stream.proto:10:41
+   |
+10 |   rpc ServerStream(Req) returns (stream Resp);
+   |                                         ^^^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/stream/v1/stream.proto:11:7
+   |
+11 |   rpc Bidi(stream Req) returns (stream Resp);
+   |       ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Bidi".
+  --> probe/stream/v1/stream.proto:11:7
+   |
+11 |   rpc Bidi(stream Req) returns (stream Resp);
+   |       ^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "BidiRequest".
+  --> probe/stream/v1/stream.proto:11:19
+   |
+11 |   rpc Bidi(stream Req) returns (stream Resp);
+   |                   ^^^
+help: use BidiRequest (maybe-incorrect)
+   |
+11 |   rpc Bidi(stream BidiRequest) returns (stream Resp);
+   |                   ~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Resp".
+  --> probe/stream/v1/stream.proto:11:40
+   |
+11 |   rpc Bidi(stream Req) returns (stream Resp);
+   |                                        ^^^^
+
+warning[core::0191::file-layout]: Services should precede all messages.
+  --> probe/stream/v1/stream.proto:13:9
+   |
+13 | service Empty {}
+   |         ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Empty".
+  --> probe/stream/v1/stream.proto:13:9
+   |
+13 | service Empty {}
+   |         ^^^^^
+
+warning[core::0191::file-layout]: Services should precede all messages.
+  --> probe/stream/v1/stream.proto:14:9
+   |
+14 | service OnlyServer {
+   |         ^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "OnlyServer".
+  --> probe/stream/v1/stream.proto:14:9
+   |
+14 | service OnlyServer {
+   |         ^^^^^^^^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/stream/v1/stream.proto:15:7
+   |
+15 |   rpc Watch(Req) returns (stream Resp);
+   |       ^^^^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/stream/v1/stream.proto:15:7
+   |
+15 |   rpc Watch(Req) returns (stream Resp);
+   |       ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Watch".
+  --> probe/stream/v1/stream.proto:15:7
+   |
+15 |   rpc Watch(Req) returns (stream Resp);
+   |       ^^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "WatchRequest".
+  --> probe/stream/v1/stream.proto:15:13
+   |
+15 |   rpc Watch(Req) returns (stream Resp);
+   |             ^^^
+help: use WatchRequest (maybe-incorrect)
+   |
+15 |   rpc Watch(WatchRequest) returns (stream Resp);
+   |             ~~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Resp".
+  --> probe/stream/v1/stream.proto:15:34
+   |
+15 |   rpc Watch(Req) returns (stream Resp);
+   |                                  ^^^^
+
+warning[core::0191::file-layout]: Services should precede all messages.
+  --> probe/stream/v1/stream.proto:17:9
+   |
+17 | service OnlyClient {
+   |         ^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "OnlyClient".
+  --> probe/stream/v1/stream.proto:17:9
+   |
+17 | service OnlyClient {
+   |         ^^^^^^^^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/stream/v1/stream.proto:18:7
+   |
+18 |   rpc Upload(stream Req) returns (Resp);
+   |       ^^^^^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/stream/v1/stream.proto:18:7
+   |
+18 |   rpc Upload(stream Req) returns (Resp);
+   |       ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Upload".
+  --> probe/stream/v1/stream.proto:18:7
+   |
+18 |   rpc Upload(stream Req) returns (Resp);
+   |       ^^^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "UploadRequest".
+  --> probe/stream/v1/stream.proto:18:21
+   |
+18 |   rpc Upload(stream Req) returns (Resp);
+   |                     ^^^
+help: use UploadRequest (maybe-incorrect)
+   |
+18 |   rpc Upload(stream UploadRequest) returns (Resp);
+   |                     ~~~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Resp".
+  --> probe/stream/v1/stream.proto:18:35
+   |
+18 |   rpc Upload(stream Req) returns (Resp);
+   |                                   ^^^^
+
+49 warnings

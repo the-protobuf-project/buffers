@@ -1,0 +1,37 @@
+syntax = "proto3";
+package probe.v1;
+import "buffers/v1/annotations.proto";
+option (buffers.v1.file) = {namespace: "probe.ns" capnp_id: 1234605616436508552};
+// Leading comment on Kind.
+enum Kind {
+  option (buffers.v1.enumeration) = {underlying: INT_WIDTH_UINT8};
+  KIND_UNSPECIFIED = 0;
+  KIND_A = 1 [(buffers.v1.enum_value) = {ordinal: 5}];
+  KIND_GONE = 7 [(buffers.v1.enum_value) = {skip: true}];
+}
+// Leading comment on Node.
+message Node {
+  option (buffers.v1.message) = {fbs_root: true};
+  reserved 4, 9 to 11;
+  reserved "old_name";
+  string name = 1 [(buffers.v1.field) = {max_len: 32}];
+  Node parent = 2; // trailing comment
+  map<string, Node> children = 3;
+  optional int32 weight = 5;
+  oneof shape {
+    option (buffers.v1.oneof) = {union_type: "ShapeU"};
+    string circle = 6;
+    Inner square = 7;
+  }
+  message Inner { int64 side = 1; }
+  repeated Kind kinds = 8;
+  bytes blob = 536870911 [(buffers.v1.field) = {skip: true}];
+}
+message Req { string name = 1; }
+service NodeService {
+  option (buffers.v1.service) = {capnp_interface: true};
+  rpc Get(Req) returns (Node) { option (buffers.v1.method) = {ordinal: 3}; }
+  rpc Watch(Req) returns (stream Node);
+  rpc Push(stream Node) returns (Req);
+  rpc Chat(stream Node) returns (stream Node);
+}

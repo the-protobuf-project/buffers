@@ -1,0 +1,1 @@
+--buffers_out: strict: "error;target:error" is not a severity for rule "ordinal" (valid: error, warn)

@@ -1,0 +1,8 @@
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.st: google.protobuf.Struct is dynamically typed; Cap'n Proto has no equivalent and the field is emitted as AnyPointer, which no generated accessor can interpret
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.val: google.protobuf.Value is dynamically typed; Cap'n Proto has no equivalent and the field is emitted as AnyPointer, which no generated accessor can interpret
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.list: google.protobuf.ListValue is dynamically typed; Cap'n Proto has no equivalent and the field is emitted as AnyPointer, which no generated accessor can interpret
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: target: : google.protobuf.Value is dynamically typed; Cap'n Proto has no equivalent and the field is emitted as AnyPointer, which no generated accessor can interpret
+    fix: model the payload as a message if its shape is known

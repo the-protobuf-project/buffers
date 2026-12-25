@@ -1,0 +1,5 @@
+proto/probe/resv/v1/resv.proto:3:1: warning: Import buffers/v1/annotations.proto is unused.
+protoc-gen-buffers: warning: ordinal: probe.resv.v1.Holes: field numbers 2 to 4, 7 to 19 are unused and not reserved, so ordinals are assigned as if they never existed
+    fix: if a field was removed there, add `reserved 2 to 4, 7 to 19;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one
+protoc-gen-buffers: warning: ordinal: probe.resv.v1.R: field numbers 8 to 23 are unused and not reserved, so ordinals are assigned as if they never existed
+    fix: if a field was removed there, add `reserved 8 to 23;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one

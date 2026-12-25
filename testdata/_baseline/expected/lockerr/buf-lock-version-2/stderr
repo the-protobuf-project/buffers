@@ -1,0 +1,1 @@
+Failure: plugin @BIN@/protoc-gen-buffers: parse buffers.lock: ledger version 2 is not supported by this build (expected 1)

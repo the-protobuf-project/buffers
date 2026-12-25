@@ -1,0 +1,109 @@
+# buffers.lock — the ordinal ledger. Generated; commit it.
+#
+# Every field, enum value and method this plugin has assigned a target slot to is
+# recorded here by its proto field number. A later build that would assign a
+# different slot reports the disagreement instead of shipping it.
+#
+# That matters because the slot is a wire format. A consumer compiled against a
+# schema where a field sat at ordinal 5 reads ordinal 5 forever, and if a rebuild
+# moves something else there, nothing — not protoc, not capnp, not flatc, not the
+# consumer — reports an error. It just reads the wrong field.
+#
+# Do not edit by hand, and do not resolve a merge conflict in this file textually.
+# A conflict here means two branches each assigned a slot; deciding which one wins
+# is a compatibility decision, so .gitattributes marks the file -merge to keep git
+# from guessing.
+version: 1
+messages:
+  - message: probe.nested.v1.Inner
+    fields:
+      - number: 1
+        ordinal: 0
+        name: top
+  - message: probe.nested.v1.Outer
+    fields:
+      - number: 1
+        ordinal: 0
+        name: mid
+      - number: 2
+        ordinal: 1
+        name: deep
+      - number: 3
+        ordinal: 2
+        name: leaf
+      - number: 4
+        ordinal: 3
+        name: other
+      - number: 5
+        ordinal: 4
+        name: status
+  - message: probe.nested.v1.Outer.Mid
+    fields:
+      - number: 1
+        ordinal: 0
+        name: inner
+      - number: 2
+        ordinal: 1
+        name: other
+      - number: 3
+        ordinal: 2
+        name: e
+  - message: probe.nested.v1.Outer.Mid.Inner
+    fields:
+      - number: 1
+        ordinal: 0
+        name: e
+      - number: 2
+        ordinal: 1
+        name: leaf
+  - message: probe.nested.v1.Outer.Mid.Inner.Leaf
+    fields:
+      - number: 1
+        ordinal: 0
+        name: v
+  - message: probe.nested.v1.Outer.Other.Inner
+    fields:
+      - number: 1
+        ordinal: 0
+        name: s
+  - message: probe.nested.v1.Sibling
+    fields:
+      - number: 1
+        ordinal: 0
+        name: e
+      - number: 2
+        ordinal: 1
+        name: o
+      - number: 3
+        ordinal: 2
+        name: st
+  - message: probe.nested.v1.Uses
+    fields:
+      - number: 1
+        ordinal: 0
+        name: i
+      - number: 2
+        ordinal: 1
+        name: j
+enums:
+  - enum: probe.nested.v1.Outer.Mid.EM
+    values:
+      - number: 0
+        ordinal: 0
+        name: EM0
+  - enum: probe.nested.v1.Outer.Mid.Inner.E
+    values:
+      - number: 0
+        ordinal: 0
+        name: E0
+      - number: 1
+        ordinal: 1
+        name: E1
+  - enum: probe.nested.v1.Outer.Status
+    values:
+      - number: 0
+        ordinal: 0
+        name: STATUS_UNSPECIFIED
+      - number: 1
+        ordinal: 1
+        name: STATUS_OK

@@ -1,0 +1,1 @@
+--buffers_out: strict: "fatal" is not a severity for rule "ordinal" (valid: error, warn)

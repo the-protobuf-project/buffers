@@ -1,0 +1,2 @@
+Error: parse buffers.yaml: yaml: unmarshal errors:
+  line 4: field bogus not found in type config.Config

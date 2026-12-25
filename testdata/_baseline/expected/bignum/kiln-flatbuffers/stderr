@@ -1,0 +1,279 @@
+protoc-gen-buffers: warning: ordinal: probe.big.v1.Big: field numbers 2 to 17 are unused and not reserved, so ordinals are assigned as if they never existed
+    fix: if a field was removed there, add `reserved 2 to 17;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one
+protoc-gen-buffers: warning: ordinal: probe.big.v1.Big: reserved ranges would occupy more than 8192 ordinals, so they were not expanded; ordinals are derived from the live fields alone and cannot reconstruct a deleted field's slot
+    fix: narrow the reserved ranges to the numbers actually used, or rely on buffers.lock to hold the slots
+protoc-gen-buffers: warning: ordinal: probe.big.v1.Dense: field numbers 11 to 26 are unused and not reserved, so ordinals are assigned as if they never existed
+    fix: if a field was removed there, add `reserved 11 to 26;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one
+protoc-gen-buffers: warning: ordinal: probe.big.v1.Span: reserved ranges would occupy more than 8192 ordinals, so they were not expanded; ordinals are derived from the live fields alone and cannot reconstruct a deleted field's slot
+    fix: narrow the reserved ranges to the numbers actually used, or rely on buffers.lock to hold the slots
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/big/v1/big.proto:2:1
+  |
+2 | package probe.big.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "BigProto"`.
+ --> probe/big/v1/big.proto:2:1
+  |
+2 | package probe.big.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_outer_classname = "BigProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/big/v1/big.proto:2:1
+  |
+2 | package probe.big.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_package = "com.probe.big.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[proto::unused-import]: import "buffers/v1/annotations.proto" not used
+ --> probe/big/v1/big.proto:3:1
+  |
+3 | import "buffers/v1/annotations.proto";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: delete it
+  |
+3 |
+
+warning[core::0192::has-comments]: Missing comment over "Big".
+ --> probe/big/v1/big.proto:5:9
+  |
+5 | message Big {
+  |         ^^^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "a".
+ --> probe/big/v1/big.proto:7:9
+  |
+7 |   int32 a = 1;
+  |         ^
+
+warning[core::0192::has-comments]: Missing comment over "hi".
+ --> probe/big/v1/big.proto:8:9
+  |
+8 |   int32 hi = 536870911;
+  |         ^^
+
+warning[core::0192::has-comments]: Missing comment over "mid".
+ --> probe/big/v1/big.proto:9:9
+  |
+9 |   int32 mid = 20000;
+  |         ^^^
+
+warning[core::0192::has-comments]: Missing comment over "gap".
+  --> probe/big/v1/big.proto:10:9
+   |
+10 |   int32 gap = 9500;
+   |         ^^^
+
+warning[core::0192::has-comments]: Missing comment over "z".
+  --> probe/big/v1/big.proto:11:10
+   |
+11 |   string z = 9001;
+   |          ^
+
+warning[core::0192::has-comments]: Missing comment over "w".
+  --> probe/big/v1/big.proto:12:9
+   |
+12 |   int64 w = 18999;
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "v".
+  --> probe/big/v1/big.proto:13:9
+   |
+13 |   int64 v = 20000000;
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "Span".
+  --> probe/big/v1/big.proto:15:9
+   |
+15 | message Span {
+   |         ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "x".
+  --> probe/big/v1/big.proto:17:9
+   |
+17 |   int32 x = 8193;
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "y".
+  --> probe/big/v1/big.proto:18:9
+   |
+18 |   int32 y = 8194;
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "AllReserved".
+  --> probe/big/v1/big.proto:20:9
+   |
+20 | message AllReserved { reserved 1 to max; }
+   |         ^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Dense".
+  --> probe/big/v1/big.proto:21:9
+   |
+21 | message Dense {
+   |         ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "f1".
+  --> probe/big/v1/big.proto:22:9
+   |
+22 |   int32 f1 = 1; int32 f2 = 2; int32 f3 = 3; int32 f4 = 4; int32 f5 = 5;
+   |         ^^
+
+warning[core::0192::has-comments]: Missing comment over "f2".
+  --> probe/big/v1/big.proto:22:23
+   |
+22 |   int32 f1 = 1; int32 f2 = 2; int32 f3 = 3; int32 f4 = 4; int32 f5 = 5;
+   |                       ^^
+
+warning[core::0192::has-comments]: Missing comment over "f3".
+  --> probe/big/v1/big.proto:22:37
+   |
+22 |   int32 f1 = 1; int32 f2 = 2; int32 f3 = 3; int32 f4 = 4; int32 f5 = 5;
+   |                                     ^^
+
+warning[core::0192::has-comments]: Missing comment over "f4".
+  --> probe/big/v1/big.proto:22:51
+   |
+22 |   int32 f1 = 1; int32 f2 = 2; int32 f3 = 3; int32 f4 = 4; int32 f5 = 5;
+   |                                                   ^^
+
+warning[core::0192::has-comments]: Missing comment over "f5".
+  --> probe/big/v1/big.proto:22:65
+   |
+22 |   int32 f1 = 1; int32 f2 = 2; int32 f3 = 3; int32 f4 = 4; int32 f5 = 5;
+   |                                                                 ^^
+
+warning[core::0192::has-comments]: Missing comment over "f6".
+  --> probe/big/v1/big.proto:23:9
+   |
+23 |   int32 f6 = 6; int32 f7 = 7; int32 f8 = 8; int32 f9 = 9; int32 f10 = 10;
+   |         ^^
+
+warning[core::0192::has-comments]: Missing comment over "f7".
+  --> probe/big/v1/big.proto:23:23
+   |
+23 |   int32 f6 = 6; int32 f7 = 7; int32 f8 = 8; int32 f9 = 9; int32 f10 = 10;
+   |                       ^^
+
+warning[core::0192::has-comments]: Missing comment over "f8".
+  --> probe/big/v1/big.proto:23:37
+   |
+23 |   int32 f6 = 6; int32 f7 = 7; int32 f8 = 8; int32 f9 = 9; int32 f10 = 10;
+   |                                     ^^
+
+warning[core::0192::has-comments]: Missing comment over "f9".
+  --> probe/big/v1/big.proto:23:51
+   |
+23 |   int32 f6 = 6; int32 f7 = 7; int32 f8 = 8; int32 f9 = 9; int32 f10 = 10;
+   |                                                   ^^
+
+warning[core::0192::has-comments]: Missing comment over "f10".
+  --> probe/big/v1/big.proto:23:65
+   |
+23 |   int32 f6 = 6; int32 f7 = 7; int32 f8 = 8; int32 f9 = 9; int32 f10 = 10;
+   |                                                                 ^^^
+
+warning[core::0192::has-comments]: Missing comment over "f64".
+  --> probe/big/v1/big.proto:24:9
+   |
+24 |   int32 f64 = 64; int32 f65 = 65; int32 f255 = 255; int32 f256 = 256;
+   |         ^^^
+
+warning[core::0192::has-comments]: Missing comment over "f65".
+  --> probe/big/v1/big.proto:24:25
+   |
+24 |   int32 f64 = 64; int32 f65 = 65; int32 f255 = 255; int32 f256 = 256;
+   |                         ^^^
+
+warning[core::0192::has-comments]: Missing comment over "f255".
+  --> probe/big/v1/big.proto:24:41
+   |
+24 |   int32 f64 = 64; int32 f65 = 65; int32 f255 = 255; int32 f256 = 256;
+   |                                         ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "f256".
+  --> probe/big/v1/big.proto:24:59
+   |
+24 |   int32 f64 = 64; int32 f65 = 65; int32 f255 = 255; int32 f256 = 256;
+   |                                                           ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "f65535".
+  --> probe/big/v1/big.proto:25:9
+   |
+25 |   int32 f65535 = 65535; int32 f65536 = 65536;
+   |         ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "f65536".
+  --> probe/big/v1/big.proto:25:31
+   |
+25 |   int32 f65535 = 65535; int32 f65536 = 65536;
+   |                               ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Wide".
+  --> probe/big/v1/big.proto:27:6
+   |
+27 | enum Wide {
+   |      ^^^^
+
+warning[core::0126::unspecified]: The first enum value should be "WIDE_UNSPECIFIED"
+  --> probe/big/v1/big.proto:28:3
+   |
+28 |   WIDE_ZERO = 0;
+   |   ^^^^^^^^^
+   = help: see https://linter.aip.dev/126/unspecified
+help: rename it to WIDE_UNSPECIFIED (maybe-incorrect)
+   |
+28 |   WIDE_UNSPECIFIED = 0;
+   |   ~~~~~~~~~~~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "WIDE_ZERO".
+  --> probe/big/v1/big.proto:28:3
+   |
+28 |   WIDE_ZERO = 0;
+   |   ^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "WIDE_MAX".
+  --> probe/big/v1/big.proto:29:3
+   |
+29 |   WIDE_MAX = 2147483647;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "WIDE_MIN".
+  --> probe/big/v1/big.proto:30:3
+   |
+30 |   WIDE_MIN = -2147483648;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "WIDE_NEG".
+  --> probe/big/v1/big.proto:31:3
+   |
+31 |   WIDE_NEG = -1;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "WIDE_MID".
+  --> probe/big/v1/big.proto:32:3
+   |
+32 |   WIDE_MID = 70000;
+   |   ^^^^^^^^
+
+40 warnings

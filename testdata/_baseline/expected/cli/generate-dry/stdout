@@ -1,0 +1,13 @@
+  would write out/flatbuffers/probe/tiny/v1/tiny.fbs (391 bytes)
+flatbuffers  -> out/flatbuffers (1 files)
+  would write out/capnp/probe/tiny/v1/tiny.capnp (459 bytes)
+capnp        -> out/capnp (1 files)
+  would write out/thrift/probe/tiny/v1/tiny.thrift (396 bytes)
+thrift       -> out/thrift (1 files)
+  would write out/ros/probe_tiny_v1/msg/Tiny.msg (312 bytes)
+ros          -> out/ros (1 files)
+  would write out/wire/wire.gradle.kts (1478 bytes)
+wire         -> out/wire (1 files)
+  would write buffers.lock (1039 bytes)
+
+dry run: 5 files would be written

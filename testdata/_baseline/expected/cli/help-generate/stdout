@@ -1,0 +1,15 @@
+Compiles the protos, renders each target in buffers.yaml, and writes the ordinal
+ledger.
+
+With --lang, also runs the target's compiler (flatc, capnp) over the emitted
+schema. Without it, schema is emitted and nothing is invoked.
+
+Usage:
+  buffers generate [flags]
+
+Flags:
+  -c, --config string    path to buffers.yaml (default "buffers.yaml")
+      --dry-run          report what would be written without writing it
+  -h, --help             help for generate
+      --lang string      also compile the emitted schema into this language, overriding the config's languages
+  -t, --target strings   render only these targets (default: every entry in the config)
