@@ -9,6 +9,7 @@
 # protoc and buf come from PATH. Exit 2 on a wrong call.
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd -P)
+# shellcheck disable=SC1091 # sourced helper; shellcheck checks it as an input of its own
 . "$HERE/baseline/lib.sh"
 
 [ $# -eq 2 ] || die "usage: record-baseline.sh OLD_BIN_DIR OUT_DIR"

@@ -67,3 +67,10 @@ examples/generated/** text eol=lf
 # buffers.lock is the ordinal ledger. It is compared, never merged: a conflict in
 # it is a real conflict about wire compatibility and must be resolved by a human.
 buffers.lock -merge
+
+# The recorded baseline of what the old tool did (testdata/_baseline) is compared
+# byte for byte, so nothing under it may be converted in either direction. The
+# *.proto rule above would store the CRLF case input (comments/.../crlf.proto) with
+# LF and a fresh clone would test a different input; this rule comes last so that
+# it wins over every eol rule above for these paths.
+testdata/_baseline/** -text

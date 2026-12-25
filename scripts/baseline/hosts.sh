@@ -9,6 +9,7 @@ proto_files() { (cd proto && find . -name '*.proto' | sed 's|^\./||' | sort); }
 # host_protoc PARAMS: protoc with the plugin; PARAMS is protoc's parameter string.
 host_protoc() {
   mkdir -p out
+  # shellcheck disable=SC2046 # proto paths contain no blanks; splitting is intended
   set -- "$1" $(proto_files)
   p=$1; shift
   if [ -n "$p" ]; then
@@ -45,15 +46,23 @@ host_kiln() {
 
 # host_cli ARGS: the buffers CLI. An empty PATH keeps toolchains out unless the run id starts with md-.
 host_cli() {
-  case $RID in md-*) ;; *) PATH=$PWD/nopath; export PATH ;; esac
-  set -f; set -- $1; set +f
-  "$BIN/buffers" "$@"
+  set -f
+  # shellcheck disable=SC2086 # ARGS is a blank-separated word list; globbing is off
+  set -- $1
+  set +f
+  case $RID in
+    md-*) "$BIN/buffers" "$@" ;;
+    *) PATH=$PWD/nopath "$BIN/buffers" "$@" ;;
+  esac
 }
 
 # host_plugin ARGS: the plugin binary itself, with nothing on stdin. What it answers
 # is a CodeGeneratorResponse, shown as text, except for the version flags.
 host_plugin() {
-  set -f; set -- $1; set +f
+  set -f
+  # shellcheck disable=SC2086 # ARGS is a blank-separated word list; globbing is off
+  set -- $1
+  set +f
   "$BIN/protoc-gen-buffers" "$@" >.raw || return $?
   case "${1:-}" in
     --version|-version) cat .raw ;;

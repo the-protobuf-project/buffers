@@ -22,8 +22,12 @@ normalize() {
 # compare_case CASE ACTUALROOT: 0 when the case matches expected/, otherwise the diff and 1.
 compare_case() {
   [ -d "$DATA/expected/$1" ] || { echo "no expected/$1 (run record-baseline.sh)"; return 1; }
-  rm -rf "$TMP/n"; mkdir -p "$TMP/n"
-  normalize "$DATA/expected/$1" "$TMP/n/e" || return 1
-  normalize "$2/$1" "$TMP/n/a" || return 1
-  diff -r "$TMP/n/e" "$TMP/n/a"
+  rm -rf "$TMP/n"; mkdir -p "$TMP/n/expected" "$TMP/n/actual"
+  normalize "$DATA/expected/$1" "$TMP/n/expected/$1" || return 1
+  normalize "$2/$1" "$TMP/n/actual/$1" || return 1
+  # Run inside TMP/n so the diff shows expected/CASE/... and actual/CASE/... paths.
+  (cd "$TMP/n" && diff -r "expected/$1" "actual/$1") >"$TMP/n.diff" && return 0
+  echo "== case $1 =="
+  cat "$TMP/n.diff"
+  return 1
 }

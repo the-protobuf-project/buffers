@@ -44,7 +44,9 @@ prep_work() {
   cp -R "$DATA/include" "$3/inc" || die "copy include"
   if [ -f "$cdir/link" ]; then
     while read -r src dst; do
-      if [ -d "$REPO/$src" ]; then mkdir -p "$3/$dst" && cp -R "$REPO/$src/." "$3/$dst/" || die "link $src"
+      if [ -d "$REPO/$src" ]; then
+        mkdir -p "$3/$dst" || die "link $src"
+        cp -R "$REPO/$src/." "$3/$dst/" || die "link $src"
       else cp "$REPO/$src" "$3/$dst" || die "link $src"; fi
     done <"$cdir/link"
   fi
@@ -85,9 +87,14 @@ collect() {
     done || die "collect files of $2"
   fi
   case $RID in
-    init*) if [ -f "$1/buffers.yaml" ]; then mkdir -p "$2/files" && cp "$1/buffers.yaml" "$2/files/buffers.yaml" || die "collect init"; fi ;;
+    init*)
+      if [ -f "$1/buffers.yaml" ]; then
+        mkdir -p "$2/files" || die "collect init"
+        cp "$1/buffers.yaml" "$2/files/buffers.yaml" || die "collect init"
+      fi ;;
   esac
   if [ -f "$1/buffers.lock" ]; then cp "$1/buffers.lock" "$2/lock.after" || die "collect lock"; fi
 }
 
+# shellcheck disable=SC1091 # sourced helper; shellcheck checks it as an input of its own
 . "$HERE/baseline/hosts.sh"
