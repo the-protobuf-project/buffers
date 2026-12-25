@@ -13,3 +13,7 @@ dist/*
 # their capnproto.org and apache/thrift dependencies, out of this module's
 # `go build ./...`. See examples/buffers.yaml.
 /examples/generated/_lang/
+
+# Rust build output.
+/target/
+**/*.rs.bk

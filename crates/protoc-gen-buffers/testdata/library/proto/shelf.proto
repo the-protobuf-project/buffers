@@ -1,0 +1,15 @@
+// Shelves, in edition 2024.
+edition = "2024";
+
+package example.library.v1;
+
+import "author.proto";
+
+// A shelf of books.
+message Shelf {
+  // The books on the shelf, by their resource names.
+  repeated string books = 1;
+
+  // The authors with a book on the shelf.
+  repeated Author authors = 2;
+}

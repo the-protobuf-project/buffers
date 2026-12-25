@@ -1,0 +1,18 @@
+[package]
+name = "buffers-core"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "The buffers graph, ordinal ledger and diagnostics."
+
+[dependencies]
+serde = { workspace = true }
+serde-saphyr = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true
