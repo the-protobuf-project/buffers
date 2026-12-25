@@ -114,3 +114,39 @@ dev: install test examples
 
 # Rewrite every committed artifact.
 regen: stubs golden examples
+
+# ---- Rust port (Cargo workspace at the repo root) ---------------------------
+#
+# These sit beside the Go recipes, which stay until the Go build is removed.
+# They need the toolchain pinned in rust-toolchain.toml and kiln 0.4.4 (set KILN
+# to its path for `rust-audit` and `rust-baseline`).
+
+# Build both Rust binaries into target/debug.
+[doc("Build both Rust binaries into target/debug.")]
+rust-build:
+    cargo build --workspace
+
+# Run the Rust unit, golden and toolchain tests (needs flatc, capnp, thrift, capnpc-go, capnpc-rust).
+[doc("Run the Rust tests; the toolchain tests need flatc, capnp, thrift, capnpc-go and capnpc-rust.")]
+rust-test:
+    cargo test --workspace
+
+# Static checks for the Rust code: rustfmt, clippy with warnings as errors, cargo deny.
+[doc("Rust static checks: rustfmt, clippy -D warnings, cargo deny.")]
+rust-lint:
+    cargo fmt --all --check
+    cargo clippy --workspace --all-targets -- -D warnings
+    cargo deny check
+
+# Compare the Rust binaries with the output v0.2.4 was recorded to produce. Needs
+# KILN (0.4.4), protoc and buf; a difference is never allowed.
+[doc("Compare the Rust binaries with the recorded v0.2.4 baseline (needs KILN, protoc, buf).")]
+rust-baseline: rust-build
+    sh scripts/diff-baseline.sh target/debug
+
+# House rules for the Rust, shell and workflow files, and the AIP lint of the protos.
+[doc("House rules (file length, doc comments) and AIP lint with kiln (needs KILN).")]
+rust-audit:
+    bash scripts/audit.sh
+    bash scripts/check-lines.sh
+    bash scripts/aip.sh

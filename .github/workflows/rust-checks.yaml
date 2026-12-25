@@ -1,0 +1,164 @@
+name: Rust checks
+
+# Checks that run kiln, the house scripts, the baseline comparison against v0.2.4, and actionlint.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  plugin-test:
+    name: kiln plugin test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # rust-toolchain.toml pins the channel; rustup installs it on first use.
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: Set up kiln
+        uses: ./.github/actions/setup-kiln
+
+      - name: kiln plugin test
+        run: kiln plugin test crates/protoc-gen-buffers
+
+  scripts:
+    name: House scripts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # check-go-stubs.sh reads the v0.2.4 tag with git.
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Set up kiln
+        uses: ./.github/actions/setup-kiln
+
+      - name: House rules (file length, doc comments)
+        run: bash scripts/audit.sh
+
+      - name: File length of Rust, shell and workflow files
+        run: bash scripts/check-lines.sh
+
+      - name: AIP lint of the protos
+        run: bash scripts/aip.sh
+
+      - name: Go option stubs are as in v0.2.4
+        run: sh scripts/check-go-stubs.sh
+
+  baseline:
+    name: Baseline (v0.2.4)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      # rust-toolchain.toml pins the channel; rustup installs it on first use.
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: Install buf
+        uses: bufbuild/buf-setup-action@a47c93e0b1648d5651a065437926377d060baa99 # v1.50.0
+        with:
+          # The version test.yaml and lint.yaml pin.
+          version: 1.72.0
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install protoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y protobuf-compiler
+          protoc --version
+      # The same toolchains test.yaml installs for the Go tests, so that no
+      # toolchain test is skipped. Ubuntu: apt for the compilers (libcapnp-dev
+      # carries /usr/include/capnp, which capnproto alone does not) and a flatc
+      # release, because apt's flatc is too old for --go-module-name. macOS:
+      # Homebrew ships current versions of all three.
+      - name: Install capnp, thrift and flatc (Linux)
+        if: runner.os == 'Linux'
+        env:
+          FLATC_VERSION: '25.2.10'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y capnproto libcapnp-dev thrift-compiler
+          curl -fsSL -o /tmp/flatc.zip \
+            "https://github.com/google/flatbuffers/releases/download/v${FLATC_VERSION}/Linux.flatc.binary.g++-13.zip"
+          unzip -q -o /tmp/flatc.zip -d /tmp/flatc
+          sudo install -m 0755 /tmp/flatc/flatc /usr/local/bin/flatc
+          test -f /usr/include/capnp/c++.capnp
+
+      - name: Install capnp, thrift and flatc (macOS)
+        if: runner.os == 'macOS'
+        run: brew install capnp thrift flatbuffers
+
+      - name: Install capnpc-go and capnpc-rust
+        run: |
+          go install capnproto.org/go/capnp/v3/capnpc-go@latest
+          cargo install capnpc --locked
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      # A missing compiler makes its tests skip and pass; fail here instead.
+      - name: Every toolchain is present
+        run: |
+          for t in flatc capnp thrift capnpc-go capnpc-rust; do
+            command -v "$t" || { echo "::error::$t is not on PATH"; exit 1; }
+          done
+          flatc --version
+          capnp --version
+          thrift --version
+
+      - name: Set up kiln
+        uses: ./.github/actions/setup-kiln
+
+      - name: Build both binaries
+        run: cargo build --workspace
+
+      # Every case, with the debug binaries; no allow-list.
+      - name: Compare with the recorded baseline
+        run: sh scripts/diff-baseline.sh target/debug
+
+  actionlint:
+    name: actionlint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      # shellcheck is preinstalled on ubuntu-latest and actionlint runs it on
+      # every run: step.
+      - name: Install actionlint
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: actionlint
+        run: actionlint

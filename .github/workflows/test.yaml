@@ -59,7 +59,7 @@ jobs:
           unzip -q -o /tmp/flatc.zip -d /tmp/flatc
           sudo install -m 0755 /tmp/flatc/flatc /usr/local/bin/flatc
           flatc --version
-          flatc --help | grep -q -- --go-module-name
+          grep -q -- --go-module-name <<< "$(flatc --help)"
 
       # Cap'n Proto ships only its C++ generator. capnpc-go is what makes the Go
       # path testable at all, and the Go path is the one carrying the annotation

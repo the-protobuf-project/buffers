@@ -1,0 +1,129 @@
+name: Rust
+
+# Rust checks: format, clippy, tests with every toolchain installed, cargo deny.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  fmt:
+    name: Rust format
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # rust-toolchain.toml pins the channel; rustup installs it on first use.
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: cargo fmt
+        run: cargo fmt --all --check
+
+  clippy:
+    name: Rust clippy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # rust-toolchain.toml pins the channel; rustup installs it on first use.
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+  test:
+    name: Rust test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      # rust-toolchain.toml pins the channel; rustup installs it on first use.
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      # The same toolchains test.yaml installs for the Go tests, so that no
+      # toolchain test is skipped. Ubuntu: apt for the compilers (libcapnp-dev
+      # carries /usr/include/capnp, which capnproto alone does not) and a flatc
+      # release, because apt's flatc is too old for --go-module-name. macOS:
+      # Homebrew ships current versions of all three.
+      - name: Install capnp, thrift and flatc (Linux)
+        if: runner.os == 'Linux'
+        env:
+          FLATC_VERSION: '25.2.10'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y capnproto libcapnp-dev thrift-compiler
+          curl -fsSL -o /tmp/flatc.zip \
+            "https://github.com/google/flatbuffers/releases/download/v${FLATC_VERSION}/Linux.flatc.binary.g++-13.zip"
+          unzip -q -o /tmp/flatc.zip -d /tmp/flatc
+          sudo install -m 0755 /tmp/flatc/flatc /usr/local/bin/flatc
+          test -f /usr/include/capnp/c++.capnp
+
+      - name: Install capnp, thrift and flatc (macOS)
+        if: runner.os == 'macOS'
+        run: brew install capnp thrift flatbuffers
+
+      - name: Install capnpc-go and capnpc-rust
+        run: |
+          go install capnproto.org/go/capnp/v3/capnpc-go@latest
+          cargo install capnpc --locked
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      # A missing compiler makes its tests skip and pass; fail here instead.
+      - name: Every toolchain is present
+        run: |
+          for t in flatc capnp thrift capnpc-go capnpc-rust; do
+            command -v "$t" || { echo "::error::$t is not on PATH"; exit 1; }
+          done
+          flatc --version
+          capnp --version
+          thrift --version
+
+      # The plugin tests start kiln, so it is on PATH and in KILN.
+      - name: Set up kiln
+        uses: ./.github/actions/setup-kiln
+
+      - name: cargo test
+        run: cargo test --workspace
+
+  deny:
+    name: cargo deny
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # rust-toolchain.toml pins the channel; rustup installs it on first use.
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      # Not pinned to a version: the advisory database moves, and a stale
+      # cargo-deny cannot read newer database entries.
+      - name: Install cargo-deny
+        run: cargo install cargo-deny --locked
+
+      - name: cargo deny check
+        run: cargo deny check
