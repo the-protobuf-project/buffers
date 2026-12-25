@@ -1,10 +1,30 @@
 //! buffers-core: the parts of buffers that do not depend on a target.
 //!
-//! This package holds the ordinal ledger (`buffers.lock`) and the diagnostics.
+//! This package holds the ordinal ledger (`buffers.lock`) and the diagnostics, plus the generated types, option decoding, naming, line writer, provenance header, well-known types, Cap'n Proto ids, message graph and targets.
 //! The ledger is a wire-format promise: a slot, once assigned, must never come
 //! out different from what the Go tool gave.
 
+/// Cap'n Proto ids.
+pub mod capnpid;
 /// Diagnostics: rules, the `strict=` policy, sorting and rendering.
 pub mod diag;
+/// The line writer.
+pub mod emit;
+/// The message graph built from kiln IR.
+pub mod graph;
 /// The ordinal ledger: slot derivation, precedence and `buffers.lock`.
 pub mod ledger;
+/// Name helpers.
+pub mod naming;
+/// Decoding of buffers and google.api options.
+pub mod options;
+/// Prost types generated from the buffers protos.
+// generated code
+#[allow(missing_docs, clippy::all)]
+pub mod pb;
+/// The file header.
+pub mod provenance;
+/// The five targets.
+pub mod targets;
+/// The well-known type table.
+pub mod wellknown;

@@ -8,8 +8,11 @@ publish.workspace = true
 description = "The buffers graph, ordinal ledger and diagnostics."
 
 [dependencies]
+base64 = { workspace = true }
+kiln-abi = { workspace = true }
 serde = { workspace = true }
 serde-saphyr = { workspace = true }
+sha2 = { workspace = true }
 
 [dev-dependencies]
 serde_json = { workspace = true }
