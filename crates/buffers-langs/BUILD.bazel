@@ -1,0 +1,27 @@
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+# The lints of Cargo.toml ([workspace.lints]: unsafe_code, missing_docs, clippy)
+# are enforced by cargo build and cargo clippy, not repeated as rustc flags here.
+
+exports_files(["Cargo.toml"])
+
+# The toolchain drivers and layout fixes for the buffers targets. It depends on
+# buffers-core and starts flatc, capnp and thrift; the plugin never links it.
+rust_library(
+    name = "buffers_langs",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "buffers_langs",
+    edition = "2024",
+    proc_macro_deps = all_crate_deps(proc_macro = True),
+    visibility = ["//crates:__subpackages__"],
+    deps = ["//crates/buffers-core:buffers_core"] + all_crate_deps(normal = True),
+)
+
+# The tests inside the crate.
+rust_test(
+    name = "unit_test",
+    crate = ":buffers_langs",
+    proc_macro_deps = all_crate_deps(proc_macro_dev = True),
+    deps = all_crate_deps(normal_dev = True),
+)

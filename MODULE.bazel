@@ -1,0 +1,98 @@
+# NOT RUN: DISK. Nothing in this file, in BUILD.bazel, crates/*/BUILD.bazel,
+# bazel/ or e2e/ has been built or tested with Bazel: the disk was too full for
+# a build. Every attribute, repository name and toolchain name below was written
+# from the rules_rust 0.76.2 sources and the sibling ports, not from a run.
+
+"""tpp_buffers: protoc-gen-buffers, the kiln plugin that renders FlatBuffers,
+Cap'n Proto, Thrift, ROS and Wire schemas from AIP protos, and the buffers
+command line, both in Rust, and the buffers.v1 options they read.
+
+Depend on it with bazel_dep(name = "tpp_buffers", version = "X.Y.Z"):
+
+    @tpp_buffers//crates/protoc-gen-buffers   the plugin (rust_binary)
+    @tpp_buffers//crates/buffers              the command line (rust_binary)
+    @tpp_buffers//:buffers_v1_proto           the buffers.v1 options (proto_library)
+    @tpp_buffers//bazel:defs.bzl              buffers_generate
+    @tpp_buffers//bazel:kiln.bzl              the kiln release binaries and kiln_binary
+
+Its version is the release version of the whole repository.
+"""
+
+module(
+    name = "tpp_buffers",
+    # Stamped from the release tag by the release workflow.
+    version = "0.3.0",
+    bazel_compatibility = [
+        ">=8.0.0",
+        "<10.0.0",
+    ],
+)
+
+bazel_dep(name = "rules_rust", version = "0.76.2")
+bazel_dep(name = "protobuf", version = "37.0")
+bazel_dep(name = "platforms", version = "1.1.0")
+
+# sh_test is not built into Bazel 9.
+bazel_dep(name = "rules_shell", version = "0.6.1")
+
+# The Rust toolchain. The version must equal channel in rust-toolchain.toml:
+# the one compiler that Cargo and Bazel build with. Change both together.
+rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
+rust.toolchain(
+    edition = "2024",
+    versions = ["1.100.1"],
+)
+use_repo(rust, "rust_toolchains")
+
+register_toolchains("@rust_toolchains//:all")
+
+# The crates of Cargo.toml and Cargo.lock, for Bazel, in the repository
+# @crates. Cargo.lock is the source of truth: Bazel reads it and does not change
+# it, so Cargo and Bazel build the same versions with the same checksums.
+#
+# kiln-abi comes from crates.io, "=0.4.4" as in Cargo.toml. The module
+# tpp_kiln.abi of the Bazel Central Registry is not used: it carries the Go and
+# C helpers as well, and a second copy of kiln-abi next to the one in
+# Cargo.lock would let the two builds drift. (The registry had 0.4.2 and 0.4.3
+# when this file was planned; on 2026-12-26 its metadata lists 0.4.4 too, so
+# the registry is no longer the reason. See "before releasing" in the report.)
+# There is no archive_override and no tpp_kiln.abi dependency.
+#
+# Every manifest of the Cargo workspace is listed, as crate_universe needs. No
+# lockfile attribute: the resolution is kept in the extension's facts in
+# MODULE.bazel.lock. A Cargo.Bazel.lock can be added with CARGO_BAZEL_REPIN=1.
+crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
+crate.from_cargo(
+    name = "crates",
+    cargo_lockfile = "//:Cargo.lock",
+    manifests = [
+        "//:Cargo.toml",
+        "//crates/buffers:Cargo.toml",
+        "//crates/buffers-core:Cargo.toml",
+        "//crates/buffers-langs:Cargo.toml",
+        "//crates/protoc-gen-buffers:Cargo.toml",
+    ],
+    # What rules_rust takes when this is not set, without the platforms that
+    # this repository does not release for.
+    supported_platform_triples = [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
+        "x86_64-apple-darwin",
+        "x86_64-pc-windows-msvc",
+        "x86_64-unknown-linux-gnu",
+    ],
+)
+use_repo(crate, "crates")
+
+# kiln is not in the registry. The tests run the release binary, pinned by the
+# sha256 in the release's SHA256SUMS (see bazel/kiln.bzl). A dev dependency: a
+# module that depends on tpp_buffers does not fetch kiln, and fetches its own
+# with the same extension when it needs one (see e2e/MODULE.bazel).
+kiln = use_extension("//bazel:kiln.bzl", "kiln", dev_dependency = True)
+use_repo(
+    kiln,
+    "kiln_darwin_amd64",
+    "kiln_darwin_arm64",
+    "kiln_linux_amd64",
+    "kiln_linux_arm64",
+)

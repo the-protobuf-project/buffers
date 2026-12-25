@@ -1,0 +1,9 @@
+load("//bazel:kiln.bzl", "kiln_binary")
+
+# The kiln release binary of this module's tests (a dev dependency, so only the
+# root module can use this target; any other module defines its own with
+# kiln_binary, as e2e/BUILD.bazel does).
+kiln_binary(
+    name = "kiln",
+    visibility = ["//:__subpackages__"],
+)

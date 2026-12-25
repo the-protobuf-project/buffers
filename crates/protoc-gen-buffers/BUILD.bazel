@@ -1,0 +1,36 @@
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+
+# The lints of Cargo.toml ([workspace.lints]: unsafe_code, missing_docs, clippy)
+# are enforced by cargo build and cargo clippy, not repeated as rustc flags here.
+
+exports_files(["Cargo.toml"])
+
+# The kiln plugin. It reads the API graph from kiln's request and, under protoc
+# and buf, runs kiln itself. It links buffers-core, never buffers-langs.
+rust_binary(
+    name = "protoc-gen-buffers",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "protoc_gen_buffers",
+    crate_root = "src/main.rs",
+    edition = "2024",
+    proc_macro_deps = all_crate_deps(proc_macro = True),
+    visibility = ["//visibility:public"],
+    deps = all_crate_deps(normal = True),
+)
+
+# The golden tests inside the binary (src/tests.rs). plugintest::cases reads
+# "testdata" relative to the working directory, which under Bazel is the
+# runfiles root, not this package, so this test is manual until it has been run
+# and its path settled. kiln must be named by KILN.
+rust_test(
+    name = "unit_test",
+    crate = ":protoc-gen-buffers",
+    data = [
+        "//bazel/tools:kiln",
+    ] + glob(["testdata/**"]),
+    env = {"KILN": "$(rootpath //bazel/tools:kiln)"},
+    proc_macro_deps = all_crate_deps(proc_macro_dev = True),
+    tags = ["manual"],
+    deps = all_crate_deps(normal_dev = True),
+)

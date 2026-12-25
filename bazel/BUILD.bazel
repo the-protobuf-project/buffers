@@ -1,0 +1,6 @@
+# The Starlark files of this module, for modules that load them. The pinned kiln
+# for this repository's own tests is //bazel/tools:kiln.
+exports_files([
+    "defs.bzl",
+    "kiln.bzl",
+])

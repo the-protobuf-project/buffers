@@ -1,0 +1,3 @@
+# Tests run without the network and print the log of a test that fails.
+test --sandbox_default_allow_network=false
+test --test_output=errors

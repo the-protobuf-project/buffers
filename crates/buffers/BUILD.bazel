@@ -1,0 +1,30 @@
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+
+# The lints of Cargo.toml ([workspace.lints]: unsafe_code, missing_docs, clippy)
+# are enforced by cargo build and cargo clippy, not repeated as rustc flags here.
+
+exports_files(["Cargo.toml"])
+
+# The buffers command line.
+rust_binary(
+    name = "buffers",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "buffers",
+    crate_root = "src/main.rs",
+    edition = "2024",
+    proc_macro_deps = all_crate_deps(proc_macro = True),
+    visibility = ["//visibility:public"],
+    deps = [
+        "//crates/buffers-core:buffers_core",
+        "//crates/buffers-langs:buffers_langs",
+    ] + all_crate_deps(normal = True),
+)
+
+# The tests inside the binary.
+rust_test(
+    name = "unit_test",
+    crate = ":buffers",
+    proc_macro_deps = all_crate_deps(proc_macro_dev = True),
+    deps = all_crate_deps(normal_dev = True),
+)
