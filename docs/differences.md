@@ -36,25 +36,28 @@ Entries marked "kept" are not differences. They are listed so that the user can 
 | H4 | quoting in messages | Go %q. | Quoting of private-use and unassigned characters is approximated. | Rust has no %q. | read (review of the ledger port) | waiting for the user |
 | H5 | naming helpers | Own helpers (acronym list, snake case, Go file name, unique names). | Taken from kiln_abi::naming where the old test table agrees, otherwise ported by hand. A case could differ. | Plan R6. | expected, not yet measured | waiting for the user |
 | H6 | map entry and group names | As protoc names them. | Entry names are derived because the IR does not list them. Odd field names could differ. | Plan R5. | expected, not yet measured | waiting for the user |
-| H7 | sort of enum aliases in the lock | Go sort.Slice, not stable. | The port carries a line-by-line port of Go's sort (pdqsort) to give the same order; to be confirmed by the comparison against Go. | Plan R4. | read; comparison not yet run | waiting for the user |
+| H7 | sort of enum aliases in the lock | Go sort.Slice, not stable. | The port carries a line-by-line port of Go's sort (pdqsort), which gives the same order. | Plan R4. | ran: 1600 random cases compared with the Go code, no mismatch | waiting for the user |
 | H8 | Go-file rules of protogen | protogen swallows paths=, module= and M... parameters. It rejects a file with no go_package at a one-segment path. strict="a:error,b:warn" breaks on the comma. | Reproduced as they are. Kept. The last two are candidate fixes, not made. | Rule: reproduce v0.2.4. | read | waiting for the user |
 
 ## Ledger (buffers.lock): reading, writing, verify
 
 | id | where | before (v0.2.4) | after (the port) | reason | found | status |
 |---|---|---|---|---|---|---|
-| L1 | read: unknown keys | Reports the unknown key by Go type name ("field foo not found in type buffers.Lock"). | Only the first unknown key is reported, with a hand-built sentence. | The YAML library differs (yaml.v3 against serde-saphyr). | read; texts to be confirmed | waiting for the user |
-| L2 | read: duplicate key, bad type, tab | yaml.v3 texts. | Texts of these three errors differ. | As L1. | read; to be confirmed | waiting for the user |
-| L3 | read: number forms | Version 1.0 and 0x1 are accepted (baseline cases lock-version-float and lock-version-hex exit 0). | To be reproduced. Not yet confirmed. | As L1. | ran for before; after expected | waiting for the user |
+| L1 | read: unknown keys | Reports the unknown key by Go type name ("field foo not found in type buffers.Lock"). | The YAML reader (serde-saphyr 3.2.0) reports only the first problem and in its own words: Go says 'yaml: line N: ...' or 'cannot unmarshal !!map into []buffers.X'; the port says 'yaml: ' followed by the reader's text. Both refuse the file. | The YAML library differs (yaml.v3 against serde-saphyr). | ran | waiting for the user |
+| L2 | read: duplicate key, bad type, tab | yaml.v3 texts. | The YAML reader (serde-saphyr 3.2.0) reports only the first problem and in its own words: Go says 'yaml: line N: ...' or 'cannot unmarshal !!map into []buffers.X'; the port says 'yaml: ' followed by the reader's text. Both refuse the file. | As L1. | ran | waiting for the user |
+| L3 | read: number forms | Version 1.0 and 0x1 are accepted (baseline cases lock-version-float and lock-version-hex exit 0). | Reproduced: 1.0, 0x1, 1e3 and octal 0777 are accepted as Go accepts them. | As L1. | ran | waiting for the user |
 | L4 | read: other YAML forms | BOM, CRLF, anchors, flow style, a file with only comments, and name: 123 are handled by yaml.v3. | Unconfirmed for each. | As L1. | expected, not yet measured | waiting for the user |
 | L5 | read: path errors | Go error text when a path component is a file (ENOTDIR). | Text may differ. | OS error wording from Rust. | expected, not yet measured | waiting for the user |
 | L6 | read: empty or missing file | Missing file is an empty ledger. Empty file is an error ("parse P: EOF"). | Meant to stay the same, no difference intended. | Wrappers are ours. | read | waiting for the user |
-| L7 | verify: missing key | Go Equal treats a missing key as ordinal 0. | The first Rust port was stricter. It is being corrected to behave as Go, so no difference is intended. | Rule: reproduce quirks. | read | waiting for the user |
-| L8 | pin 0 | Pin 0 means no pin. | The first Rust port left this to the caller. It is being corrected to behave as Go, so no difference is intended. | As L7. | read | waiting for the user |
+| L7 | verify: missing key | Go Equal treats a missing key as ordinal 0. | The first Rust port was stricter. Corrected: behaves as Go (tests cover it). No difference. | Rule: reproduce quirks. | ran | waiting for the user |
+| L8 | pin 0 | Pin 0 means no pin. | Corrected: behaves as Go (tests cover it). No difference. | As L7. | ran | waiting for the user |
 | L9 | map entries and non-generated files | Skipped by the caller. | The ledger's entry point documents this duty; the graph builder must do it (not yet written). | As L7. | read | waiting for the user |
 | L10 | write | Written by the plugin itself, not atomically, on every run, also on a run that then fails. | Same (kept). | Plan D11. An atomic write is a separate proposal. | read; ran for before | waiting for the user |
-| L11 | lock writer | yaml.v3 encoder. | A hand-written emitter. Bytes are meant to be identical. Quoting is limited to 26 strings. | Plan D3. The Rust emitter is not yet measured on the whole baseline. | ran for before (Go probe); after expected. 367 recorded locks re-emitted by hand-transcription only | waiting for the user |
+| L11 | lock writer | yaml.v3 encoder. | A hand-written emitter. Bytes are meant to be identical. Quoting is limited to 26 strings. | Plan D3. The Rust emitter is not yet measured on the whole baseline. | ran for before (Go probe); after expected. 367 recorded locks re-emitted by hand-transcription only. 1600 random cases: ledger bytes identical to Go | waiting for the user |
 | L12 | ledger under cache | Not applicable. | Under kiln, buf and protoc the plugin always reads the current lock. A test is planned to pin this. | Plan section 3.3. | read; test not yet written | waiting for the user |
+| L13 | read: integers 08, 1__0 and 1_ | yaml.v3 accepts them (as 8, 10 and 1). | The port refuses them. This is the only known input that Go accepts and the port refuses; the tool never writes such numbers, only a hand-edited lock can hold them. A test records it. | The YAML reader hands them over as text and a quoted "08" must stay refused. | ran | waiting for the user |
+| L14 | read: version True | Go's error text shows `True`. | The port shows `true`. Both refuse. | The reader normalises booleans. | ran | waiting for the user |
+| L15 | read: number 1e400 | Go's error says !!str. | The port's says !!float with .inf. Both refuse. | The reader resolves it as a float. | ran | waiting for the user |
 
 ## Errors and warnings
 
