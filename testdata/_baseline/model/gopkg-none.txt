@@ -1,0 +1,17 @@
+file path="probe/gp/v1/b.proto" package="probe.gp.v1" doc="" namespace="probe.gp.v1" ros_package="probe_gp_v1" jvm_package="probe.gp.v1" go_import="example.com/probe/gp/v1" go_package="gpv1" capnp_id=18232536034378868018 identifier="" extension="" includes=[] generate=true
+message node="probe.gp.v1.B" name="B" package="probe.gp.v1" file="probe/gp/v1/b.proto" doc="" layout="table" capnp_id=17617887274432309285 ros_name="B" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.gp.v1.B" node="probe.gp.v1.B.y" number=1 ordinal=0 ordinal_source="derived" name="y" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+file path="probe/gp/v1/a.proto" package="probe.gp.v1" doc="" namespace="probe.gp.v1" ros_package="probe_gp_v1" jvm_package="probe.gp.v1" go_import="" go_package="" capnp_id=12990689086722170572 identifier="" extension="" includes=[] generate=true
+import file="probe/gp/v1/a.proto" index=0 path="probe/gp/v1/b.proto"
+message node="probe.gp.v1.A" name="A" package="probe.gp.v1" file="probe/gp/v1/a.proto" doc="" layout="table" capnp_id=13204471690890673894 ros_name="A" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.gp.v1.A" node="probe.gp.v1.A.x" number=1 ordinal=0 ordinal_source="derived" name="x" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.gp.v1.A" node="probe.gp.v1.A.b" number=2 ordinal=1 ordinal_source="derived" name="b" doc="" kind="message" message="probe.gp.v1.B" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+file path="probe/gp/v2/c.proto" package="probe.gp.v2" doc="" namespace="probe.gp.v2" ros_package="probe_gp_v2" jvm_package="probe.gp.v2" go_import="" go_package="" capnp_id=13445436674246460400 identifier="" extension="" includes=[] generate=true
+import file="probe/gp/v2/c.proto" index=0 path="probe/gp/v1/a.proto"
+message node="probe.gp.v2.C" name="C" package="probe.gp.v2" file="probe/gp/v2/c.proto" doc="" layout="table" capnp_id=14696505556993814934 ros_name="C" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.gp.v2.C" node="probe.gp.v2.C.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="message" message="probe.gp.v1.A" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+lock version=1
+lock-field message="probe.gp.v1.A" number=1 ordinal=0 name="x"
+lock-field message="probe.gp.v1.A" number=2 ordinal=1 name="b"
+lock-field message="probe.gp.v1.B" number=1 ordinal=0 name="y"
+lock-field message="probe.gp.v2.C" number=1 ordinal=0 name="a"

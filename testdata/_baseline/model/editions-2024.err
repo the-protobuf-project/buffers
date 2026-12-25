@@ -1,0 +1,4 @@
+proto/probe/ed24/v1/ed.proto:3:1: warning: Import buffers/v1/annotations.proto is unused.
+probe/ed24/v1/ed.proto: is an editions file, but code generator protoc-gen-dump hasn't been updated to support editions yet.  Please ask the owner of this code generator to add support or switch back to proto2/proto3.
+
+See https://protobuf.dev/editions/overview/ for more information.--dump_out: 

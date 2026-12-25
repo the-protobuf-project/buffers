@@ -1,0 +1,134 @@
+file path="probe/c/v1/c.proto" package="probe.c.v1" doc="" namespace="probe.c.v1" ros_package="probe_c_v1" jvm_package="probe.c.v1" go_import="" go_package="" capnp_id=9912303295454740067 identifier="" extension="" includes=[] generate=true
+message node="probe.c.v1.A" name="A" package="probe.c.v1" file="probe/c/v1/c.proto" doc="Indented leading line one.\n\nAfter blank.\ntab line" layout="table" capnp_id=17647143792700429755 ros_name="A" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.c.v1.A" node="probe.c.v1.A.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="block\ncomment" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.c.v1.A" node="probe.c.v1.A.b" number=2 ordinal=1 ordinal_source="derived" name="b" doc="* doc style" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.c.v1.A" node="probe.c.v1.A.c" number=3 ordinal=2 ordinal_source="derived" name="c" doc="no space" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.c.v1.A" node="probe.c.v1.A.x" number=4 ordinal=3 ordinal_source="derived" name="x" doc="arm comment" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.c.v1.A.pick" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.c.v1.A" node="probe.c.v1.A.y" number=5 ordinal=4 ordinal_source="derived" name="y" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.c.v1.A.pick" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.c.v1.A" node="probe.c.v1.A.d" number=6 ordinal=5 ordinal_source="derived" name="d" doc="/triple" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+oneof node="probe.c.v1.A.pick" name="pick" doc="Oneof comment here." parent="probe.c.v1.A" union_name="APick" skip=false arms=["probe.c.v1.A.x" "probe.c.v1.A.y"]
+file path="probe/c/v1/crlf.proto" package="probe.c.v1" doc="CRLF leading comment.\nSecond line." namespace="probe.c.v1" ros_package="probe_c_v1" jvm_package="probe.c.v1" go_import="" go_package="" capnp_id=11547156836608041761 identifier="" extension="" includes=[] generate=true
+message node="probe.c.v1.Crlf" name="Crlf" package="probe.c.v1" file="probe/c/v1/crlf.proto" doc="Message with CRLF." layout="table" capnp_id=12200063164168069400 ros_name="Crlf" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.c.v1.Crlf" node="probe.c.v1.Crlf.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="Field with CRLF." kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+file path="probe/c/v1/shapes.proto" package="probe.c.v1" doc="Leading comment on syntax." namespace="probe.c.v1" ros_package="probe_c_v1" jvm_package="probe.c.v1" go_import="" go_package="" capnp_id=15975931879697821832 identifier="" extension="" includes=[] generate=true
+message node="probe.c.v1.Block" name="Block" package="probe.c.v1" file="probe/c/v1/shapes.proto" doc="Block leading on a message." layout="table" capnp_id=10660400670978618470 ros_name="Block" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.c.v1.Block" node="probe.c.v1.Block.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="\nMulti-line block\nwith an indented line." kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.c.v1.Block" node="probe.c.v1.Block.b" number=2 ordinal=1 ordinal_source="derived" name="b" doc="inline" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.c.v1.Blanks" name="Blanks" package="probe.c.v1" file="probe/c/v1/shapes.proto" doc="\nStarts and ends with blank comment lines." layout="table" capnp_id=12999803828081609509 ros_name="Blanks" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.c.v1.Blanks" node="probe.c.v1.Blanks.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.c.v1.Tight" name="Tight" package="probe.c.v1" file="probe/c/v1/shapes.proto" doc="Tight leading" layout="table" capnp_id=16916415924965137012 ros_name="Tight" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.c.v1.Tight" node="probe.c.v1.Tight.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.c.v1.Tight" node="probe.c.v1.Tight.b" number=2 ordinal=1 ordinal_source="derived" name="b" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.c.v1.Tight" node="probe.c.v1.Tight.c" number=3 ordinal=2 ordinal_source="derived" name="c" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.c.v1.Unicode" name="Unicode" package="probe.c.v1" file="probe/c/v1/shapes.proto" doc="Unicode: é ü 日本語 and punctuation: `code` *bold* <tag> & \"quotes\" 'single' \\ backslash." layout="table" capnp_id=9469483703284690588 ros_name="Unicode" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.c.v1.Unicode" node="probe.c.v1.Unicode.long_field" number=1 ordinal=0 ordinal_source="derived" name="long_field" doc="Very long line: word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.c.v1.Tabbed" name="Tabbed" package="probe.c.v1" file="probe/c/v1/shapes.proto" doc="Tab-indented comment" layout="table" capnp_id=14368834860064873835 ros_name="Tabbed" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.c.v1.Tabbed" node="probe.c.v1.Tabbed.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.c.v1.Mapped" name="Mapped" package="probe.c.v1" file="probe/c/v1/shapes.proto" doc="" layout="table" capnp_id=16489253481674326414 ros_name="Mapped" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.c.v1.Mapped" node="probe.c.v1.Mapped.m" number=1 ordinal=0 ordinal_source="derived" name="m" doc="Map comment." kind="map" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=true map_value_set=true
+map-key owner="probe.c.v1.Mapped.m" node="" number=1 ordinal=0 ordinal_source="derived" name="key" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+map-value owner="probe.c.v1.Mapped.m" node="" number=2 ordinal=0 ordinal_source="derived" name="value" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.c.v1.Mapped" node="probe.c.v1.Mapped.r" number=2 ordinal=1 ordinal_source="derived" name="r" doc="Repeated comment." kind="string" message="" enum="" wellknown="none" repeated=true optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.c.v1.Mapped" node="probe.c.v1.Mapped.o" number=3 ordinal=2 ordinal_source="derived" name="o" doc="Optional comment." kind="string" message="" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.c.v1.Mapped.MEntry" name="MEntry" package="probe.c.v1" file="probe/c/v1/shapes.proto" doc="" layout="table" capnp_id=14877362877445390301 ros_name="MEntry" targets=[] skip=false original_order=false fbs_root=false map_entry=true wellknown="none"
+field owner="probe.c.v1.Mapped.MEntry" node="probe.c.v1.Mapped.MEntry.key" number=1 ordinal=0 ordinal_source="derived" name="key" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.c.v1.Mapped.MEntry" node="probe.c.v1.Mapped.MEntry.value" number=2 ordinal=0 ordinal_source="derived" name="value" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.c.v1.Mapped.Nested" name="Nested" package="probe.c.v1" file="probe/c/v1/shapes.proto" doc="" layout="table" capnp_id=9941712075052274910 ros_name="Nested" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.c.v1.Mapped.Nested" node="probe.c.v1.Mapped.Nested.x" number=1 ordinal=0 ordinal_source="derived" name="x" doc="Nested field comment." kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+enum node="probe.c.v1.Mode" name="Mode" package="probe.c.v1" file="probe/c/v1/shapes.proto" doc="Enum comment." underlying="unspecified" underlying_code=0 bit_flags=false skip=false
+value enum="probe.c.v1.Mode" node="probe.c.v1.MODE_UNSPECIFIED" name="MODE_UNSPECIFIED" number=0 ordinal=0 ordinal_source="derived" doc="Zero comment." skip=false
+value enum="probe.c.v1.Mode" node="probe.c.v1.MODE_ONE" name="MODE_ONE" number=1 ordinal=1 ordinal_source="derived" doc="One comment\nacross two lines." skip=false
+service node="probe.c.v1.Svc" name="Svc" package="probe.c.v1" file="probe/c/v1/shapes.proto" doc="Service comment." capnp_interface=true capnp_id=12030934950332455223 ros_service=true targets=[] skip=false
+method service="probe.c.v1.Svc" node="probe.c.v1.Svc.Do" name="Do" doc="Method comment.\n\nWith a paragraph." input="probe.c.v1.Block" output="probe.c.v1.Blanks" client_stream=false server_stream=false transport="call" topic="do" ros_name="Do" ordinal=0 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+method service="probe.c.v1.Svc" node="probe.c.v1.Svc.Other" name="Other" doc="Second." input="probe.c.v1.Block" output="probe.c.v1.Blanks" client_stream=false server_stream=false transport="call" topic="other" ros_name="Other" ordinal=1 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+imported-message node="buffers.v1.EnumOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="buffers.v1.EnumValueOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.FieldOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="buffers.v1.FileOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MessageOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MethodOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="buffers.v1.OneofOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.ServiceOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.DescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.DescriptorProto.ExtensionRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.DescriptorProto.ReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.EnumDescriptorProto.EnumReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.EnumValueDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.EnumValueOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.ExtensionRangeOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.ExtensionRangeOptions.Declaration" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FeatureSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="google.protobuf.FeatureSet.ProtoLimitsFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSet.VisibilityFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSetDefaults" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FieldDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.FieldOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FieldOptions.EditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.FieldOptions.FeatureSupport" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FileDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FileDescriptorSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.FileOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=21
+imported-message node="google.protobuf.GeneratedCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.GeneratedCodeInfo.Annotation" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.MessageOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.MethodDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.MethodOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.OneofDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.OneofOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.ServiceDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.ServiceOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.SourceCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.SourceCodeInfo.Location" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.UninterpretedOption" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.UninterpretedOption.NamePart" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-enum node="buffers.v1.IntWidth" file="buffers/v1/schema.proto" values=9
+imported-enum node="buffers.v1.Layout" file="buffers/v1/schema.proto" values=3
+imported-enum node="buffers.v1.Transport" file="buffers/v1/rpc.proto" values=4
+imported-enum node="google.protobuf.Edition" file="google/protobuf/descriptor.proto" values=14
+imported-enum node="google.protobuf.ExtensionRangeOptions.VerificationState" file="google/protobuf/descriptor.proto" values=2
+imported-enum node="google.protobuf.FeatureSet.EnforceNamingStyle" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.EnumType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.FieldPresence" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.JsonFormat" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.MessageEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.RepeatedFieldEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.Utf8Validation" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.VisibilityFeature.DefaultSymbolVisibility" file="google/protobuf/descriptor.proto" values=5
+imported-enum node="google.protobuf.FieldDescriptorProto.Label" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldDescriptorProto.Type" file="google/protobuf/descriptor.proto" values=18
+imported-enum node="google.protobuf.FieldOptions.CType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.JSType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionRetention" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionTargetType" file="google/protobuf/descriptor.proto" values=10
+imported-enum node="google.protobuf.FileOptions.OptimizeMode" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.GeneratedCodeInfo.Annotation.Semantic" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.MethodOptions.IdempotencyLevel" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.SymbolVisibility" file="google/protobuf/descriptor.proto" values=3
+lock version=1
+lock-field message="probe.c.v1.A" number=1 ordinal=0 name="a"
+lock-field message="probe.c.v1.A" number=2 ordinal=1 name="b"
+lock-field message="probe.c.v1.A" number=3 ordinal=2 name="c"
+lock-field message="probe.c.v1.A" number=4 ordinal=3 name="x"
+lock-field message="probe.c.v1.A" number=5 ordinal=4 name="y"
+lock-field message="probe.c.v1.A" number=6 ordinal=5 name="d"
+lock-field message="probe.c.v1.Blanks" number=1 ordinal=0 name="a"
+lock-field message="probe.c.v1.Block" number=1 ordinal=0 name="a"
+lock-field message="probe.c.v1.Block" number=2 ordinal=1 name="b"
+lock-field message="probe.c.v1.Crlf" number=1 ordinal=0 name="a"
+lock-field message="probe.c.v1.Mapped" number=1 ordinal=0 name="m"
+lock-field message="probe.c.v1.Mapped" number=2 ordinal=1 name="r"
+lock-field message="probe.c.v1.Mapped" number=3 ordinal=2 name="o"
+lock-field message="probe.c.v1.Mapped.Nested" number=1 ordinal=0 name="x"
+lock-field message="probe.c.v1.Tabbed" number=1 ordinal=0 name="a"
+lock-field message="probe.c.v1.Tight" number=1 ordinal=0 name="a"
+lock-field message="probe.c.v1.Tight" number=2 ordinal=1 name="b"
+lock-field message="probe.c.v1.Tight" number=3 ordinal=2 name="c"
+lock-field message="probe.c.v1.Unicode" number=1 ordinal=0 name="long_field"
+lock-value enum="probe.c.v1.Mode" number=0 ordinal=0 name="MODE_UNSPECIFIED"
+lock-value enum="probe.c.v1.Mode" number=1 ordinal=1 name="MODE_ONE"
+lock-method service="probe.c.v1.Svc" name="Do" ordinal=0
+lock-method service="probe.c.v1.Svc" name="Other" ordinal=1

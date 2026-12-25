@@ -1,0 +1,133 @@
+file path="probe/oneofs/v1/oneofs.proto" package="probe.oneofs.v1" doc="" namespace="probe.oneofs.v1" ros_package="probe_oneofs_v1" jvm_package="probe.oneofs.v1" go_import="" go_package="" capnp_id=13213595571946385436 identifier="" extension="" includes=[] generate=true
+message node="probe.oneofs.v1.Shapes" name="Shapes" package="probe.oneofs.v1" file="probe/oneofs/v1/oneofs.proto" doc="" layout="table" capnp_id=15292849717597516773 ros_name="Shapes" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.oneofs.v1.Shapes" node="probe.oneofs.v1.Shapes.circle" number=1 ordinal=0 ordinal_source="derived" name="circle" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Shapes.shape" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Shapes" node="probe.oneofs.v1.Shapes.square" number=2 ordinal=1 ordinal_source="derived" name="square" doc="" kind="message" message="probe.oneofs.v1.Shapes.Square" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Shapes.shape" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Shapes" node="probe.oneofs.v1.Shapes.side" number=3 ordinal=2 ordinal_source="derived" name="side" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Shapes.shape" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Shapes" node="probe.oneofs.v1.Shapes.h1" number=4 ordinal=3 ordinal_source="derived" name="h1" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Shapes.hidden" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Shapes" node="probe.oneofs.v1.Shapes.h2" number=5 ordinal=4 ordinal_source="derived" name="h2" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Shapes.hidden" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Shapes" node="probe.oneofs.v1.Shapes.p1" number=6 ordinal=5 ordinal_source="derived" name="p1" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Shapes.plain" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Shapes" node="probe.oneofs.v1.Shapes.p2" number=7 ordinal=6 ordinal_source="derived" name="p2" doc="" kind="bytes" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Shapes.plain" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Shapes" node="probe.oneofs.v1.Shapes.maybe" number=8 ordinal=7 ordinal_source="derived" name="maybe" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Shapes" node="probe.oneofs.v1.Shapes.k" number=9 ordinal=8 ordinal_source="derived" name="k" doc="" kind="enum" message="" enum="probe.oneofs.v1.Kind" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Shapes.tail" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Shapes" node="probe.oneofs.v1.Shapes.self" number=10 ordinal=9 ordinal_source="derived" name="self" doc="" kind="message" message="probe.oneofs.v1.Shapes" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Shapes.tail" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Shapes" node="probe.oneofs.v1.Shapes.nested" number=11 ordinal=10 ordinal_source="derived" name="nested" doc="" kind="message" message="probe.oneofs.v1.Shapes.Nested" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Shapes.tail" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+oneof node="probe.oneofs.v1.Shapes.shape" name="shape" doc="The shape doc comment.\nSecond line of it." parent="probe.oneofs.v1.Shapes" union_name="ShapeKind" skip=false arms=["probe.oneofs.v1.Shapes.circle" "probe.oneofs.v1.Shapes.square" "probe.oneofs.v1.Shapes.side"]
+oneof node="probe.oneofs.v1.Shapes.hidden" name="hidden" doc="Skipped doc." parent="probe.oneofs.v1.Shapes" union_name="ShapesHidden" skip=true arms=["probe.oneofs.v1.Shapes.h1" "probe.oneofs.v1.Shapes.h2"]
+oneof node="probe.oneofs.v1.Shapes.plain" name="plain" doc="" parent="probe.oneofs.v1.Shapes" union_name="ShapesPlain" skip=false arms=["probe.oneofs.v1.Shapes.p1" "probe.oneofs.v1.Shapes.p2"]
+oneof node="probe.oneofs.v1.Shapes.tail" name="tail" doc="" parent="probe.oneofs.v1.Shapes" union_name="TailU" skip=false arms=["probe.oneofs.v1.Shapes.k" "probe.oneofs.v1.Shapes.self" "probe.oneofs.v1.Shapes.nested"]
+message node="probe.oneofs.v1.Shapes.Nested" name="Nested" package="probe.oneofs.v1" file="probe/oneofs/v1/oneofs.proto" doc="" layout="table" capnp_id=12710603207463264996 ros_name="Nested" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.oneofs.v1.Shapes.Nested" node="probe.oneofs.v1.Shapes.Nested.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Shapes.Nested.inner" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Shapes.Nested" node="probe.oneofs.v1.Shapes.Nested.b" number=2 ordinal=1 ordinal_source="derived" name="b" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Shapes.Nested.inner" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+oneof node="probe.oneofs.v1.Shapes.Nested.inner" name="inner" doc="" parent="probe.oneofs.v1.Shapes.Nested" union_name="NestedInner" skip=false arms=["probe.oneofs.v1.Shapes.Nested.a" "probe.oneofs.v1.Shapes.Nested.b"]
+message node="probe.oneofs.v1.Shapes.Square" name="Square" package="probe.oneofs.v1" file="probe/oneofs/v1/oneofs.proto" doc="" layout="table" capnp_id=12124531444526463666 ros_name="Square" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.oneofs.v1.Shapes.Square" node="probe.oneofs.v1.Shapes.Square.side" number=1 ordinal=0 ordinal_source="derived" name="side" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.oneofs.v1.OnlyOneof" name="OnlyOneof" package="probe.oneofs.v1" file="probe/oneofs/v1/oneofs.proto" doc="" layout="table" capnp_id=15922617463168610708 ros_name="OnlyOneof" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.oneofs.v1.OnlyOneof" node="probe.oneofs.v1.OnlyOneof.x" number=1 ordinal=0 ordinal_source="derived" name="x" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.OnlyOneof.which" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+oneof node="probe.oneofs.v1.OnlyOneof.which" name="which" doc="" parent="probe.oneofs.v1.OnlyOneof" union_name="OnlyOneofWhich" skip=false arms=["probe.oneofs.v1.OnlyOneof.x"]
+message node="probe.oneofs.v1.Mixed" name="Mixed" package="probe.oneofs.v1" file="probe/oneofs/v1/oneofs.proto" doc="" layout="table" capnp_id=15440462441993754983 ros_name="Mixed" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.oneofs.v1.Mixed" node="probe.oneofs.v1.Mixed.before" number=1 ordinal=0 ordinal_source="derived" name="before" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Mixed" node="probe.oneofs.v1.Mixed.m1" number=2 ordinal=1 ordinal_source="derived" name="m1" doc="" kind="int64" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Mixed.mid" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Mixed" node="probe.oneofs.v1.Mixed.m2" number=3 ordinal=2 ordinal_source="derived" name="m2" doc="" kind="int64" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Mixed.mid" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Mixed" node="probe.oneofs.v1.Mixed.after" number=4 ordinal=3 ordinal_source="derived" name="after" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Mixed" node="probe.oneofs.v1.Mixed.l1" number=5 ordinal=4 ordinal_source="derived" name="l1" doc="" kind="double" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Mixed.last" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Mixed" node="probe.oneofs.v1.Mixed.l2" number=6 ordinal=5 ordinal_source="derived" name="l2" doc="" kind="float" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.oneofs.v1.Mixed.last" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Mixed" node="probe.oneofs.v1.Mixed.opt_a" number=7 ordinal=6 ordinal_source="derived" name="opt_a" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.oneofs.v1.Mixed" node="probe.oneofs.v1.Mixed.opt_b" number=8 ordinal=7 ordinal_source="derived" name="opt_b" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+oneof node="probe.oneofs.v1.Mixed.mid" name="mid" doc="" parent="probe.oneofs.v1.Mixed" union_name="MixedMid" skip=false arms=["probe.oneofs.v1.Mixed.m1" "probe.oneofs.v1.Mixed.m2"]
+oneof node="probe.oneofs.v1.Mixed.last" name="last" doc="" parent="probe.oneofs.v1.Mixed" union_name="Mixed.Last" skip=false arms=["probe.oneofs.v1.Mixed.l1" "probe.oneofs.v1.Mixed.l2"]
+enum node="probe.oneofs.v1.Kind" name="Kind" package="probe.oneofs.v1" file="probe/oneofs/v1/oneofs.proto" doc="" underlying="unspecified" underlying_code=0 bit_flags=false skip=false
+value enum="probe.oneofs.v1.Kind" node="probe.oneofs.v1.KIND_UNSPECIFIED" name="KIND_UNSPECIFIED" number=0 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.oneofs.v1.Kind" node="probe.oneofs.v1.KIND_ONE" name="KIND_ONE" number=1 ordinal=1 ordinal_source="derived" doc="" skip=false
+imported-message node="buffers.v1.EnumOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="buffers.v1.EnumValueOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.FieldOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="buffers.v1.FileOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MessageOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MethodOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="buffers.v1.OneofOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.ServiceOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.DescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.DescriptorProto.ExtensionRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.DescriptorProto.ReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.EnumDescriptorProto.EnumReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.EnumValueDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.EnumValueOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.ExtensionRangeOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.ExtensionRangeOptions.Declaration" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FeatureSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="google.protobuf.FeatureSet.ProtoLimitsFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSet.VisibilityFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSetDefaults" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FieldDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.FieldOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FieldOptions.EditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.FieldOptions.FeatureSupport" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FileDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FileDescriptorSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.FileOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=21
+imported-message node="google.protobuf.GeneratedCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.GeneratedCodeInfo.Annotation" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.MessageOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.MethodDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.MethodOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.OneofDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.OneofOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.ServiceDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.ServiceOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.SourceCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.SourceCodeInfo.Location" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.UninterpretedOption" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.UninterpretedOption.NamePart" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-enum node="buffers.v1.IntWidth" file="buffers/v1/schema.proto" values=9
+imported-enum node="buffers.v1.Layout" file="buffers/v1/schema.proto" values=3
+imported-enum node="buffers.v1.Transport" file="buffers/v1/rpc.proto" values=4
+imported-enum node="google.protobuf.Edition" file="google/protobuf/descriptor.proto" values=14
+imported-enum node="google.protobuf.ExtensionRangeOptions.VerificationState" file="google/protobuf/descriptor.proto" values=2
+imported-enum node="google.protobuf.FeatureSet.EnforceNamingStyle" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.EnumType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.FieldPresence" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.JsonFormat" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.MessageEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.RepeatedFieldEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.Utf8Validation" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.VisibilityFeature.DefaultSymbolVisibility" file="google/protobuf/descriptor.proto" values=5
+imported-enum node="google.protobuf.FieldDescriptorProto.Label" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldDescriptorProto.Type" file="google/protobuf/descriptor.proto" values=18
+imported-enum node="google.protobuf.FieldOptions.CType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.JSType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionRetention" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionTargetType" file="google/protobuf/descriptor.proto" values=10
+imported-enum node="google.protobuf.FileOptions.OptimizeMode" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.GeneratedCodeInfo.Annotation.Semantic" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.MethodOptions.IdempotencyLevel" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.SymbolVisibility" file="google/protobuf/descriptor.proto" values=3
+lock version=1
+lock-field message="probe.oneofs.v1.Mixed" number=1 ordinal=0 name="before"
+lock-field message="probe.oneofs.v1.Mixed" number=2 ordinal=1 name="m1"
+lock-field message="probe.oneofs.v1.Mixed" number=3 ordinal=2 name="m2"
+lock-field message="probe.oneofs.v1.Mixed" number=4 ordinal=3 name="after"
+lock-field message="probe.oneofs.v1.Mixed" number=5 ordinal=4 name="l1"
+lock-field message="probe.oneofs.v1.Mixed" number=6 ordinal=5 name="l2"
+lock-field message="probe.oneofs.v1.Mixed" number=7 ordinal=6 name="opt_a"
+lock-field message="probe.oneofs.v1.Mixed" number=8 ordinal=7 name="opt_b"
+lock-field message="probe.oneofs.v1.OnlyOneof" number=1 ordinal=0 name="x"
+lock-field message="probe.oneofs.v1.Shapes" number=1 ordinal=0 name="circle"
+lock-field message="probe.oneofs.v1.Shapes" number=2 ordinal=1 name="square"
+lock-field message="probe.oneofs.v1.Shapes" number=3 ordinal=2 name="side"
+lock-field message="probe.oneofs.v1.Shapes" number=4 ordinal=3 name="h1"
+lock-field message="probe.oneofs.v1.Shapes" number=5 ordinal=4 name="h2"
+lock-field message="probe.oneofs.v1.Shapes" number=6 ordinal=5 name="p1"
+lock-field message="probe.oneofs.v1.Shapes" number=7 ordinal=6 name="p2"
+lock-field message="probe.oneofs.v1.Shapes" number=8 ordinal=7 name="maybe"
+lock-field message="probe.oneofs.v1.Shapes" number=9 ordinal=8 name="k"
+lock-field message="probe.oneofs.v1.Shapes" number=10 ordinal=9 name="self"
+lock-field message="probe.oneofs.v1.Shapes" number=11 ordinal=10 name="nested"
+lock-field message="probe.oneofs.v1.Shapes.Nested" number=1 ordinal=0 name="a"
+lock-field message="probe.oneofs.v1.Shapes.Nested" number=2 ordinal=1 name="b"
+lock-field message="probe.oneofs.v1.Shapes.Square" number=1 ordinal=0 name="side"
+lock-value enum="probe.oneofs.v1.Kind" number=0 ordinal=0 name="KIND_UNSPECIFIED"
+lock-value enum="probe.oneofs.v1.Kind" number=1 ordinal=1 name="KIND_ONE"

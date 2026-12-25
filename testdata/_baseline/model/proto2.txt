@@ -1,0 +1,134 @@
+file path="probe/legacy/v1/legacy.proto" package="probe.legacy.v1" doc="" namespace="probe.legacy.v1" ros_package="probe_legacy_v1" jvm_package="probe.legacy.v1" go_import="" go_package="" capnp_id=11224888200174328328 identifier="" extension="" includes=[] generate=true
+message node="probe.legacy.v1.Legacy" name="Legacy" package="probe.legacy.v1" file="probe/legacy/v1/legacy.proto" doc="" layout="table" capnp_id=16912115927086896802 ros_name="Legacy" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.legacy.v1.Legacy" node="probe.legacy.v1.Legacy.id" number=1 ordinal=0 ordinal_source="derived" name="id" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy" node="probe.legacy.v1.Legacy.count" number=2 ordinal=1 ordinal_source="derived" name="count" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy" node="probe.legacy.v1.Legacy.label" number=3 ordinal=2 ordinal_source="derived" name="label" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy" node="probe.legacy.v1.Legacy.nums" number=4 ordinal=3 ordinal_source="derived" name="nums" doc="" kind="int32" message="" enum="" wellknown="none" repeated=true optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy" node="probe.legacy.v1.Legacy.body" number=5 ordinal=4 ordinal_source="derived" name="body" doc="" kind="message" message="probe.legacy.v1.Legacy.Body" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy" node="probe.legacy.v1.Legacy.color" number=6 ordinal=5 ordinal_source="derived" name="color" doc="" kind="enum" message="" enum="probe.legacy.v1.Color" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=4 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.legacy.v1.Legacy.Body" name="Body" package="probe.legacy.v1" file="probe/legacy/v1/legacy.proto" doc="" layout="table" capnp_id=16861943785109683015 ros_name="Body" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.legacy.v1.Legacy.Body" node="probe.legacy.v1.Legacy.Body.text" number=1 ordinal=0 ordinal_source="derived" name="text" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+enum node="probe.legacy.v1.Color" name="Color" package="probe.legacy.v1" file="probe/legacy/v1/legacy.proto" doc="" underlying="unspecified" underlying_code=0 bit_flags=false skip=false
+value enum="probe.legacy.v1.Color" node="probe.legacy.v1.RED" name="RED" number=1 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.legacy.v1.Color" node="probe.legacy.v1.GREEN" name="GREEN" number=2 ordinal=1 ordinal_source="derived" doc="" skip=false
+file path="probe/legacy/v1/more.proto" package="probe.legacy.v1" doc="" namespace="probe.legacy.v1" ros_package="probe_legacy_v1" jvm_package="probe.legacy.v1" go_import="" go_package="" capnp_id=12791954297733552118 identifier="" extension="" includes=[] generate=true
+message node="probe.legacy.v1.Legacy2" name="Legacy2" package="probe.legacy.v1" file="probe/legacy/v1/more.proto" doc="" layout="table" capnp_id=14294555052362409644 ros_name="Legacy2" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.legacy.v1.Legacy2" node="probe.legacy.v1.Legacy2.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy2" node="probe.legacy.v1.Legacy2.blob" number=2 ordinal=1 ordinal_source="derived" name="blob" doc="" kind="bytes" message="" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy2" node="probe.legacy.v1.Legacy2.flag" number=3 ordinal=2 ordinal_source="derived" name="flag" doc="" kind="bool" message="" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy2" node="probe.legacy.v1.Legacy2.d" number=4 ordinal=3 ordinal_source="derived" name="d" doc="" kind="double" message="" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy2" node="probe.legacy.v1.Legacy2.inf" number=5 ordinal=4 ordinal_source="derived" name="inf" doc="" kind="float" message="" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy2" node="probe.legacy.v1.Legacy2.kids" number=6 ordinal=5 ordinal_source="derived" name="kids" doc="" kind="message" message="probe.legacy.v1.Legacy2" enum="" wellknown="none" repeated=true optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy2" node="probe.legacy.v1.Legacy2.opt" number=7 ordinal=6 ordinal_source="derived" name="opt" doc="" kind="message" message="probe.legacy.v1.Legacy2.Opt" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy2" node="probe.legacy.v1.Legacy2.items" number=8 ordinal=7 ordinal_source="derived" name="items" doc="" kind="message" message="probe.legacy.v1.Legacy2.Items" enum="" wellknown="none" repeated=true optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy2" node="probe.legacy.v1.Legacy2.s" number=9 ordinal=8 ordinal_source="derived" name="s" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="probe.legacy.v1.Legacy2.choice" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy2" node="probe.legacy.v1.Legacy2.g" number=10 ordinal=9 ordinal_source="derived" name="g" doc="" kind="message" message="probe.legacy.v1.Legacy2.G" enum="" wellknown="none" repeated=false optional=false oneof="probe.legacy.v1.Legacy2.choice" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy2" node="probe.legacy.v1.Legacy2.name" number=11 ordinal=10 ordinal_source="derived" name="name" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.legacy.v1.Legacy2" node="probe.legacy.v1.Legacy2.level" number=12 ordinal=11 ordinal_source="derived" name="level" doc="" kind="enum" message="" enum="probe.legacy.v1.Legacy2.Level" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+oneof node="probe.legacy.v1.Legacy2.choice" name="choice" doc="" parent="probe.legacy.v1.Legacy2" union_name="Legacy2Choice" skip=false arms=["probe.legacy.v1.Legacy2.s" "probe.legacy.v1.Legacy2.g"]
+message node="probe.legacy.v1.Legacy2.Opt" name="Opt" package="probe.legacy.v1" file="probe/legacy/v1/more.proto" doc="" layout="table" capnp_id=15051311438306777935 ros_name="Opt" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.legacy.v1.Legacy2.Opt" node="probe.legacy.v1.Legacy2.Opt.v" number=1 ordinal=0 ordinal_source="derived" name="v" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.legacy.v1.Legacy2.Items" name="Items" package="probe.legacy.v1" file="probe/legacy/v1/more.proto" doc="" layout="table" capnp_id=12142139040543359604 ros_name="Items" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.legacy.v1.Legacy2.Items" node="probe.legacy.v1.Legacy2.Items.n" number=1 ordinal=0 ordinal_source="derived" name="n" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.legacy.v1.Legacy2.G" name="G" package="probe.legacy.v1" file="probe/legacy/v1/more.proto" doc="" layout="table" capnp_id=9371291279577476144 ros_name="G" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.legacy.v1.Legacy2.G" node="probe.legacy.v1.Legacy2.G.z" number=1 ordinal=0 ordinal_source="derived" name="z" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+enum node="probe.legacy.v1.Legacy2.Level" name="Level" package="probe.legacy.v1" file="probe/legacy/v1/more.proto" doc="" underlying="unspecified" underlying_code=0 bit_flags=false skip=false
+value enum="probe.legacy.v1.Legacy2.Level" node="probe.legacy.v1.Legacy2.LOW" name="LOW" number=0 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.legacy.v1.Legacy2.Level" node="probe.legacy.v1.Legacy2.HIGH" name="HIGH" number=1 ordinal=1 ordinal_source="derived" doc="" skip=false
+message node="probe.legacy.v1.Holder" name="Holder" package="probe.legacy.v1" file="probe/legacy/v1/more.proto" doc="" layout="table" capnp_id=12914269326975021199 ros_name="Holder" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.legacy.v1.Holder" node="probe.legacy.v1.Holder.held" number=1 ordinal=0 ordinal_source="derived" name="held" doc="" kind="message" message="probe.legacy.v1.Legacy2" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+imported-message node="buffers.v1.EnumOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="buffers.v1.EnumValueOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.FieldOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="buffers.v1.FileOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MessageOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MethodOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="buffers.v1.OneofOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.ServiceOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.DescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.DescriptorProto.ExtensionRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.DescriptorProto.ReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.EnumDescriptorProto.EnumReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.EnumValueDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.EnumValueOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.ExtensionRangeOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.ExtensionRangeOptions.Declaration" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FeatureSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="google.protobuf.FeatureSet.ProtoLimitsFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSet.VisibilityFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSetDefaults" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FieldDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.FieldOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FieldOptions.EditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.FieldOptions.FeatureSupport" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FileDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FileDescriptorSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.FileOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=21
+imported-message node="google.protobuf.GeneratedCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.GeneratedCodeInfo.Annotation" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.MessageOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.MethodDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.MethodOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.OneofDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.OneofOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.ServiceDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.ServiceOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.SourceCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.SourceCodeInfo.Location" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.UninterpretedOption" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.UninterpretedOption.NamePart" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-enum node="buffers.v1.IntWidth" file="buffers/v1/schema.proto" values=9
+imported-enum node="buffers.v1.Layout" file="buffers/v1/schema.proto" values=3
+imported-enum node="buffers.v1.Transport" file="buffers/v1/rpc.proto" values=4
+imported-enum node="google.protobuf.Edition" file="google/protobuf/descriptor.proto" values=14
+imported-enum node="google.protobuf.ExtensionRangeOptions.VerificationState" file="google/protobuf/descriptor.proto" values=2
+imported-enum node="google.protobuf.FeatureSet.EnforceNamingStyle" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.EnumType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.FieldPresence" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.JsonFormat" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.MessageEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.RepeatedFieldEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.Utf8Validation" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.VisibilityFeature.DefaultSymbolVisibility" file="google/protobuf/descriptor.proto" values=5
+imported-enum node="google.protobuf.FieldDescriptorProto.Label" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldDescriptorProto.Type" file="google/protobuf/descriptor.proto" values=18
+imported-enum node="google.protobuf.FieldOptions.CType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.JSType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionRetention" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionTargetType" file="google/protobuf/descriptor.proto" values=10
+imported-enum node="google.protobuf.FileOptions.OptimizeMode" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.GeneratedCodeInfo.Annotation.Semantic" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.MethodOptions.IdempotencyLevel" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.SymbolVisibility" file="google/protobuf/descriptor.proto" values=3
+lock version=1
+lock-field message="probe.legacy.v1.Holder" number=1 ordinal=0 name="held"
+lock-field message="probe.legacy.v1.Legacy" number=1 ordinal=0 name="id"
+lock-field message="probe.legacy.v1.Legacy" number=2 ordinal=1 name="count"
+lock-field message="probe.legacy.v1.Legacy" number=3 ordinal=2 name="label"
+lock-field message="probe.legacy.v1.Legacy" number=4 ordinal=3 name="nums"
+lock-field message="probe.legacy.v1.Legacy" number=5 ordinal=4 name="body"
+lock-field message="probe.legacy.v1.Legacy" number=6 ordinal=5 name="color"
+lock-field message="probe.legacy.v1.Legacy.Body" number=1 ordinal=0 name="text"
+lock-field message="probe.legacy.v1.Legacy2" number=1 ordinal=0 name="a"
+lock-field message="probe.legacy.v1.Legacy2" number=2 ordinal=1 name="blob"
+lock-field message="probe.legacy.v1.Legacy2" number=3 ordinal=2 name="flag"
+lock-field message="probe.legacy.v1.Legacy2" number=4 ordinal=3 name="d"
+lock-field message="probe.legacy.v1.Legacy2" number=5 ordinal=4 name="inf"
+lock-field message="probe.legacy.v1.Legacy2" number=6 ordinal=5 name="kids"
+lock-field message="probe.legacy.v1.Legacy2" number=7 ordinal=6 name="opt"
+lock-field message="probe.legacy.v1.Legacy2" number=8 ordinal=7 name="items"
+lock-field message="probe.legacy.v1.Legacy2" number=9 ordinal=8 name="s"
+lock-field message="probe.legacy.v1.Legacy2" number=10 ordinal=9 name="g"
+lock-field message="probe.legacy.v1.Legacy2" number=11 ordinal=10 name="name"
+lock-field message="probe.legacy.v1.Legacy2" number=12 ordinal=11 name="level"
+lock-field message="probe.legacy.v1.Legacy2.G" number=1 ordinal=0 name="z"
+lock-field message="probe.legacy.v1.Legacy2.Items" number=1 ordinal=0 name="n"
+lock-field message="probe.legacy.v1.Legacy2.Opt" number=1 ordinal=0 name="v"
+lock-value enum="probe.legacy.v1.Color" number=1 ordinal=0 name="RED"
+lock-value enum="probe.legacy.v1.Color" number=2 ordinal=1 name="GREEN"
+lock-value enum="probe.legacy.v1.Legacy2.Level" number=0 ordinal=0 name="LOW"
+lock-value enum="probe.legacy.v1.Legacy2.Level" number=1 ordinal=1 name="HIGH"

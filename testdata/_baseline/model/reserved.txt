@@ -1,0 +1,215 @@
+file path="probe/resv/v1/resv.proto" package="probe.resv.v1" doc="" namespace="probe.resv.v1" ros_package="probe_resv_v1" jvm_package="probe.resv.v1" go_import="" go_package="" capnp_id=13685795034230478352 identifier="" extension="" includes=[] generate=true
+message node="probe.resv.v1.R" name="R" package="probe.resv.v1" file="probe/resv/v1/resv.proto" doc="" layout="table" capnp_id=17806030120390927550 ros_name="R" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+reserved message="probe.resv.v1.R" ordinal=1 number=2
+reserved message="probe.resv.v1.R" ordinal=3 number=4
+reserved message="probe.resv.v1.R" ordinal=4 number=5
+reserved message="probe.resv.v1.R" ordinal=5 number=6
+reserved message="probe.resv.v1.R" ordinal=8 number=100
+reserved message="probe.resv.v1.R" ordinal=9 number=101
+reserved message="probe.resv.v1.R" ordinal=10 number=102
+reserved message="probe.resv.v1.R" ordinal=11 number=103
+reserved message="probe.resv.v1.R" ordinal=12 number=104
+reserved message="probe.resv.v1.R" ordinal=13 number=105
+reserved message="probe.resv.v1.R" ordinal=14 number=106
+reserved message="probe.resv.v1.R" ordinal=15 number=107
+reserved message="probe.resv.v1.R" ordinal=16 number=108
+reserved message="probe.resv.v1.R" ordinal=17 number=109
+reserved message="probe.resv.v1.R" ordinal=18 number=110
+reserved message="probe.resv.v1.R" ordinal=19 number=111
+reserved message="probe.resv.v1.R" ordinal=20 number=112
+reserved message="probe.resv.v1.R" ordinal=21 number=113
+reserved message="probe.resv.v1.R" ordinal=22 number=114
+reserved message="probe.resv.v1.R" ordinal=23 number=115
+reserved message="probe.resv.v1.R" ordinal=24 number=116
+reserved message="probe.resv.v1.R" ordinal=25 number=117
+reserved message="probe.resv.v1.R" ordinal=26 number=118
+reserved message="probe.resv.v1.R" ordinal=27 number=119
+reserved message="probe.resv.v1.R" ordinal=28 number=120
+reserved message="probe.resv.v1.R" ordinal=29 number=121
+reserved message="probe.resv.v1.R" ordinal=30 number=122
+reserved message="probe.resv.v1.R" ordinal=31 number=123
+reserved message="probe.resv.v1.R" ordinal=32 number=124
+reserved message="probe.resv.v1.R" ordinal=33 number=125
+reserved message="probe.resv.v1.R" ordinal=34 number=126
+reserved message="probe.resv.v1.R" ordinal=35 number=127
+reserved message="probe.resv.v1.R" ordinal=36 number=128
+reserved message="probe.resv.v1.R" ordinal=37 number=129
+reserved message="probe.resv.v1.R" ordinal=38 number=130
+reserved message="probe.resv.v1.R" ordinal=39 number=131
+reserved message="probe.resv.v1.R" ordinal=40 number=132
+reserved message="probe.resv.v1.R" ordinal=41 number=133
+reserved message="probe.resv.v1.R" ordinal=42 number=134
+reserved message="probe.resv.v1.R" ordinal=43 number=135
+reserved message="probe.resv.v1.R" ordinal=44 number=136
+reserved message="probe.resv.v1.R" ordinal=45 number=137
+reserved message="probe.resv.v1.R" ordinal=46 number=138
+reserved message="probe.resv.v1.R" ordinal=47 number=139
+reserved message="probe.resv.v1.R" ordinal=48 number=140
+reserved message="probe.resv.v1.R" ordinal=49 number=141
+reserved message="probe.resv.v1.R" ordinal=50 number=142
+reserved message="probe.resv.v1.R" ordinal=51 number=143
+reserved message="probe.resv.v1.R" ordinal=52 number=144
+reserved message="probe.resv.v1.R" ordinal=53 number=145
+reserved message="probe.resv.v1.R" ordinal=54 number=146
+reserved message="probe.resv.v1.R" ordinal=55 number=147
+reserved message="probe.resv.v1.R" ordinal=56 number=148
+reserved message="probe.resv.v1.R" ordinal=57 number=149
+reserved message="probe.resv.v1.R" ordinal=58 number=150
+reserved message="probe.resv.v1.R" ordinal=59 number=151
+reserved message="probe.resv.v1.R" ordinal=60 number=152
+reserved message="probe.resv.v1.R" ordinal=61 number=153
+reserved message="probe.resv.v1.R" ordinal=62 number=154
+reserved message="probe.resv.v1.R" ordinal=63 number=155
+reserved message="probe.resv.v1.R" ordinal=64 number=156
+reserved message="probe.resv.v1.R" ordinal=65 number=157
+reserved message="probe.resv.v1.R" ordinal=66 number=158
+reserved message="probe.resv.v1.R" ordinal=67 number=159
+reserved message="probe.resv.v1.R" ordinal=68 number=160
+reserved message="probe.resv.v1.R" ordinal=69 number=161
+reserved message="probe.resv.v1.R" ordinal=70 number=162
+reserved message="probe.resv.v1.R" ordinal=71 number=163
+reserved message="probe.resv.v1.R" ordinal=72 number=164
+reserved message="probe.resv.v1.R" ordinal=73 number=165
+reserved message="probe.resv.v1.R" ordinal=74 number=166
+reserved message="probe.resv.v1.R" ordinal=75 number=167
+reserved message="probe.resv.v1.R" ordinal=76 number=168
+reserved message="probe.resv.v1.R" ordinal=77 number=169
+reserved message="probe.resv.v1.R" ordinal=78 number=170
+reserved message="probe.resv.v1.R" ordinal=79 number=171
+reserved message="probe.resv.v1.R" ordinal=80 number=172
+reserved message="probe.resv.v1.R" ordinal=81 number=173
+reserved message="probe.resv.v1.R" ordinal=82 number=174
+reserved message="probe.resv.v1.R" ordinal=83 number=175
+reserved message="probe.resv.v1.R" ordinal=84 number=176
+reserved message="probe.resv.v1.R" ordinal=85 number=177
+reserved message="probe.resv.v1.R" ordinal=86 number=178
+reserved message="probe.resv.v1.R" ordinal=87 number=179
+reserved message="probe.resv.v1.R" ordinal=88 number=180
+reserved message="probe.resv.v1.R" ordinal=89 number=181
+reserved message="probe.resv.v1.R" ordinal=90 number=182
+reserved message="probe.resv.v1.R" ordinal=91 number=183
+reserved message="probe.resv.v1.R" ordinal=92 number=184
+reserved message="probe.resv.v1.R" ordinal=93 number=185
+reserved message="probe.resv.v1.R" ordinal=94 number=186
+reserved message="probe.resv.v1.R" ordinal=95 number=187
+reserved message="probe.resv.v1.R" ordinal=96 number=188
+reserved message="probe.resv.v1.R" ordinal=97 number=189
+reserved message="probe.resv.v1.R" ordinal=98 number=190
+reserved message="probe.resv.v1.R" ordinal=99 number=191
+reserved message="probe.resv.v1.R" ordinal=100 number=192
+reserved message="probe.resv.v1.R" ordinal=101 number=193
+reserved message="probe.resv.v1.R" ordinal=102 number=194
+reserved message="probe.resv.v1.R" ordinal=103 number=195
+reserved message="probe.resv.v1.R" ordinal=104 number=196
+reserved message="probe.resv.v1.R" ordinal=105 number=197
+reserved message="probe.resv.v1.R" ordinal=106 number=198
+reserved message="probe.resv.v1.R" ordinal=107 number=199
+reserved message="probe.resv.v1.R" ordinal=108 number=200
+field owner="probe.resv.v1.R" node="probe.resv.v1.R.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.resv.v1.R" node="probe.resv.v1.R.b" number=3 ordinal=2 ordinal_source="derived" name="b" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.resv.v1.R" node="probe.resv.v1.R.c" number=7 ordinal=6 ordinal_source="derived" name="c" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.resv.v1.R" node="probe.resv.v1.R.d" number=99 ordinal=7 ordinal_source="derived" name="d" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.resv.v1.R" node="probe.resv.v1.R.e" number=201 ordinal=109 ordinal_source="derived" name="e" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.resv.v1.OnlyReserved" name="OnlyReserved" package="probe.resv.v1" file="probe/resv/v1/resv.proto" doc="" layout="table" capnp_id=15500741969789459092 ros_name="OnlyReserved" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+message node="probe.resv.v1.Adjacent" name="Adjacent" package="probe.resv.v1" file="probe/resv/v1/resv.proto" doc="" layout="table" capnp_id=12226816478999318224 ros_name="Adjacent" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+reserved message="probe.resv.v1.Adjacent" ordinal=0 number=1
+reserved message="probe.resv.v1.Adjacent" ordinal=1 number=2
+reserved message="probe.resv.v1.Adjacent" ordinal=2 number=3
+reserved message="probe.resv.v1.Adjacent" ordinal=3 number=4
+reserved message="probe.resv.v1.Adjacent" ordinal=4 number=5
+field owner="probe.resv.v1.Adjacent" node="probe.resv.v1.Adjacent.x" number=6 ordinal=5 ordinal_source="derived" name="x" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.resv.v1.Holes" name="Holes" package="probe.resv.v1" file="probe/resv/v1/resv.proto" doc="" layout="table" capnp_id=12954811041440020808 ros_name="Holes" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.resv.v1.Holes" node="probe.resv.v1.Holes.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.resv.v1.Holes" node="probe.resv.v1.Holes.b" number=5 ordinal=1 ordinal_source="derived" name="b" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.resv.v1.Holes" node="probe.resv.v1.Holes.c" number=6 ordinal=2 ordinal_source="derived" name="c" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.resv.v1.Holes" node="probe.resv.v1.Holes.d" number=20 ordinal=3 ordinal_source="derived" name="d" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.resv.v1.Everything" name="Everything" package="probe.resv.v1" file="probe/resv/v1/resv.proto" doc="" layout="table" capnp_id=17641752585810822403 ros_name="Everything" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+enum node="probe.resv.v1.RE" name="RE" package="probe.resv.v1" file="probe/resv/v1/resv.proto" doc="" underlying="unspecified" underlying_code=0 bit_flags=false skip=false
+value enum="probe.resv.v1.RE" node="probe.resv.v1.RE_ZERO" name="RE_ZERO" number=0 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.resv.v1.RE" node="probe.resv.v1.RE_ONE" name="RE_ONE" number=1 ordinal=1 ordinal_source="derived" doc="" skip=false
+value enum="probe.resv.v1.RE" node="probe.resv.v1.RE_TWO" name="RE_TWO" number=2 ordinal=2 ordinal_source="derived" doc="" skip=false
+value enum="probe.resv.v1.RE" node="probe.resv.v1.RE_EIGHT" name="RE_EIGHT" number=8 ordinal=3 ordinal_source="derived" doc="" skip=false
+imported-message node="buffers.v1.EnumOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="buffers.v1.EnumValueOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.FieldOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="buffers.v1.FileOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MessageOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MethodOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="buffers.v1.OneofOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.ServiceOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.DescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.DescriptorProto.ExtensionRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.DescriptorProto.ReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.EnumDescriptorProto.EnumReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.EnumValueDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.EnumValueOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.ExtensionRangeOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.ExtensionRangeOptions.Declaration" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FeatureSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="google.protobuf.FeatureSet.ProtoLimitsFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSet.VisibilityFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSetDefaults" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FieldDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.FieldOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FieldOptions.EditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.FieldOptions.FeatureSupport" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FileDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FileDescriptorSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.FileOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=21
+imported-message node="google.protobuf.GeneratedCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.GeneratedCodeInfo.Annotation" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.MessageOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.MethodDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.MethodOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.OneofDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.OneofOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.ServiceDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.ServiceOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.SourceCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.SourceCodeInfo.Location" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.UninterpretedOption" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.UninterpretedOption.NamePart" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-enum node="buffers.v1.IntWidth" file="buffers/v1/schema.proto" values=9
+imported-enum node="buffers.v1.Layout" file="buffers/v1/schema.proto" values=3
+imported-enum node="buffers.v1.Transport" file="buffers/v1/rpc.proto" values=4
+imported-enum node="google.protobuf.Edition" file="google/protobuf/descriptor.proto" values=14
+imported-enum node="google.protobuf.ExtensionRangeOptions.VerificationState" file="google/protobuf/descriptor.proto" values=2
+imported-enum node="google.protobuf.FeatureSet.EnforceNamingStyle" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.EnumType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.FieldPresence" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.JsonFormat" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.MessageEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.RepeatedFieldEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.Utf8Validation" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.VisibilityFeature.DefaultSymbolVisibility" file="google/protobuf/descriptor.proto" values=5
+imported-enum node="google.protobuf.FieldDescriptorProto.Label" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldDescriptorProto.Type" file="google/protobuf/descriptor.proto" values=18
+imported-enum node="google.protobuf.FieldOptions.CType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.JSType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionRetention" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionTargetType" file="google/protobuf/descriptor.proto" values=10
+imported-enum node="google.protobuf.FileOptions.OptimizeMode" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.GeneratedCodeInfo.Annotation.Semantic" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.MethodOptions.IdempotencyLevel" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.SymbolVisibility" file="google/protobuf/descriptor.proto" values=3
+lock version=1
+lock-field message="probe.resv.v1.Adjacent" number=6 ordinal=5 name="x"
+lock-field message="probe.resv.v1.Holes" number=1 ordinal=0 name="a"
+lock-field message="probe.resv.v1.Holes" number=5 ordinal=1 name="b"
+lock-field message="probe.resv.v1.Holes" number=6 ordinal=2 name="c"
+lock-field message="probe.resv.v1.Holes" number=20 ordinal=3 name="d"
+lock-field message="probe.resv.v1.R" number=1 ordinal=0 name="a"
+lock-field message="probe.resv.v1.R" number=3 ordinal=2 name="b"
+lock-field message="probe.resv.v1.R" number=7 ordinal=6 name="c"
+lock-field message="probe.resv.v1.R" number=99 ordinal=7 name="d"
+lock-field message="probe.resv.v1.R" number=201 ordinal=109 name="e"
+lock-value enum="probe.resv.v1.RE" number=0 ordinal=0 name="RE_ZERO"
+lock-value enum="probe.resv.v1.RE" number=1 ordinal=1 name="RE_ONE"
+lock-value enum="probe.resv.v1.RE" number=2 ordinal=2 name="RE_TWO"
+lock-value enum="probe.resv.v1.RE" number=8 ordinal=3 name="RE_EIGHT"
+diag index=0 rule="ordinal" node="probe.resv.v1.Holes" message="field numbers 2 to 4, 7 to 19 are unused and not reserved, so ordinals are assigned as if they never existed" hint="if a field was removed there, add `reserved 2 to 4, 7 to 19;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one"
+diag index=1 rule="ordinal" node="probe.resv.v1.R" message="field numbers 8 to 23 are unused and not reserved, so ordinals are assigned as if they never existed" hint="if a field was removed there, add `reserved 8 to 23;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one"
