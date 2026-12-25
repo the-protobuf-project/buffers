@@ -1,0 +1,108 @@
+# Differences from buffers v0.2.4
+
+This file lists every difference between buffers v0.2.4 (the Go tool) and the Rust port on kiln 0.4.4, however small.
+
+None of them is accepted. The status of every entry is "waiting for the user". Each stays open until the user accepts it, asks for a change, or confirms that it is gone.
+
+The comparison scripts do not hide any of these differences. The only exemption is the generated file header, which is not compared byte for byte (see H1).
+
+The "found" column says how an entry is known:
+
+- ran: measured by running the old tool or the new one.
+- read: read in the code or the release data.
+- expected: a prediction, not yet measured. The port code does not exist yet for these. Each one is to be confirmed or removed when the code exists.
+
+Entries marked "kept" are not differences. They are listed so that the user can see that they were checked.
+
+## Installing and running the plugin
+
+| id | where | before (v0.2.4) | after (the port) | reason | found | status |
+|---|---|---|---|---|---|---|
+| I1 | plugin under protoc and buf | Plugin is one Go binary. Nothing else is needed. | kiln 0.4.4 or newer must be installed. The plugin starts kiln itself and finds it through KILN or PATH. Without it the plugin stops with an error. | The port reads the compiled API through kiln. | read, ran with the kiln scaffold | waiting for the user |
+| I2 | plugin under kiln | Plugin output only. | Users also see kiln's own AIP lint warnings on their protos. | kiln lints every run. | ran | waiting for the user |
+| I3 | Go users | go install of the plugin path works. | go install of the plugin path at latest stops with Go's own message (module found, but does not contain the package), exit 1. The v0.2.4 version keeps working. Users install through the Homebrew cask or the release archive. | Both Go main packages are removed (plan D1). The exact message is not yet captured for this module. | ran for the message shape on another module; not run for this module | waiting for the user |
+| I4 | Go stubs | Module path and package path of the stubs are as they are today. | Meant to stay the same (no difference intended). go.mod shrinks to the protobuf runtime. A nested module would give an "ambiguous import" error, so it is not used. | Plan D2. | expected, not yet measured | waiting for the user |
+| I5 | version | v0.2.4 is the last Go release. | The port is planned as v0.3.0, with a release candidate first. | Output and lock do not change. The install requirement does. | read | waiting for the user |
+| I6 | Windows arm64 | Archive is shipped. | The archive is still built, but kiln 0.4.4 has no windows-arm64 build (kiln issue 113). Whether kiln for amd64 runs under emulation is not tested. The README says so. | kiln release assets. | ran (release assets); emulation not run | waiting for the user |
+| I7 | kiln distribution | Not applicable. | Bazel takes kiln-abi from the Bazel Central Registry (module tpp_kiln.abi 0.4.4, which the registry has since 2026-12-25); Cargo takes kiln-abi =0.4.4 from crates.io. One version in both. Unverified: no Bazel run yet. | Plan D10. | read | waiting for the user |
+
+## Generated output
+
+| id | where | before (v0.2.4) | after (the port) | reason | found | status |
+|---|---|---|---|---|---|---|
+| H1 | file header | Compiler line reads v7.37.0 under protoc, (unknown) under buf and kiln. Version line reads "dev" for dev builds. | The compiler line and the version line may read differently. The header is the only part exempt from the byte comparison. | The header comes from kiln_abi::header. | ran for before; after expected | waiting for the user |
+| H2 | editions in the plugin | Refuses editions. | Still refuses (no_editions). Kept. | Plan D7. | read | waiting for the user |
+| H3 | oneof options and comment | Read from the descriptor. | Read from the request's descriptor, in one marked module. No output difference intended. | kiln's IR has no oneof options, comment or span. A kiln issue is drafted, not filed. | ran (IR probe); output expected | waiting for the user |
+| H4 | quoting in messages | Go %q. | Quoting of private-use and unassigned characters is approximated. | Rust has no %q. | read (review of the ledger port) | waiting for the user |
+| H5 | naming helpers | Own helpers (acronym list, snake case, Go file name, unique names). | Taken from kiln_abi::naming where the old test table agrees, otherwise ported by hand. A case could differ. | Plan R6. | expected, not yet measured | waiting for the user |
+| H6 | map entry and group names | As protoc names them. | Entry names are derived because the IR does not list them. Odd field names could differ. | Plan R5. | expected, not yet measured | waiting for the user |
+| H7 | sort of enum aliases in the lock | Go sort.Slice, not stable. | The port carries a line-by-line port of Go's sort (pdqsort) to give the same order; to be confirmed by the comparison against Go. | Plan R4. | read; comparison not yet run | waiting for the user |
+| H8 | Go-file rules of protogen | protogen swallows paths=, module= and M... parameters. It rejects a file with no go_package at a one-segment path. strict="a:error,b:warn" breaks on the comma. | Reproduced as they are. Kept. The last two are candidate fixes, not made. | Rule: reproduce v0.2.4. | read | waiting for the user |
+
+## Ledger (buffers.lock): reading, writing, verify
+
+| id | where | before (v0.2.4) | after (the port) | reason | found | status |
+|---|---|---|---|---|---|---|
+| L1 | read: unknown keys | Reports the unknown key by Go type name ("field foo not found in type buffers.Lock"). | Only the first unknown key is reported, with a hand-built sentence. | The YAML library differs (yaml.v3 against serde-saphyr). | read; texts to be confirmed | waiting for the user |
+| L2 | read: duplicate key, bad type, tab | yaml.v3 texts. | Texts of these three errors differ. | As L1. | read; to be confirmed | waiting for the user |
+| L3 | read: number forms | Version 1.0 and 0x1 are accepted (baseline cases lock-version-float and lock-version-hex exit 0). | To be reproduced. Not yet confirmed. | As L1. | ran for before; after expected | waiting for the user |
+| L4 | read: other YAML forms | BOM, CRLF, anchors, flow style, a file with only comments, and name: 123 are handled by yaml.v3. | Unconfirmed for each. | As L1. | expected, not yet measured | waiting for the user |
+| L5 | read: path errors | Go error text when a path component is a file (ENOTDIR). | Text may differ. | OS error wording from Rust. | expected, not yet measured | waiting for the user |
+| L6 | read: empty or missing file | Missing file is an empty ledger. Empty file is an error ("parse P: EOF"). | Meant to stay the same, no difference intended. | Wrappers are ours. | read | waiting for the user |
+| L7 | verify: missing key | Go Equal treats a missing key as ordinal 0. | The first Rust port was stricter. It is being corrected to behave as Go, so no difference is intended. | Rule: reproduce quirks. | read | waiting for the user |
+| L8 | pin 0 | Pin 0 means no pin. | The first Rust port left this to the caller. It is being corrected to behave as Go, so no difference is intended. | As L7. | read | waiting for the user |
+| L9 | map entries and non-generated files | Skipped by the caller. | The ledger's entry point documents this duty; the graph builder must do it (not yet written). | As L7. | read | waiting for the user |
+| L10 | write | Written by the plugin itself, not atomically, on every run, also on a run that then fails. | Same (kept). | Plan D11. An atomic write is a separate proposal. | read; ran for before | waiting for the user |
+| L11 | lock writer | yaml.v3 encoder. | A hand-written emitter. Bytes are meant to be identical. Quoting is limited to 26 strings. | Plan D3. The Rust emitter is not yet measured on the whole baseline. | ran for before (Go probe); after expected. 367 recorded locks re-emitted by hand-transcription only | waiting for the user |
+| L12 | ledger under cache | Not applicable. | Under kiln, buf and protoc the plugin always reads the current lock. A test is planned to pin this. | Plan section 3.3. | read; test not yet written | waiting for the user |
+
+## Errors and warnings
+
+| id | where | before (v0.2.4) | after (the port) | reason | found | status |
+|---|---|---|---|---|---|---|
+| E1 | schema problem list | Wrapper "N schema problem(s):" and the checkROSPackages lint exist. | Not ported yet. | Belongs to later packages. | read | waiting for the user |
+| E2 | warning prefix | "protoc-gen-buffers: warning: " prefix. | Not ported yet. | As E1. | read | waiting for the user |
+| E3 | proto compile errors | Wording from protocompile. | Wording comes from kiln. | The compiler is kiln. | ran | waiting for the user |
+| E4 | CLI compile errors | "Error: compile: FILE:1:11: edition value ..." and similar. | Rebuilt from kiln's JSON error format. Most cases should match. Some inner sentences will not. | Plan D8. | expected, not yet measured | waiting for the user |
+| E5 | errors written by Go libraries | Texts from yaml.v3, protocompile, protogen and cobra. | Not part of the contract. Each difference is listed here. | Plan D8. | ran by scout | waiting for the user |
+| E6 | generation error path | A generation error is response.error with exit 0. An early failure is stderr with exit 1. | To be kept. kiln_abi::plugin::run on error is not yet checked. | Plan R8. | read; after expected | waiting for the user |
+| E7 | kiln failures | Not applicable. | 23 baseline runs under kiln fail with kiln::generator-failed because the old plugin refuses. | Old plugin behaviour, listed so that the same runs are compared. | ran | waiting for the user |
+| E8 | kiln stricter than protoc | Not applicable. | Inputs that protoc accepts could fail under kiln. | Plan R10. | expected, not yet measured | waiting for the user |
+
+## Command line (buffers)
+
+| id | where | before (v0.2.4) | after (the port) | reason | found | status |
+|---|---|---|---|---|---|---|
+| C1 | help and completion | cobra layout. | clap layout. Words and ordering differ. | Different library. | expected, not yet measured | waiting for the user |
+| C2 | bad flag | cobra exits 1. | clap exits 2. The port maps it to 1, so no difference is intended. | Plan R11. | expected, not yet measured | waiting for the user |
+| C3 | editions | Accepts 2023, refuses 2024 with "edition value \"2024\" not recognized; should be one of [\"2023\"]". | Same (kept). | Plan D7. | ran for before | waiting for the user |
+| C4 | google/api imports | Need proto.imports. | Resolve from kiln's built-in copy, even without proto.imports. A widening. | kiln ships google/api. | read | waiting for the user |
+| C5 | kiln required | Not needed. | The CLI starts kiln once per run. It needs kiln 0.4.4 or newer and checks the version. | Plan section 3.7. | read | waiting for the user |
+| C6 | BSR modules | Not resolved. | Not resolved (kept). buf build to a descriptor set stays the way. | Neither tool resolves them. | read | waiting for the user |
+| C7 | version output | Dev builds print "dev". | No version stamping exists yet in the release build. | Not yet written. | read | waiting for the user |
+
+## Scripts
+
+| id | where | before (v0.2.4) | after (the port) | reason | found | status |
+|---|---|---|---|---|---|---|
+| S1 | aip.sh | Uses buf and api-linter. | Uses kiln. | Plan WP3. | read | waiting for the user |
+| S3 | audit.sh Go part | Discards errors. | Same (kept). audit.sh gained Rust checks (line limit, no unsafe, no unwrap or expect outside tests, doc comment on every pub item) next to the unchanged Go checks. scripts/docaudit is unchanged and still used for the Go code. | Old behaviour. | read | waiting for the user |
+| S5 | baseline record | Not applicable. | The flaky run gopkg-none/buf-capnp is not recorded, because buf runs plugins per directory in parallel and the run fails at random on v0.2.4. | Flaky on the old tool. | ran | waiting for the user |
+| S6 | baseline tamper test | Not applicable. | Detection was tested only by hand: exit 1, 4 of 4 named, a header-only change ignored. | The worker could not test it. | ran (by hand) | waiting for the user |
+
+## CI, release and Bazel
+
+| id | where | before (v0.2.4) | after (the port) | reason | found | status |
+|---|---|---|---|---|---|---|
+| R1 | setup-kiln action | Not applicable. | Pins kiln 0.4.4 with four checksums. It has no Windows branch. | Open follow-up. | read | waiting for the user |
+| R2 | baseline job on Linux | Recorded on macOS. | Differs from the recording (protoc 37 against apt protoc, buf 1.76 against 1.72, md- runs). Needs an md skip and pinned hosts. | Not yet handled. | read; no workflow was run | waiting for the user |
+| R3 | release build | GoReleaser Go build. | GitHub matrix on native runners. Cask layout is written from memory of GoReleaser output and must be compared before the first release. | Plan D13. | read; no workflow was run | waiting for the user |
+| R4 | CI tools | Not applicable. | cargo-deny is unpinned. The actionlint v1.7.7 pin is not verified. There is no Rust cache. test.yaml changed by one line for actionlint SC2337. | Open items. | read | waiting for the user |
+| R5 | Bazel | No Bazel files in the repository. | rules_rust files written and never run; the assumptions are listed in MODULE.bazel. | Bazel was not run (disk). | read | waiting for the user |
+| R6 | TypeScript cells | Checked with tsc where present. | tsc is not installed on the build host, so those cells cannot be type-checked until it is. | Plan D12. | read | waiting for the user |
+| R7 | Go-side checks | Not applicable. | Go install message on a real module, go get upgrade, and the nested-module case were not run (permission prompt unanswered). | Not run. | not run | waiting for the user |
+
+## Notes
+
+- The count of entries is not a promise that the list is complete. New differences found later are added here before any code is accepted.
+- No entry is closed by this file. Closing needs a word from the user.
