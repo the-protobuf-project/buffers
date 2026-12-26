@@ -262,7 +262,10 @@ Everything below was earned against this repository's own emitted schema rather
 than read off a feature list, though not all of it the same way:
 
 - **Generated backends** — every cell but Python under `capnp` — were verified by
-  invoking the generator and checking it produced files.
+  invoking the generator and checking it produced files. [docs/languages.md](docs/languages.md)
+  repeats that cell by cell with the current tool on one machine, and adds what
+  could be compiled or syntax-checked there. Two FlatBuffers cells did not hold
+  up: with flatc 26.12.11, `lua` and `nim` exit 0 and write no file for this schema.
 - **`capnp` with Python is runtime-loaded**, so there is nothing to invoke. It was
   verified by loading the emitted `.capnp` with pycapnp and round-tripping a
   message: the schema parsed, a `Sensor` wrote to 80 bytes and read back intact,
@@ -286,7 +289,7 @@ than read off a feature list, though not all of it the same way:
 | **Kotlin** | yes | yes, via `capnpc-java` | yes | – | yes |
 | **Dart** | yes | no generator exists | yes | – | – |
 | **Swift** | yes | no generator exists | varies by version | – | yes |
-| **TypeScript** | yes | one-directory schemas only | yes, `js:ts` | – | – |
+| **TypeScript** | yes | one-directory schemas only | by hand only, `buffers` refuses `js:ts` | – | – |
 
 Five cells carry a caveat — four situations, since Java and Kotlin hit the same
 one — and `buffers` reports each rather than letting you meet it as a crash:
@@ -333,18 +336,22 @@ and claimed two generators that do not exist while omitting one that does.
 
 Wider than the table: `thrift` is the only target reaching Erlang, OCaml, Perl,
 Ruby, D, Haxe or Common Lisp; `flatbuffers` is the only one reaching Nim or
-Lobster; both reach C#, PHP and Lua.
+Lobster; both reach C#, PHP and Lua, except that FlatBuffers' Lua writes no file with flatc 26.12.11.
 
-TypeScript is spelled `ts` or `typescript` on either target. The FlatBuffers one
+TypeScript is spelled `ts`: `buffers` refuses `typescript` on FlatBuffers, and `ts` and
+`js:ts` on Thrift, each with the list of spellings it accepts. The FlatBuffers one
 is the whole story — `flatc --ts` writes the namespace tree itself, so the output
 lands beside your other generated code and cross-namespace imports resolve
 against the output root. Thrift's is an option on its JavaScript backend rather
 than a generator of its own: `--gen js:ts` writes `.d.ts` declarations alongside
-the `.js`, services included. Naming `ts` as a thrift language does not reach it,
-because that spelling selects a generator and thrift has none by that name.
+the `.js`, services included. `buffers generate --lang js:ts` does not reach it,
+because the language is a generator name and `js:ts` is a generator with an
+option; run `thrift --gen js:ts` on the emitted `.thrift` yourself. Naming `ts` as a
+thrift language does not reach it either, because thrift has no generator by that name.
 
 FlatBuffers and Thrift are the two broad ones. Every entry in the FlatBuffers row
-was verified by running `flatc` against this repository's own emitted schema;
+but `lua` and `nim` was verified by running `flatc` against this repository's own
+emitted schema (those two write no file with flatc 26.12.11);
 every entry in the Thrift row is a generator built into the one `thrift` binary,
 so unlike Cap'n Proto there is nothing extra to install per language.
 
