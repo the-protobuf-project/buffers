@@ -32,7 +32,14 @@ fn project(entry: &str) -> (tempfile::TempDir, std::path::PathBuf) {
 
 /// Runs generate in `dir` with only `bin` on PATH; returns stderr and the code.
 fn generate(dir: &Path, bin: &Path, extra: &[&str]) -> (String, i32) {
-    let out = Command::new(std::path::absolute(env!("CARGO_BIN_EXE_buffers")).unwrap_or_default())
+    // Under Bazel KILN is relative to the runfiles; the binary runs in `dir`.
+    let kiln = std::env::var_os("KILN").map(|k| std::path::absolute(k).unwrap_or_default());
+    let mut cmd =
+        Command::new(std::path::absolute(env!("CARGO_BIN_EXE_buffers")).unwrap_or_default());
+    if let Some(k) = kiln {
+        cmd.env("KILN", k);
+    }
+    let out = cmd
         .arg("generate")
         .args(extra)
         .current_dir(dir)

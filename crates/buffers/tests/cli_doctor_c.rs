@@ -7,7 +7,7 @@ use std::process::Command;
 
 /// Runs `doctor --strict` in `dir` with `bin` as the whole PATH.
 fn strict(dir: &Path, bin: &Path) -> (String, i32) {
-    let out = Command::new(env!("CARGO_BIN_EXE_buffers"))
+    let out = Command::new(std::path::absolute(env!("CARGO_BIN_EXE_buffers")).unwrap_or_default())
         .args(["doctor", "--strict"])
         .current_dir(dir)
         .env("PATH", bin)

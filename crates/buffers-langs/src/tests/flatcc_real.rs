@@ -14,12 +14,21 @@ const SCHEMAS: &str = concat!(
     "/../../examples/generated/flatbuffers"
 );
 
+/// The schema directory as an absolute path: under Bazel the manifest directory
+/// is relative to the runfiles, and one test runs flatcc in another directory.
+fn schemas() -> String {
+    std::path::absolute(SCHEMAS)
+        .unwrap_or_else(|e| panic!("schemas: {e}"))
+        .to_string_lossy()
+        .into_owned()
+}
+
 /// A request for C over some example files.
 fn request(out: &TempDir, files: &[&str]) -> Request {
     Request {
         target: "flatbuffers".into(),
         language: "c".into(),
-        schema_dir: SCHEMAS.to_string(),
+        schema_dir: schemas(),
         out_dir: format!("{}/gen", out.path()),
         files: files.iter().map(|f| (*f).to_string()).collect(),
         ..Request::default()
@@ -120,7 +129,7 @@ fn sensors_is_refused_as_emitted_and_accepted_in_the_copy() {
     let args = (tools().get(FLATCC).unwrap().args)(&req).unwrap();
     let said = Command::new(flatcc)
         .args(&args)
-        .current_dir(SCHEMAS)
+        .current_dir(schemas())
         .output()
         .unwrap();
     let stderr = String::from_utf8_lossy(&said.stderr);

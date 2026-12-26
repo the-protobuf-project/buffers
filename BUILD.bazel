@@ -6,6 +6,7 @@ exports_files([
     "Cargo.lock",
     "Cargo.Bazel.lock",
     "rust-toolchain.toml",
+    "testdata/accepted-differences.tsv",
 ])
 
 # The buffers.v1 options. Other modules depend on this to annotate their
