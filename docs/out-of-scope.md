@@ -15,7 +15,7 @@ of its own: it is work package WP5 of 0029.
 - The baseline under testdata/_baseline/ is v0.2.4's output. Any difference from it
   needs the user's yes. New target output adds new files and needs it too.
 - buffers.lock holds one slot per field, enum value and method, keyed by number
-  (README.md:636, "The ordinal ledger"). Bounds are not slots.
+  (README.md, section "The ordinal ledger"). Bounds are not slots.
 - Free option numbers: `FieldOptions` uses 1 to 9 and has no `reserved` statement
   (protobuf/buffers/v1/schema.proto:115-178), so 10 and up are free. The extensions
   use 53000 to 53007 (protobuf/buffers/v1/annotations.proto:52-95). This file picks
@@ -46,7 +46,7 @@ What the code does today:
 - FlatBuffers, Cap'n Proto, Thrift and Wire print no bounds; Thrift says so
   (plugin/factory/target/thrift/thrift.go:29).
 - Users: examples/proto/sensors/v1/sensors.proto:40 and :83, output
-  examples/generated/ros/sensors_msgs/msg/Sensor.msg:23 (`string<=24`), README.md:572.
+  examples/generated/ros/sensors_msgs/msg/Sensor.msg:23 (`string<=24`), README.md, section "What each target has to decide".
 
 Why it is not in this job: it is a new feature. A value comes from a new place and
 output can change. The port reproduces v0.2.4.
@@ -120,7 +120,7 @@ package is WP5, with no further text. That is all the proposal says.
 
 What exists today:
 - The ROS target writes `topics.yaml`, the topic-to-message binding
-  (plugin/factory/target/ros/srv.go:129-147; README.md:811-813). It has no quality
+  (plugin/factory/target/ros/srv.go:129-147; README.md, section "What it does not do"). It has no quality
   of service.
 - rosidl turns `.msg` and `.srv` into DDS types; buffers writes no DDS IDL.
 - Thrift is the nearest example of "another IDL out"; what it cannot hold is listed
