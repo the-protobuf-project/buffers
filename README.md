@@ -11,8 +11,9 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="License: Apache 2.0"></a>
-  <img src="https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go&logoColor=white" alt="Go">
-  <img src="https://img.shields.io/badge/AIP-clean-34A853" alt="api-linter clean">
+  <img src="https://img.shields.io/badge/Rust-1.89%2B-DEA584?logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/kiln-0.4.4%2B-2F6FEB" alt="kiln 0.4.4 or newer">
+  <img src="https://img.shields.io/badge/AIP-clean-34A853" alt="kiln lint clean">
 </p>
 
 > [!CAUTION]
@@ -31,6 +32,7 @@
 - [The ordinal ledger](#the-ordinal-ledger)
 - [Architecture](#architecture)
 - [What it does not do](#what-it-does-not-do)
+- [Bazel](#bazel)
 - [Development](#development)
 
 ## Why
@@ -60,7 +62,7 @@ out the other side. ROS is one of five backends, not the point of the tool.
 
 ```mermaid
 flowchart LR
-    P[".proto + AIP"] --> IR["protokit buffers IR<br/>message graph<br/>+ stable slots"]
+    P[".proto + AIP"] --> IR["buffers graph<br/>from the kiln IR<br/>+ stable slots"]
     L[("buffers.lock")] <--> IR
     IR --> FB[".fbs"]
     IR --> CP[".capnp + RPC"]
@@ -115,15 +117,52 @@ error: ordinal: billing.v1.Order.total: buffers.lock records ordinal 6 for
 
 ## Install
 
-```sh
-go install github.com/the-protobuf-project/buffers/plugin/cmd/protoc-gen-buffers@latest
-go install github.com/the-protobuf-project/buffers/plugin/cmd/buffers@latest
+Both programs are written in Rust, on [kiln](https://github.com/the-protobuf-project/kiln).
+**kiln 0.4.4 or newer must be installed**, on `PATH` or named by the `KILN`
+environment variable. Under kiln the API graph comes with the request; under
+protoc and buf the plugin starts kiln to get it, and `buffers` starts it once per
+run. Without kiln the plugin stops with:
+
+```text
+this plugin reads the API graph and facts from kiln, which is not installed: install it ("brew install --cask the-protobuf-project/tap/kiln", or see https://github.com/the-protobuf-project/kiln), or set KILN to its path
 ```
 
-Emitting schema needs nothing else. Compiling that schema *into a language*
-additionally needs the format's own toolchain — flatc, capnp or thrift — and
-`buffers doctor` reports which of them you have and gives one install line for the
-package manager you actually use.
+Install the two programs any one way, and put them on your `PATH`:
+
+```sh
+# Homebrew (macOS / Linux): a cask that installs the kiln cask with it
+brew install --cask the-protobuf-project/tap/buffers
+
+# Or a release archive, with both programs in it: buffers_VERSION_OS_ARCH.tar.gz
+# (.zip on Windows; linux, darwin and windows, amd64 and arm64), from
+# https://github.com/the-protobuf-project/buffers/releases
+
+# Or build them with the Rust toolchain that rust-toolchain.toml pins
+git clone https://github.com/the-protobuf-project/buffers && cd buffers
+cargo build --release --locked -p protoc-gen-buffers -p buffers
+# target/release/protoc-gen-buffers and target/release/buffers
+```
+
+Check them with `protoc-gen-buffers --version` and `buffers --version`. A build
+from source reports `dev` unless `BUFFERS_VERSION` is set when it is built. Install
+kiln the way [its README](https://github.com/the-protobuf-project/kiln) says and
+check `kiln --version`.
+
+kiln has no Windows arm64 release yet (kiln issue 113), so the Windows arm64
+archive is built but the plugin cannot run there until kiln has one.
+
+**Go.** `go install` cannot build a Rust program. The last release that
+`go install github.com/the-protobuf-project/buffers/plugin/cmd/protoc-gen-buffers`
+and `.../plugin/cmd/buffers` can build is v0.2.4, and `@v0.2.4` keeps working;
+from the first Rust release on, `@latest` stops with an error of Go's own. What
+Go keeps is the package of the buffers.v1 option stubs, which generated Go code
+imports: `github.com/the-protobuf-project/buffers/plugin/pb/bufferspbv1`. Its
+import path has not changed, and it is the one Go package left here.
+
+Emitting schema needs nothing else than kiln. Compiling that schema *into a
+language* additionally needs the format's own toolchain — flatc, capnp or thrift —
+and `buffers doctor` reports which of them you have and gives one install line for
+the package manager you actually use.
 
 ## Quick start
 
@@ -141,10 +180,21 @@ plugins:
       - strict=ordinal:error  # fail the build when a slot moves
 ```
 
+### With kiln
+
+kiln runs the same plugin without buf or protoc: one `-C buffers.KEY=VALUE` for
+each option, and `protoc-gen-buffers` on `PATH`. kiln also lints the protos and
+prints its own warnings.
+
+```sh
+kiln -I proto --emit=buffers=schema/capnp \
+  -C buffers.target=capnp -C buffers.lock=buffers.lock proto
+```
+
 ### As a CLI
 
-The CLI does strictly more: it compiles the protos itself, renders every target in
-one pass, and drives flatc and capnp afterwards.
+The CLI does strictly more: it compiles the protos itself (by running kiln), renders
+every target in one pass, and drives flatc and capnp afterwards.
 
 ```sh
 buffers init                    # write a starter buffers.yaml
@@ -223,7 +273,8 @@ than read off a feature list, though not all of it the same way:
   `capnpc-ts` each exit 0 on output whose imports resolve to nothing. So the
   claim above is `tsc --strict` over a module that imports the deepest generated
   type, which pulls the whole tree in through those imports and fails if any of
-  them is wrong. `TestGeneratedTypeScriptCompiles` runs it.
+  them is wrong. `generated_typescript_compiles`
+  (`crates/protoc-gen-buffers/tests/e2e/generated_ts.rs`) runs it.
 
 | Language | `flatbuffers` | `capnp` | `thrift` | `ros` | `wire` |
 |---|---|---|---|---|---|
@@ -352,13 +403,13 @@ preflight.
 
 > **Why the compilers are not bundled into the binary.** flatc, capnp and thrift
 > are all C++ programs — thrift's is a bison grammar over some fifty thousand
-> lines — and Go cannot compile C++ into a Go binary. The two ways round it are
-> both worse than a one-line install: vendoring the sources behind cgo would
-> require a C++ toolchain to build `buffers` at all and end cross-compilation,
-> and embedding prebuilt binaries would mean shipping three compilers × every
-> supported platform inside every release, then keeping each one patched. So
-> `buffers` shells out, and puts the effort into making a missing compiler report
-> itself precisely rather than as an exec error.
+> lines — and a Rust binary does not contain them. The two ways round it are
+> both worse than a one-line install: vendoring the sources behind a build script
+> would require a C++ toolchain to build `buffers` at all and end the static,
+> cross-compiled release builds, and embedding prebuilt binaries would mean
+> shipping three compilers × every supported platform inside every release, then
+> keeping each one patched. So `buffers` shells out, and puts the effort into
+> making a missing compiler report itself precisely rather than as an exec error.
 
 ### Output layout
 
@@ -456,7 +507,7 @@ the names are kebab-cased from the type, so `CreateSensorRequest` becomes
 `create-sensor-request.ts`. The cross-package import in `reading.ts` reaching
 `'../../buffers/wellknown/timestamp.js'` is the reason the layout has to be exactly
 this: those paths are written by flatc against the output root, so moving the tree
-breaks them. See `langs/layout.go`.
+breaks them. See `crates/buffers-langs/src/layout.rs`.
 
 **Go file names are snake_case.** flatc writes one file per generated *type*, in
 PascalCase — `Order.go`, `CreateOrderRequest.go` — where Go uses lowercase
@@ -478,8 +529,8 @@ naive version of this actively dangerous:
 | `OrderAmd64` | `order_amd64.go` | compiled only on amd64 |
 
 Each silently drops a type, with no error until something references it. A guard
-word is appended in those cases (`order_test_fbs.go`), using protokit's
-`naming.GoFileName`, which knows the constrained suffixes.
+word is appended in those cases (`order_test_fbs.go`), using kiln-abi's
+`naming::go_file`, which knows the constrained suffixes.
 
 flatc's own `--gen-onefile` would give idiomatic names directly and is not used:
 the Go it emits does not compile, because every file gets a fixed
@@ -683,9 +734,12 @@ is why those files' banners do not send you to it.
 
 ## Architecture
 
-Built on [protokit](https://github.com/the-protobuf-project/protokit), the same
-IR engine behind [store](https://github.com/the-protobuf-project/store) and
-[cache](https://github.com/the-protobuf-project/cache), and laid out the same way.
+Built on [kiln](https://github.com/the-protobuf-project/kiln) through kiln-abi, the
+contract between kiln and its plugins. Up to v0.2.4 it was built on
+[protokit](https://github.com/the-protobuf-project/protokit), the IR engine
+behind [store](https://github.com/the-protobuf-project/store) and
+[cache](https://github.com/the-protobuf-project/cache);
+[docs/on-kiln.md](docs/on-kiln.md) says which module replaced which part of it.
 
 ```mermaid
 ---
@@ -703,104 +757,118 @@ treeView-beta
                     annotations.proto
                     rpc.proto
                     schema.proto
-        plugin/
-            cmd/
-                buffers/
-                protoc-gen-buffers/
-            factory/
-                coreir/
-                vocab/
-                source/
-                    proto/
-                    protofile/
-                target/
+        crates/
+            protoc-gen-buffers/
+            buffers/
+            buffers-langs/
+            buffers-core/
+                options/
+                pb/
+                graph/
+                ledger/
+                diag/
+                targets/
                     flatbuffers/
                     capnp/
                     thrift/
                     ros/
                     wire/
-                    langs/
-                registry/
+        plugin/
+            pb/
+                bufferspbv1/
 ```
 
-`protobuf/buffers/v1` is the vocabulary, published as a BSR module. `cmd/` holds
-the two entry points, `factory/` the machinery they share. How a run moves
+`protobuf/buffers/v1` is the vocabulary, published as a BSR module. `crates/`
+holds the two entry points, `protoc-gen-buffers` and `buffers`, and the two
+libraries they share. `plugin/pb/bufferspbv1` is the one Go package left: the
+generated Go stubs of the vocabulary, which Go users import. How a run moves
 through it:
 
 ```mermaid
 flowchart TB
     subgraph entry["entry points"]
-        PL["cmd/protoc-gen-buffers<br/>emits schema, invokes nothing"]
-        CL["cmd/buffers<br/>compiles protos, renders, drives toolchains"]
+        PL["protoc-gen-buffers<br/>emits schema, runs no compiler"]
+        CL["buffers<br/>starts kiln, renders, drives toolchains"]
     end
 
-    subgraph sources["factory/source"]
-        SP["proto/<br/>descriptors to graph"]
-        SF["protofile/<br/>.proto or descriptor set to graph"]
+    K["kiln IR<br/>the API graph of the request"]
+
+    subgraph core["buffers-core"]
+        O["options<br/>buffers.v1 to plain values"]
+        G["graph<br/>the IR to the message graph<br/>+ stable slots"]
+        LD["ledger<br/>buffers.lock"]
+        subgraph targets["targets"]
+            T1["flatbuffers"]
+            T2["capnp"]
+            T3["thrift"]
+            T4["ros"]
+            T5["wire"]
+        end
     end
 
-    V["factory/vocab<br/>buffers.v1 to protokit's neutral types"]
-    M["factory/coreir<br/>the Source to Target model"]
+    LG["buffers-langs<br/>drives flatc, capnp, thrift<br/>reports what is missing"]
 
-    subgraph targets["factory/target"]
-        T1["flatbuffers"]
-        T2["capnp"]
-        T3["thrift"]
-        T4["ros"]
-        T5["wire"]
-    end
-
-    LG["factory/target/langs<br/>drives flatc, capnp, thrift<br/>reports what is missing"]
-
-    PL --> SP
-    CL --> SF
-    SP --> M
-    SF --> M
-    V -.-> M
-    M --> T1 & T2 & T3 & T4 & T5
+    PL --> K
+    CL --> K
+    K --> G
+    O -.-> G
+    LD <--> G
+    G --> T1 & T2 & T3 & T4 & T5
     T1 & T2 & T3 --> LG
 ```
 
-`factory/registry` is what wires the sources and targets together, and where the
-golden tests live.
+`buffers-core::targets` is the one place that names the five targets: a `Target`
+with one `render` from a request to the files and the diagnostics. The golden
+tests live in `crates/protoc-gen-buffers/tests/e2e`, and `kiln plugin test` runs
+the cases under `crates/protoc-gen-buffers/testdata`.
 
-**Why a third IR rather than protokit's other two.** The message graph this
-plugin renders from lives in protokit as `protokit/buffers`, alongside the schema
-IR and the service IR. It is a third frontend rather than a use of either, because
-both fail for a serialization target in ways configuration cannot fix. The schema
-IR folds messages into databases and tables — right for a generator that stores
-things, wrong here: it keeps only resources and what is reachable from them, so a
-plain value type like `Money` or `LatLng` has no representation, while a `.fbs`
-that omits it does not compile. It also collapses the four 64-bit widths into
-one neutral type, which a
-database is right to do and a serialization schema is not. The service IR is
-closer, but only materializes messages reachable from a method — and a `.proto` of
-pure messages with no service is the most common input a serialization plugin
-gets. A schema that disappears when you delete the service is not a schema.
+**Why its own message graph, and not protokit's other two.** Until v0.2.4 the
+message graph this plugin renders from lived in protokit as `protokit/buffers`,
+alongside the schema IR and the service IR. It was a third frontend rather than a
+use of either, because both fail for a serialization target in ways configuration
+cannot fix. The schema IR folds messages into databases and tables — right for a
+generator that stores things, wrong here: it keeps only resources and what is
+reachable from them, so a plain value type like `Money` or `LatLng` has no
+representation, while a `.fbs` that omits it does not compile. It also collapses
+the four 64-bit widths into one neutral type, which a database is right to do and
+a serialization schema is not. The service IR is closer, but only materializes
+messages reachable from a method — and a `.proto` of pure messages with no service
+is the most common input a serialization plugin gets. A schema that disappears
+when you delete the service is not a schema. The graph is still a model of its
+own, now built by `graph` from kiln's IR, which lists every message of every file.
 
-What stays in this repository is the vocabulary: `buffers.v1`, and the
-`plugin/factory/vocab` reader that spells it in protokit's neutral types. protokit
-imports no annotation module, so the options reach the IR through that seam rather
-than through an import.
+What stays in this repository is the vocabulary: `buffers.v1`. kiln's IR carries
+the options of a node as bytes, and `options` decodes the extensions 53000 to
+53007 into plain values, through prost types written by hand in `pb` and checked
+against the protos by `scripts/check-pb.sh`. The IR does not carry the options and
+the comment of a oneof, nor the comment of a file; those are read from the
+request's descriptors in one module, `graph/oneof_gap.rs`, which goes away when
+kiln's IR has them.
 
-What protokit supplies beyond the IR: naming, the reproducible banner, the
-template helper, the manifest schema, and the factory's `Source`/`Target`/`Registry`.
+What kiln-abi supplies beyond the IR: the plugin contract (reading the request,
+writing the response, finding kiln under protoc and buf), the reproducible banner
+(`kiln_abi::header`) and the naming helpers (`kiln_abi::naming`). There is no
+template engine: a target writes into a string with `write!`.
 
 ## What it does not do
 
-**The plugin never shells out.** `protoc-gen-buffers` emits schema and stops.
-Running flatc from inside a protoc plugin would hand that compiler's availability,
-exit codes and latency to everyone who only wanted a descriptor pass. Everything
-needing a subprocess lives in the CLI.
+**The plugin never starts a schema compiler.** `protoc-gen-buffers` emits schema
+and stops. Running flatc from inside a protoc plugin would hand that compiler's
+availability, exit codes and latency to everyone who only wanted a descriptor pass.
+Everything needing a subprocess lives in the CLI. The one program the plugin may
+start is kiln, under protoc and buf, to read the API graph; it is a dependency of
+the plugin's input, not a tool that runs on its output, and `buffers-langs`, which
+drives flatc, capnp and thrift, is a crate the plugin does not depend on.
 
-**`option go_package` is not required.** protogen — the library every protoc
-plugin builds on — refuses a request whose generated files declare no Go import
-path. That is right for `protoc-gen-go` and wrong here: a `.proto` that will only
-ever be compiled to FlatBuffers or Thrift has no reason to name a Go
-package. `buffers` supplies one out of
-band so the request builds, while leaving the descriptor untouched, so the
-Cap'n Proto target still knows the option is absent and says so rather than
-inventing a `$Go.package`.
+**`option go_package` is not required.** protogen — the library every Go protoc
+plugin builds on, and the one v0.2.4 was built with — refused a request whose
+generated files declare no Go import path. That is right for `protoc-gen-go` and
+wrong here: a `.proto` that will only ever be compiled to FlatBuffers or Thrift has
+no reason to name a Go package. `buffers` supplies one out of band so the request
+builds, while leaving the descriptor untouched, so the Cap'n Proto target still
+knows the option is absent and says so rather than inventing a `$Go.package`.
+The Rust plugin has no protogen, and keeps its rules for the Go import path and
+their sentences as v0.2.4 had them (`crates/protoc-gen-buffers/src/gopkg.rs`).
 
 **It does not rename anything.** Other protokit plugins read `entity.v1` so two
 generators agree on what a table is *called*. buffers does not, because for a
@@ -813,6 +881,27 @@ topic-to-message binding that exists nowhere in any IDL — which is what eCAL
 publisher and subscriber generation will read. An eCAL channel and a ROS topic are
 the same idea under two names.
 
+## Bazel
+
+The repository is a Bazel module, `tpp_buffers`, for Bazel 8.x and 9.x:
+
+```starlark
+bazel_dep(name = "tpp_buffers", version = "X.Y.Z")
+```
+
+`@tpp_buffers//crates/protoc-gen-buffers` and `@tpp_buffers//crates/buffers` are the
+two programs, and `@tpp_buffers//:buffers_v1_proto` is the `proto_library` of the
+vocabulary, for your own protos to depend on. `buffers_generate`, from
+`@tpp_buffers//bazel:defs.bzl`, runs the plugin under kiln on a `proto_library` for
+one target and writes that target's files and its `buffers.lock` into a directory.
+kiln is not in the Bazel Central Registry: `@tpp_buffers//bazel:kiln.bzl` fetches
+the pinned release binaries and `kiln_binary` picks the one of the platform
+(there is none for Windows). `e2e/` is a module that uses all of this as you would.
+
+> [!NOTE]
+> The Bazel files are written and have not been run yet; the first run on Bazel 8.x
+> and 9.x is a step before the release (see [docs/on-kiln.md](docs/on-kiln.md#before-releasing)).
+
 ## Development
 
 The example protos under `examples/proto` model a sensor API. That is a fixture
@@ -821,27 +910,39 @@ a streaming method and a packed struct in one tree, which is most of the hard
 cases in one place. Nothing in the plugin knows what a sensor is.
 
 ```sh
-just ci          # lint, build, test — mutates nothing
-just aip         # api-linter over every proto here; zero findings, no suppressions
-just test        # unit + golden + toolchain tests
-just golden      # rewrite the goldens after an intentional change
-just examples    # render examples/ with the build under test
-just langs       # ... and compile it with the real flatc and capnp
+just rust-lint          # rustfmt, clippy with warnings as errors, cargo deny
+just rust-test          # unit + golden + toolchain tests; a missing compiler skips its test
+just rust-test-strict   # the same, and a missing compiler (flatc, capnp, thrift, go, npm) fails
+just rust-plugin-test   # kiln plugin test of crates/protoc-gen-buffers (needs kiln)
+just rust-aip           # kiln -D warnings over every proto here; zero findings, no suppressions
+just rust-audit         # every file under 200 lines, every public item documented, no unsafe, no unwrap
+just rust-baseline      # the Rust binaries against the recorded output of v0.2.4
+just rust-same-output   # old and new binaries on the same protos, side by side
 ```
 
-The test suite makes two separate claims. The **golden tests** assert the output
+`just --list` shows the rest. The recipes that run kiln want kiln 0.4.4 on
+`PATH` or named by `KILN`. The Rust toolchain is the one in `rust-toolchain.toml`.
+
+The test suite makes three separate claims. The **golden tests** assert the output
 has not changed. The **toolchain tests** assert it is valid — running the real
-`flatc` and `capnp` over every emitted file, because a schema can be byte-stable
-and still not compile.
+`flatc`, `capnp` and `thrift` over every emitted file, because a schema can be
+byte-stable and still not compile. The **baseline** asserts that it is what v0.2.4
+wrote: the recorded runs of the Go tool, below the file header, for every target
+and every host. No test rewrites a golden file: a change to one is a change to
+every consumer's wire format, and is reviewed as one. [docs/on-kiln.md](docs/on-kiln.md) says how the
+baseline and the live comparison work, and
+[docs/test-table.md](docs/test-table.md) maps each test of the Go tool to the test
+that replaced it. [docs/differences.md](docs/differences.md) lists every
+difference from v0.2.4.
 
-CI runs the same checks (`Test`, `Lint`). Dependabot pull requests are not
-auto-merged: walle (the tpp-walle GitHub App) routes them to Infra & Devops, and
-a person merges once CI is green. See [.github/AUTOMATION.md](.github/AUTOMATION.md).
+CI runs the same checks (`Rust`, `Rust checks` and `Rust baseline`), each job the
+line of a recipe. Dependabot pull requests are not auto-merged: walle (the
+tpp-walle GitHub App) routes them to Infra & Devops, and a person merges once CI
+is green. See [.github/AUTOMATION.md](.github/AUTOMATION.md).
 
-Both the vocabulary and the examples pass
-[api-linter](https://github.com/googleapis/api-linter) with no rules disabled: a
-tool that generates schema *from* AIP-shaped protos should not hold its users to a
-bar it ducks.
+Both the vocabulary and the examples pass kiln's AIP lint with no rules disabled
+(`just rust-aip`): a tool that generates schema *from* AIP-shaped protos should not
+hold its users to a bar it ducks.
 
 ## License
 
