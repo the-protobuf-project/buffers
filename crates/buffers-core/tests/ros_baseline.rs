@@ -1,11 +1,10 @@
 //! The ROS target against the recorded runs of the Go plugin: every file below
 //! its header, the warnings, the errors and the lock, with no run left out.
 //!
-//! One run cannot be equal and is not the target's to fix: the Go plugin handed
-//! the same file name back twice and protoc refused it, while kiln-abi refuses
-//! the second write itself, in another sentence (docs/differences.md). The
-//! target still hands back both files, as Go did. The run is named here, must
-//! differ in stderr only, and the list must be the real set.
+//! The run of ros-collide, where the Go plugin handed the same file name back
+//! twice and protoc refused it, is equal too: the plugin hands both files back
+//! as Go did (dupes.rs). The list of runs that may differ is empty and stays a
+//! list so that a difference is named and checked to be one of stderr only.
 
 #![allow(unused_imports)] // the kit re-exports more than one test uses
 include!("targetkit/root.rs");
@@ -13,7 +12,7 @@ include!("targetkit/root.rs");
 use targetkit::compare_target;
 
 /// The runs that differ from the baseline, as `case/run`, waiting for the user.
-const PENDING: [&str; 1] = ["ros-collide/protoc-ros"];
+const PENDING: [&str; 0] = [];
 
 #[test]
 fn every_recorded_run_is_the_same_but_the_pending_ones() {

@@ -25,6 +25,9 @@ mod gopkg;
 #[path = "../../../protoc-gen-buffers/src/lockfile.rs"]
 mod lockfile;
 #[allow(dead_code)]
+#[path = "../../../protoc-gen-buffers/src/dupes.rs"]
+mod dupes;
+#[allow(dead_code)]
 #[path = "../../../protoc-gen-buffers/src/output.rs"]
 mod output;
 #[allow(dead_code)]

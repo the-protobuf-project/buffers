@@ -1,6 +1,7 @@
 //! The process: the version flag, the request on stdin, the response on stdout,
 //! and the two ways to fail.
 
+use crate::dupes;
 use crate::generate::{Failure, generate};
 use kiln_abi::plugin::Options;
 use std::cell::RefCell;
@@ -58,6 +59,7 @@ pub fn execute(args: &[String], input: &[u8]) -> Outcome {
         };
     }
     setup();
+    dupes::reset();
     let mut stderr = Vec::new();
     let fatal = RefCell::new(None);
     let mut stdout = Vec::new();
@@ -69,7 +71,13 @@ pub fn execute(args: &[String], input: &[u8]) -> Outcome {
             Err("fatal".into())
         }
     });
-    let failure = served.err().map(|e| e.to_string()).or_else(|| fatal.take());
+    let mut failure = served.err().map(|e| e.to_string()).or_else(|| fatal.take());
+    if failure.is_none() {
+        match dupes::attach(std::mem::take(&mut stdout)) {
+            Ok(bytes) => stdout = bytes,
+            Err(e) => failure = Some(e),
+        }
+    }
     match failure {
         None => Outcome {
             code: 0,

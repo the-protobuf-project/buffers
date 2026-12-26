@@ -1,6 +1,7 @@
 //! Tests of the plugin shell. What the tests share is here.
 
 mod cases;
+mod dupes;
 mod gopkg;
 mod lock;
 mod params;

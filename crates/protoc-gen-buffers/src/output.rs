@@ -1,6 +1,7 @@
 //! What happens after a target has rendered: the ledger is written, the
 //! diagnostics are reported, and the files get their names for the response.
 
+use crate::dupes;
 use crate::lockfile::write_lock;
 use crate::params::Params;
 use crate::seam::{OutFile, Rendered};
@@ -65,5 +66,5 @@ pub fn finish(
 ) -> Result<Vec<OutFile>, String> {
     write_lock(rendered.lock.as_ref(), &params.lock)?;
     report_diagnostics(rendered.diags, &params.strict, stderr)?;
-    strip_module(rendered.files, module)
+    strip_module(rendered.files, module).map(dupes::hold)
 }

@@ -18,6 +18,7 @@
 //! errors leave the process. The message graph and the targets plug in at
 //! [`seam::build_and_render`].
 
+mod dupes;
 mod generate;
 mod gopkg;
 mod lockfile;
