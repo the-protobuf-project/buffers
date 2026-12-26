@@ -18,7 +18,12 @@ rust_library(
     deps = ["//crates/buffers-core:buffers_core"] + all_crate_deps(normal = True),
 )
 
-# The tests inside the crate.
+# The tests inside the crate (src/tests). They read no repository file. The ones
+# that need go, flatc, capnp or thrift look for them on PATH and print one line
+# and pass when the tool is not there, which is the case in the sandbox of a
+# test (BUFFERS_REQUIRE_TOOLCHAINS is not set). To run them with the tools of
+# the machine: bazel test --test_env=PATH --test_env=BUFFERS_REQUIRE_TOOLCHAINS=1
+# --strategy=TestRunner=local //crates/buffers-langs:unit_test.
 rust_test(
     name = "unit_test",
     crate = ":buffers_langs",

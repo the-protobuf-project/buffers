@@ -1,5 +1,6 @@
 load("@crates//:defs.bzl", "all_crate_deps")
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+load("//bazel:tests.bzl", "KILN_DATA", "KILN_ENV", "manifest_env")
 
 # The lints of Cargo.toml ([workspace.lints]: unsafe_code, missing_docs, clippy)
 # are enforced by cargo build and cargo clippy, not repeated as rustc flags here.
@@ -21,18 +22,70 @@ rust_binary(
     ] + all_crate_deps(normal = True),
 )
 
-# The tests inside the binary (src/tests). They read "testdata" and "fixtures" relative to the
-# working directory, which under Bazel is the runfiles root, not this package,
-# so this test is manual until it has been run and its path settled. kiln must
-# be named by KILN.
+# The sources of the plugin's shell. The target-kit tests of buffers-core include
+# them with #[path] (crates/buffers-core/tests/targetkit/root.rs).
+filegroup(
+    name = "shell_srcs",
+    srcs = glob(["src/*.rs"]),
+    visibility = ["//crates/buffers-core:__pkg__"],
+)
+
+# The tests inside the binary (src/tests). They open "testdata" and "fixtures"
+# relative to the working directory, which is the crate under Cargo and the root
+# of the runfiles under Bazel, and the plugin test helpers need kiln (KILN). The
+# data is in place; the working directory is not, and the sources may not be
+# changed. Manual until a run settles it (for example with a wrapper that changes
+# to crates/protoc-gen-buffers first).
 rust_test(
     name = "unit_test",
     crate = ":protoc-gen-buffers",
-    data = [
-        "//bazel/tools:kiln",
-    ] + glob(["testdata/**", "fixtures/**"]),
-    env = {"KILN": "$(rootpath //bazel/tools:kiln)"},
+    data = KILN_DATA + [
+        "//:baseline_testdata",
+    ] + glob([
+        "testdata/**",
+        "fixtures/**",
+    ]),
+    env = KILN_ENV,
     proc_macro_deps = all_crate_deps(proc_macro_dev = True),
+    rustc_env = manifest_env("crates/protoc-gen-buffers"),
     tags = ["manual"],
-    deps = all_crate_deps(normal_dev = True),
+    deps = ["//crates/buffers-langs:buffers_langs"] + all_crate_deps(normal_dev = True),
+)
+
+# The end-to-end tests (tests/e2e): the built plugin under kiln on the examples,
+# against the goldens of the Go tree, and the real flatc, capnp, thrift, go and
+# npm on what it wrote. Manual, local and requires-network: the compilers are
+# the machine's (a sandbox hides them, and then each test skips itself), go and
+# npm fetch modules, and the plugin is put on PATH by its relative runfiles
+# path, which kiln then reads from another working directory. Run it with
+#   bazel test --test_env=PATH --test_env=HOME --test_env=BUFFERS_REQUIRE_TOOLCHAINS=1 \
+#     //crates/protoc-gen-buffers:e2e_test
+rust_test(
+    name = "e2e_test",
+    srcs = glob(["tests/e2e/*.rs"]),
+    crate_root = "tests/e2e/main.rs",
+    data = KILN_DATA + [
+        ":protoc-gen-buffers",
+        "//:examples_data",
+        "//:go_goldens",
+    ],
+    edition = "2024",
+    env = KILN_ENV,
+    proc_macro_deps = all_crate_deps(
+        proc_macro = True,
+        proc_macro_dev = True,
+    ),
+    rustc_env = manifest_env("crates/protoc-gen-buffers"),
+    tags = [
+        "local",
+        "manual",
+        "requires-network",
+    ],
+    deps = [
+        "//crates/buffers-core:buffers_core",
+        "//crates/buffers-langs:buffers_langs",
+    ] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
 )

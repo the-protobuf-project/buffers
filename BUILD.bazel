@@ -29,15 +29,41 @@ filegroup(
     visibility = ["//visibility:public"],
 )
 
-# What the ledger tests of buffers-core read: the recorded cases and results of
-# the Go tool, and the committed ledger of the examples. Tests find them with
-# CARGO_MANIFEST_DIR/../.. (see crates/buffers-core/BUILD.bazel).
+# What the tests of the crates read, through CARGO_MANIFEST_DIR/../.. (see
+# bazel/tests.bzl): the recorded cases, models and results of the Go tool (not the
+# Go program that recorded them, which is not read), the include directory of
+# the baseline protos, and the examples with their committed ledger.
 filegroup(
     name = "baseline_testdata",
     testonly = True,
-    srcs = glob([
-        "testdata/_baseline/cases/**",
-        "testdata/_baseline/expected/**",
-    ]) + ["examples/generated/buffers.lock"],
+    srcs = glob(
+        ["testdata/_baseline/**"],
+        exclude = ["testdata/_baseline/dumper/**"],
+    ) + [
+        ":buffers_v1_srcs",
+        ":examples_data",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+# The example protos, descriptor set, config and generated schemas. The compiled
+# language code that "just langs" writes to examples/generated/_lang is not part
+# of the repository.
+filegroup(
+    name = "examples_data",
+    testonly = True,
+    srcs = glob(
+        ["examples/**"],
+        exclude = ["examples/generated/_lang/**"],
+    ),
+    visibility = ["//visibility:public"],
+)
+
+# The files that the Go plugin wrote and its tests compared with. The end-to-end
+# tests of protoc-gen-buffers read them where the Go tree left them.
+filegroup(
+    name = "go_goldens",
+    testonly = True,
+    srcs = glob(["plugin/factory/registry/testdata/golden/**"]),
     visibility = ["//visibility:public"],
 )

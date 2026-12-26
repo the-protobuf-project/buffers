@@ -74,7 +74,14 @@ given their paths and the roots of the imports.""",
             doc = "The schema language: one of flatbuffers, capnp, thrift, ros, wire.",
         ),
         "params": attr.string_list(
-            doc = "More plugin parameters as KEY=VALUE, each passed as -C buffers.KEY=VALUE (for example \"lang=go\").",
+            doc = """More plugin parameters as KEY=VALUE, each passed as -C buffers.KEY=VALUE.
+
+The plugin reads target= (set from the target attribute), lock= (set to the
+buffers.lock inside the output directory; a later lock= in params wins),
+strict= (a severity spec such as "ordinal:error"), lang= (once for each
+language the schema will be compiled into, for example "lang=go") and
+go_module= (the Go module of generated Cap'n Proto code). Any other name is an
+error of the plugin.""",
         ),
         "kiln": attr.label(
             mandatory = True,

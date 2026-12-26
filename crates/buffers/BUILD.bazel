@@ -1,30 +1,118 @@
 load("@crates//:defs.bzl", "all_crate_deps")
-load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
+load("//bazel:tests.bzl", "integration_tests", "manifest_env")
 
 # The lints of Cargo.toml ([workspace.lints]: unsafe_code, missing_docs, clippy)
 # are enforced by cargo build and cargo clippy, not repeated as rustc flags here.
 
 exports_files(["Cargo.toml"])
 
-# The buffers command line.
-rust_binary(
-    name = "buffers",
-    srcs = glob(["src/**/*.rs"]),
+# The command line as a library (src/lib.rs, crate buffers), which main.rs and
+# the tests use, as with Cargo, where the library and the binary share a name.
+rust_library(
+    name = "buffers_lib",
+    srcs = glob(
+        ["src/**/*.rs"],
+        exclude = ["src/main.rs"],
+    ),
     crate_name = "buffers",
-    crate_root = "src/main.rs",
+    crate_root = "src/lib.rs",
     edition = "2024",
     proc_macro_deps = all_crate_deps(proc_macro = True),
-    visibility = ["//visibility:public"],
     deps = [
         "//crates/buffers-core:buffers_core",
         "//crates/buffers-langs:buffers_langs",
     ] + all_crate_deps(normal = True),
 )
 
-# The tests inside the binary.
+# The buffers command line.
+rust_binary(
+    name = "buffers",
+    srcs = ["src/main.rs"],
+    crate_name = "buffers",
+    edition = "2024",
+    proc_macro_deps = all_crate_deps(proc_macro = True),
+    visibility = ["//visibility:public"],
+    deps = [":buffers_lib"],
+)
+
+# The tests inside the library (src/config/tests.rs).
 rust_test(
     name = "unit_test",
-    crate = ":buffers",
+    crate = ":buffers_lib",
     proc_macro_deps = all_crate_deps(proc_macro_dev = True),
     deps = all_crate_deps(normal_dev = True),
+)
+
+# Every file of tests/ is a crate of its own, as with Cargo, with the library, the
+# normal and the dev crates. A rust_test that lists the binary in data gets
+# env!("CARGO_BIN_EXE_buffers") from rules_rust.
+_DEPS = [
+    ":buffers_lib",
+    "//crates/buffers-core:buffers_core",
+    "//crates/buffers-langs:buffers_langs",
+] + all_crate_deps(
+    normal = True,
+    normal_dev = True,
+)
+
+_PROC_MACROS = all_crate_deps(
+    proc_macro = True,
+    proc_macro_dev = True,
+)
+
+# Tests that use the library only.
+integration_tests(
+    names = [
+        "cli_pipeline",
+        "cli_verify_fake",
+        "config_cli",
+        "config_go_cases",
+        "config_load",
+        "config_paths",
+    ],
+    proc_macro_deps = _PROC_MACROS,
+    deps = _DEPS,
+)
+
+# config_example reads examples/ through CARGO_MANIFEST_DIR/../.. (bazel/tests.bzl).
+integration_tests(
+    data = ["//:examples_data"],
+    names = ["config_example"],
+    proc_macro_deps = _PROC_MACROS,
+    rustc_env = manifest_env("crates/buffers"),
+    deps = _DEPS,
+)
+
+# cli_toolchains runs the binary with an empty PATH and no working directory of
+# its own, and compares with the recorded output of the Go tool.
+integration_tests(
+    data = [
+        ":buffers",
+        "//:baseline_testdata",
+    ],
+    names = ["cli_toolchains"],
+    proc_macro_deps = _PROC_MACROS,
+    rustc_env = manifest_env("crates/buffers"),
+    deps = _DEPS,
+)
+
+# These run the binary with Command::current_dir in a temporary directory.
+# rules_rust gives CARGO_BIN_EXE_buffers as a path relative to the runfiles
+# root, and a relative program path may be read against that new directory, so
+# the tests may not find the binary. Manual until a Bazel run shows that they
+# do; then drop the tag.
+integration_tests(
+    data = [":buffers"],
+    names = [
+        "cli_basic",
+        "cli_completion",
+        "cli_errors",
+        "cli_generate",
+        "cli_init",
+        "cli_verify",
+    ],
+    proc_macro_deps = _PROC_MACROS,
+    tags = ["manual"],
+    deps = _DEPS,
 )

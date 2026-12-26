@@ -1,5 +1,6 @@
 load("@crates//:defs.bzl", "all_crate_deps")
 load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+load("//bazel:tests.bzl", "integration_tests", "kiln_integration_tests", "manifest_env")
 
 # The lints of Cargo.toml ([workspace.lints]: unsafe_code, missing_docs, clippy)
 # are enforced by cargo build and cargo clippy, not repeated as rustc flags here.
@@ -7,7 +8,8 @@ load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
 exports_files(["Cargo.toml"])
 
 # The buffers graph, ordinal ledger and diagnostics. Its external crates are
-# those of Cargo.toml, from the @crates repository.
+# those of Cargo.toml, from the @crates repository (kiln-abi comes from the
+# module tpp_kiln.abi, see MODULE.bazel).
 rust_library(
     name = "buffers_core",
     srcs = glob(["src/**/*.rs"]),
@@ -18,7 +20,7 @@ rust_library(
     deps = all_crate_deps(normal = True),
 )
 
-# The tests inside the crate.
+# The tests inside the crate (src/**). They read no file.
 rust_test(
     name = "unit_test",
     crate = ":buffers_core",
@@ -26,45 +28,150 @@ rust_test(
     deps = all_crate_deps(normal_dev = True),
 )
 
-# The tests in tests/, each a crate of its own as with Cargo. The first two read
-# the baseline: Cargo gives them env!("CARGO_MANIFEST_DIR") at compile time, an
-# absolute path of the build sandbox, so it is set to the package path, which
-# is relative to the runfiles root where a test runs, and "../.." is that root.
-[rust_test(
-    name = test + "_test",
-    srcs = ["tests/%s.rs" % test],
-    crate_root = "tests/%s.rs" % test,
+# Every file of tests/ is a crate of its own, as with Cargo. A test crate uses the
+# normal and the dev dependencies of the package, and the library under test.
+_DEPS = [":buffers_core"] + all_crate_deps(
+    normal = True,
+    normal_dev = True,
+)
+
+_PROC_MACROS = all_crate_deps(
+    proc_macro = True,
+    proc_macro_dev = True,
+)
+
+# Tests that read no file and start no program.
+integration_tests(
+    names = [
+        "capnp_names",
+        "diag_strict",
+        "emit_buf",
+        "flatbuffers_plan",
+        "goio_text",
+        "gopath_rules",
+        "graph_units",
+        "ledger_assign",
+        "ledger_equal",
+        "ledger_lock",
+        "ledger_ordinal",
+        "ledger_pin",
+        "ledger_read_ints",
+        "ledger_read_shape",
+        "naming_names",
+        "naming_protokit",
+        "provenance_table",
+        "ros_names",
+        "thrift_fieldid",
+        "thrift_names",
+        "thrift_types",
+        "wellknown_table",
+    ],
+    proc_macro_deps = _PROC_MACROS,
+    deps = _DEPS,
+)
+
+# Tests that read the recorded baseline of the Go tool, the examples and the
+# buffers.v1 protos through CARGO_MANIFEST_DIR/../.. (see bazel/tests.bzl).
+integration_tests(
     data = ["//:baseline_testdata"],
-    edition = "2024",
-    proc_macro_deps = all_crate_deps(proc_macro_dev = True),
-    rustc_env = {"CARGO_MANIFEST_DIR": "crates/buffers-core"},
-    deps = [":buffers_core"] + all_crate_deps(normal_dev = True),
-) for test in [
-    "ledger_baseline",
-    "ledger_inputs",
-]]
+    names = [
+        "capnpid_baseline",
+        "ledger_baseline",
+        "ledger_inputs",
+        "provenance_baseline",
+    ],
+    proc_macro_deps = _PROC_MACROS,
+    rustc_env = manifest_env("crates/buffers-core"),
+    deps = _DEPS,
+)
 
-[rust_test(
-    name = test + "_test",
-    srcs = ["tests/%s.rs" % test],
-    crate_root = "tests/%s.rs" % test,
-    edition = "2024",
-    proc_macro_deps = all_crate_deps(proc_macro_dev = True),
-    deps = [":buffers_core"] + all_crate_deps(normal_dev = True),
-) for test in [
-    "diag_strict",
-    "ledger_assign",
-    "ledger_lock",
-    "ledger_ordinal",
-]]
+# Tests that have kiln compile protos (kiln_abi::plugintest and tests/model, through
+# KILN) and build the graph from the request. kiln is the pinned release binary
+# of bazel/kiln.bzl, so they run offline. thrift_langs also asks a thrift on PATH
+# for its generators and does without one. The files of tests/model and the
+# helpers that tests include with #[path] are sources of the tests that use them.
+_MODEL = glob(["tests/model/*.rs"])
 
-# ledger_diff is a crate of several files (main.rs, convert.rs, model.rs). It
-# needs BUFFERS_DIFF_DIR to compare with Go and passes at once without it.
+kiln_integration_tests(
+    srcs = _MODEL,
+    names = [
+        "graph_diag",
+        "graph_imported",
+        "graph_strict",
+        "model_baseline",
+        "model_strict",
+        "thrift_collide",
+        "thrift_langs",
+    ],
+    package = "crates/buffers-core",
+    proc_macro_deps = _PROC_MACROS,
+    deps = _DEPS,
+)
+
+kiln_integration_tests(
+    srcs = _MODEL + ["tests/flatbuffers_probe_input.rs"],
+    names = [
+        "capnp_imported",
+        "flatbuffers_imported",
+        "thrift_imported",
+    ],
+    package = "crates/buffers-core",
+    proc_macro_deps = _PROC_MACROS,
+    deps = _DEPS,
+)
+
+kiln_integration_tests(
+    srcs = _MODEL + ["tests/wire_support.rs"],
+    names = [
+        "wire_render",
+        "wire_topics",
+    ],
+    package = "crates/buffers-core",
+    proc_macro_deps = _PROC_MACROS,
+    deps = _DEPS,
+)
+
+kiln_integration_tests(
+    srcs = ["tests/options_support.rs"],
+    names = [
+        "options_aip",
+        "options_ext_a",
+        "options_ext_b",
+        "options_import",
+        "options_model",
+        "options_probes",
+    ],
+    package = "crates/buffers-core",
+    proc_macro_deps = _PROC_MACROS,
+    deps = _DEPS,
+)
+
+# The target kit (tests/targetkit) runs the plugin's own shell on the request of
+# every recorded run: tests/targetkit/root.rs includes the sources of
+# crates/protoc-gen-buffers/src, which that package exports as :shell_srcs.
+kiln_integration_tests(
+    srcs = _MODEL + glob(["tests/targetkit/*.rs"]) + ["//crates/protoc-gen-buffers:shell_srcs"],
+    names = [
+        "capnp_api",
+        "capnp_baseline",
+        "flatbuffers_baseline",
+        "ros_baseline",
+        "target_kit",
+        "thrift_baseline",
+        "wire_baseline",
+    ],
+    package = "crates/buffers-core",
+    proc_macro_deps = _PROC_MACROS,
+    deps = _DEPS,
+)
+
+# ledger_diff is a crate of several files. Its one test is ignored: it compares
+# with the Go tool when BUFFERS_DIFF_DIR names a directory, and is run by hand.
 rust_test(
     name = "ledger_diff_test",
     srcs = glob(["tests/ledger_diff/*.rs"]),
     crate_root = "tests/ledger_diff/main.rs",
     edition = "2024",
-    proc_macro_deps = all_crate_deps(proc_macro_dev = True),
-    deps = [":buffers_core"] + all_crate_deps(normal_dev = True),
+    proc_macro_deps = _PROC_MACROS,
+    deps = _DEPS,
 )
