@@ -52,16 +52,15 @@ impl Run<'_> {
     }
 
     /// The namespace of the file declaring a named type, or none when the graph
-    /// does not know the type. A file that is only imported is not in the graph's
-    /// file list, so its namespace is its package, the default.
+    /// does not know the type. The file may be one that is only imported: the
+    /// graph keeps its options, as Go's `Message.File` does.
     fn namespace_of(&self, full_name: &str) -> Option<String> {
-        let (path, package) = match (self.schema.message(full_name), self.schema.enum_(full_name)) {
-            (Some(m), _) => (&m.file, &m.package),
-            (None, Some(e)) => (&e.file, &e.package),
+        let file = match (self.schema.message(full_name), self.schema.enum_(full_name)) {
+            (Some(m), _) => self.schema.file_of_message(m),
+            (None, Some(e)) => self.schema.file_of_enum(e),
             _ => return None,
         };
-        let file = self.schema.files.iter().find(|f| &f.path == path);
-        Some(file.map_or_else(|| package.clone(), |f| f.namespace.clone()))
+        file.map(|f| f.namespace.clone())
     }
 
     /// Renders a reference to a named type: the bare name when the referent

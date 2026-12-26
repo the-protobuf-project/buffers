@@ -105,7 +105,7 @@ impl Run<'_> {
         if target.layout != Layout::Table {
             return None;
         }
-        let file = self.schema.files.iter().find(|f| f.path == target.file);
+        let file = self.schema.file_of_message(target);
         let ns = file.map_or(target.package.as_str(), |f| f.namespace.as_str());
         let from = File {
             namespace: ns.to_string(),

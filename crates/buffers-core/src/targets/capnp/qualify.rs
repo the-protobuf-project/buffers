@@ -58,9 +58,10 @@ impl Run<'_> {
     /// The path of the file declaring a named type.
     fn owner_of(&self, full_name: &str) -> Option<&str> {
         if let Some(m) = self.schema.message(full_name) {
-            return Some(&m.file);
+            return Some(self.schema.file_of_message(m).map_or(&m.file, |f| &f.path));
         }
-        self.schema.enum_(full_name).map(|e| e.file.as_str())
+        let e = self.schema.enum_(full_name)?;
+        Some(self.schema.file_of_enum(e).map_or(&e.file, |f| &f.path))
     }
 
     /// Renders a reference to a named type. A type in another file is reached

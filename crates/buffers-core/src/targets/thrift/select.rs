@@ -91,10 +91,16 @@ pub(super) fn live_arms<'a>(m: &'a Message, one: &Oneof) -> Vec<&'a Field> {
 /// The path and package of the file declaring a named message or enum.
 pub(super) fn owner_of<'a>(s: &'a Schema, full_name: &str) -> Option<(&'a str, &'a str)> {
     if let Some(m) = s.message(full_name) {
-        return Some((&m.file, &m.package));
+        let (p, k) = s
+            .file_of_message(m)
+            .map_or((&m.file, &m.package), |f| (&f.path, &f.package));
+        return Some((p.as_str(), k.as_str()));
     }
-    s.enum_(full_name)
-        .map(|e| (e.file.as_str(), e.package.as_str()))
+    let e = s.enum_(full_name)?;
+    let (p, k) = s
+        .file_of_enum(e)
+        .map_or((&e.file, &e.package), |f| (&f.path, &f.package));
+    Some((p.as_str(), k.as_str()))
 }
 
 /// Maps a proto path onto its .thrift sibling.
