@@ -14,9 +14,11 @@
 #                 struct or union comes after what it holds, because Thrift's C++
 #                 generator needs a type declared before a struct holds it by value.
 #   added-lines   only stdout differs, by added lines: the recorded stdout is a
-#                 subsequence of the new one.
+#                 subsequence of the new one (ROW N1: doctor and targets show flatcc).
 cli/completion-bash	stdout	C11
 cli/completion-unknown	stdout	C11
+cli/doctor	added-lines	N1
+cli/doctor-strict	added-lines	N1
 cli/help-cmd	stdout	C1
 cli/help-completion	stdout	C1
 cli/help-doctor	stdout	C1
@@ -29,6 +31,10 @@ cli/help-none	stdout	C1
 cli/help-short	stdout	C1
 cli/help-targets	stdout	C1
 cli/help-verify	stdout	C1
+cli/md-doctor	added-lines	N1
+cli/md-doctor-strict	added-lines	N1
+cli/md-targets	added-lines	N1
+cli/targets	added-lines	N1
 cli/v-badyaml	stderr	C8
 cli/v-unknownkey	stderr	C8
 cli/v-wrongtype	stderr	C8

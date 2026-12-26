@@ -145,11 +145,17 @@ Entries marked "kept" are not differences. They are listed so that the user can 
 - The count of entries is not a promise that the list is complete. New differences found later are added here before any code is accepted.
 - No entry is closed by this file. Closing needs a word from the user.
 
+## New in this port
+
+| id | where | before (v0.2.4) | after (the port) | reason | found | status |
+|---|---|---|---|---|---|---|
+| N1 | C for flatbuffers; doctor and targets | flatbuffers cannot emit "c": `buffers generate --lang c` and `languages: [c]` on the flatbuffers target are refused. | `buffers generate --lang c` and `languages: [c]` on the flatbuffers target run flatcc (github.com/dvidelabs/flatcc, 0.6.4 measured), because flatc has no C generator. The plugin starts no tool. The emitted .fbs files stay byte-identical to v0.2.4: flatcc runs in a temporary copy of the schema tree that adds the one declaration flatcc lacks (`attribute "shared";`, on the namespace line so that line numbers hold), and the copy is removed also after a failure (`crates/buffers-langs/src/flatcc.rs`, `flatcc_decl.rs`). Five constructs flatcc refuses have no workaround; buffers exits 1 with an error that names the file, the construct, flatcc and flatcc's own line (`flatcc_limits.rs`): an enum with no zero value, two types of one name, a dotted type name, a vector of vectors, a reference to a type no schema declares (google.protobuf.SourceContext). Of the 133 .fbs files of the examples and the recording, flatcc accepts 108 and refuses 25: enum with no zero value 10 (cases enums, options, proto2, editions-2023), vector of vectors 6 (proto3), dotted type name 3 (oneofs), two types of one name 3 (nested), unknown type reference 3 (wkt). The five example schemas all compile, and their headers pass `cc -std=c11 -fsyntax-only`. doctor and targets show flatcc as optional. `doctor --strict` counts flatcc only when the buffers.yaml in the working directory asks for language c on the flatbuffers target. Six recorded runs gain stdout lines and nothing else (exit code and stderr equal to the recording, no line removed): cli/doctor and cli/doctor-strict +11 lines each (the flatcc table, its install block, the sentence "flatcc is optional: only flatbuffers C needs it, and buffers.yaml asks for none."), cli/md-doctor and cli/md-doctor-strict +9 each, cli/targets and cli/md-targets +2 each ("flatbuffers C is compiled by flatcc, because flatc has no C generator: flatcc (...)" and a blank line). | New behaviour: C output for flatbuffers, which flatc cannot make. | ran (flatcc 0.6.4; 133 .fbs files; `cc -std=c11 -fsyntax-only` on the five examples); the six runs by kind added-lines in testdata/accepted-differences.tsv | accepted by the maintainer, 2026-12-26 |
+
 ## Accepted baseline runs
 
-The list is testdata/accepted-differences.tsv, with the columns RUN, KIND and ROW. scripts/diff-baseline.sh checks it both ways: a difference that is not listed fails; a listed run that no longer differs fails; a listed run that differs in more than its KIND allows fails. Accepted runs are printed and counted. The kinds are stdout, stderr, thrift-order and added-lines. scripts/same-output.sh prints a thrift comparison that differs only in declaration order as "REORDERED (H16)".
+The list is testdata/accepted-differences.tsv, with the columns RUN, KIND and ROW. scripts/diff-baseline.sh checks it both ways: a difference that is not listed fails; a listed run that no longer differs fails; a listed run that differs in more than its KIND allows fails. Accepted runs are printed and counted. The kinds are stdout, stderr, thrift-order and added-lines (row N1). scripts/same-output.sh prints a thrift comparison that differs only in declaration order as "REORDERED (H16)".
 
-The list holds 21 wording and layout runs and 21 thrift-order runs.
+The list holds 48 runs: 21 wording and layout runs, 21 thrift-order runs and 6 added-lines runs.
 
 The 21 wording and layout runs are the rows accepted on 2026-12-26 for YAML wording (L1, L2, L14, L15, E12, C8) and for help and completion layout (C1, C11). They differ from the recording in those words or that layout and in nothing else:
 
@@ -168,6 +174,10 @@ The 21 thrift-order runs are the ones of H16 (kind thrift-order), where a .thrif
 - proto3: cli-generate, kiln-thrift, protoc-thrift
 - recursion: kiln-thrift, protoc-thrift
 
+The 6 added-lines runs are the ones of N1 (flatcc in doctor and targets). Only stdout differs, by added lines: the recorded stdout is a subsequence of the new one, and the exit code and stderr equal the recording:
+
+- cli: doctor, doctor-strict, md-doctor, md-doctor-strict, targets, md-targets
+
 ## What a user could really notice
 
 Rows still waiting that change what a user sees or must do:
@@ -183,4 +193,5 @@ Rows still waiting that change what a user sees or must do:
 - C13, C20, C22: with several compile errors, or two spellings of one file, the sentence differs or names the first file.
 - H16: thrift files list declarations in another order than before; this is a diff in the generated .thrift and in code generated from it, with no wire change.
 - L16: under buf's default strategy with several proto directories the lock holds one directory, and in the timing runs the new plugin failed twice in about 130 such runs with "parse buffers.lock: EOF" or "yaml: unmarshal errors" while the old plugin did not fail: use strategy: all.
+- N1: C for flatbuffers needs flatcc on PATH; flatcc refuses five constructs the .fbs output can hold, and buffers then exits 1 with an error. doctor and targets print a few more lines. `doctor --strict` is unchanged unless buffers.yaml asks for c on the flatbuffers target.
 - S8: the new plugin is slower than the old one cold under buf and protoc, see [timing.md](timing.md).
