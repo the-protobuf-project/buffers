@@ -1,0 +1,73 @@
+//! `buffers targets`: what can be emitted, and which toolchains are installed.
+
+use super::langtable::{TARGETS, languages};
+use crate::tabs::{render, row};
+use buffers_langs as langs;
+use std::io::Write;
+
+/// The text after the first table.
+const NOTE: &str = "
+ros and wire have no standalone compiler by design: rosidl generates from a .msg
+during a colcon build, and Wire generates from .proto during a Gradle build. In
+both cases the build system owns the invocation, so buffers emits the definitions
+and the wiring and stops there.
+
+Cap'n Proto ships only its C++ generator. Every other language is a separate
+capnpc-<lang> binary you install; the list below shows which are on PATH.";
+
+/// What a target emits when it has no schema extension.
+fn schema_kind(target: &str) -> &'static str {
+    match target {
+        "ros" => ".msg/.srv",
+        "wire" => ".gradle.kts",
+        _ => "",
+    }
+}
+
+/// The toolchain column of one target.
+fn toolchain(target: &str) -> String {
+    let (tool, driveable, installed) = langs::available(target);
+    match (driveable, installed) {
+        (true, true) => format!("{tool} (installed)"),
+        (true, false) => format!("{tool} (NOT on PATH — run: buffers doctor)"),
+        _ => "n/a — driven by the consuming build".to_string(),
+    }
+}
+
+/// Prints the target table and the Cap'n Proto generator table.
+pub fn run(out: &mut dyn Write) -> Result<(), String> {
+    let mut rows = vec![row(&["TARGET", "SCHEMA", "TOOLCHAIN", "LANGUAGES"])];
+    for name in TARGETS {
+        let ext = langs::extension(name);
+        let ext = if ext.is_empty() {
+            schema_kind(name)
+        } else {
+            ext
+        };
+        rows.push(vec![
+            name.to_string(),
+            ext.to_string(),
+            toolchain(name),
+            languages(name).join(", "),
+        ]);
+    }
+    let _ = write!(out, "{}", render(&rows));
+    let _ = writeln!(out, "{NOTE}");
+
+    let mut rows = vec![row(&["CAPNP GENERATOR", "STATUS", "INSTALL"])];
+    for lang in langs::capnp_languages() {
+        let (binary, install, installed) = langs::capnp_generator(&lang);
+        let (status, install) = if installed {
+            ("installed", String::new())
+        } else {
+            ("not installed", install)
+        };
+        rows.push(vec![
+            format!("{lang} ({binary})"),
+            status.to_string(),
+            install,
+        ]);
+    }
+    let _ = write!(out, "\n{}", render(&rows));
+    Ok(())
+}
