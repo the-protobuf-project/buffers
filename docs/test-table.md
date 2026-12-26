@@ -239,6 +239,14 @@ The Go tree is removed in a separate step. The rows name the Go tests as they we
 
 **NOT PORTED: none.** Six Go tests share three Rust tests (the rows of the protofile table that name the same function); no Go behaviour is without a Rust check.
 
+## New tests without an old counterpart
+
+- `crates/protoc-gen-buffers/src/tests/dupes.rs`: duplicate file names handed to the host (E13).
+- `crates/protoc-gen-buffers/src/tests/openenum.rs` and `crates/buffers/tests/pipeline_openenum.rs`: a closed enum in proto3 is refused (E14).
+- `crates/buffers-core/src/targets/thrift/run/order/sort.rs` (its tests) and `crates/buffers-core/tests/thrift_baseline/`: declaration order of thrift (H16) and the accepted list.
+- `crates/buffers-core/tests/flatbuffers_langs.rs`, `crates/buffers-langs/src/tests/flatcc_{copy,fake,real,refused}.rs` and `crates/buffers/tests/{cli_flatcc,cli_doctor_c}.rs`: C for flatbuffers through flatcc (N1).
+- `scripts/baseline/accepted-selftest.sh`: the self-test of the accepted-differences check.
+
 ## What does not carry over
 
 - **Go-only mechanics.** `go test ./... -update` has no counterpart. A golden is never rewritten by a test or a flag; the Rust tests only compare. The made-up `go_package` of the Go source reader (`TestProtosWithoutGoPackageAreUsable`, second half) does not exist any more, because kiln needs none.

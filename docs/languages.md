@@ -289,6 +289,19 @@ them, so v0.2.4 fails the same way on the same files.
 | thrift `swift` | this thrift (0.25.0) has no swift generator |
 | capnp `csharp` | `capnpc-csharp` is not installed |
 
+### Failing cells: what would likely make each pass
+
+Not done; for the maintainer to decide. Each would change what buffers emits or passes to a compiler, so none was done. Each is the same on the files of v0.2.4.
+
+- FlatBuffers Rust: flatc writes one file per schema and names cross-file types without a path; pass flatc's `--rust-module-root-file`, or qualify the types, or use one file.
+- FlatBuffers Dart: the import of a file in another directory points at a path that does not exist; the cause is flatc's file naming across directories.
+- FlatBuffers Kotlin-KMP: flatc leaves 15 of 23 files with only the header; cause not found.
+- Cap'n Proto Go: capnpc-go omits the import in a file that holds only enums; a patched capnpc-go, or one message in that file.
+- Cap'n Proto Java and Kotlin: capnpc-java aborts on the service interface (exclude the service with `(buffers.v1.service).targets`), and it writes a class name from the file name `wellknown.capnp` that javac refuses.
+- Cap'n Proto TypeScript: cross-file imports resolve only when the schemas are in one directory.
+- Thrift Python: the four files share the namespace `sensors.v1`, so one `ttypes.py` overwrites the other; use a namespace per file.
+- Thrift Dart: its runtime needs packages from pub.dev, which was not an approved source; not run.
+
 ### Known limits, as the new tool prints them
 
 Cell capnp/java (exit 1):
