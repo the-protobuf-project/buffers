@@ -256,7 +256,7 @@ a dash means it does not. `ros` and `wire` are narrow by design rather than by l
 each hands the schema to a build system, colcon for ros and Gradle for wire, and reaches
 the languages that build system supports.
 
-FlatBuffers reaches the most languages: of the ten below, eight generate, and seven
+FlatBuffers reaches the most languages: it generates code for all ten below, and seven
 of those are proven by a round trip. Its Rust and Dart output does not compile yet for a
 schema that spans several files or directories; the table says what works instead.
 
