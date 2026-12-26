@@ -62,17 +62,24 @@ out the other side. ROS is one of five backends, not the point of the tool.
 
 ```mermaid
 flowchart LR
-    P[".proto + AIP"] --> IR["buffers graph<br/>from the kiln IR<br/>+ stable slots"]
-    L[("buffers.lock")] <--> IR
-    IR --> FB[".fbs"]
-    IR --> CP[".capnp + RPC"]
-    IR --> TH[".thrift + services"]
-    IR --> RS[".msg / .srv"]
-    IR --> WR["wire.gradle.kts"]
-    FB --> FC["flatc → 15 backends"]
-    CP --> CC["capnp → 8 backends"]
-    TH --> TC["thrift → 30 backends"]
+  classDef source stroke:#fcc005,stroke-width:2px
+  P[".proto + AIP"]:::source --> G
+  subgraph B["buffers"]
+    G["graph: kiln IR plus stable slots"]
+    L["buffers.lock"]
+  end
+  L <--> G
+  G --> FB[".fbs"]
+  G --> CP[".capnp + RPC"]
+  G --> TH[".thrift + services"]
+  G --> RS[".msg / .srv"]
+  G --> WR["wire.gradle.kts"]
+  FB --> FC["flatc: 15 backends"]
+  CP --> CC["capnp: 8 backends"]
+  TH --> TC["thrift: 30 backends"]
 ```
+
+One `.proto` goes through the buffers graph, with `buffers.lock` holding every field's slot, into five outputs; `flatc`, `capnp` and `thrift` then turn the first three into code.
 
 ## The problem it actually solves
 
@@ -733,14 +740,14 @@ Precedence when the three sources disagree:
 
 ```mermaid
 flowchart TD
-    A{"explicit<br/>(buffers.v1.field).ordinal?"}
-    A -- yes --> P["use the pin<br/>and report if it contradicts the ledger"]
-    A -- no --> B{"recorded in buffers.lock?"}
-    B -- yes --> L["use the ledger<br/>a consumer is already reading that slot"]
-    B -- no --> D["derive from the proto field number"]
+  A["pinned ordinal?"]
+  A --> P["yes: use the pin, and report it if it contradicts the ledger"]
+  A --> B["no: recorded in buffers.lock?"]
+  B --> L["yes: use the ledger, because a consumer is already reading that slot"]
+  B --> D["no: derive from the proto field number"]
 ```
 
-A pin outranks the ledger — it is the escape hatch for adopting a `.capnp` that
+A pin, the explicit `(buffers.v1.field).ordinal` option, outranks the ledger — it is the escape hatch for adopting a `.capnp` that
 predates this plugin — but a pin that contradicts the ledger is *reported*,
 because noticing a slot moving is the ledger's entire job.
 
@@ -806,36 +813,30 @@ through it:
 
 ```mermaid
 flowchart TB
-    subgraph entry["entry points"]
-        PL["protoc-gen-buffers<br/>emits schema, runs no compiler"]
-        CL["buffers<br/>starts kiln, renders, drives toolchains"]
-    end
-
-    K["kiln IR<br/>the API graph of the request"]
-
-    subgraph core["buffers-core"]
-        O["options<br/>buffers.v1 to plain values"]
-        G["graph<br/>the IR to the message graph<br/>+ stable slots"]
-        LD["ledger<br/>buffers.lock"]
-        subgraph targets["targets"]
-            T1["flatbuffers"]
-            T2["capnp"]
-            T3["thrift"]
-            T4["ros"]
-            T5["wire"]
-        end
-    end
-
-    LG["buffers-langs<br/>drives flatc, capnp, thrift<br/>reports what is missing"]
-
-    PL --> K
-    CL --> K
-    K --> G
-    O -.-> G
-    LD <--> G
-    G --> T1 & T2 & T3 & T4 & T5
-    T1 & T2 & T3 --> LG
+  subgraph entry["entry points"]
+    PL["protoc plugin: emits schema, runs no compiler"]
+    CL["buffers CLI: starts kiln, renders, drives toolchains"]
+  end
+  K["kiln IR: the API graph of the request"]
+  subgraph core["buffers-core"]
+    O["options: buffers.v1 to plain values"]
+    G["graph: the IR to the message graph, plus stable slots"]
+    LD["ledger: buffers.lock"]
+    TA["targets: flatbuffers, capnp, thrift"]
+    TB["targets: ros, wire"]
+  end
+  LG["buffers-langs: drives flatc, capnp, thrift, reports what is missing"]
+  PL --> K
+  CL --> K
+  K --> G
+  O -.-> G
+  LD <--> G
+  G --> TA
+  G --> TB
+  TA --> LG
 ```
+
+`protoc-gen-buffers` is the protoc plugin and `buffers` is the CLI; both read the request through kiln, and only `flatbuffers`, `capnp` and `thrift` go on to `buffers-langs` and a compiler.
 
 `buffers-core::targets` is the one place that names the five targets: a `Target`
 with one `render` from a request to the files and the diagnostics. The golden
