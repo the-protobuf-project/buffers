@@ -243,39 +243,15 @@ buf build proto -o descriptors.binpb --as-file-descriptor-set
 
 ### Picking a target for a language
 
-`buffers targets` prints this for your machine, and `buffers doctor` prints what
+`buffers targets` prints each target's languages for your machine, and `buffers doctor` prints what
 is missing and the exact command to install it.
 
-```mermaid
----
-title: "How far each target reaches"
-config:
-  themeVariables:
-    cScale0: "#4285F4"
-    cScale1: "#1F9D55"
-    cScale2: "#D22128"
----
-radar-beta
-  axis cpp["C++"], go["Go"], rust["Rust"], py["Python"]
-  axis java["Java"], kt["Kotlin"], dart["Dart"], swift["Swift"]
-  axis ts["TypeScript"]
+The language table below says, for each language, whether a target reaches it and what that takes;
+a dash means it does not. `ros` and `wire` are narrow by design rather than by limitation:
+each hands the schema to a build system, colcon for ros and Gradle for wire, and reaches
+the languages that build system supports.
 
-  curve fb["FlatBuffers"]{2, 2, 2, 2, 2, 2, 2, 2, 2}
-  curve cp["Cap'n Proto"]{2, 2, 2, 1, 1, 1, 0, 0, 1}
-  curve th["Thrift"]{2, 2, 2, 2, 2, 2, 2, 1, 1}
-
-  max 2
-  min 0
-```
-
-Two means the generator runs and produces code, one means it works with a caveat
-worth reading below, zero means no generator exists. `ros` and `wire` are left off
-the radar because they are narrow by design rather than by limitation — ros
-reaches C++ and Python through colcon, wire reaches Java, Kotlin and Swift through
-Gradle — and plotting two mostly-empty shapes would say less than that sentence
-does.
-
-FlatBuffers is the only shape that closes, which is why it is the one to reach for
+FlatBuffers is the only column without a gap, which is why it is the one to reach for
 when a project spans every client you have.
 
 Everything below was earned against this repository's own emitted schema rather
