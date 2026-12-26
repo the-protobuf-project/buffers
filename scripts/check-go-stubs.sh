@@ -10,7 +10,9 @@
 #   3. "go doc -all" of the package equals that of the BASE_TAG release
 #      (default v0.2.4), so no exported name, field or comment drifted.
 #
-# No network: step 3 reads the tag with git, and runs Go with GOPROXY=off.
+# Step 3 reads the tag with git and runs Go with GOPROXY=off. The modules it needs
+# are downloaded before it, unless the module cache has them (a new CI machine
+# has none).
 #
 # Run from anywhere inside the repository:  sh scripts/check-go-stubs.sh
 # Needs: go, git, and the tag in the local clone (git fetch --tags in CI).
@@ -92,8 +94,10 @@ go_version=$(go list -m -f '{{.GoVersion}}' "$PKG_MODULE") ||
 	echo
 	echo "require $PROTOBUF_MODULE $pb_version"
 } >"$old/go.mod"
-grep "^$PROTOBUF_MODULE " go.sum >"$old/go.sum" ||
-	fail "go.sum has no entry for $PROTOBUF_MODULE"
+cp go.sum "$old/go.sum" || fail "cannot read go.sum"
+# go doc reads the go.mod of every module in the graph, more than a build does. The
+# download runs in the old tree, because it adds lines to go.sum.
+(cd "$old" && go mod download all) || fail "go mod download all failed"
 
 (cd "$old" && GOPROXY=off go doc -all "$PKG") \
 	>"$tmp/doc.old" 2>"$tmp/doc.old.err" ||

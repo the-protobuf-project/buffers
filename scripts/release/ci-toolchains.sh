@@ -42,10 +42,11 @@ what=${1:-all}
 
 # expect_version TOOL WANT: stops unless the output of TOOL --version holds WANT.
 expect_version() {
-  have=$("$1" --version 2>&1 | head -1)
+  # All of the output: flatcc prints its name first and the version on a later line.
+  have=$("$1" --version 2>&1)
   case $have in
-    *"$2"*) echo "$1: $have" ;;
-    *) die "$1 is '$have', the baseline was recorded with $2" ;;
+    *"$2"*) echo "$1: $2" ;;
+    *) die "$1 is '$have', wanted $2" ;;
   esac
 }
 

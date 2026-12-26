@@ -75,7 +75,7 @@ rust-plugin-test:
 # kiln -D warnings over the protos, no rule turned off (needs KILN).
 [doc("AIP lint of the protos with kiln -D warnings (needs KILN).")]
 rust-aip:
-    sh scripts/aip.sh
+    bash scripts/aip.sh
 
 # The hand-written prost types equal the protos (needs KILN, jq).
 [doc("crates/buffers-core/src/pb equals protobuf/buffers/v1 (needs KILN, jq).")]

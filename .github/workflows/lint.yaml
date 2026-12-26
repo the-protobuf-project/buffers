@@ -60,7 +60,7 @@ jobs:
       # holding its users to a bar it ducks itself would be incoherent. The
       # examples are included because they are what a reader copies.
       - name: AIP lint of the protos
-        run: sh scripts/aip.sh
+        run: bash scripts/aip.sh
 
   diagrams:
     name: Diagrams
