@@ -10,24 +10,35 @@ use crate::harness::render;
 use crate::tools::{first_lines, require_tool, run_in, skip_toolchain, write_tree};
 use buffers_langs::flatc_supports_go_module;
 use std::fs;
+use std::path::{Path, PathBuf};
 use std::process::Command;
+
+/// The include directory of the flatbuffers C++ runtime: FLATBUFFERS_INCLUDE, else
+/// the one of Homebrew. None when it holds no headers.
+fn flatbuffers_include() -> Option<PathBuf> {
+    let dir = match std::env::var_os("FLATBUFFERS_INCLUDE") {
+        Some(dir) => PathBuf::from(dir),
+        None => {
+            let out = Command::new("brew")
+                .args(["--prefix", "flatbuffers"])
+                .output()
+                .ok()?;
+            Path::new(String::from_utf8_lossy(&out.stdout).trim()).join("include")
+        }
+    };
+    dir.join("flatbuffers/flatbuffers.h")
+        .is_file()
+        .then_some(dir)
+}
 
 #[test]
 fn generated_cpp_compiles_from_a_mirrored_tree() {
-    let (Some(flatc), Some(cxx), Some(brew)) = (
-        require_tool("flatc"),
-        require_tool("c++"),
-        require_tool("brew"),
-    ) else {
+    let (Some(flatc), Some(cxx)) = (require_tool("flatc"), require_tool("c++")) else {
         return;
     };
-    let prefix = Command::new(brew)
-        .args(["--prefix", "flatbuffers"])
-        .output();
-    let Some(prefix) = prefix.ok().filter(|o| o.status.success()) else {
-        return skip_toolchain("flatbuffers headers not locatable via brew");
+    let Some(include) = flatbuffers_include() else {
+        return skip_toolchain("no flatbuffers headers: set FLATBUFFERS_INCLUDE or use brew");
     };
-    let include = format!("{}/include", String::from_utf8_lossy(&prefix.stdout).trim());
     let schema = write_tree(&render("flatbuffers"));
     let out = tempfile::tempdir().unwrap_or_else(|e| panic!("tempdir: {e}"));
     let reqs = requests(

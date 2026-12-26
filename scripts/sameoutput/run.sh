@@ -26,6 +26,11 @@ host_buf() {
   buf generate --template buf.gen.yaml
 }
 
+# one_space: writes a no-break space after "proto:" as a plain one. protobuf-go picks
+# one of the two from a hash of the program file, so two builds of the same v0.2.4
+# sources can print different ones. The recorded baseline stays strict: it has one build.
+one_space() { LC_ALL=C sed "s/proto:$(printf '\302\240')/proto: /g"; }
+
 # run_side BIN_DIR ROOT TARGET HOST RESULT_DIR: runs the build in BIN_DIR on a
 # fresh copy of ROOT and records exit, stdout, stderr, files/ and lock.after
 # below RESULT_DIR. ROOT's parent may hold a buffers.lock, the starting state.
@@ -50,7 +55,7 @@ run_side() {
   (cd "$wd" && "host_$rs_host" "$rs_arg") >"$wd/.stdout" 2>"$wd/.stderr" </dev/null || ec=$?
   mkdir -p "$rs_rd" || die "mkdir $rs_rd"
   echo "$ec" >"$rs_rd/exit" || die "write exit"
-  scrub <"$wd/.stderr" >"$rs_rd/stderr" || die "write stderr"
+  scrub <"$wd/.stderr" | one_space >"$rs_rd/stderr" || die "write stderr"
   scrub <"$wd/.stdout" >"$rs_rd/stdout" || die "write stdout"
   collect "$wd" "$rs_rd"
   rm -rf "$wd"

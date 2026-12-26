@@ -12,6 +12,9 @@
 # Where each comes from:
 #   flatc       the flatbuffers release asset, pinned below with its sha256. Linux
 #               takes the g++-13 build; apt's flatc is too old for --go-module-name.
+#               The C++ headers, which generated C++ needs at the same version, come from
+#               the source archive of the tag (its sha256 was measured: none is published)
+#               and go to BUFFERS_TOOLS/flatbuffers-include, named by FLATBUFFERS_INCLUDE.
 #   flatcc      0.6.4, built from the source archive of the release tag, pinned below with
 #               its sha256. The project publishes no checksum and no binary: the sha256 was
 #               measured on a download of that archive, so it pins the archive, it does not
@@ -32,6 +35,7 @@ HERE=$(cd "$(dirname "$0")" && pwd -P)
 . "$HERE/lib-fetch.sh"
 
 FLATC=26.12.11
+FLATC_SRC_SHA=e08a67d118193cde575ad720f8c153984cfa2309971343cf7196612e689cb301
 FLATCC=0.6.4
 FLATCC_SHA=463c1cbc95777a01e103a6c961325f28e8876cb44a195b5c0f8d1117ae019580
 CAPNPC_GO=v3.1.0-alpha.2
@@ -73,6 +77,14 @@ compilers() {
     rm -rf "$tmp"
   fi
   expect_version "$BIN/flatc" "$FLATC"
+  if [ ! -d "$TOOLS/flatbuffers-include/flatbuffers" ]; then
+    tmp=$(mktemp -d)
+    fetch "https://github.com/google/flatbuffers/archive/refs/tags/v$FLATC.tar.gz" "$FLATC_SRC_SHA" "$tmp/src.tar.gz"
+    tar -xzf "$tmp/src.tar.gz" -C "$tmp"
+    mkdir -p "$TOOLS/flatbuffers-include"
+    cp -R "$tmp/flatbuffers-$FLATC/include/." "$TOOLS/flatbuffers-include/"
+    rm -rf "$tmp"
+  fi
   capnp --version
   thrift --version
 }
@@ -109,5 +121,6 @@ case $what in
   *) echo "usage: ci-toolchains.sh [compilers | flatcc | plugins]" >&2; exit 2 ;;
 esac
 add_to_path
-# The include directory of flatcc, for the later steps of a GitHub job.
+# The include directories, for the later steps of a GitHub job.
+if [ -n "${GITHUB_ENV:-}" ] && [ -d "$TOOLS/flatbuffers-include" ]; then echo "FLATBUFFERS_INCLUDE=$TOOLS/flatbuffers-include" >> "$GITHUB_ENV"; fi
 if [ -n "${GITHUB_ENV:-}" ] && [ -d "$TOOLS/include/flatcc" ]; then echo "FLATCC_INCLUDE=$TOOLS/include" >> "$GITHUB_ENV"; fi
