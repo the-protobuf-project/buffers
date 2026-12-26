@@ -3,7 +3,7 @@
 use super::runs::Run;
 use crate::model::cases::{baseline, root};
 use buffers_core::targets::Target;
-use kiln_abi::plugintest;
+use std::process::Command;
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -98,10 +98,33 @@ fn with_param(mut req: Vec<u8>, param: &str) -> Vec<u8> {
 }
 
 /// The request kiln makes of the protos of the work directory, with the
-/// parameters of the run. A target name that is none is a mistake of the caller.
+/// parameters of the run. kiln is asked for the comments of its built-in files
+/// (`--builtin-comments`), which protoc sends a plugin with theirs. A target
+/// name that is none is a mistake of the caller.
 pub fn request(target: &str, dir: &Path, params: &str) -> Vec<u8> {
     assert!(Target::from_name(target).is_some(), "no target {target}");
     let include = baseline().join("include");
-    let req = plugintest::request_with(dir.join("proto"), "", [&include]);
+    let proto = dir.join("proto");
+    let out = dir.join("request.binpb");
+    let kiln = std::env::var_os("KILN").unwrap_or_else(|| "kiln".into());
+    let ran = Command::new(&kiln)
+        .arg("--builtin-comments")
+        .arg(format!("--emit=plugin-request={}", out.display()))
+        .arg("-I")
+        .arg(&proto)
+        .arg("-I")
+        .arg(&include)
+        .arg(&proto)
+        .output()
+        .unwrap_or_else(|e| panic!("{}: {e}", Path::new(&kiln).display()));
+    assert!(
+        ran.status.success(),
+        "kiln could not compile {}:\n{}{}",
+        proto.display(),
+        String::from_utf8_lossy(&ran.stdout),
+        String::from_utf8_lossy(&ran.stderr)
+    );
+    let req = io(fs::read(&out), &out);
+    let _ = fs::remove_file(&out);
     with_param(req, &with_lock_in(params, dir))
 }

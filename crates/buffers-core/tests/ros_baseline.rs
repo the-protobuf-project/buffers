@@ -15,21 +15,8 @@ use targetkit::compare_target;
 /// The runs that differ from the baseline, as `case/run`, waiting for the user.
 const PENDING: [&str; 1] = ["ros-collide/protoc-ros"];
 
-/// Makes kiln, which the kit starts to make each request, give the files built
-/// into it (google/protobuf/struct.proto and the like) their comments, as protoc
-/// does: the Go plugin copied the comments of those fields into the .srv files.
-/// kiln reads its configuration from the working directory.
-fn host_gives_builtin_comments() {
-    let dir = std::path::Path::new(env!("CARGO_TARGET_TMPDIR")).join("ros-host");
-    std::fs::create_dir_all(&dir).unwrap_or_else(|e| panic!("{}: {e}", dir.display()));
-    std::fs::write(dir.join("kiln.yaml"), "builtins:\n  comments: true\n")
-        .unwrap_or_else(|e| panic!("kiln.yaml: {e}"));
-    std::env::set_current_dir(&dir).unwrap_or_else(|e| panic!("{}: {e}", dir.display()));
-}
-
 #[test]
 fn every_recorded_run_is_the_same_but_the_pending_ones() {
-    host_gives_builtin_comments();
     let report = compare_target("ros");
     let differing: Vec<String> = report
         .different()
