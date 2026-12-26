@@ -6,21 +6,10 @@
 //! file, and runs of several targets share it. A run writes it whether or not
 //! the schema's problems fail the build afterwards, and not atomically.
 
+use buffers_core::goio::go_text;
 use buffers_core::ledger::Lock;
 use std::io;
 use std::path::Path;
-
-/// Returns the text of an I/O error as Go gives it: no "(os error N)", and
-/// the first letter in lower case, as in "permission denied".
-fn reason(e: &io::Error) -> String {
-    let text = e.to_string();
-    let text = text.split(" (os error").next().unwrap_or(&text);
-    let mut chars = text.chars();
-    match chars.next() {
-        Some(c) => c.to_lowercase().chain(chars).collect(),
-        None => String::new(),
-    }
-}
 
 /// Makes a directory and its parents, with mode 0755 where the system has modes.
 fn make_dir(dir: &Path) -> io::Result<()> {
@@ -46,7 +35,7 @@ fn mkdir_failure<'a>(dir: &'a Path, e: &io::Error) -> (&'a Path, String) {
     let missing = chain
         .iter()
         .find(|p| !p.as_os_str().is_empty() && !p.exists());
-    (missing.copied().unwrap_or(dir), reason(e))
+    (missing.copied().unwrap_or(dir), go_text(e))
 }
 
 /// Writes a file, created with mode 0644 where the system has modes.
@@ -75,5 +64,5 @@ pub fn write_lock(lock: Option<&Lock>, path: &str) -> Result<(), String> {
             format!("create {}: mkdir {}: {why}", dir.display(), at.display())
         })?;
     }
-    write_file(path, &body).map_err(|e| format!("write {path}: open {path}: {}", reason(&e)))
+    write_file(path, &body).map_err(|e| format!("write {path}: open {path}: {}", go_text(&e)))
 }

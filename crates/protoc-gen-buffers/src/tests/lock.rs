@@ -1,7 +1,7 @@
 //! The ledger file: read before the target runs, written after it. The texts
 //! are those of the baseline case `lockerr`.
 
-use super::{Tmp, bare, error, run};
+use super::{Tmp, bare, error, reaches_target, run};
 use crate::lockfile::write_lock;
 use buffers_core::ledger::{LOCK_HEADER, Lock};
 
@@ -35,16 +35,16 @@ fn a_ledger_of_another_version_is_refused() {
 #[test]
 fn a_missing_ledger_is_an_empty_one() {
     let t = Tmp::new();
-    assert_eq!(
-        err_of(&t.at("none.lock"), ""),
-        "target capnp is not implemented yet"
-    );
+    assert!(reaches_target(&bare(&format!(
+        "target=capnp,lock={}",
+        t.at("none.lock")
+    ))));
 }
 
 #[test]
 fn an_empty_path_turns_the_ledger_off() {
     // The file is not even read, so a bad one does no harm.
-    assert_eq!(err_of("", ""), "target capnp is not implemented yet");
+    assert!(reaches_target(&bare("target=capnp,lock=")));
 }
 
 #[test]

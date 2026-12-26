@@ -1,0 +1,36 @@
+syntax = "proto3";
+package probe.nested.v1;
+import "buffers/v1/annotations.proto";
+
+message Outer {
+  message Mid {
+    message Inner {
+      enum E { E0 = 0; E1 = 1; }
+      message Leaf { int32 v = 1; }
+      E e = 1;
+      Leaf leaf = 2;
+    }
+    enum EM { EM0 = 0; }
+    Inner inner = 1;
+    Other.Inner other = 2;
+    EM e = 3;
+  }
+  message Other {
+    message Inner { string s = 1; }
+  }
+  enum Status { STATUS_UNSPECIFIED = 0; STATUS_OK = 1; }
+  Mid mid = 1;
+  Mid.Inner deep = 2;
+  Mid.Inner.Leaf leaf = 3;
+  Other other = 4;
+  Status status = 5;
+}
+
+message Sibling {
+  Outer.Mid.Inner.E e = 1;
+  Outer.Other.Inner o = 2;
+  Outer.Status st = 3;
+}
+
+message Inner { string top = 1; }
+message Uses { Inner i = 1; Outer.Mid.Inner j = 2; }

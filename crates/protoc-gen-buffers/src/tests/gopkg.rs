@@ -1,12 +1,11 @@
 //! The Go import path rules, on the requests that kiln makes for the protos of
-//! testdata. They need kiln: set KILN, or put it on PATH. The texts are those
+//! fixtures. They need kiln: set KILN, or put it on PATH. The texts are those
 //! of the baseline cases `gopkg-*`.
 
-use super::{assert_fatal, case, error, response, run};
+use super::{assert_fatal, case, reaches_target, response, run};
 
 const DOC: &str =
     "See https://protobuf.dev/reference/go/go-generated#package for more information.\n";
-const SEAM: &str = "target capnp is not implemented yet";
 
 /// The text protogen gives for an import path without a period or a slash.
 fn invalid(path: &str, file: &str) -> String {
@@ -45,29 +44,26 @@ fn the_refusal_comes_before_the_target_is_looked_at() {
 #[test]
 fn a_mapping_settles_the_refused_file() {
     let req = case("mixed", "target=capnp,lock=,Mv1/a.proto=example.com/mix");
-    assert_eq!(error(&run(&req)), SEAM);
+    assert!(reaches_target(&req));
 }
 
 #[test]
 fn a_file_without_go_package_in_a_directory_passes() {
     // Its directory is made up as its import path, and no more than that.
-    assert_eq!(error(&run(&case("nodecl", "target=capnp,lock="))), SEAM);
+    assert!(reaches_target(&case("nodecl", "target=capnp,lock=")));
 }
 
 #[test]
 fn a_declared_go_package_passes() {
-    assert_eq!(error(&run(&case("declared", "target=capnp,lock="))), SEAM);
+    assert!(reaches_target(&case("declared", "target=capnp,lock=")));
 }
 
 #[test]
 fn a_mapping_of_the_user_wins_over_the_made_up_one() {
-    assert_eq!(
-        error(&run(&case(
-            "top",
-            "target=capnp,lock=,Mtop.proto=example.com/top"
-        ))),
-        SEAM
-    );
+    assert!(reaches_target(&case(
+        "top",
+        "target=capnp,lock=,Mtop.proto=example.com/top"
+    )));
     let out = run(&case("top", "target=capnp,lock=,Mtop.proto=nodots"));
     assert_fatal(&out, &invalid("nodots", "top.proto"));
 }
@@ -93,32 +89,31 @@ fn files_of_one_path_must_agree_on_the_name() {
 #[test]
 fn a_mapping_can_settle_a_disagreement() {
     let param = "target=capnp,lock=,Ma.proto=example.com/x;aa,Mb.proto=example.com/x;aa";
-    assert_eq!(error(&run(&case("inconsistent", param))), SEAM);
+    assert!(reaches_target(&case("inconsistent", param)));
 }
 
 #[test]
 fn an_imported_file_without_a_go_package_is_refused() {
     let want = "unable to determine Go import path for \"dep/d.proto\"\n\nPlease specify either:\n\t• a \"go_package\" option in the .proto source file, or\n\t• a \"M\" argument on the command line.\n\n".to_owned() + DOC;
     assert_fatal(&run(&case("dep", "target=capnp")), &want);
-    assert_eq!(
-        error(&run(&case(
-            "dep",
-            "target=capnp,lock=,Mdep/d.proto=example.com/dep"
-        ))),
-        SEAM
-    );
+    assert!(reaches_target(&case(
+        "dep",
+        "target=capnp,lock=,Mdep/d.proto=example.com/dep"
+    )));
 }
 
 #[test]
 fn well_known_and_googleapis_imports_pass() {
-    assert_eq!(error(&run(&case("wkt", "target=capnp,lock="))), SEAM);
+    assert!(reaches_target(&case("wkt", "target=capnp,lock=")));
     let maps: String = ["author", "book", "library", "shelf"]
         .iter()
         .map(|f| format!(",M{f}.proto=example.com/lib"))
         .collect();
-    let out = run(&case("library", &format!("target=capnp,lock={maps}")));
     // proto2, proto3 and two editions: the plugin itself refuses none.
-    assert_eq!(error(&out), SEAM);
+    assert!(reaches_target(&case(
+        "library",
+        &format!("target=capnp,lock={maps}")
+    )));
 }
 
 #[test]

@@ -20,16 +20,10 @@ pub fn load_lock(path: &str) -> Result<Lock, String> {
     match std::fs::read(path) {
         Ok(data) => parse_lock(&data, path),
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Lock::new()),
-        Err(e) => Err(format!("read {path}: {}", go_io_error(&e, path))),
-    }
-}
-
-/// Go's text for an I/O error: `open P: permission denied`.
-fn go_io_error(e: &std::io::Error, path: &str) -> String {
-    match e.kind() {
-        std::io::ErrorKind::PermissionDenied => format!("open {path}: permission denied"),
-        _ if e.raw_os_error() == Some(21) => format!("read {path}: is a directory"),
-        _ => format!("open {path}: {e}"),
+        Err(e) => Err(format!(
+            "read {path}: {}",
+            crate::goio::lock_open_reason(path, &e)
+        )),
     }
 }
 

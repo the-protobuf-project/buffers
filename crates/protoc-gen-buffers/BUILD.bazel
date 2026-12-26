@@ -21,7 +21,7 @@ rust_binary(
     ] + all_crate_deps(normal = True),
 )
 
-# The tests inside the binary (src/tests). They read "testdata" relative to the
+# The tests inside the binary (src/tests). They read "testdata" and "fixtures" relative to the
 # working directory, which under Bazel is the runfiles root, not this package,
 # so this test is manual until it has been run and its path settled. kiln must
 # be named by KILN.
@@ -30,7 +30,7 @@ rust_test(
     crate = ":protoc-gen-buffers",
     data = [
         "//bazel/tools:kiln",
-    ] + glob(["testdata/**"]),
+    ] + glob(["testdata/**", "fixtures/**"]),
     env = {"KILN": "$(rootpath //bazel/tools:kiln)"},
     proc_macro_deps = all_crate_deps(proc_macro_dev = True),
     tags = ["manual"],

@@ -5,14 +5,15 @@
 // shell refuses before any target is reached is compared on its error too. The
 // shell's source files are used as they are, and the shell modules name each
 // other as `crate::...`, so they must sit at the root of the test crate; that
-// is why this file is included and is not a module. `seam` is the kit's own
-// stand-in for the plugin's seam, with the same names.
+// is why this file is included and is not a module. `seam` is the plugin's own
+// seam, the one place where the graph and the targets are called.
 
 #[path = "mod.rs"]
 mod targetkit;
 #[path = "../model/mod.rs"]
 mod model;
-#[path = "seam.rs"]
+#[allow(dead_code)]
+#[path = "../../../protoc-gen-buffers/src/seam.rs"]
 mod seam;
 #[allow(dead_code)]
 #[path = "../../../protoc-gen-buffers/src/params.rs"]

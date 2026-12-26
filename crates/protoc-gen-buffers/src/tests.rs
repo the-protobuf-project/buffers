@@ -1,5 +1,6 @@
 //! Tests of the plugin shell. What the tests share is here.
 
+mod cases;
 mod gopath;
 mod gopkg;
 mod lock;
@@ -24,17 +25,21 @@ pub fn bare(param: &str) -> Vec<u8> {
     .encode_to_vec()
 }
 
-/// Returns the request that kiln makes for the protos of a case of testdata,
+/// Returns the request that kiln makes for the protos of a fixture,
 /// every one a file to generate.
 pub fn case(name: &str, param: &str) -> Vec<u8> {
-    let dir = Path::new("testdata").join(name);
+    let dir = Path::new("fixtures").join(name);
     let imports = Some(dir.join("imports")).filter(|d| d.is_dir());
     plugintest::request_with(dir.join("proto"), param, imports)
 }
 
-/// The error of a run that gets as far as the seam.
-pub fn at_seam(target: &str) -> String {
-    format!("target {target} is not implemented yet")
+/// Runs the plugin on a request and says whether the run got as far as asking a
+/// target to render. What the target answered is its own business and not
+/// looked at, so these tests hold whatever the targets do.
+pub fn reaches_target(req: &[u8]) -> bool {
+    crate::seam::take_rendered();
+    run(req);
+    crate::seam::take_rendered()
 }
 
 /// Runs the plugin on a request, without arguments.

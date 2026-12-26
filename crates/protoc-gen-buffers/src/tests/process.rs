@@ -60,11 +60,12 @@ fn a_request_that_does_not_decode_stops_the_plugin() {
 
 #[test]
 fn a_generation_error_is_the_response_with_exit_0() {
-    let out = run(&bare("target=capnp,lock="));
+    let out = run(&bare("target=capnp,lock=,strict=bogus:error"));
     assert_eq!(out.code, 0);
     assert!(out.stderr.is_empty());
-    assert_eq!(
-        response(&out).error.as_deref(),
-        Some("target capnp is not implemented yet")
+    assert!(
+        response(&out)
+            .error
+            .is_some_and(|e| e.starts_with("strict: unknown rule"))
     );
 }

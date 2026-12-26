@@ -10,8 +10,8 @@ use std::io::{Read, Write};
 const NAME: &str = "protoc-gen-buffers";
 
 /// The version of the build: what `BUFFERS_VERSION` held when it was built, or
-/// "dev".
-const VERSION: &str = match option_env!("BUFFERS_VERSION") {
+/// "dev". The banner of every generated file says it.
+pub const VERSION: &str = match option_env!("BUFFERS_VERSION") {
     Some(v) => v,
     None => "dev",
 };
@@ -28,7 +28,7 @@ pub struct Outcome {
 }
 
 /// Sets up the header of the generated files, as the Go plugin does at start.
-fn setup() {
+pub fn setup() {
     buffers_core::provenance::set_tool(NAME);
     buffers_core::provenance::set_project("https://github.com/the-protobuf-project/buffers");
 }
@@ -36,6 +36,15 @@ fn setup() {
 /// Reports whether the arguments are one version flag.
 fn is_version(args: &[String]) -> bool {
     matches!(args, [f] if f == "-version" || f == "--version")
+}
+
+/// How the plugin is served: it supports no editions, so protoc, buf and kiln
+/// refuse such a file.
+pub fn options() -> Options {
+    Options {
+        no_editions: true,
+        ..Options::default()
+    }
 }
 
 /// Runs the plugin with the arguments after the program name and the bytes of
@@ -52,12 +61,7 @@ pub fn execute(args: &[String], input: &[u8]) -> Outcome {
     let mut stderr = Vec::new();
     let fatal = RefCell::new(None);
     let mut stdout = Vec::new();
-    // The plugin supports no editions: protoc, buf and kiln refuse such a file.
-    let options = Options {
-        no_editions: true,
-        ..Options::default()
-    };
-    let served = options.serve(input, &mut stdout, |g| match generate(g, &mut stderr) {
+    let served = options().serve(input, &mut stdout, |g| match generate(g, &mut stderr) {
         Ok(()) => Ok(()),
         Err(Failure::Generation(e)) => Err(e.into()),
         Err(Failure::Fatal(e)) => {

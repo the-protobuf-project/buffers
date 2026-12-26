@@ -1,0 +1,73 @@
+syntax = "proto3";
+package probe.oneofs.v1;
+import "buffers/v1/annotations.proto";
+
+message Shapes {
+  // The shape doc comment.
+  // Second line of it.
+  oneof shape {
+    option (buffers.v1.oneof) = {union_type: "ShapeKind"};
+    string circle = 1;
+    Square square = 2;
+    int32 side = 3;
+  }
+
+  // Skipped doc.
+  oneof hidden {
+    option (buffers.v1.oneof) = {skip: true};
+    string h1 = 4;
+    int32 h2 = 5;
+  }
+
+  oneof plain {
+    string p1 = 6;
+    bytes p2 = 7;
+  }
+
+  optional string maybe = 8;
+
+  oneof tail {
+    option (buffers.v1.oneof) = {union_type: "TailU" skip: false};
+    Kind k = 9;
+    Shapes self = 10;
+    Nested nested = 11;
+  }
+
+  message Nested {
+    oneof inner {
+      string a = 1;
+      int32 b = 2;
+    }
+  }
+
+  message Square {
+    int32 side = 1;
+  }
+}
+
+enum Kind {
+  KIND_UNSPECIFIED = 0;
+  KIND_ONE = 1;
+}
+
+message OnlyOneof {
+  oneof which {
+    int32 x = 1;
+  }
+}
+
+message Mixed {
+  string before = 1;
+  oneof mid {
+    int64 m1 = 2;
+    int64 m2 = 3;
+  }
+  string after = 4;
+  oneof last {
+    option (buffers.v1.oneof) = {union_type: "Mixed.Last"};
+    double l1 = 5;
+    float l2 = 6;
+  }
+  optional int32 opt_a = 7;
+  optional int32 opt_b = 8;
+}
