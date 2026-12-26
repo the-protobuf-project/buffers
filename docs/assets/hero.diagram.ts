@@ -16,8 +16,8 @@ export default svg(
   436,
   "One .proto goes into buffers, which pins every field to a slot that does not move, and five targets come out.",
   box(20, 190, 200, SOURCE, ".proto", "the schema you author") +
-    line(220, 218, 278, 218) +
     zone(260, 130, 300, 240, "buffers") +
+    line(220, 218, 278, 218) +
     box(280, 190, 260, INK, "graph", "kiln IR plus stable slots") +
     box(280, 300, 260, INK, "buffers.lock", "every field's slot") +
     line(410, 300, 410, 246, "slots", { dash: true, labelX: 440, labelY: 278 }) +
