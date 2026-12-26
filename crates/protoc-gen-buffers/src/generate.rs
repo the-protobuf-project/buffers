@@ -5,7 +5,9 @@ use crate::output;
 use crate::params::{self, Params};
 use crate::seam::{self, TARGET_NAMES};
 use buffers_core::diag::{go_quote, parse_strict};
+use buffers_core::gopkg::Scope;
 use buffers_core::ledger::load_lock;
+use buffers_core::openenum;
 use kiln_abi::plugin::Gen;
 use std::io::Write;
 
@@ -49,6 +51,7 @@ fn check_target(p: &Params) -> Result<(), Failure> {
 pub fn generate(g: &Gen, stderr: &mut dyn Write) -> Result<(), Failure> {
     let (params, protogen) = params::parse(g.param()).map_err(Failure::Fatal)?;
     gopkg::check(g, &protogen.mappings).map_err(Failure::Fatal)?;
+    openenum::check(g, Scope::Imports).map_err(Failure::Fatal)?;
     check_target(&params)?;
     let strict = parse_strict(&params.strict).map_err(Failure::Generation)?;
     let prior = load_lock(&params.lock).map_err(Failure::Generation)?;

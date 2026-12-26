@@ -25,6 +25,8 @@ pub mod graph;
 pub mod ledger;
 /// Name helpers.
 pub mod naming;
+/// The one rule of Go's descriptor check that kiln does not enforce (kiln issue #121).
+pub mod openenum;
 /// Decoding of buffers and google.api options.
 pub mod options;
 /// Prost types of the buffers protos, written by hand.

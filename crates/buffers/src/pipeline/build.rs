@@ -12,6 +12,7 @@ use super::sourcejob::{Prepared, source_job};
 use super::twin::Twin;
 use buffers_core::gopkg::{self, Rules};
 use buffers_core::graph::{self, Options, Schema};
+use buffers_core::openenum;
 use kiln_abi::plugin::{Gen, Options as Serve};
 use std::cell::RefCell;
 use std::path::Path;
@@ -123,6 +124,7 @@ fn refuse(g: &Gen, plan: &Plan) -> Result<(), String> {
         Rules::PLUGIN
     };
     gopkg::check(g, &[], rules).map_err(|e| format!("build plugin request: {e}"))?;
+    openenum::check(g, rules.scope).map_err(|e| format!("build plugin request: {e}"))?;
     lacks.map_or(Ok(()), Err)
 }
 

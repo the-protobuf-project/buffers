@@ -4,6 +4,7 @@ mod cases;
 mod dupes;
 mod gopkg;
 mod lock;
+mod openenum;
 mod params;
 mod process;
 mod protogen;
