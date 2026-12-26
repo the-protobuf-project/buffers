@@ -104,11 +104,10 @@ else
   fi
 
   all="$(rust_files)" || { echo "  audit error: git ls-files failed"; status=1; all=""; }
-  # Generated prost code is out; rs_code also drops test files (tests/, tests.rs, *_test.rs).
+  # rs_code drops test files (tests/, tests.rs, *_test.rs).
   rs_all=(); rs_code=()
   while IFS= read -r file; do
     [ -n "$file" ] || continue
-    case "$file" in crates/buffers-core/src/pb/*) continue ;; esac
     rs_all+=("$file")
     case "$file" in */tests/* | */tests.rs | *_test.rs) ;; *) rs_code+=("$file") ;; esac
   done <<EOF

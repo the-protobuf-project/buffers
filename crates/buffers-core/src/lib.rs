@@ -18,9 +18,7 @@ pub mod ledger;
 pub mod naming;
 /// Decoding of buffers and google.api options.
 pub mod options;
-/// Prost types generated from the buffers protos.
-// generated code
-#[allow(missing_docs, clippy::all)]
+/// Prost types of the buffers protos, written by hand.
 pub mod pb;
 /// The file header.
 pub mod provenance;
