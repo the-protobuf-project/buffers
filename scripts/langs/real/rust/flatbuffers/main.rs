@@ -1,6 +1,5 @@
 // Builds one Sensor, serialises it and reads two fields back.
-use realcheck::enums_generated::sensors::v_1::SensorKind;
-use realcheck::sensors_generated::sensors::v_1::{Sensor, SensorArgs};
+use realcheck::schema::sensors::v_1::{Sensor, SensorArgs, SensorKind};
 
 fn main() {
     let mut fbb = flatbuffers::FlatBufferBuilder::new();

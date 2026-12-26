@@ -57,8 +57,8 @@ cat "$work/analyze.log" "$work/run.log" >>"$log"
 if [ $st -ne 0 ]; then
   first=$(grep -m1 -E '^ +error' "$work/analyze.log" | sed 's/^ *//; s#lib/##; s/\. Try .* - / - /' | cut -c1-170)
   count=$(grep -c -E '^ +error' "$work/analyze.log")
-  ok="geometry round trip failed"
-  [ $run -eq 0 ] && ok="geometry round trip ok"
+  ok="round trip failed"
+  [ $run -eq 0 ] && ok="round trip ok"
   say "fails" "$cmd: $first ($count error(s); $ok)"
 fi
 [ $run -eq 0 ] || say "fails" "$cmd: round trip exit $run"

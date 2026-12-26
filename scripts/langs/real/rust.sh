@@ -41,11 +41,16 @@ mods() {
 }
 
 case $target in
-  flatbuffers | capnp)
-    # These files name each other as crate::NAME_generated or crate::NAME_capnp,
-    # so every file becomes a top-level module, by its base name.
-    pat='*_generated.rs'
-    [ "$target" = capnp ] && pat='*_capnp.rs'
+  flatbuffers)
+    # One module tree, declared by the mod.rs that flatc writes at its root.
+    [ -f "$src/mod.rs" ] || say "not run" "no mod.rs in $src"
+    cp -R "$src" "$proj/src/schema"
+    printf 'pub mod schema;\n' >"$proj/src/lib.rs"
+    ;;
+  capnp)
+    # These files name each other as crate::NAME_capnp, so every file becomes a
+    # top-level module, by its base name.
+    pat='*_capnp.rs'
     : >"$proj/src/lib.rs"
     find "$src" -name "$pat" | sort >"$work/rust-$target.list"
     [ -s "$work/rust-$target.list" ] || say "not run" "no $pat file in $src"

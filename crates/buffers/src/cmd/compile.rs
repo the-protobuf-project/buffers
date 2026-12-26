@@ -69,7 +69,9 @@ fn compile_language(
         return Ok(());
     }
     let target_out = cfg.lang_dir(e, l);
-    for mut req in langs::plan(&e.target, l, dir, &target_out, groups) {
+    let requests = langs::plan(&e.target, l, dir, &target_out, groups);
+    for req in &requests {
+        let mut req = req.clone();
         // The schema on disk carries the annotation blocks of every language.
         req.annotated = languages.to_vec();
         if langs::go_files_need_renaming(&e.target, l) {
@@ -77,6 +79,9 @@ fn compile_language(
         } else {
             langs::run(&req).map_err(|x| x.to_string())?;
         }
+    }
+    if langs::dart_imports_need_fixing(&e.target, l) {
+        langs::fix_dart_imports(&requests).map_err(|x| x.to_string())?;
     }
     let _ = writeln!(out, "{:<12} -> {target_out} ({l})", e.target);
     Ok(())

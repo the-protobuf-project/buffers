@@ -71,8 +71,8 @@ fn capnp_rust_and_cpp_are_not_nested_twice() {
             got[0].out_dir
         );
     }
-    // flatc's C++ and Rust really are flat, and still mirror the tree.
-    let got = plan("flatbuffers", "rust", "schema", "out", &groups);
+    // flatc's C++ and Swift really are flat, and still mirror the tree.
+    let got = plan("flatbuffers", "swift", "schema", "out", &groups);
     assert_eq!(got[0].out_dir, "out/bacnet/object/v1");
 }
 

@@ -6,6 +6,7 @@
 //! schema is more useful than anything this crate could say about flatc.
 
 use crate::error::{Error, NO_TOOLCHAIN, exit_text, go_quote, io_text};
+use crate::flatcrust::{is_rust, umbrella};
 use crate::fsx::{look_path, mkdir_all};
 use crate::generators::check_generator;
 use crate::gopath::abs;
@@ -54,6 +55,11 @@ pub(crate) fn run_with(
     r.out_dir = abs(&r.out_dir).map_err(Error::new)?;
     check_generator(&r)?;
 
+    let _umbrella = if is_rust(&r.target, &r.language) {
+        Some(umbrella(&mut r)?)
+    } else {
+        None
+    };
     for batch in batches(tool, &r.files) {
         let mut one = r.clone();
         one.files = batch;

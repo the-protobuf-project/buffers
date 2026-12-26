@@ -1,5 +1,6 @@
 //! Where generated code lands, and how schema files are grouped to get there.
 
+use crate::flatcrust::{FLAGS, is_rust};
 use crate::gopath::{clean, dir, join};
 use crate::packages::{generator_options, include_flags, package_flags};
 use crate::request::Request;
@@ -38,11 +39,12 @@ const NESTING: &[(&str, Nesting)] = &[
     ("php", NestByNamespace),
     ("ts", NestByNamespace),
     ("typescript", NestByNamespace),
+    // One module tree for the whole schema (see flatcrust).
+    ("rust", NestByNamespace),
     // flatcc writes flat headers named after each schema, like flatc's C++.
     ("c", NestFlat),
     ("cpp", NestFlat),
     ("c++", NestFlat),
-    ("rust", NestFlat),
     ("swift", NestFlat),
     ("dart", NestFlat),
     ("lobster", NestFlat),
@@ -139,7 +141,22 @@ pub fn plan(
         req.options = generator_options(target, lang, g);
         out.push(req);
     }
+    if is_rust(target, lang) {
+        return one_run(out);
+    }
     out
+}
+
+/// Joins the requests of flatc's Rust into one: its `mod.rs` has to declare the
+/// types of every schema, and each run writes that file anew.
+fn one_run(requests: Vec<Request>) -> Vec<Request> {
+    let mut all = requests.into_iter();
+    let Some(mut first) = all.next() else {
+        return Vec::new();
+    };
+    first.files.extend(all.flat_map(|r| r.files));
+    first.flags = FLAGS.map(String::from).to_vec();
+    vec![first]
 }
 
 /// Buckets schema files by directory, each bucket sorted.

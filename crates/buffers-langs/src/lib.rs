@@ -15,10 +15,12 @@
 mod capability;
 mod capnpschema;
 mod capnpts;
+mod dartimports;
 mod error;
 mod flatcc;
 mod flatcc_decl;
 mod flatcc_limits;
+mod flatcrust;
 mod fsx;
 mod generators;
 mod gofiles;
@@ -42,6 +44,7 @@ mod tests;
 
 pub use capability::{GO_MODULE_FLAG_HINT, flatc_supports_go_module};
 pub use capnpts::{capnp_typescript_hint, capnp_typescript_nested_imports};
+pub use dartimports::{dart_imports_need_fixing, fix_dart_imports};
 pub use error::{Error, NO_TOOLCHAIN};
 pub use generators::{available, capnp_generator, capnp_languages};
 pub use gofiles::{go_files_need_renaming, rename_go_files};

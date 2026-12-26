@@ -8,6 +8,7 @@ mod gofiles;
 mod gostage;
 mod install;
 mod layout;
+mod manyfiles;
 mod runtimeloaded;
 mod support;
 mod toolchain;
