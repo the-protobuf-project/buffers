@@ -49,9 +49,9 @@ fn the_names_and_the_list_text_are_the_plugins() {
     }
 }
 
-/// One test per target: the runs compared are the baseline's, stub or not.
+/// One test per target: the runs compared are the baseline's, whatever the target renders.
 macro_rules! count_tests {
-    ($($n:ident),*) => {$(#[test] fn $n() { targetkit::check_stub(stringify!($n)); })*};
+    ($($n:ident),*) => {$(#[test] fn $n() { targetkit::check_runs(stringify!($n)); })*};
 }
 
 count_tests!(flatbuffers, capnp, thrift, ros, wire);

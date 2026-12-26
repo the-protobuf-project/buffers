@@ -1,6 +1,6 @@
 load("@crates//:defs.bzl", "all_crate_deps")
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
-load("//bazel:tests.bzl", "integration_tests", "manifest_env")
+load("//bazel:tests.bzl", "integration_tests", "kiln_integration_tests", "manifest_env")
 
 # The lints of Cargo.toml ([workspace.lints]: unsafe_code, missing_docs, clippy)
 # are enforced by cargo build and cargo clippy, not repeated as rustc flags here.
@@ -61,26 +61,57 @@ _PROC_MACROS = all_crate_deps(
     proc_macro_dev = True,
 )
 
-# Tests that use the library only.
+# Tests that use the library only. They read no repository file and start
+# neither the binary nor kiln (pipeline_kiln runs scripts it writes itself).
 integration_tests(
     names = [
+        "cli_fsio",
+        "cli_lockpath",
         "cli_pipeline",
+        "cli_target_flag",
         "cli_verify_fake",
         "config_cli",
         "config_go_cases",
         "config_load",
         "config_paths",
+        "pipeline_builtin",
+        "pipeline_edition",
+        "pipeline_gopkg",
+        "pipeline_kiln",
+        "pipeline_setorder",
+        "pipeline_spelling",
+        "pipeline_twin",
     ],
     proc_macro_deps = _PROC_MACROS,
     deps = _DEPS,
 )
 
-# config_example reads examples/ through CARGO_MANIFEST_DIR/../.. (bazel/tests.bzl).
+# config_example and pipeline_inputs read examples/ through
+# CARGO_MANIFEST_DIR/../.. (bazel/tests.bzl).
 integration_tests(
     data = ["//:examples_data"],
-    names = ["config_example"],
+    names = [
+        "config_example",
+        "pipeline_inputs",
+    ],
     proc_macro_deps = _PROC_MACROS,
     rustc_env = manifest_env("crates/buffers"),
+    deps = _DEPS,
+)
+
+# These have the library run the real kiln (kiln::locate finds it through KILN)
+# over protos and descriptor sets, in-process: no binary, no working directory
+# of their own. pipeline_source also reads the examples.
+kiln_integration_tests(
+    names = [
+        "pipeline_commands",
+        "pipeline_errors",
+        "pipeline_fileroot",
+        "pipeline_sets",
+        "pipeline_source",
+    ],
+    package = "crates/buffers",
+    proc_macro_deps = _PROC_MACROS,
     deps = _DEPS,
 )
 

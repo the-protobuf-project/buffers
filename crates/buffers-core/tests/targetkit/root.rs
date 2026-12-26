@@ -19,9 +19,6 @@ mod seam;
 #[path = "../../../protoc-gen-buffers/src/params.rs"]
 mod params;
 #[allow(dead_code)]
-#[path = "../../../protoc-gen-buffers/src/gopath.rs"]
-mod gopath;
-#[allow(dead_code)]
 #[path = "../../../protoc-gen-buffers/src/gopkg.rs"]
 mod gopkg;
 #[allow(dead_code)]

@@ -1,4 +1,4 @@
-//! What the kit must hold of a target, whether it is written or still a stub.
+//! What the kit must hold of a target, whether it renders much or little.
 
 use super::{compare_target, counts};
 
@@ -12,8 +12,8 @@ const KNOWN_ERROR_WORDS: [(&str, &str, &str); 1] = [("capnp", "lockerr", "lock-m
 /// on the target: the count of runs compared is the baseline's, some run
 /// reaches the target, and each run that the shell refuses first is the same
 /// as the baseline, bar the known ones. What the target renders is not looked
-/// at, so this holds for a stub and for a written target alike.
-pub fn check_stub(name: &str) {
+/// at, so this holds for every target alike.
+pub fn check_runs(name: &str) {
     let report = compare_target(name);
     assert_eq!(report.runs.len(), counts(name).protoc, "{name}");
     let (reached, refused): (Vec<_>, Vec<_>) = report.runs.iter().partition(|r| r.rendered);

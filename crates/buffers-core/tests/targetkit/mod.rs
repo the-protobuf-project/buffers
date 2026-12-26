@@ -23,7 +23,7 @@ mod compare;
 mod expected;
 mod protoc;
 mod runs;
-mod stubcheck;
+mod targetcheck;
 mod work;
 
 pub use compare::{Observed, compare, strip_header};
@@ -32,7 +32,7 @@ pub use runs::{Run, all_runs};
 pub use work::{prepare, request};
 pub use expected::expected;
 pub use runs::{counts, runs_of};
-pub use stubcheck::check_stub;
+pub use targetcheck::check_runs;
 
 /// How one run compared.
 #[derive(Debug)]

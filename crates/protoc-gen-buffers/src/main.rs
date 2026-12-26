@@ -19,7 +19,6 @@
 //! [`seam::build_and_render`].
 
 mod generate;
-mod gopath;
 mod gopkg;
 mod lockfile;
 mod output;

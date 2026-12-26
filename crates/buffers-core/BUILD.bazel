@@ -48,7 +48,9 @@ integration_tests(
         "emit_buf",
         "flatbuffers_plan",
         "goio_text",
+        "gopath_names",
         "gopath_rules",
+        "gopkg_names",
         "graph_units",
         "ledger_assign",
         "ledger_equal",
@@ -86,7 +88,7 @@ integration_tests(
 )
 
 # Tests that have kiln compile protos (kiln_abi::plugintest and tests/model, through
-# KILN) and build the graph from the request. kiln is the pinned release binary
+# KILN; gopkg_rules writes its protos below CARGO_TARGET_TMPDIR) and build the graph from the request. kiln is the pinned release binary
 # of bazel/kiln.bzl, so they run offline. thrift_langs also asks a thrift on PATH
 # for its generators and does without one. The files of tests/model and the
 # helpers that tests include with #[path] are sources of the tests that use them.
@@ -97,6 +99,7 @@ kiln_integration_tests(
     names = [
         "graph_diag",
         "graph_imported",
+        "gopkg_rules",
         "graph_strict",
         "model_baseline",
         "model_strict",
