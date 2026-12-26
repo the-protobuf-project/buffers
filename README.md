@@ -353,17 +353,15 @@ so unlike Cap'n Proto there is nothing extra to install per language.
 
 How far one `.proto` reaches, by backend count:
 
-```mermaid
-sankey-beta
+| Target | Backends |
+|---|---|
+| `thrift` | 30 |
+| `flatbuffers` | 15 |
+| `capnp` | 8 |
+| `ros` | 3 |
+| `wire` | 3 |
 
-protobuf,thrift,30
-protobuf,flatbuffers,15
-protobuf,capnp,8
-protobuf,ros,3
-protobuf,wire,3
-```
-
-The widths are generator backends, as `buffers targets` counts them, not a quality
+The numbers are generator backends, as `buffers targets` counts them, not a quality
 ranking, and Thrift's is the superset across versions rather than any one build.
 Seven of its 30 emit documentation or a schema description rather than a
 language — GraphViz, HTML, Markdown, Mermaid, JSON, XML and XSD;
