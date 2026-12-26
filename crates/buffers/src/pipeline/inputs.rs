@@ -5,6 +5,7 @@ use crate::config::Config;
 use crate::goio;
 use buffers_core::gopath;
 use std::fs;
+use std::io::ErrorKind;
 use std::path::Path;
 
 /// Where the protos are: the `proto:` section of the config.
@@ -40,22 +41,38 @@ pub struct SourcePlan {
     pub roots: Vec<String>,
     /// Each file to generate: its proto path, then where it is on disk.
     pub files: Vec<(String, String)>,
+    /// The failure of the first file that could not be found or opened. The old
+    /// compiler reported it only when the files that could be opened compiled
+    /// without a problem of their own.
+    pub pending: Option<String>,
 }
 
 impl SourcePlan {
     /// The file on disk that the proto path `name` is, looking under each root
-    /// in turn.
+    /// in turn; None when it is not found or cannot be opened.
     pub fn resolve(&self, name: &str) -> Option<String> {
-        resolve(&self.roots, name)
+        resolve(&self.roots, name).ok().flatten()
     }
 }
 
-/// The first root that holds `name`, as a path on disk.
-fn resolve(roots: &[String], name: &str) -> Option<String> {
-    roots
-        .iter()
-        .map(|r| gopath::join(&[r, name]))
-        .find(|p| Path::new(p).is_file())
+/// The first root that holds `name`, as a path on disk, found the way the old
+/// compiler's source resolver found it: a root without the file is passed over,
+/// any other failure to open it ends the search (a root that is itself a file
+/// is "not a directory"), and a directory is found but cannot be read. The
+/// sentence of a failure has no `compile:` in front.
+pub fn resolve(roots: &[String], name: &str) -> Result<Option<String>, String> {
+    for root in roots {
+        let at = gopath::join(&[root, name]);
+        match fs::File::open(&at) {
+            Ok(f) if f.metadata().is_ok_and(|m| m.is_dir()) => {
+                return Err(format!("read {at}: is a directory"));
+            }
+            Ok(_) => return Ok(Some(at)),
+            Err(e) if e.kind() == ErrorKind::NotFound => {}
+            Err(e) => return Err(format!("open {at}: {}", goio::reason(&e))),
+        }
+    }
+    Ok(None)
 }
 
 /// Plans a compile from source: discovers the files, or takes the ones the
@@ -73,15 +90,27 @@ pub fn plan_source(input: &Input) -> Result<SourcePlan, String> {
         targets = input.generate.clone();
     }
     let mut files = Vec::new();
+    let mut pending = None;
     for name in targets {
-        let Some(disk) = resolve(&roots, &name) else {
-            let last = roots.last().map_or("", String::as_str);
-            let at = gopath::join(&[last, &name]);
-            return Err(format!("compile: open {at}: no such file or directory"));
+        let failed = match resolve(&roots, &name) {
+            Ok(Some(disk)) => {
+                files.push((name, disk));
+                continue;
+            }
+            Ok(None) => {
+                let last = roots.last().map_or("", String::as_str);
+                let at = gopath::join(&[last, &name]);
+                format!("compile: open {at}: no such file or directory")
+            }
+            Err(e) => format!("compile: {e}"),
         };
-        files.push((name, disk));
+        pending.get_or_insert(failed);
     }
-    Ok(SourcePlan { roots, files })
+    Ok(SourcePlan {
+        roots,
+        files,
+        pending,
+    })
 }
 
 /// Finds every .proto under the roots, as paths relative to the root that holds

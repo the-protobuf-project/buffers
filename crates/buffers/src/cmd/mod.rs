@@ -6,6 +6,8 @@ pub mod compile;
 pub mod difflock;
 /// `buffers doctor`.
 pub mod doctor;
+/// Files and directories as Go's `os` package makes them.
+pub mod fsio;
 /// `buffers generate`.
 pub mod generate;
 /// Go's path joining.

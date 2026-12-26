@@ -4,6 +4,8 @@
 //! `FILE:LINE:COL: message`. kiln prints `error[code]: message` and then
 //! ` --> FILE:LINE:COL`; the first one becomes the same shape.
 
+use super::edition::{literal_at, refusal};
+use super::inputs::resolve;
 use super::kiln::Failure;
 use buffers_core::gopath;
 
@@ -66,11 +68,21 @@ fn quoted_at(source: &str, at: (usize, usize)) -> Option<String> {
     )
 }
 
+/// What kiln says of an edition it does not know.
+const UNRECOGNIZED_EDITION: &str = "unrecognized `edition` declaration value";
+
 /// The year of an edition that kiln itself calls not yet fully supported.
 fn unsupported_edition(message: &str) -> Option<&str> {
     let rest = message.strip_prefix("edition \"")?;
     let (year, tail) = rest.split_once('"')?;
     tail.starts_with(" not yet fully supported").then_some(year)
+}
+
+/// The path of kiln's `could not resolve path "NAME": not a directory`: an
+/// import looked for under a root that is a file.
+fn not_a_directory(message: &str) -> Option<&str> {
+    let rest = message.strip_prefix("could not resolve path \"")?;
+    rest.strip_suffix("\": not a directory")
 }
 
 /// The sentence of the compile error for a failed run of kiln. `roots` are the
@@ -87,7 +99,11 @@ pub fn describe(f: &Failure, roots: &[String], source: &dyn Fn(&str) -> Option<S
     };
     let mut message = p.message.clone();
     if let Some(year) = unsupported_edition(&p.message) {
-        message = format!("edition value \"{year}\" not recognized; should be one of [\"2023\"]");
+        message = refusal(year);
+    }
+    if p.code == "proto::syntax" && p.message == UNRECOGNIZED_EDITION {
+        let value = p.at.and_then(|at| literal_at(&source(&p.file)?, at));
+        message = value.map_or(message, |v| refusal(&v));
     }
     if p.code == "proto::unresolved-import" {
         let name = p.at.and_then(|at| quoted_at(&source(&p.file)?, at));
@@ -98,6 +114,12 @@ pub fn describe(f: &Failure, roots: &[String], source: &dyn Fn(&str) -> Option<S
                 gopath::join(&[last, &name])
             );
         }
+    }
+    if p.code == "proto::import"
+        && let Some(name) = not_a_directory(&p.message)
+        && let Err(said) = resolve(roots, name)
+    {
+        message = said;
     }
     match p.at {
         Some((l, c)) => format!("compile: {}:{l}:{c}: {message}", p.file),

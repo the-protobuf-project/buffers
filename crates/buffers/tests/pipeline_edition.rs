@@ -1,6 +1,23 @@
 //! Finding the edition string in the text of a proto.
 
-use buffers::pipeline::edition::edition_position;
+use buffers::pipeline::edition::{edition_position, literal_at, refusal};
+
+#[test]
+fn literals_side_by_side_make_one_value() {
+    assert_eq!(
+        literal_at("edition = \"2025\";", (1, 11)),
+        Some("2025".into())
+    );
+    assert_eq!(
+        literal_at("edition = \"20\"\n  '25';", (1, 11)),
+        Some("2025".into())
+    );
+    assert_eq!(literal_at("edition = 2025;", (1, 11)), None);
+    assert_eq!(
+        refusal("2026"),
+        "edition value \"2026\" not recognized; should be one of [\"2023\"]"
+    );
+}
 
 #[test]
 fn the_position_is_that_of_the_opening_quote() {

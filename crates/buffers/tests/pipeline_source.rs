@@ -106,6 +106,19 @@ fn edition_2023_is_read_and_2024_is_refused_with_its_position() {
 }
 
 #[test]
+fn every_edition_but_2023_is_refused_in_the_words_of_2024() {
+    for year in ["2025", "2026", "2027"] {
+        let text = format!("edition = \"{year}\";\npackage a.v1;\nmessage A {{ string x = 1; }}\n");
+        let t = tree(&[("a.proto", &text)]);
+        let err = compile(t.path(), &[]).err().unwrap_or_default();
+        let want = format!(
+            "compile: a.proto:1:11: edition value \"{year}\" not recognized; should be one of [\"2023\"]"
+        );
+        assert_eq!(err, want);
+    }
+}
+
+#[test]
 fn generate_narrows_the_files_and_imports_come_first() {
     let a = "syntax = \"proto3\";\npackage p;\nimport \"z.proto\";\nmessage A { Z z = 1; }\n";
     let z = "syntax = \"proto3\";\npackage p;\nmessage Z { string s = 1; }\n";

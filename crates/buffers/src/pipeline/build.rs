@@ -24,6 +24,9 @@ struct Plan {
 fn plan(input: &Input, dir: &Path) -> Result<Plan, String> {
     if input.descriptor_set.is_empty() {
         let source = plan_source(input)?;
+        if let (true, Some(failed)) = (source.files.is_empty(), &source.pending) {
+            return Err(failed.clone());
+        }
         let job = Job {
             roots: source.roots.clone(),
             inputs: source.files.iter().map(|(_, disk)| disk.clone()).collect(),
@@ -79,6 +82,9 @@ pub fn schema(input: &Input, opts: &Options, kiln_at: Option<&Path>) -> Result<S
     let dir = tempfile::tempdir().map_err(|e| format!("create temporary directory: {e}"))?;
     let plan = plan(input, dir.path())?;
     let request = compile(&plan, kiln_at, dir.path())?;
+    if let Some(failed) = &plan.source.pending {
+        return Err(failed.clone());
+    }
     let built = RefCell::new(None);
     let from_source = plan.given.is_none();
     Serve::default()

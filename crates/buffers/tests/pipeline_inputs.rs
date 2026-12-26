@@ -121,16 +121,18 @@ fn a_plan_needs_paths_and_protos_and_findable_generate_names() {
     assert_eq!(err, Some(format!("no .proto files under {}", paths[0])));
     write_files(root.path(), &[("a/v1/a.proto", "syntax = \"proto3\";")]);
     let generate = vec!["nosuch/x.proto".to_string()];
-    let err = plan_source(&Input {
+    let planned = plan_source(&Input {
         paths: paths.clone(),
         generate,
         ..Input::default()
-    });
+    })
+    .unwrap_or_default();
     let want = format!(
         "compile: open {}/nosuch/x.proto: no such file or directory",
         paths[0]
     );
-    assert_eq!(err.err(), Some(want));
+    assert!(planned.files.is_empty());
+    assert_eq!(planned.pending, Some(want));
     let plan = plan_source(&Input {
         paths,
         ..Input::default()

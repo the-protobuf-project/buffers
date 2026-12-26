@@ -1,7 +1,7 @@
 //! What a run writes: the rendered files, the ordinal ledger and the diagnostics.
 
+use super::fsio::{mkdir_all, write_file};
 use super::gopath::{dir, join};
-use crate::goio;
 use crate::pipeline::Sink;
 use buffers_core::diag::{Diagnostic, parse_strict};
 use std::io::Write;
@@ -43,15 +43,10 @@ impl Sink for DiskSink<'_> {
             let _ = writeln!(self.out, "  would write {path} ({} bytes)", content.len());
             return Ok(());
         }
-        make_dir(&dir(&path)).map_err(|e| e.to_string())?;
-        std::fs::write(&path, content).map_err(|e| goio::open_error(&path, &e))
+        let parent = dir(&path);
+        mkdir_all(&parent).map_err(|e| format!("create {parent}: {e}"))?;
+        write_file(&path, content)
     }
-}
-
-/// Creates a directory and its parents; the error reads as Go's `create`.
-fn make_dir(path: &str) -> Result<(), String> {
-    std::fs::create_dir_all(path)
-        .map_err(|e| format!("create {path}: mkdir {path}: {}", goio::reason(&e)))
 }
 
 /// Persists the ordinal ledger, once for the whole run. Nothing happens for an
@@ -72,10 +67,8 @@ pub fn write_lock(
         let _ = writeln!(out, "  would write {path} ({} bytes)", body.len());
         return Ok(());
     }
-    let parent = dir(path);
-    std::fs::create_dir_all(&parent)
-        .map_err(|e| format!("mkdir {parent}: {}", goio::reason(&e)))?;
-    std::fs::write(path, body).map_err(|e| goio::open_error(path, &e))
+    mkdir_all(&dir(path))?;
+    write_file(path, body.as_bytes())
 }
 
 /// Prints the diagnostics and fails on the ones the strictness spec makes errors.
