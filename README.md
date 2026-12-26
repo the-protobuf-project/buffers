@@ -21,6 +21,10 @@
 > release tag in CI, commit `buffers.lock`, and review the diff before shipping a
 > regenerated schema.
 
+<p align="center">
+  <img src="docs/assets/hero.svg" alt="One .proto goes into buffers, which pins every field to a slot that does not move, and five targets come out." width="900">
+</p>
+
 ## Contents
 
 - [Why](#why)
@@ -63,17 +67,24 @@ out the other side. ROS is one of five backends, not the point of the tool.
 
 ```mermaid
 flowchart LR
-    P[".proto + AIP"] --> IR["buffers graph<br/>from the kiln IR<br/>+ stable slots"]
-    L[("buffers.lock")] <--> IR
-    IR --> FB[".fbs"]
-    IR --> CP[".capnp + RPC"]
-    IR --> TH[".thrift + services"]
-    IR --> RS[".msg / .srv"]
-    IR --> WR["wire.gradle.kts"]
-    FB --> FC["flatc → 15 backends"]
-    CP --> CC["capnp → 8 backends"]
-    TH --> TC["thrift → 30 backends"]
+  classDef source stroke:#fcc005,stroke-width:2px
+  P[".proto + AIP"]:::source --> G
+  subgraph B["buffers"]
+    G["graph: kiln IR plus stable slots"]
+    L["buffers.lock"]
+  end
+  L <--> G
+  G --> FB[".fbs"]
+  G --> CP[".capnp + RPC"]
+  G --> TH[".thrift + services"]
+  G --> RS[".msg / .srv"]
+  G --> WR["wire.gradle.kts"]
+  FB --> FC["flatc: 15 backends"]
+  CP --> CC["capnp: 8 backends"]
+  TH --> TC["thrift: 30 backends"]
 ```
+
+One `.proto` goes through the buffers graph, with `buffers.lock` holding every field's slot, into five outputs; `flatc`, `capnp` and `thrift` then turn the first three into code.
 
 ## The problem it actually solves
 
@@ -237,40 +248,17 @@ buf build proto -o descriptors.binpb --as-file-descriptor-set
 
 ### Picking a target for a language
 
-`buffers targets` prints this for your machine, and `buffers doctor` prints what
+`buffers targets` prints each target's languages for your machine, and `buffers doctor` prints what
 is missing and the exact command to install it.
 
-```mermaid
----
-title: "How far each target reaches"
-config:
-  themeVariables:
-    cScale0: "#4285F4"
-    cScale1: "#1F9D55"
-    cScale2: "#D22128"
----
-radar-beta
-  axis cpp["C++"], go["Go"], rust["Rust"], py["Python"]
-  axis java["Java"], kt["Kotlin"], dart["Dart"], swift["Swift"]
-  axis ts["TypeScript"]
+The language table below says, for each language, whether a target reaches it and what that takes;
+a dash means it does not. `ros` and `wire` are narrow by design rather than by limitation:
+each hands the schema to a build system, colcon for ros and Gradle for wire, and reaches
+the languages that build system supports.
 
-  curve fb["FlatBuffers"]{2, 2, 2, 2, 2, 2, 2, 2, 2}
-  curve cp["Cap'n Proto"]{2, 2, 2, 1, 1, 1, 0, 0, 1}
-  curve th["Thrift"]{2, 2, 2, 2, 2, 2, 2, 1, 1}
-
-  max 2
-  min 0
-```
-
-Two means the generator runs and produces code, one means it works with a caveat
-worth reading below, zero means no generator exists. `ros` and `wire` are left off
-the radar because they are narrow by design rather than by limitation — ros
-reaches C++ and Python through colcon, wire reaches Java, Kotlin and Swift through
-Gradle — and plotting two mostly-empty shapes would say less than that sentence
-does.
-
-FlatBuffers is the only shape that closes, which is why it is the one to reach for
-when a project spans every client you have.
+FlatBuffers reaches the most languages: of the ten below, eight generate, and seven
+of those are proven by a round trip. Its Rust and Dart output does not compile yet for a
+schema that spans several files or directories; the table says what works instead.
 
 Everything below was earned against this repository's own emitted schema rather
 than read off a feature list. [docs/languages.md](docs/languages.md) repeats it cell
@@ -423,24 +411,22 @@ so unlike Cap'n Proto there is nothing extra to install per language.
 
 How far one `.proto` reaches, by backend count:
 
-```mermaid
-sankey-beta
+| Target | Backends |
+|---|---|
+| `thrift` | 30 |
+| `flatbuffers` | 16 |
+| `capnp` | 8 |
+| `ros` | 3 |
+| `wire` | 3 |
 
-protobuf,thrift,30
-protobuf,flatbuffers,15
-protobuf,capnp,8
-protobuf,ros,3
-protobuf,wire,3
-```
-
-The widths are generator backends, as `buffers targets` counts them, not a quality
+The numbers are generator backends, as `buffers targets` counts them, not a quality
 ranking, and Thrift's is the superset across versions rather than any one build.
 Seven of its 30 emit documentation or a schema description rather than a
 language — GraphViz, HTML, Markdown, Mermaid, JSON, XML and XSD;
 Cap'n Proto's eight are the ones that vary: C++ is built into `capnp` itself and
 Python needs no generator at all, while the other six are separately installed
 `capnpc-` plugins — five binaries, since Kotlin is served by `capnpc-java`.
-Thrift's and FlatBuffers' are all built into the one binary. Reach is one axis —
+Thrift's are all built into the one binary, and so are FlatBuffers' except C, which needs `flatcc`. Reach is one axis —
 what each format can actually *hold* is the next section, and it runs the other
 way.
 
@@ -502,37 +488,29 @@ mirroring the proto source tree, and packages taken from the proto's own
 
 One `proto/billing/v1/billing.proto` becomes:
 
-```mermaid
----
-config:
-  themeVariables:
-    treeView:
-      labelColor: "#717a84"
-      lineColor: "#717a84"
----
-treeView-beta
-    generated/
-        cpp/
-            billing/
-                v1/
-                    billing_generated.h
-        go/
-            billingv1/
-                order.go
-        java/
-            com/
-                billing/
-                    v1/
-                        Order.java
-        python/
-            billing/
-                v1/
-                    Order.py
-        ts/
-            billing/
-                v1.ts
-                v1/
-                    order.ts
+```text
+generated/
+├── cpp/
+│   └── billing/
+│       └── v1/
+│           └── billing_generated.h
+├── go/
+│   └── billingv1/
+│       └── order.go
+├── java/
+│   └── com/
+│       └── billing/
+│           └── v1/
+│               └── Order.java
+├── python/
+│   └── billing/
+│       └── v1/
+│           └── Order.py
+└── ts/
+    └── billing/
+        ├── v1.ts
+        └── v1/
+            └── order.ts
 ```
 
 The three that declare a package declare the one the proto asked for —
@@ -796,14 +774,14 @@ Precedence when the three sources disagree:
 
 ```mermaid
 flowchart TD
-    A{"explicit<br/>(buffers.v1.field).ordinal?"}
-    A -- yes --> P["use the pin<br/>and report if it contradicts the ledger"]
-    A -- no --> B{"recorded in buffers.lock?"}
-    B -- yes --> L["use the ledger<br/>a consumer is already reading that slot"]
-    B -- no --> D["derive from the proto field number"]
+  A["pinned ordinal?"]
+  A --> P["yes: use the pin, and report it if it contradicts the ledger"]
+  A --> B["no: recorded in buffers.lock?"]
+  B --> L["yes: use the ledger, because a consumer is already reading that slot"]
+  B --> D["no: derive from the proto field number"]
 ```
 
-A pin outranks the ledger — it is the escape hatch for adopting a `.capnp` that
+A pin, the explicit `(buffers.v1.field).ordinal` option, outranks the ledger — it is the escape hatch for adopting a `.capnp` that
 predates this plugin — but a pin that contradicts the ledger is *reported*,
 because noticing a slot moving is the ledger's entire job.
 
@@ -824,41 +802,33 @@ behind [store](https://github.com/the-protobuf-project/store) and
 [cache](https://github.com/the-protobuf-project/cache);
 [docs/on-kiln.md](docs/on-kiln.md) says which module replaced which part of it.
 
-```mermaid
----
-config:
-  themeVariables:
-    treeView:
-      labelColor: "#717a84"
-      lineColor: "#717a84"
----
-treeView-beta
-    buffers/
-        protobuf/
-            buffers/
-                v1/
-                    annotations.proto
-                    rpc.proto
-                    schema.proto
-        crates/
-            protoc-gen-buffers/
-            buffers/
-            buffers-langs/
-            buffers-core/
-                options/
-                pb/
-                graph/
-                ledger/
-                diag/
-                targets/
-                    flatbuffers/
-                    capnp/
-                    thrift/
-                    ros/
-                    wire/
-        plugin/
-            pb/
-                bufferspbv1/
+```text
+buffers/
+├── protobuf/
+│   └── buffers/
+│       └── v1/
+│           ├── annotations.proto
+│           ├── rpc.proto
+│           └── schema.proto
+├── crates/
+│   ├── protoc-gen-buffers/
+│   ├── buffers/
+│   ├── buffers-langs/
+│   └── buffers-core/
+│       ├── options/
+│       ├── pb/
+│       ├── graph/
+│       ├── ledger/
+│       ├── diag/
+│       └── targets/
+│           ├── flatbuffers/
+│           ├── capnp/
+│           ├── thrift/
+│           ├── ros/
+│           └── wire/
+└── plugin/
+    └── pb/
+        └── bufferspbv1/
 ```
 
 `protobuf/buffers/v1` is the vocabulary, published as a BSR module. `crates/`
@@ -869,36 +839,30 @@ through it:
 
 ```mermaid
 flowchart TB
-    subgraph entry["entry points"]
-        PL["protoc-gen-buffers<br/>emits schema, runs no compiler"]
-        CL["buffers<br/>starts kiln, renders, drives toolchains"]
-    end
-
-    K["kiln IR<br/>the API graph of the request"]
-
-    subgraph core["buffers-core"]
-        O["options<br/>buffers.v1 to plain values"]
-        G["graph<br/>the IR to the message graph<br/>+ stable slots"]
-        LD["ledger<br/>buffers.lock"]
-        subgraph targets["targets"]
-            T1["flatbuffers"]
-            T2["capnp"]
-            T3["thrift"]
-            T4["ros"]
-            T5["wire"]
-        end
-    end
-
-    LG["buffers-langs<br/>drives flatc, capnp, thrift<br/>reports what is missing"]
-
-    PL --> K
-    CL --> K
-    K --> G
-    O -.-> G
-    LD <--> G
-    G --> T1 & T2 & T3 & T4 & T5
-    T1 & T2 & T3 --> LG
+  subgraph entry["entry points"]
+    PL["protoc plugin: emits schema, runs no compiler"]
+    CL["buffers CLI: starts kiln, renders, drives toolchains"]
+  end
+  K["kiln IR: the API graph of the request"]
+  subgraph core["buffers-core"]
+    O["options: buffers.v1 to plain values"]
+    G["graph: the IR to the message graph, plus stable slots"]
+    LD["ledger: buffers.lock"]
+    TA["targets: flatbuffers, capnp, thrift"]
+    TB["targets: ros, wire"]
+  end
+  LG["buffers-langs: drives flatc, capnp, thrift, reports what is missing"]
+  PL --> K
+  CL --> K
+  K --> G
+  O -.-> G
+  LD <--> G
+  G --> TA
+  G --> TB
+  TA --> LG
 ```
+
+`protoc-gen-buffers` is the protoc plugin and `buffers` is the CLI; both read the request through kiln, and only `flatbuffers`, `capnp` and `thrift` go on to `buffers-langs` and a compiler.
 
 `buffers-core::targets` is the one place that names the five targets: a `Target`
 with one `render` from a request to the files and the diagnostics. The golden

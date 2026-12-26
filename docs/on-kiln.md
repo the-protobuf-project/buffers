@@ -85,6 +85,5 @@ One list. Item 3 is done; the others are not.
 
 Not part of the release; each is to be decided on its own.
 
-- The README's diagrams are being redrawn on another branch; two of them no longer match the measured table (the radar's FlatBuffers values, and "flatc: 15 backends" now that C comes through flatcc): to correct when that branch is merged.
 - flatcc refuses five constructs the .fbs output can hold (see N1 in [differences.md](differences.md)): whether to change the emitted .fbs for them is a separate decision.
 - An atomic, merged write of buffers.lock (temp file and rename; keep the entries of files the run was not given): a behaviour change, to be decided on its own. It would make strategy: all unnecessary under buf (L16 in [differences.md](differences.md)).

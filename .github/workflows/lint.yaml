@@ -114,3 +114,19 @@ jobs:
       # examples are included because they are what a reader copies.
       - name: api-linter
         run: ./scripts/aip.sh
+
+  diagrams:
+    name: Diagrams
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+
+      # Fails when an SVG is not what its .diagram.ts source makes.
+      - name: Check the diagrams
+        run: node docs/assets/kit/render.ts docs/assets --check
