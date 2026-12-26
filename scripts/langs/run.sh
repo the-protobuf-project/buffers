@@ -30,7 +30,10 @@ run_one() {
     echo $? >rc
     find generated -type f 2>/dev/null | sort >files
   )
-  sed -i.bak "s#$dir#<dir>#g" "$dir/out" "$dir/err" && rm -f "$dir/out.bak" "$dir/err.bak"
+  # Two things differ between runs by themselves: the directory, and the stack
+  # addresses that capnpc-java prints when it aborts. TOOLS_DIR stays out of the text.
+  sed -i.bak -e "s#$dir#<dir>#g" -e "s#${TOOLS:-/nonexistent}#<tools>#g" \
+    -e 's#^stack: [0-9a-f ]*$#stack: <addresses>#' "$dir/out" "$dir/err" && rm -f "$dir/out.bak" "$dir/err.bak"
 }
 
 # same_runs CELL: succeeds when both runs have one exit code, one stdout, one

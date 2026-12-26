@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # The cells of the language table: "TARGET LANGUAGE GROUP" per line.
-# The main cells are the lists that "buffers targets" prints (flatbuffers 15,
-# capnp 9, thrift 30, ros 3, wire 3). The extra cells are spellings the README
+# The main cells are the lists that "buffers targets" prints (flatbuffers 16, with
+# c, which flatcc compiles, capnp 9, thrift 30, ros 3, wire 3). The extra cells are spellings the README
 # table names that are not in those lists.
 
 cell_list() {
   local l
-  for l in cpp csharp dart go java kotlin kotlin-kmp lobster lua nim php python rust swift ts; do
+  for l in c cpp csharp dart go java kotlin kotlin-kmp lobster lua nim php python rust swift ts; do
     echo "flatbuffers $l main"
   done
   for l in 'c++' cpp go rust java kotlin python ts csharp; do echo "capnp $l main"; done

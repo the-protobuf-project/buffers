@@ -273,57 +273,66 @@ FlatBuffers is the only shape that closes, which is why it is the one to reach f
 when a project spans every client you have.
 
 Everything below was earned against this repository's own emitted schema rather
-than read off a feature list, though not all of it the same way:
+than read off a feature list. [docs/languages.md](docs/languages.md) repeats it cell
+by cell, on one machine, with the current tool and with v0.2.4, and every value
+there comes from a command that it names. How the cells were checked:
 
-- **Generated backends** — every cell but Python under `capnp` — were verified by
-  invoking the generator and checking it produced files. [docs/languages.md](docs/languages.md)
-  repeats that cell by cell with the current tool on one machine, and adds what
-  could be compiled or syntax-checked there. Two FlatBuffers cells did not hold
-  up: with flatc 26.12.11, `lua` and `nim` exit 0 and write no file for this schema.
-- **`capnp` with Python is runtime-loaded**, so there is nothing to invoke. It was
-  verified by loading the emitted `.capnp` with pycapnp and round-tripping a
-  message: the schema parsed, a `Sensor` wrote to 80 bytes and read back intact,
-  and the `payload` oneof arrived as a union.
+- **Generated** means the generator ran and wrote files; with flatc 26.12.11 `lua`
+  and `nim` exit 0 and write no file for this schema.
+- **Compiled** and **round trip** mean the code of the nine languages in the table
+  (C, C++, Kotlin, Swift, Dart, Rust, Go, Python, TypeScript) was compiled or
+  type-checked against the real runtime library, and, where the runtime has a codec,
+  a message was encoded, decoded and compared. Only those cells say "yes".
+  A cell that does not say yes says in a few words why, and has a caveat below. In
+  every one of them v0.2.4 does the same, except where a caveat says otherwise.
+- **`capnp` with Python is runtime-loaded**, so there is nothing to invoke. The
+  emitted `.capnp` is loaded by pycapnp (2.3.0) and a message is written and read
+  back.
 - **TypeScript was typechecked, not just generated**, because producing files is
   the part that was already passing. Both toolchains write cross-file imports as
   paths, and a path is exactly what an exit code does not check: `flatc --ts` and
   `capnpc-ts` each exit 0 on output whose imports resolve to nothing. So the
-  claim above is `tsc --strict` over a module that imports the deepest generated
-  type, which pulls the whole tree in through those imports and fails if any of
-  them is wrong. `generated_typescript_compiles`
-  (`crates/protoc-gen-buffers/tests/e2e/generated_ts.rs`) runs it.
+  check is `tsc --strict` over every generated file with the real runtime, and for
+  FlatBuffers a round trip run by node. `generated_typescript_compiles`
+  (`crates/protoc-gen-buffers/tests/e2e/generated_ts.rs`) runs the first part in CI.
 
 | Language | `flatbuffers` | `capnp` | `thrift` | `ros` | `wire` |
 |---|---|---|---|---|---|
-| **C** | through `flatcc`, for the files it accepts | – | yes, `c_glib` | yes | – |
-| **C++** | yes | yes, built in | yes | yes | – |
-| **Go** | yes | yes, `capnpc-go` | yes | – | – |
-| **Rust** | yes | yes, `capnpc-rust` | yes, `rs` | – | – |
-| **Python** | yes | yes, runtime-loaded | yes, `py` | yes | – |
-| **Java** | yes | yes, without interfaces | yes | – | yes |
-| **Kotlin** | yes | yes, via `capnpc-java` | yes | – | yes |
-| **Dart** | yes | no generator exists | yes | – | – |
-| **Swift** | yes | no generator exists | varies by version | – | yes |
-| **TypeScript** | yes | one-directory schemas only | by hand only, `buffers` refuses `js:ts` | – | – |
+| **C** | yes, through `flatcc` (round trip), for the files it accepts; new in this version | – | generated only: `c_glib`, no runtime here | schema only | – |
+| **C++** | yes (round trip) | yes, built in (round trip) | yes (compiled) | schema only | – |
+| **Go** | yes (round trip) | fails: `capnpc-go` on an enums-only file (`undefined: capnp`) | yes (compiled) | – | – |
+| **Rust** | fails: flatc's multi-file Rust output does not compile | yes, `capnpc-rust` (compiled) | yes, `rs` (compiled) | – | – |
+| **Python** | yes (round trip) | yes, runtime-loaded (round trip) | fails: four files share one namespace, so `ttypes.py` is overwritten | schema only | – |
+| **Java** | generated only | fails: `capnpc-java` aborts on the service interface | generated only | – | schema only |
+| **Kotlin** | yes (round trip); `kotlin-kmp` fails | fails: the same `capnpc-java` | yes (compiled) | – | schema only |
+| **Dart** | fails: import paths across directories | no generator exists | not run: needs pub.dev | – | – |
+| **Swift** | yes (round trip) | no generator exists | no generator in thrift 0.25.0; varies by version | – | schema only |
+| **TypeScript** | yes (round trip) | fails: cross-file imports (`TS2307`) | by hand only, `buffers` refuses `js:ts` | – | – |
 
-Six cells carry a caveat — five situations, since Java and Kotlin hit the same
-one — and `buffers` reports each rather than letting you meet it as a crash:
+Every cell above that does not say yes carries a caveat, and `buffers` reports
+the ones it can foresee rather than letting you meet them as a crash. Each failing
+cell fails the same way on the files of v0.2.4. Two values differ from v0.2.4: the C
+cell, which v0.2.4 refuses, and Thrift C++, which compiled here and did not with
+v0.2.4 (the declaration order of the emitted `.thrift`). The cell by cell table is
+[docs/languages.md](docs/languages.md):
 
 - **Python needs no Cap'n Proto generator, and none exists.** pycapnp loads the
   schema when your program starts — `capnp.load("sensors/v1/sensors.capnp")` — so
   the emitted `.capnp` *is* the deliverable. `--lang python` says so and compiles
   nothing.
 - **C comes from flatcc, and flatcc refuses part of what flatc takes.** flatc has
-  no C generator, so `--lang c` (or `languages: [c]`) on the `flatbuffers` target
-  runs [flatcc](https://github.com/dvidelabs/flatcc) as
+  no C generator (v0.2.4 refuses `c`), so `--lang c` (or `languages: [c]`) on the
+  `flatbuffers` target runs [flatcc](https://github.com/dvidelabs/flatcc) as
   `flatcc -a -I SCHEMA_DIR -o OUT FILE...`, once per source directory, and writes the
   reader, builder and verifier headers (and flatcc's common headers) into the
   language's output directory, in a subdirectory per source directory. Install it
   with `brew install flatcc`; elsewhere build it from source with CMake. The emitted
   `.fbs` files are not changed for it: flatcc runs in a temporary copy that adds the
   one declaration it lacks (`attribute "shared";`), and the copy is removed
-  afterwards. The five examples all compile this way, and their headers pass
-  `cc -std=c11 -fsyntax-only`. Five constructs flatcc 0.6.4 still refuses, and
+  afterwards. The five examples all compile this way: every header passes
+  `cc -std=c11 -fsyntax-only`, and a program linked with `libflatccrt.a` builds a
+  `Reading` of `sensors.fbs`, verifies it and reads it back. Five constructs flatcc
+  0.6.4 still refuses, and
   `buffers` does not work around them: an enum with no zero value, two types of one
   name, a dotted type name, a vector of vectors, and a reference to a type no schema
   declares (`google.protobuf.SourceContext`). Then `buffers` exits 1 with the file,
@@ -331,20 +340,42 @@ one — and `buffers` reports each rather than letting you meet it as a crash:
   checked by hand, 108 are accepted. flatcc is optional in `buffers doctor`, which
   counts it for `--strict` only when `buffers.yaml` asks for `c`. The plugin never
   starts it. See [docs/languages.md](docs/languages.md).
+- **FlatBuffers Rust does not compile.** flatc writes one Rust file per schema file,
+  and `sensors_generated.rs` names `Vector3` without a path (`E0425: cannot find type`).
+  v0.2.4 writes the same files. [docs/languages.md](docs/languages.md)
+- **FlatBuffers Dart and Kotlin-KMP do not compile.** Dart: the import of a file in
+  another directory points at a path that does not exist (the geometry round trip
+  alone passes). Kotlin-KMP: `unresolved reference 'Sensor'`, and 15 of the 23 files
+  flatc writes hold only the header. FlatBuffers Kotlin (the JVM one) round-trips. v0.2.4 is the
+  same. [docs/languages.md](docs/languages.md)
+- **Cap'n Proto Go fails on this schema.** `capnpc-go` writes `capnp.EnumList`
+  without the import into a file that holds only enums; `buffers` warns first. v0.2.4
+  is the same. [docs/languages.md](docs/languages.md)
+- **Thrift Python overwrites its own types.** The four schema files share the
+  namespace `sensors.v1`, so thrift writes one `ttypes.py` for all of them, and
+  importing it fails. v0.2.4 is the same. [docs/languages.md](docs/languages.md)
+- **Thrift Dart needs pub.dev.** Its runtime depends on `fixnum`, `http` and
+  `logging`, so the check was not run. [docs/languages.md](docs/languages.md)
+- **Thrift C++ now compiles.** The approved declaration order puts a struct before
+  the structs that hold it. With v0.2.4 `clang++` stopped at
+  `field has incomplete type 'PointCloud'`. [docs/languages.md](docs/languages.md)
+- **`ros` and `wire` are schema only.** The consuming build (colcon, Gradle) runs
+  the code generator, so nothing was compiled here.
 - **Thrift's generator set moves between releases.** Thrift 0.24 dropped the
   Swift generator and added Mermaid; the thrift Ubuntu currently packages is the
   other way round. Both are ordinary supported versions, so the language column
   above is a **superset** rather than a description of any one build. `buffers`
   asks the installed compiler what it actually has, and a language it lacks is
   reported with the set it does offer rather than as thrift's bare
-  `Unable to get a generator`.
+  `Unable to get a generator`. Thrift 0.25.0, the one checked, has no Swift.
 - **Java and Kotlin cannot carry the RPC interfaces.** capnproto-java is
   serialization-only and its plugin aborts on an interface with
   `failed: interfaces not implemented`, naming a line in its own C++. The build
   warns first, names the service, and points at
-  `(buffers.v1.service).targets` — messages generate fine without it. Kotlin is
+  `(buffers.v1.service).targets` — messages generate fine without it, a path that
+  was not run here, so those two cells fail. v0.2.4 is the same. Kotlin is
   the same path, since Cap'n Proto has no Kotlin generator and Kotlin consumes
-  the Java output over JVM interop.
+  the Java output over JVM interop. [docs/languages.md](docs/languages.md)
 - **Cap'n Proto TypeScript resolves only from one directory.** Both generators —
   `capnpc-ts` and the maintained `capnp-es` fork — turn a Cap'n Proto import into
   a TypeScript one by making the schema's own path relative, and that path is
@@ -352,11 +383,13 @@ one — and `buffers` reports each rather than letting you meet it as a crash:
   tree. The two coincide only at the root, so `sensors/v1/sensors.capnp`
   importing `/buffers/wellknown.capnp` emits
   `import { Timestamp } from "./buffers/wellknown.capnp.js"` into a file at
-  `sensors/v1/`, and `tsc` reports `TS2307: Cannot find module`. The generator
+  `sensors/v1/`, and `tsc` reports `TS2307: Cannot find module` (confirmed on both
+  generators). The generator
   exits 0 either way, so `buffers` warns before it runs. Nothing in the schema
   can correct it: capnp picks the output path and the generator picks the import
   text, and neither sees the other. Take TypeScript from the FlatBuffers target,
-  whose `--ts` output resolves across a nested tree.
+  whose `--ts` output resolves across a nested tree. v0.2.4 is the same.
+  [docs/languages.md](docs/languages.md)
 
 The absent generators are upstream facts, not omissions here.
 [Cap'n Proto's own list of implementations](https://capnproto.org/otherlang.html)

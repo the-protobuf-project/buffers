@@ -1,8 +1,12 @@
 # Languages, cell by cell
 
 What the current `buffers` does for every language that the README names for
-every target, on one machine, set against the v0.2.4 tool. Date: 2026-12-26.
-Machine: macOS 27.2.1 on Apple silicon (arm64), Darwin 27.2.0.
+every target, on one machine, set against the v0.2.4 tool, and what the nine
+languages C, C++, Kotlin, Swift, Dart, Rust, Go, Python and TypeScript do against
+their real runtime library. Date: 2026-12-26. Machine: macOS 27.2.1 on Apple
+silicon (arm64), Darwin 27.2.0.
+
+## Method
 
 Each cell ran the real generator through `buffers generate --lang LANGUAGE` on
 `examples/descriptors.binpb` (the descriptor set of `examples/proto`), once with
@@ -10,72 +14,381 @@ the current tool and once with v0.2.4. The cells use the descriptor set because
 `examples/buffers.yaml` names it as its source (`proto.descriptor_set`): the
 examples import googleapis, and buf has already resolved those imports into the
 set. Compiling from source needs those files found on disk; see "Source check"
-below. Then, where a compiler for the language
-was already on the machine, what was generated was compiled or syntax-checked.
-Nothing was installed except typescript, with npm, into the work directory.
+below.
+
+Then the output was checked:
+
+- **The nine languages**, for every target that supports them, by
+  `scripts/langs/real/LANG.sh` against the real runtime library: the code is
+  compiled or type-checked, and where the runtime has a FlatBuffers, Cap'n Proto
+  or Thrift codec the check builds a message, encodes it, decodes it and compares
+  the fields (a round trip). Each script prints one line, the value and the command
+  it ran (or the reason it did not).
+- **Every other language** by the compiler or parser that was already on the
+  machine (`scripts/langs/checks.sh` and `dispatch.sh`): compiled without its runtime
+  library, syntax-checked, or generated only.
+- **ros and wire** are schema only: the consuming build runs their code generator.
+
+The runtimes are not downloaded by the script. They are in `TOOLS_DIR`, which the
+fourth argument names.
 
 ## Values
 
-A cell holds one of five values:
+A cell holds one of these values; the text in brackets is the command or the reason.
 
-- **compiled (command)**: the command compiled the output.
+- **round trip (command)**: the output compiled or type-checked against the real
+  runtime, and a program encoded a message with it, decoded it and compared fields.
+- **compiled (command)**: the command compiled the output against the real runtime;
+  no round trip is written for the cell.
+- **type-checked (command)**: a type checker accepted the output.
 - **syntax-checked (command)**: the command parsed the output without its runtime
-  library; it proves the text is well formed, not that it type-checks.
+  library; it proves the text is well formed, not that it compiles.
 - **generated only (reason)**: files were written, nothing could check them, and
   the reason says why.
-- **not run (why)**: the cell was not run.
-- **fails as v0.2.4 reports it (text)**: the run exits non-zero, and v0.2.4 does
-  the same with the same stderr and files. A failure that differs from v0.2.4 is
-  shown as **fails (text)**.
+- **not run (why)**: the check was not run (a runtime that needs a download, or a
+  target that is schema only).
+- **fails (first error)**: the generator wrote files and the check failed, or the
+  generator itself failed in a way that v0.2.4 does not. The error is the first one.
+- **fails as v0.2.4 reports it (text)**: the generator exits non-zero, and v0.2.4
+  exits with the same code and the same stderr.
 
-"Same as v0.2.4" compares the exit code, stdout, stderr, the list of files and
-the bytes of the files, after replacing the run directory with a placeholder.
-Nothing was timed.
+"Same as v0.2.4" compares the exit code, stdout, stderr, the list of files and the
+bytes of the files, after replacing the run directory and the tools directory with
+placeholders, and the stack addresses that `capnpc-java` prints when it aborts (they
+change on every run) with `<addresses>`. `yes` means all are equal, so a cell that
+fails does so exactly as in v0.2.4. `no: H16` and `new (N1)` are the two differences,
+explained under "Differences from v0.2.4". Nothing was timed.
 
 ## Reproduce
 
 ```console
 $ export KILN=/path/to/kiln   # the kiln the new buffers runs, 0.4.4 here
-$ sh scripts/languages.sh NEW_BIN_DIR OLD_BIN_DIR WORK_DIR
+$ sh scripts/languages.sh NEW_BIN_DIR OLD_BIN_DIR WORK_DIR TOOLS_DIR
 ```
 
-`NEW_BIN_DIR` and `OLD_BIN_DIR` each hold a `buffers` binary; `WORK_DIR` receives
-one directory per cell, with the new run in `new/` and the v0.2.4 run in `old/`.
-The script prints the tables below, and the Go checks run offline against the
-module cache that `GOMODCACHE` names. Generation itself runs without
-`GOMODCACHE`, because `capnpc-go` finds its `go.capnp` in the default module
+`NEW_BIN_DIR` and `OLD_BIN_DIR` each hold a `buffers` binary; `WORK_DIR` receives one
+directory per cell, with the new run in `new/` and the v0.2.4 run in `old/`. The script
+prints the tables below. `TOOLS_DIR` is optional: without it the nine languages get
+the older checks (Go offline against the module cache that `GOMODCACHE` names,
+typescript, installed by npm into `WORK_DIR/node_modules`, and the others as in
+"Method") and the output starts with a line that says so. Generation itself runs
+without `GOMODCACHE`, because `capnpc-go` finds its `go.capnp` in the default module
 cache; with an empty one the cell fails with `Import failed: /go.capnp`.
-The checks are in `scripts/langs/`.
+
+What `TOOLS_DIR` sets, because generation needs it (the script prints each line it
+applies):
+
+| What | Set from TOOLS_DIR |
+|---|---|
+| flatcc, for `--lang c` | `flatcc/src/bin` first on `PATH` |
+| capnpc-java, for capnp `java` and `kotlin` | `capnp-prefix/bin` last on `PATH` (the installed `capnp` stays the compiler) and `CAPNP_JAVA_PREFIX=TOOLS_DIR/capnp-prefix` |
+| capnpc-ts, for capnp `ts` | `npm-capnpc-ts/node_modules/.bin` last on `PATH` (where npm put it) |
+| Python 3.14 | nothing is set: `python.sh` runs `python3.14` from `PATH`, because the pycapnp and thrift wheels are built for cpython 3.14 and `python3` here is 3.15 |
+
+The other directories of `TOOLS_DIR` are read by the real scripts: `gomod` (Go
+module cache), `cargo-home` (crates), `pip-flatbuffers`, `pip-pycapnp`, `pip-thrift`,
+`npm-typescript`, `npm-flatbuffers`, `npm-capnpc-ts`, `npm-capnp-es`,
+`flatbuffers-src`, `thrift-src`, `libthrift`, `slf4j`, `coroutines`, `capnp-runtime`,
+`kotlinc` and `dart-sdk`. The C++ checks use the headers of the installed
+flatbuffers, capnp and thrift (Homebrew), not `TOOLS_DIR`.
+
+Where the tools came from, top-level ones only (the downloads are listed with URL,
+size and checksum in the TSV that came with the directory; transitive crates, Go
+modules and npm packages are left out):
+
+| Tool | Version |
+|---|---|
+| flatcc source, built with CMake | 0.6.4 (an archive that the TSV does not list) |
+| flatbuffers source, and the `flatbuffers` crate, the Go module, the PyPI wheel | v26.12.11 |
+| flatbuffers (npm) | 25.9.23 |
+| thrift source, `libthrift` jar, the `thrift` crate, the Go module, the PyPI wheel | 0.25.0 |
+| capnproto-java source (built to `capnpc-java` in `capnp-prefix`) and runtime jar | v0.1.16 |
+| capnp crate | 0.27.0 |
+| capnproto.org/go/capnp/v3 (Go module) | v3.1.0-alpha.2 |
+| pycapnp (PyPI wheel) | 2.3.0 |
+| capnp-ts and capnpc-ts (npm) | 0.9.4 |
+| capnp-es (npm) | 0.0.17 |
+| typescript (npm) | 6.0.3 |
+| kotlin-compiler | 2.5.0 |
+| kotlinx-coroutines-core-jvm jar, slf4j-api jar | 1.11.0, 1.7.36 |
+| dart-sdk | 3.14.5 |
 
 ## Results
+
+The tables are the output of the script, pasted.
 
 ### flatbuffers
 
 | Language | Value | Same as v0.2.4 |
 |---|---|---|
-| `cpp` | syntax-checked (clang++ -std=c++17 -fsyntax-only) | yes |
+| `c` | round trip (cc -std=c11 -fsyntax-only on 18 headers; cc flatcc_main.c libflatccrt.a; run) | new (N1) |
+| `cpp` | round trip (c++ -std=c++17 -c per *_generated.h; c++ fb_main.cc; run) | yes |
 | `csharp` | generated only (dotnet is not installed) | yes |
-| `dart` | generated only (dart is not installed) | yes |
-| `go` | compiled (go build ./...) | yes |
+| `dart` | fails (dart analyze (path dependency on flat_buffers); dart run bin/main.dart: error - sensors/v1/sensors_sensors.v1_generated.dart:12:8 - Target of URI doesn't exist: './wellknown_buffers.wellknown_generated.dart' - uri_does_not_exist (1 error(s); geometry round trip ok)) | yes |
+| `go` | round trip (go build ./..., go run ./roundtrip) | yes |
 | `java` | generated only (javac needs the flatbuffers jar, not on this machine) | yes |
-| `kotlin` | generated only (kotlinc is not installed) | yes |
-| `kotlin-kmp` | generated only (kotlinc is not installed) | yes |
+| `kotlin` | round trip (kotlinc -cp flatbuffers-java 26.12.11 (built from source) over every generated .kt and Main.kt; java) | yes |
+| `kotlin-kmp` | fails (kotlinc -cp flatbuffers-kotlin(built from source) over every generated .kt: generated/flatbuffers-kotlin-kmp/sensors/v1/CreateSensorRequest.kt:30:29: error: unresolved reference 'Sensor'. (15 of 23 files hold only the header)) | yes |
 | `lobster` | generated only (lobster is not installed) | yes |
 | `lua` | generated only (the generator exited 0 and wrote no file) | yes |
 | `nim` | generated only (the generator exited 0 and wrote no file) | yes |
 | `php` | generated only (php is not installed) | yes |
-| `python` | syntax-checked (python3 -m py_compile) | yes |
-| `rust` | syntax-checked (rustfmt --emit stdout) | yes |
-| `swift` | syntax-checked (swiftc -parse) | yes |
-| `ts` | syntax-checked (tsc --noEmit --strict, flatbuffers runtime stubbed) | yes |
+| `python` | round trip (python3 -P -s python/flatbuffers.py (PYTHONPATH: pip-flatbuffers, the generated directory)) | yes |
+| `rust` | fails (cargo check --offline: src/sensors_generated.rs:416:47: error[E0425]: cannot find type `Vector3` in this scope: not found in this scope src/sensors_generated.rs:420:42: error[E0425]: cannot find type `Vector3` in this scope: not found in this scope src/sensors_generated.rs:430:36: error[E0425]: cannot find type `Vector3` in this scope: not found in this scope ) | yes |
+| `swift` | round trip (swift build (package over flatbuffers swift/Sources and the generated files); run Roundtrip) | yes |
+| `ts` | round trip (tsc --strict --module nodenext over every .ts and roundtrip.ts, node out/roundtrip.js) | yes |
 
-### flatbuffers C, new since v0.2.4
+### capnp
 
-v0.2.4 has no C for FlatBuffers (`flatc` has no C generator), so these cells have
-no v0.2.4 value to equal. C is compiled by `flatcc` 0.6.4, run as
-`flatcc -a -I SCHEMA_DIR -o OUT FILE...`, once per source directory. Install it with
-`brew install flatcc`; elsewhere build it from source with CMake
-(<https://github.com/dvidelabs/flatcc>). They are not part of the counts below.
+| Language | Value | Same as v0.2.4 |
+|---|---|---|
+| `c++` | round trip (c++ -std=c++17 -c per *.capnp.c++; link capnp_main.cc with -lcapnp-rpc -lcapnp -lkj-async -lkj; run) | yes |
+| `cpp` | round trip (c++ -std=c++17 -c per *.capnp.c++; link capnp_main.cc with -lcapnp-rpc -lcapnp -lkj-async -lkj; run) | yes |
+| `go` | fails (go build ./...: sensors/v1/enums.capnp.go:62:24: undefined: capnp sensors/v1/enums.capnp.go:64:28: undefined: capnp sensors/v1/enums.capnp.go:65:9: undefined: capnp ) | yes |
+| `rust` | compiled (cargo check --offline) | yes |
+| `java` | fails as v0.2.4 reports it (Error: capnp compile -I <dir>/generated/capnp -I <tools>/capnp-prefix/include -o java:<dir>/generated/capnp-java sensors/v1/enums.capnp sensors/v1/geometry.capnp sensors/v1/sensors.capnp sensors/v1/sensors_service.capnp: exit status 1) | yes |
+| `kotlin` | fails as v0.2.4 reports it (Error: capnp compile -I <dir>/generated/capnp -I <tools>/capnp-prefix/include -o java:<dir>/generated/capnp-kotlin sensors/v1/enums.capnp sensors/v1/geometry.capnp sensors/v1/sensors.capnp sensors/v1/sensors_service.capnp: exit status 1) | yes |
+| `python` | round trip (python3.14 -P -s python/capnp.py (PYTHONPATH: pip-pycapnp, the generated directory)) | yes |
+| `ts` | fails (tsc --noEmit --strict over the capnpc-ts output buffers wrote (capnp-ts 0.9.4) and capnp-es 0.0.17: capnpc-ts: out/sensors/v1/sensors.capnp.d.ts(6,60): error TS2307: Cannot find module './buffers/wellknown.capnp.js' or its corresponding type declarations. out/sensors/v1/sensors.capnp.d.ts(7,41): error TS2307: Cannot find module './sensors/v1/enums.capnp.js' or its corresponding type declarations.  (4 of them TS2307); capnp-es: out/sensors/v1/sensors.ts(3,27): error TS2307: Cannot find module './/buffers/wellknown.js' or its corresponding type declarations. out/sensors/v1/sensors.ts(4,41): error TS2307: Cannot find module './/sensors/v1/enums.js' or its corresponding type declarations.  (4 of them TS2307)) | yes |
+| `csharp` | fails as v0.2.4 reports it (Error: capnpc-csharp is not on PATH, and capnp needs it to produce csharp.) | yes |
+
+### thrift
+
+| Language | Value | Same as v0.2.4 |
+|---|---|---|
+| `c_glib` | generated only (no check defined: the Thrift GLib runtime is not on this machine) | no: H16 |
+| `cl` | generated only (sbcl is not installed) | no: H16 |
+| `cpp` | compiled (c++ -std=c++17 -c per *.cpp) | no: H16 |
+| `d` | generated only (dmd is not installed) | no: H16 |
+| `dart` | not run (needs pub.dev (lib/dart of apache/thrift depends on: fixnum http logging ), not an approved source) | no: H16 |
+| `delphi` | generated only (no Delphi compiler is installed) | no: H16 |
+| `erl` | generated only (erlc is not installed) | no: H16 |
+| `go` | compiled (go build ./...) | no: H16 |
+| `gv` | generated only (graphviz is not installed) | no: H16 |
+| `haxe` | generated only (haxe is not installed) | no: H16 |
+| `html` | generated only (documentation output, nothing to compile) | no: H16 |
+| `java` | generated only (javac needs the libthrift jar, not on this machine) | no: H16 |
+| `javame` | generated only (javac needs the libthrift jar, not on this machine) | no: H16 |
+| `js` | syntax-checked (node --check) | no: H16 |
+| `json` | syntax-checked (python3 -m json.tool) | no: H16 |
+| `kotlin` | compiled (kotlinc -cp libthrift:slf4j-api:kotlinx-coroutines-core-jvm over every generated .kt) | no: H16 |
+| `lua` | syntax-checked (luajit -bl) | no: H16 |
+| `markdown` | generated only (documentation output, nothing to compile) | no: H16 |
+| `mmd` | generated only (documentation output, nothing to compile) | no: H16 |
+| `netstd` | generated only (dotnet is not installed) | no: H16 |
+| `ocaml` | generated only (ocaml is not installed) | no: H16 |
+| `perl` | generated only (the Thrift perl runtime is not on this machine) | no: H16 |
+| `php` | generated only (php is not installed) | no: H16 |
+| `py` | fails (python3.14 -P -s python/thrift.py (PYTHONPATH: pip-thrift, the generated directory): AttributeError: cannot access submodule 'ttypes' of module 'sensors.v1' (most likely due to a circular import)) | no: H16 |
+| `rb` | syntax-checked (ruby -c) | no: H16 |
+| `rs` | compiled (cargo check --offline) | no: H16 |
+| `st` | generated only (no Smalltalk is installed) | no: H16 |
+| `swift` | fails as v0.2.4 reports it (Error: this thrift has no "swift" generator.) | no: H16 |
+| `xml` | syntax-checked (python3 xml.etree.ElementTree.parse) | no: H16 |
+| `xsd` | syntax-checked (python3 xml.etree.ElementTree.parse) | no: H16 |
+
+### ros
+
+| Language | Value | Same as v0.2.4 |
+|---|---|---|
+| `c` | not run (schema only: the consuming build runs the code generator) | yes |
+| `cpp` | not run (schema only: the consuming build runs the code generator) | yes |
+| `python` | not run (schema only: the consuming build runs the code generator) | yes |
+
+### wire
+
+| Language | Value | Same as v0.2.4 |
+|---|---|---|
+| `kotlin` | not run (schema only: the consuming build runs the code generator) | yes |
+| `java` | not run (schema only: the consuming build runs the code generator) | yes |
+| `swift` | not run (schema only: the consuming build runs the code generator) | yes |
+
+### Named by the README table, outside the lists
+
+| Language | Value | Same as v0.2.4 |
+|---|---|---|
+| `flatbuffers typescript` | fails as v0.2.4 reports it (Error: flatbuffers cannot emit "typescript"; flatc supports: cpp, csharp, dart, go, java, kotlin, kotlin-kmp, lobster, lua, nim, php, python, rust, swift, ts) | yes |
+| `capnp dart` | fails as v0.2.4 reports it (Error: capnp cannot emit "dart"; supported: c++, cpp, go, rust, java, kotlin, python, ts, csharp) | yes |
+| `capnp swift` | fails as v0.2.4 reports it (Error: capnp cannot emit "swift"; supported: c++, cpp, go, rust, java, kotlin, python, ts, csharp) | yes |
+| `thrift ts` | fails as v0.2.4 reports it (Error: thrift cannot emit "ts"; supported: c_glib, cl, cpp, d, dart, delphi, erl, go, gv, haxe, html, java, javame, js, json, kotlin, lua, markdown, mmd, netstd, ocaml, perl, php, py, rb, rs, st, swift, xml, xsd) | yes |
+| `thrift js:ts` | fails as v0.2.4 reports it (Error: thrift cannot emit "js:ts"; supported: c_glib, cl, cpp, d, dart, delphi, erl, go, gv, haxe, html, java, javame, js, json, kotlin, lua, markdown, mmd, netstd, ocaml, perl, php, py, rb, rs, st, swift, xml, xsd) | yes |
+
+### Counts (the five lists, extra cells left out)
+
+| Value | flatbuffers | capnp | thrift | ros | wire | all |
+|---|---|---|---|---|---|---|
+| round trip | 7 | 3 | 0 | 0 | 0 | 10 |
+| compiled | 0 | 1 | 4 | 0 | 0 | 5 |
+| type-checked | 0 | 0 | 0 | 0 | 0 | 0 |
+| syntax-checked | 0 | 0 | 6 | 0 | 0 | 6 |
+| generated only | 6 | 0 | 17 | 0 | 0 | 23 |
+| not run | 0 | 0 | 1 | 3 | 3 | 7 |
+| fails as v0.2.4 reports it | 0 | 3 | 1 | 0 | 0 | 4 |
+| fails | 3 | 2 | 1 | 0 | 0 | 6 |
+
+### Differences from v0.2.4
+
+Cell flatbuffers/c, new (N1):
+
+    no files to compare
+
+v0.2.4 (exit 1):
+
+    Error: flatbuffers cannot emit "c"; flatc supports: cpp, csharp, dart, go, java, kotlin, kotlin-kmp, lobster, lua, nim, php, python, rust, swift, ts
+
+new (exit 0):
+
+
+Cell thrift/cpp, no: H16:
+
+    Files old/generated/thrift/sensors/v1/sensors.thrift and new/generated/thrift/sensors/v1/sensors.thrift differ
+    Files old/generated/thrift-cpp/sensors/v1/sensors_types.cpp and new/generated/thrift-cpp/sensors/v1/sensors_types.cpp differ
+    Files old/generated/thrift-cpp/sensors/v1/sensors_types.h and new/generated/thrift-cpp/sensors/v1/sensors_types.h differ
+
+v0.2.4 (exit 0):
+
+    warning: target: sensors.v1.SensorService.StreamReadings: StreamReadings has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+        fix: carry the stream on a transport that has one, and keep this method for the request/response half
+    value of v0.2.4: fails (c++ -std=c++17 -c per *.cpp: sensors/v1/sensors_types.h:239:14: error: field has incomplete type 'PointCloud')
+
+new (exit 0):
+
+    warning: target: sensors.v1.SensorService.StreamReadings: StreamReadings has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+        fix: carry the stream on a transport that has one, and keep this method for the request/response half
+
+Thrift cells that differ only by the declaration order of sensors.thrift (H16), as thrift/cpp does: c_glib cl d dart delphi erl go gv haxe html java javame js json kotlin lua markdown mmd netstd ocaml perl php py rb rs st swift xml xsd
+
+#### The two differences
+
+- **new (N1): FlatBuffers `c`.** v0.2.4 refuses `c` (`flatbuffers cannot emit "c"`);
+  the current tool runs flatcc. See "FlatBuffers C" below.
+- **no: H16: every Thrift cell.** The approved declaration order (H16) puts
+  `PointCloud` and `ImageFrame` before the structs that hold them in the emitted
+  `sensors.thrift`. The lines of the `.thrift` files are the same as v0.2.4's, only in
+  another order (the script compares them sorted), so every Thrift language that
+  writes files from them differs from v0.2.4 in those files. The value changes for
+  one cell only: `cpp` compiled, and failed with v0.2.4 (the Differences section above
+  shows the value of v0.2.4 for it, from the same check). The same check was run on the files of v0.2.4 for the six
+Thrift cells of the nine languages that wrote files (`cpp`, `dart`, `go`, `kotlin`, `py`, `rs`); only `cpp` gives
+another value.
+
+### Why each failing cell fails
+
+Each is a result of the check, not of this tool; "same as v0.2.4" is `yes` for all of
+them, so v0.2.4 fails the same way on the same files.
+
+| Cell | What the check found |
+|---|---|
+| flatbuffers `kotlin-kmp` | `unresolved reference 'Sensor'`: 15 of the 23 files that flatc writes hold only the header |
+| flatbuffers `dart` | the import between two files of different directories points at a file that does not exist (`sensors_sensors.v1_generated.dart` imports `./wellknown_buffers.wellknown_generated.dart`); the geometry round trip alone passes |
+| flatbuffers `rust` | flatc writes one Rust file per schema file and `sensors_generated.rs` names `Vector3` without a path, so rustc reports E0425 |
+| capnp `go` | `enums.capnp.go` uses `capnp` without importing it; `buffers` warns of it before it runs: capnpc-go does that for a file that holds only enums |
+| capnp `java`, `kotlin` | capnpc-java is found, and aborts on the interface of `sensors_service.proto` (`interfaces not implemented`); `buffers` warns of it first |
+| capnp `ts` | `TS2307`: the cross-file imports of both generators are relative to the schema root; `buffers` warns of it first |
+| thrift `py` | the four schema files share the namespace `sensors.v1`, so they write one `ttypes.py` and each overwrites the last (only one is in the output); importing it fails |
+| thrift `swift` | this thrift (0.25.0) has no swift generator |
+| capnp `csharp` | `capnpc-csharp` is not installed |
+
+### Known limits, as the new tool prints them
+
+Cell capnp/java (exit 1):
+
+    warning: target: sensors/v1/sensors_service.proto: sensors/v1/sensors_service.proto emits interfaces for SensorService, and capnproto-java implements serialization only — capnpc-java aborts on an interface with "failed: interfaces not implemented" rather than reporting it
+        fix: keep the services out of the Java build with (buffers.v1.service).targets, or take Java from the FlatBuffers or Thrift target, both of which generate a service surface
+    *** Uncaught exception ***
+    main/cpp/capnpc-java.c++:1667: failed: interfaces not implemented
+    stack: <addresses>
+    java: plugin failed: exit code 1
+    Error: capnp compile -I <dir>/generated/capnp -I <tools>/capnp-prefix/include -o java:<dir>/generated/capnp-java sensors/v1/enums.capnp sensors/v1/geometry.capnp sensors/v1/sensors.capnp sensors/v1/sensors_service.capnp: exit status 1
+
+Cell capnp/kotlin (exit 1):
+
+    warning: target: sensors/v1/sensors_service.proto: sensors/v1/sensors_service.proto emits interfaces for SensorService, and capnproto-java implements serialization only — capnpc-java aborts on an interface with "failed: interfaces not implemented" rather than reporting it
+        fix: keep the services out of the Java build with (buffers.v1.service).targets, or take Java from the FlatBuffers or Thrift target, both of which generate a service surface
+    warning: sensors/v1 declares java_package "com.sensors.v1", but flatc has no Kotlin package option — the Java one does not apply — so the Kotlin output will declare "sensors.v1". Java and Kotlin generated from this schema will not share a package.
+        fix: set (buffers.v1.file).namespace to "com.sensors.v1" if the two must agree
+    *** Uncaught exception ***
+    main/cpp/capnpc-java.c++:1667: failed: interfaces not implemented
+    stack: <addresses>
+    java: plugin failed: exit code 1
+    Error: capnp compile -I <dir>/generated/capnp -I <tools>/capnp-prefix/include -o java:<dir>/generated/capnp-kotlin sensors/v1/enums.capnp sensors/v1/geometry.capnp sensors/v1/sensors.capnp sensors/v1/sensors_service.capnp: exit status 1
+
+Cell capnp/ts (exit 0):
+
+    warning: capnp ts output is emitted into a nested tree, and both TypeScript generators write cross-file imports relative to the schema root rather than to the generated file — every file below the root will import a path that does not exist (error TS2307).
+        fix: keep the schema to one directory, or take TypeScript from the FlatBuffers target, whose --ts output resolves across a nested tree
+
+Cell capnp/python (exit 0):
+
+    capnp          pycapnp loads the .capnp at run time rather than generating code, so the emitted schema is the whole deliverable: `capnp.load("<path>.capnp")` (python)
+
+Cell thrift/swift (exit 1):
+
+    warning: target: sensors.v1.SensorService.StreamReadings: StreamReadings has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+        fix: carry the stream on a transport that has one, and keep this method for the request/response half
+    Error: this thrift has no "swift" generator.
+        Thrift's generator set changes between releases — 0.24 dropped swift and added mmd, for one — so a language missing here may exist in another version.
+        this build offers: c_glib, cl, cpp, d, dart, delphi, erl, go, gv, haxe, html, java, javame, js, json, kotlin, lua, markdown, mmd, netstd, ocaml, perl, php, py, rb, rs, st, xml, xsd
+
+### Tools
+
+The versions on the machine of this run; `TOOLS_DIR` holds the others (see
+"Reproduce").
+
+| Tool | Version |
+|---|---|
+| flatc | 26.12.11 |
+| flatcc | 0.6.4 |
+| capnp | 1.6.1 |
+| thrift | 0.25.0 |
+| go | go1.27.5 |
+| javac | 21.0.13.1 |
+| swiftc | 6.4.4 |
+| rustc | 1.100.1 |
+| python3 | 3.15.3 |
+| ruby | 4.0.10 |
+| node | v26.15.1 |
+| clang++ | 21.0.0 |
+| luajit | 2.1.1795877850 |
+| tsc | 6.0.3 |
+| kotlinc | 2.5.0 |
+| dart | 3.14.5 |
+| python3.14 | 3.14.11 |
+| kiln | 0.4.4 |
+| machine | Darwin arm64 |
+
+## What stands out
+
+- **FlatBuffers `lua` and `nim` write no file.** The run exits 0, prints
+  `flatbuffers -> generated/flatbuffers-lua (lua)` and v0.2.4 does exactly the
+  same. flatc 26.12.11 itself writes nothing for a schema that has a namespace:
+  `namespace a.b; table A { x:int; }` gives no file with `flatc --lua` or
+  `flatc --nim`, while the same table without a namespace gives `A.lua` and `A.nim`.
+- **Thrift `cpp` now compiles** (`c++ -std=c++17 -c` over every file against the
+  real thrift headers). With v0.2.4 it failed with `field has incomplete type
+  'PointCloud'`: the approved declaration order (H16) puts a struct before the
+  structs that hold it.
+- **FlatBuffers C, C++, Go, Kotlin, Python, Swift and TypeScript round-trip** against
+  the real runtime; Rust, Dart and Kotlin-KMP do not compile (see above).
+- **Cap'n Proto C++ and Python round-trip**, Rust compiles, Go, Kotlin and
+  TypeScript fail for the reasons the tool warns about.
+- **Thrift** compiles for `cpp`, `go`, `rs` and `kotlin`; Dart needs packages from
+  pub.dev, which the check does not fetch.
+- **TypeScript is checked with the real flatbuffers runtime**: `tsc --strict` over
+  every generated file and a round trip run by node. The older check stubbed the
+  runtime; that stub (`scripts/langs/flatbuffers.d.ts`) is used only without
+  `TOOLS_DIR`.
+- **Spellings outside the lists.** FlatBuffers `typescript`, Cap'n Proto `dart`
+  and `swift`, and Thrift `ts` and `js:ts` are all refused, with the list of
+  languages that are accepted, exactly as v0.2.4 refuses them.
+
+## FlatBuffers C, new since v0.2.4
+
+v0.2.4 has no C for FlatBuffers (`flatc` has no C generator), so the cell has no
+v0.2.4 value to equal: v0.2.4 exits 1 with `flatbuffers cannot emit "c"`. C is
+compiled by `flatcc` 0.6.4, run as `flatcc -a -I SCHEMA_DIR -o OUT FILE...`, once per
+source directory. Install it with `brew install flatcc`; elsewhere build it from
+source with CMake (<https://github.com/dvidelabs/flatcc>).
 
 The emitted `.fbs` files are not changed. flatcc 0.6.4 does not know the attribute
 `shared`, which the schema uses; so `buffers` copies the schema tree to a temporary
@@ -83,13 +396,15 @@ directory, adds `attribute "shared";` on the `namespace` line of the copied file
 use it (only declarations are added, no line moves), runs flatcc there, and removes
 the copy, also after a failure. flatcc's messages show your real paths.
 
-| File | Value |
-|---|---|
-| `sensors/v1/enums.fbs`, `geometry.fbs`, `sensors.fbs`, `sensors_service.fbs`, `buffers/wellknown.fbs` | compiled: reader, builder and verifier headers, each accepted by `cc -std=c11 -fsyntax-only` |
-
 `buffers generate -t flatbuffers --lang c` over the examples exits 0 and writes headers
-for all five schemas. The checks are `crates/buffers-langs/src/tests/flatcc_real.rs`,
-run with flatcc on `PATH` and `FLATCC_INCLUDE` naming flatcc's `include` directory.
+for all five schemas: the reader, builder and verifier headers of each, and flatcc's
+common headers. The check (`scripts/langs/real/c.sh`) compiles every reader, builder
+and verifier header with `cc -std=c11 -fsyntax-only` against flatcc's `include`, then
+links `scripts/langs/real/c/flatcc_main.c` with `libflatccrt.a`: it builds a `Reading`
+of `sensors.fbs` (a string, a struct, an integer and a union arm), verifies the
+buffer, reads each field back and compares it. The Rust tests are
+`crates/buffers-langs/src/tests/flatcc_real.rs`, run with flatcc on `PATH` and
+`FLATCC_INCLUDE` naming flatcc's `include` directory.
 
 What flatcc still refuses has no workaround. The run exits 1 with
 `Error: flatcc cannot compile FILE: it has CONSTRUCT, which flatcc does not support and
@@ -124,183 +439,6 @@ output of the recorded baseline), 108 are accepted and 25 refused:
 `buffers doctor --strict` counts it as missing only when the `buffers.yaml` in the
 working directory asks for language `c` on the `flatbuffers` target.
 
-### capnp
-
-| Language | Value | Same as v0.2.4 |
-|---|---|---|
-| `c++` | compiled (clang++ -std=c++17 -c) | yes |
-| `cpp` | compiled (clang++ -std=c++17 -c) | yes |
-| `go` | generated only (runtime module not in the cache) | yes |
-| `rust` | syntax-checked (rustfmt --emit stdout) | yes |
-| `java` | fails as v0.2.4 reports it (Error: capnpc-java is not on PATH, and capnp needs it to produce java.) | yes |
-| `kotlin` | fails as v0.2.4 reports it (Error: capnpc-java is not on PATH, and capnp needs it to produce kotlin.) | yes |
-| `python` | generated only (runtime-loaded: python compiles nothing, pycapnp is not installed) | yes |
-| `ts` | fails as v0.2.4 reports it (Error: capnpc-ts is not on PATH, and capnp needs it to produce ts.) | yes |
-| `csharp` | fails as v0.2.4 reports it (Error: capnpc-csharp is not on PATH, and capnp needs it to produce csharp.) | yes |
-
-### thrift
-
-| Language | Value | Same as v0.2.4 |
-|---|---|---|
-| `c_glib` | generated only (no check defined: the Thrift GLib runtime is not on this machine) | yes |
-| `cl` | generated only (sbcl is not installed) | yes |
-| `cpp` | generated only (the check failed, clang++ -std=c++17 -c: generated/thrift-cpp/sensors/v1/sensors_types.h:239:14: error: field has incomplete type 'PointCloud') | yes |
-| `d` | generated only (dmd is not installed) | yes |
-| `dart` | generated only (dart is not installed) | yes |
-| `delphi` | generated only (no Delphi compiler is installed) | yes |
-| `erl` | generated only (erlc is not installed) | yes |
-| `go` | compiled (go build ./...) | yes |
-| `gv` | generated only (graphviz is not installed) | yes |
-| `haxe` | generated only (haxe is not installed) | yes |
-| `html` | generated only (documentation output, nothing to compile) | yes |
-| `java` | generated only (javac needs the libthrift jar, not on this machine) | yes |
-| `javame` | generated only (javac needs the libthrift jar, not on this machine) | yes |
-| `js` | syntax-checked (node --check) | yes |
-| `json` | syntax-checked (python3 -m json.tool) | yes |
-| `kotlin` | generated only (kotlinc is not installed) | yes |
-| `lua` | syntax-checked (luajit -bl) | yes |
-| `markdown` | generated only (documentation output, nothing to compile) | yes |
-| `mmd` | generated only (documentation output, nothing to compile) | yes |
-| `netstd` | generated only (dotnet is not installed) | yes |
-| `ocaml` | generated only (ocaml is not installed) | yes |
-| `perl` | generated only (the Thrift perl runtime is not on this machine) | yes |
-| `php` | generated only (php is not installed) | yes |
-| `py` | syntax-checked (python3 -m py_compile) | yes |
-| `rb` | syntax-checked (ruby -c) | yes |
-| `rs` | syntax-checked (rustfmt --emit stdout) | yes |
-| `st` | generated only (no Smalltalk is installed) | yes |
-| `swift` | fails as v0.2.4 reports it (Error: this thrift has no "swift" generator.) | yes |
-| `xml` | syntax-checked (python3 xml.etree.ElementTree.parse) | yes |
-| `xsd` | syntax-checked (python3 xml.etree.ElementTree.parse) | yes |
-
-### ros
-
-| Language | Value | Same as v0.2.4 |
-|---|---|---|
-| `c` | generated only (schema only: the consuming build runs the code generator) | yes |
-| `cpp` | generated only (schema only: the consuming build runs the code generator) | yes |
-| `python` | generated only (schema only: the consuming build runs the code generator) | yes |
-
-### wire
-
-| Language | Value | Same as v0.2.4 |
-|---|---|---|
-| `kotlin` | generated only (schema only: the consuming build runs the code generator) | yes |
-| `java` | generated only (schema only: the consuming build runs the code generator) | yes |
-| `swift` | generated only (schema only: the consuming build runs the code generator) | yes |
-
-### Named by the README table, outside the lists
-
-| Language | Value | Same as v0.2.4 |
-|---|---|---|
-| `flatbuffers typescript` | fails as v0.2.4 reports it (Error: flatbuffers cannot emit "typescript"; flatc supports: cpp, csharp, dart, go, java, kotlin, kotlin-kmp, lobster, lua, nim, php, python, rust, swift, ts) | yes |
-| `capnp dart` | fails as v0.2.4 reports it (Error: capnp cannot emit "dart"; supported: c++, cpp, go, rust, java, kotlin, python, ts, csharp) | yes |
-| `capnp swift` | fails as v0.2.4 reports it (Error: capnp cannot emit "swift"; supported: c++, cpp, go, rust, java, kotlin, python, ts, csharp) | yes |
-| `thrift ts` | fails as v0.2.4 reports it (Error: thrift cannot emit "ts"; supported: c_glib, cl, cpp, d, dart, delphi, erl, go, gv, haxe, html, java, javame, js, json, kotlin, lua, markdown, mmd, netstd, ocaml, perl, php, py, rb, rs, st, swift, xml, xsd) | yes |
-| `thrift js:ts` | fails as v0.2.4 reports it (Error: thrift cannot emit "js:ts"; supported: c_glib, cl, cpp, d, dart, delphi, erl, go, gv, haxe, html, java, javame, js, json, kotlin, lua, markdown, mmd, netstd, ocaml, perl, php, py, rb, rs, st, swift, xml, xsd) | yes |
-
-### Counts (the five lists, extra cells left out)
-
-| Value | flatbuffers | capnp | thrift | ros | wire | all |
-|---|---|---|---|---|---|---|
-| compiled | 1 | 2 | 1 | 0 | 0 | 4 |
-| syntax-checked | 5 | 1 | 8 | 0 | 0 | 14 |
-| generated only | 9 | 2 | 20 | 3 | 3 | 37 |
-| not run | 0 | 0 | 0 | 0 | 0 | 0 |
-| fails as v0.2.4 reports it | 0 | 4 | 1 | 0 | 0 | 5 |
-| fails | 0 | 0 | 0 | 0 | 0 | 0 |
-
-### Differences from v0.2.4
-
-None.
-
-### Known limits, as the new tool prints them
-
-Cell capnp/java (exit 1):
-
-    warning: target: sensors/v1/sensors_service.proto: sensors/v1/sensors_service.proto emits interfaces for SensorService, and capnproto-java implements serialization only — capnpc-java aborts on an interface with "failed: interfaces not implemented" rather than reporting it
-        fix: keep the services out of the Java build with (buffers.v1.service).targets, or take Java from the FlatBuffers or Thrift target, both of which generate a service surface
-    Error: capnpc-java is not on PATH, and capnp needs it to produce java.
-        Cap'n Proto ships only the C++ generator; every other language is a separate plugin.
-        install: see https://github.com/capnproto/capnproto-java
-
-Cell capnp/kotlin (exit 1):
-
-    warning: target: sensors/v1/sensors_service.proto: sensors/v1/sensors_service.proto emits interfaces for SensorService, and capnproto-java implements serialization only — capnpc-java aborts on an interface with "failed: interfaces not implemented" rather than reporting it
-        fix: keep the services out of the Java build with (buffers.v1.service).targets, or take Java from the FlatBuffers or Thrift target, both of which generate a service surface
-    warning: sensors/v1 declares java_package "com.sensors.v1", but flatc has no Kotlin package option — the Java one does not apply — so the Kotlin output will declare "sensors.v1". Java and Kotlin generated from this schema will not share a package.
-        fix: set (buffers.v1.file).namespace to "com.sensors.v1" if the two must agree
-    Error: capnpc-java is not on PATH, and capnp needs it to produce kotlin.
-        Cap'n Proto ships only the C++ generator; every other language is a separate plugin.
-        install: see https://github.com/capnproto/capnproto-java
-
-Cell capnp/ts (exit 1):
-
-    warning: capnp ts output is emitted into a nested tree, and both TypeScript generators write cross-file imports relative to the schema root rather than to the generated file — every file below the root will import a path that does not exist (error TS2307).
-        fix: keep the schema to one directory, or take TypeScript from the FlatBuffers target, whose --ts output resolves across a nested tree
-    Error: capnpc-ts is not on PATH, and capnp needs it to produce ts.
-        Cap'n Proto ships only the C++ generator; every other language is a separate plugin.
-        install: npm install -g capnpc-ts
-
-Cell capnp/python (exit 0):
-
-    capnp          pycapnp loads the .capnp at run time rather than generating code, so the emitted schema is the whole deliverable: `capnp.load("<path>.capnp")` (python)
-
-Cell thrift/swift (exit 1):
-
-    warning: target: sensors.v1.SensorService.StreamReadings: StreamReadings has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
-        fix: carry the stream on a transport that has one, and keep this method for the request/response half
-    Error: this thrift has no "swift" generator.
-        Thrift's generator set changes between releases — 0.24 dropped swift and added mmd, for one — so a language missing here may exist in another version.
-        this build offers: c_glib, cl, cpp, d, dart, delphi, erl, go, gv, haxe, html, java, javame, js, json, kotlin, lua, markdown, mmd, netstd, ocaml, perl, php, py, rb, rs, st, xml, xsd
-
-### Tools
-
-| Tool | Version |
-|---|---|
-| flatc | 26.12.11 |
-| flatcc | 0.6.4 |
-| capnp | 1.6.1 |
-| thrift | 0.25.0 |
-| go | go1.27.5 |
-| javac | 21.0.13.1 |
-| swiftc | 6.4.4 |
-| rustc | 1.100.1 |
-| python3 | 3.15.3 |
-| ruby | 4.0.10 |
-| node | v26.15.1 |
-| clang++ | 21.0.0 |
-| luajit | 2.1.1795877850 |
-| tsc | 7.1.2 |
-| kiln | 0.4.4 |
-| machine | Darwin arm64 |
-
-## What stands out
-
-- **FlatBuffers `lua` and `nim` write no file.** The run exits 0, prints
-  `flatbuffers -> generated/flatbuffers-lua (lua)` and v0.2.4 does exactly the
-  same. flatc 26.12.11 itself writes nothing for a schema that has a namespace:
-  `namespace a.b; table A { x:int; }` gives no file with `flatc --lua` or
-  `flatc --nim`, while the same table without a namespace gives `A.lua` and `A.nim`.
-- **Thrift `cpp` is generated but does not compile.** clang++ rejects
-  `sensors_types.h` with `field has incomplete type 'PointCloud'` (and
-  `ImageFrame`); the files are the same as v0.2.4's.
-- **Cap'n Proto Go** prints the enums-only warning and then generates. Its
-  runtime, `capnproto.org/go/capnp/v3`, is not in the module cache, so nothing
-  was built.
-- **TypeScript under FlatBuffers** was checked with `tsc --noEmit --strict`
-  over every generated file, with the flatbuffers runtime replaced by
-  `scripts/langs/flatbuffers.d.ts`, because the package is not on the machine.
-  The relative imports across the tree are real; the runtime's types are not.
-- **No cell differs from v0.2.4.** A first pass found one difference: in the
-  four `kotlin` and `kotlin-kmp` cells (flatbuffers, capnp, thrift) the fix line of
-  the java_package warning suggested `"sensors.v1"` where v0.2.4 suggests
-  `"com.sensors.v1"`. It was corrected in the code (commit "fix(cli): the Kotlin
-  warning suggests the java_package") and the table was run again on the corrected
-  binaries: every cell is now the same as v0.2.4.
-- **Spellings outside the lists.** FlatBuffers `typescript`, Cap'n Proto `dart`
-  and `swift`, and Thrift `ts` and `js:ts` are all refused, with the list of
-  languages that are accepted, exactly as v0.2.4 refuses them.
 ## Source check
 
 The descriptor set is not the only source. Three cells were run again with a
@@ -308,23 +446,23 @@ config whose source is `proto.paths: [examples/proto]` (plus `proto.imports`
 pointing at a directory that holds `buffers/v1/annotations.proto` and
 `google/api/*.proto`, the files the descriptor set already contains): flatbuffers
 `go`, capnp `c++` and thrift `go`. Each run exited 0, and every generated file
-(the schema, the language output and `buffers.lock`) is byte-equal to the
+(the schema, the language output and `buffers.lock`) was byte-equal to the
 descriptor-set run (flatbuffers go 29 files, capnp c++ 16, thrift go 19). The
 only files not compared are `go.mod` and `go.sum`, which the Go check of the
 descriptor-set run adds afterwards. The imports are needed: with
 `examples/proto` alone, the run fails with `open .../buffers/v1/annotations.proto: no such file or directory`.
+This was done with an earlier version of the script and was not repeated for this run.
 
-## Not run, and not checked here
+## Known limits of this table
 
-- Java (FlatBuffers, Thrift): `javac` exists but not the flatbuffers or libthrift
-  jar. Swift, Rust and Python runtimes are absent too, hence the syntax checks.
-- Kotlin, Dart, PHP, C#, Nim, Lobster, OCaml, Erlang and the other generators
-  listed as "not installed": no compiler on the machine, nothing was downloaded.
-- Cap'n Proto Java, Kotlin, TypeScript and C#: `capnpc-java`, `capnpc-ts` and
-  `capnpc-csharp` are not installed, so the README's statements about their output
-  (that Java and Kotlin abort on an interface, that the TypeScript imports do not
-  resolve) were not checked here; only the tool's own warnings were read.
-- Cap'n Proto Python: the pycapnp round trip the README describes was not repeated;
-  pycapnp is not installed.
-- Thrift's generator set on other versions (the README's remark about Swift on
-  0.24 and on Ubuntu's package) was not checked; this machine has thrift 0.25.0.
+- **One machine, one set of versions** (the Tools table). A different flatc, thrift
+  or capnp changes the generator sets and the results.
+- **A round trip is one message.** It proves that the generated code and the real
+  runtime agree on one Reading, Sensor or Vector3 (the one named in the command), not
+  that every message of the schema works.
+- **Not run:** Thrift `dart` needs `fixnum`, `http` and `logging` from pub.dev, which
+  the check does not fetch. Java (FlatBuffers, Thrift): Java is not one of the nine, so the older check runs, and it does not look in `TOOLS_DIR` for the jars. C#, Nim, Lobster, PHP, OCaml, Erlang and the other
+  generators listed as "not installed": no compiler on the machine.
+- **ros and wire** are schema only; nothing is compiled.
+- The thrift `perl`, `c_glib` and the Swift thrift cell have no runtime on this
+  machine; this thrift has no Swift generator at all.
