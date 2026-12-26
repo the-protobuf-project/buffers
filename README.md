@@ -420,37 +420,29 @@ mirroring the proto source tree, and packages taken from the proto's own
 
 One `proto/billing/v1/billing.proto` becomes:
 
-```mermaid
----
-config:
-  themeVariables:
-    treeView:
-      labelColor: "#717a84"
-      lineColor: "#717a84"
----
-treeView-beta
-    generated/
-        cpp/
-            billing/
-                v1/
-                    billing_generated.h
-        go/
-            billingv1/
-                order.go
-        java/
-            com/
-                billing/
-                    v1/
-                        Order.java
-        python/
-            billing/
-                v1/
-                    Order.py
-        ts/
-            billing/
-                v1.ts
-                v1/
-                    order.ts
+```text
+generated/
+├── cpp/
+│   └── billing/
+│       └── v1/
+│           └── billing_generated.h
+├── go/
+│   └── billingv1/
+│       └── order.go
+├── java/
+│   └── com/
+│       └── billing/
+│           └── v1/
+│               └── Order.java
+├── python/
+│   └── billing/
+│       └── v1/
+│           └── Order.py
+└── ts/
+    └── billing/
+        ├── v1.ts
+        └── v1/
+            └── order.ts
 ```
 
 The three that declare a package declare the one the proto asked for —
@@ -742,41 +734,33 @@ behind [store](https://github.com/the-protobuf-project/store) and
 [cache](https://github.com/the-protobuf-project/cache);
 [docs/on-kiln.md](docs/on-kiln.md) says which module replaced which part of it.
 
-```mermaid
----
-config:
-  themeVariables:
-    treeView:
-      labelColor: "#717a84"
-      lineColor: "#717a84"
----
-treeView-beta
-    buffers/
-        protobuf/
-            buffers/
-                v1/
-                    annotations.proto
-                    rpc.proto
-                    schema.proto
-        crates/
-            protoc-gen-buffers/
-            buffers/
-            buffers-langs/
-            buffers-core/
-                options/
-                pb/
-                graph/
-                ledger/
-                diag/
-                targets/
-                    flatbuffers/
-                    capnp/
-                    thrift/
-                    ros/
-                    wire/
-        plugin/
-            pb/
-                bufferspbv1/
+```text
+buffers/
+├── protobuf/
+│   └── buffers/
+│       └── v1/
+│           ├── annotations.proto
+│           ├── rpc.proto
+│           └── schema.proto
+├── crates/
+│   ├── protoc-gen-buffers/
+│   ├── buffers/
+│   ├── buffers-langs/
+│   └── buffers-core/
+│       ├── options/
+│       ├── pb/
+│       ├── graph/
+│       ├── ledger/
+│       ├── diag/
+│       └── targets/
+│           ├── flatbuffers/
+│           ├── capnp/
+│           ├── thrift/
+│           ├── ros/
+│           └── wire/
+└── plugin/
+    └── pb/
+        └── bufferspbv1/
 ```
 
 `protobuf/buffers/v1` is the vocabulary, published as a BSR module. `crates/`
