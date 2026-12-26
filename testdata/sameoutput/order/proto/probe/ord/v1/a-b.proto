@@ -1,0 +1,5 @@
+syntax = "proto3";
+package probe.ord.v1;
+
+message ADashB { int32 v = 1; }
+enum ADashBE { ADASHBE_ZERO = 0; }

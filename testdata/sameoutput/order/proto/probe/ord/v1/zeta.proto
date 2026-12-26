@@ -1,0 +1,8 @@
+syntax = "proto3";
+package probe.ord.v1;
+import "probe/ord/v1/alpha.proto";
+message Zeta1 { int32 v = 1; }
+enum Zeta1E { ZETA1E_ZERO = 0; }
+message Zeta0 { int32 v = 1; }
+enum Zeta0E { ZETA0E_ZERO = 0; }
+message ZUse { Alpha1 a = 1; }

@@ -1,0 +1,43 @@
+syntax = "proto3";
+package probe.mapnest.v1;
+
+message Leaf { int32 v = 1; }
+enum Color { COLOR_UNSPECIFIED = 0; COLOR_RED = 1; COLOR_BLUE = 2; }
+
+message Outer {
+  map<string, Leaf> before = 1;
+  message A { int32 x = 1; }
+  map<int32, Color> between = 2;
+  enum E { E_ZERO = 0; E_ONE = 1; }
+  message B {
+    map<string, string> b0 = 1;
+    message Deep {
+      map<int64, Leaf> dm = 1;
+      enum DE { DE_ZERO = 0; DE_ONE = 1; }
+      map<string, DE> dn = 2;
+      message Deeper { map<bool, Deeper> dd = 1; }
+    }
+    map<string, Deep> b1 = 2;
+    enum BE { BE_ZERO = 0; BE_ONE = 1; }
+    map<uint32, BE> b2 = 3;
+    message Tail { int32 q = 1; }
+    map<sfixed64, Tail> b3 = 4;
+  }
+  map<bool, A> after = 3;
+  map<string, E> after2 = 4;
+  map<fixed64, B> after3 = 5;
+  map<string, B.Deep> after4 = 6;
+  map<string, B.Deep.Deeper> after5 = 7;
+}
+
+message OnlyMaps {
+  map<string, int32> m1 = 1;
+  map<string, Outer.A> m2 = 2;
+  message Late { string s = 1; }
+  map<string, Late> m3 = 3;
+}
+
+message MapFirstNested {
+  map<string, Nested> m = 1;
+  message Nested { map<string, Nested> n = 1; enum K { K_ZERO = 0; } map<int32, K> k = 2; }
+}

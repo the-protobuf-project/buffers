@@ -1,0 +1,17 @@
+syntax = "proto3";
+package probe.optall.v1;
+import "buffers/v1/annotations.proto";
+import "probe/optall/v1/opt.proto";
+
+service Full {
+  option (buffers.v1.service) = {capnp_interface: true ros_service: true capnp_id: 1311768467294899721 targets: ["capnp", "ros", "thrift"]};
+  rpc A(Table) returns (Table) { option (buffers.v1.method) = {transport: TRANSPORT_CALL ordinal: 7 ros_type: "pkg/A" targets: ["ros"]}; }
+  rpc B(Table) returns (stream Table) { option (buffers.v1.method) = {transport: TRANSPORT_TOPIC topic: "/optall/b"}; }
+  rpc C(stream Table) returns (Table) { option (buffers.v1.method) = {transport: TRANSPORT_TOPIC topic: "/optall/c" ordinal: 2}; }
+  rpc D(Table) returns (Table) { option (buffers.v1.method) = {transport: TRANSPORT_ACTION}; }
+  rpc E(stream Table) returns (stream Table) { option (buffers.v1.method) = {transport: TRANSPORT_ACTION ordinal: 11}; }
+  rpc F(Table) returns (Table) { option (buffers.v1.method) = {skip: true}; }
+  rpc G(Table) returns (Table) { option (buffers.v1.method) = {transport: TRANSPORT_UNSPECIFIED topic: "/ignored"}; }
+}
+service CapOff { option (buffers.v1.service) = {capnp_interface: false ros_service: false}; rpc X(Table) returns (Table); }
+service Skipped { option (buffers.v1.service) = {skip: true}; rpc X(Table) returns (Table); }

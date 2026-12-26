@@ -1,0 +1,5 @@
+syntax = "proto3";
+package rootpkg;
+
+message Rooted { int32 v = 1; }
+enum RootedE { ROOTEDE_ZERO = 0; }

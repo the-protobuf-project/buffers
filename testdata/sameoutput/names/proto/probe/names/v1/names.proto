@@ -1,0 +1,47 @@
+syntax = "proto3";
+package probe.names.v1;
+
+message struct { int32 class = 1; string namespace = 2; bool template = 3; int64 long = 4; }
+message Union { int32 type = 1; int32 fn = 2; int32 match = 3; int32 self = 4; int32 impl = 5; int32 mod = 6; int32 use = 7; }
+message table { int32 root_type = 1; int32 include = 2; int32 attribute = 3; int32 file_identifier = 4; int32 rpc_service = 5; }
+message Exception { int32 oneway = 1; int32 void = 2; int32 service = 3; int32 typedef = 4; int32 const = 5; int32 using = 6; int32 annotation = 7; int32 group = 8; }
+message Header { int32 time = 1; int32 duration = 2; int32 int8 = 3; int32 string = 4; int32 bool = 5; int32 float32 = 6; int32 stamp = 7; }
+message Interface { int32 func = 1; int32 chan = 2; int32 go = 3; int32 defer = 4; int32 public = 5; int32 def = 6; int32 lambda = 7; int32 None = 8; }
+message message { int32 message = 1; int32 enum = 2; int32 rpc = 3; int32 returns = 4; int32 option = 5; int32 optional = 6; int32 package = 7; int32 import = 8; int32 syntax = 9; int32 reserved = 10; int32 extensions = 11; int32 oneof = 12; int32 map = 13; }
+enum enum { enum_unspecified = 0; enum_class = 1; enum_struct = 2; enum_true = 3; enum_nan = 4; }
+enum Default { DEFAULT_UNSPECIFIED = 0; true = 1; false = 2; inf = 3; nan = 4; max = 5; }
+service service { rpc rpc(message) returns (struct); rpc returns(Union) returns (table); rpc stream(Exception) returns (Header); rpc void(Interface) returns (Interface); rpc get(Union) returns (Union); rpc Get(Union) returns (Union2); }
+message Union2 { int32 x = 1; }
+
+message Acronyms {
+  string HTTPServer = 1;
+  string http_server = 2;
+  string XMLHttpRequest = 3;
+  string xml_http_request = 4;
+  string ID = 5;
+  string Id = 6;
+  string URLs = 7;
+  string ipv4_address = 8;
+  string IPv6Address = 9;
+  string OAuth2Token = 10;
+  string getHTTPResponseCode = 11;
+}
+message Digits {
+  int32 v1 = 1; int32 v2api = 3; int32 v_2_api = 4; int32 a1b2c3 = 5; int32 field_10 = 6;
+  message M2M { int32 x = 1; }
+  message M_2_M { int32 x = 1; }
+  enum E1 { E1_ZERO = 0; E1_1 = 1; E1_2X = 2; }
+}
+message Underscores {
+  int32 _a = 1; int32 __b = 2; int32 c_ = 3; int32 d__e = 4; int32 _ = 5; int32 _1 = 6;  message _Hidden { int32 x = 1; }
+  message Trail_ { int32 x = 1; }
+  enum _E { _E_ZERO = 0; __E_ONE = 1; E_TWO_ = 2; }
+}
+message Collide {
+  int32 Foo = 1; int32 foo = 2; int32 FOO = 3; int32 foo_bar = 4; int32 FooBar = 5; int32 FOO_BAR = 7;
+}
+message Foo_Bar { int32 x = 1; }
+message FooBar { int32 x = 1; }
+message foo_bar { int32 x = 1; }
+enum CollideEnum { COLLIDE_ENUM_UNSPECIFIED = 0; Alpha = 1; ALPHA_2 = 2; alpha_3 = 3; AlphaFour = 4; ALPHA_FOUR_X = 5; }
+message Unicode_ { string cafe = 1; }

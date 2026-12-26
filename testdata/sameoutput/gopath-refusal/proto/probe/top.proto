@@ -1,0 +1,5 @@
+syntax = "proto3";
+package probe;
+
+message Top { int32 v = 1; }
+enum TopE { TOPE_ZERO = 0; }

@@ -7,7 +7,8 @@
 #   same-output.sh OLD_BIN_DIR NEW_BIN_DIR [PROTO_ROOT...]
 #
 # Each BIN_DIR holds protoc-gen-buffers and, optionally, buffers. Default
-# roots: examples/proto and every testdata/_baseline/cases/*/proto. For each
+# roots: examples/proto, every testdata/_baseline/cases/*/proto and every
+# testdata/sameoutput/*/proto. For each
 # root, each target (flatbuffers capnp thrift ros wire) and each host that is
 # installed (protoc, buf, kiln, and cli when both directories hold buffers),
 # both builds run in separate temp directories on the same copy of the root
@@ -65,6 +66,9 @@ if [ $# -eq 0 ]; then
   [ -d "$REPO/examples/proto" ] && printf '%s\t%s\n' "$REPO/examples/proto" "examples/proto" >>"$TMP/roots"
   for d in "$DATA"/cases/*/proto; do
     [ -d "$d" ] && printf '%s\t%s\n' "$d" "testdata/_baseline/${d#"$DATA/"}" >>"$TMP/roots"
+  done
+  for d in "$REPO"/testdata/sameoutput/*/proto; do
+    [ -d "$d" ] && printf '%s\t%s\n' "$d" "testdata/sameoutput/${d#"$REPO/testdata/sameoutput/"}" >>"$TMP/roots"
   done
 else
   for r in "$@"; do

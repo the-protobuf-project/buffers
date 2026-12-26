@@ -1,0 +1,4 @@
+syntax = "proto3";
+package probe.svc.v1;
+message Req { string id = 1; }
+message Resp { string out = 1; message Detail { int32 n = 1; } Detail d = 2; }

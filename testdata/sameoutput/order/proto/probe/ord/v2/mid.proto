@@ -1,0 +1,7 @@
+syntax = "proto3";
+package probe.ord.v1;
+import "probe/ord/v1/zeta.proto";
+import "probe/ord/v3/last.proto";
+message MidInV1Pkg { int32 v = 1; }
+enum MidInV1PkgE { MIDINV1PKGE_ZERO = 0; }
+message MUse { Zeta0 z = 1; probe.ord.v3.Last l = 2; }

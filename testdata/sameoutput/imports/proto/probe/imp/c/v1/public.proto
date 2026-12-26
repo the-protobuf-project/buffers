@@ -1,0 +1,5 @@
+syntax = "proto3";
+package probe.imp.c.v1;
+import public "probe/imp/a/v1/base.proto";
+import public "buffers/v1/annotations.proto";
+message FromPublic { string s = 1; }

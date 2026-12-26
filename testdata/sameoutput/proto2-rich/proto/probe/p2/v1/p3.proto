@@ -1,0 +1,24 @@
+syntax = "proto3";
+package probe.p2.v1;
+import "probe/p2/v1/p2.proto";
+
+message Opts {
+  optional int32 a = 1;
+  optional string b = 2;
+  optional bool c = 3;
+  optional Flavor m = 4;
+  optional Leaf l = 5;
+  optional double d = 6;
+  optional bytes by = 7;
+  optional Flavor f = 8;
+  int32 plain = 9;
+  oneof real { int32 r1 = 10; string r2 = 11; }
+  optional int64 z = 12;
+  enum Flavor { FLAVOR_UNSPECIFIED = 0; FLAVOR_SWEET = 1; }
+}
+message Rec {
+  oneof o { Rec self = 1; Opts opts = 2; map_holder mh = 3; }
+  map<int32, Rec> recs = 4;
+  repeated Rec list = 5;
+  message map_holder { map<string, Rec> m = 1; }
+}

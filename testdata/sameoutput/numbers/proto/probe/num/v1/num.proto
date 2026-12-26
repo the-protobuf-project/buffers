@@ -1,0 +1,46 @@
+syntax = "proto3";
+package probe.num.v1;
+message Near {
+  int32 a = 1;
+  int32 b = 2;
+  int32 c = 8190;
+  int32 d = 8191;
+  int32 e = 8192;
+  int32 f = 8193;
+  int32 g = 8194;
+}
+message Far {
+  int32 a = 1;
+  int32 b = 16383;
+  int32 c = 16384;
+  int32 d = 100000;
+  int32 e = 18999;
+  int32 f = 20000;
+  int32 g = 536870911;
+}
+message Gaps { int32 a = 3; int32 b = 70; int32 c = 500; int32 d = 4000; string e = 9999; }
+message Reserved {
+  reserved 2, 4 to 6, 9 to max;
+  reserved "old", "older";
+  int32 a = 1; int32 b = 3; int32 c = 7; int32 d = 8;
+}
+message ReservedMid {
+  reserved 1 to 100;
+  int32 a = 101;
+  int32 b = 8192;
+  reserved 200 to 8000, 20000 to 536870911;
+}
+message Reverse { int32 z = 9; int32 y = 7; int32 x = 5; int32 w = 3; int32 v = 1; }
+message OneofGap { oneof o { int32 a = 5; int32 b = 8200; int32 c = 2; } int32 d = 1; }
+message Dense { int32 f1 = 1; int32 f2 = 2; int32 f3 = 3; int32 f4 = 4; int32 f5 = 5; int32 f6 = 6; int32 f7 = 7; int32 f8 = 8; int32 f9 = 9; int32 f10 = 10; int32 f11 = 11; int32 f12 = 12; int32 f13 = 13; int32 f14 = 14; int32 f15 = 15; int32 f16 = 16; int32 f17 = 17; int32 f18 = 18; int32 f19 = 19; int32 f20 = 20; int32 f21 = 21; int32 f22 = 22; int32 f23 = 23; int32 f24 = 24; int32 f25 = 25; int32 f26 = 26; int32 f27 = 27; int32 f28 = 28; int32 f29 = 29; int32 f30 = 30; int32 f31 = 31; int32 f32 = 32; int32 f33 = 33; int32 f34 = 34; int32 f35 = 35; int32 f36 = 36; int32 f37 = 37; int32 f38 = 38; int32 f39 = 39; int32 f40 = 40; }
+enum Wide {
+  WIDE_UNSPECIFIED = 0;
+  WIDE_NEG = -1;
+  WIDE_BIG = 2147483647;
+  WIDE_MIN = -2147483648;
+  WIDE_MID = 8192;
+  WIDE_ALIAS_OPT = 70000;
+}
+enum Alias { option allow_alias = true; ALIAS_ZERO = 0; ALIAS_A = 1; ALIAS_B = 1; ALIAS_C = 2; }
+enum ReservedE { RESERVED_E_ZERO = 0; reserved 2 to 5; reserved "GONE"; RESERVED_E_SIX = 6; }
+message Maps { map<int32, int32> a = 1; map<string, int32> b = 8192; map<string, int32> c = 100000; }

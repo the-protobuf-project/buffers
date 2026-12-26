@@ -1,0 +1,4 @@
+syntax = "proto2";
+package probe.oe.v1;
+enum Closed { CLOSED_A = 1; CLOSED_B = 2; }
+message Holder2 { optional Closed c = 1; }

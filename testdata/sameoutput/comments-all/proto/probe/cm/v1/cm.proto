@@ -1,0 +1,98 @@
+// Detached file comment one.
+
+// Detached file comment two.
+
+/* Leading block for syntax. */
+syntax = "proto3";
+
+// Leading for package.
+package probe.cm.v1; // trailing package
+
+// Leading for import.
+import "buffers/v1/annotations.proto"; // trailing import
+
+// Leading for file option.
+option (buffers.v1.file) = {namespace: "cm.ns"}; // trailing option
+
+// Detached before msg.
+
+// Leading line one.
+// Leading line two with *stars* and /* nested */ and "quotes" and \ backslash.
+//
+// After blank comment line.
+message Documented { // trailing msg open
+  // Leading for field.
+  string a = 1; // trailing for field
+  /* block leading */ string b = 2; /* block trailing */
+  /**
+   * Javadoc style.
+   *   indented more
+   */
+  string c = 3;
+
+  // Detached inside message.
+
+  string d = 4; // 	tab after slashes
+  //no space
+  string e = 5;
+  //
+  string f = 6;
+  string g = 7; // non-ascii: café 日本語 😀 Ω
+	// tab-indented leading
+	string h = 8;
+
+  // Leading for oneof.
+  oneof which { // trailing oneof
+    // Leading in oneof a.
+    string oa = 9; // trailing oa
+    // Leading in oneof b.
+    int32 ob = 10;
+  }
+  // trailing-of-last
+}
+
+/* Block leading
+   on several lines
+	with a tab */
+enum Kind { // trailing enum
+  // Leading zero.
+  KIND_UNSPECIFIED = 0; // trailing zero
+  /** doc one */
+  KIND_ONE = 1;
+  KIND_TWO = 2; /* trailing block two */
+  // detached before three
+
+  // leading three
+  KIND_THREE = 3;
+}
+
+// Leading for service.
+service Svc { // trailing service
+  // Leading for method.
+  rpc Do(Documented) returns (Documented); // trailing method
+  // Leading for method with body.
+  rpc Do2(Documented) returns (Documented) { // trailing body open
+    option deprecated = true;
+  }
+}
+
+message NoComments { string x = 1; }
+
+message /* between */ Odd /* tokens */ { string /* t */ y /* n */ = /* eq */ 1 /* num */; }
+
+// Very long line: word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word 
+message Long { string z = 1; }
+
+// Leading for nested parent.
+message Parent {
+  // Leading for nested message.
+  message Child {
+    // Leading for nested enum.
+    enum CE { CE_ZERO = 0; // trailing ce
+    }
+    CE ce = 1; // trailing ce field
+  }
+  Child child = 1; // trailing child
+  // end of Parent
+}
+// Trailing comment at end of file.
