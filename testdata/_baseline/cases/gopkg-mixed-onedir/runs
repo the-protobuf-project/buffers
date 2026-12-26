@@ -1,0 +1,6 @@
+protoc-flatbuffers protoc target=flatbuffers
+protoc-capnp protoc target=capnp
+protoc-thrift protoc target=thrift
+protoc-ros protoc target=ros
+protoc-wire protoc target=wire
+kiln-capnp kiln target=capnp

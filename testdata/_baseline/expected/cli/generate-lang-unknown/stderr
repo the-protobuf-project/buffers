@@ -1,0 +1,1 @@
+Error: flatbuffers cannot emit "cobol"; flatc supports: cpp, csharp, dart, go, java, kotlin, kotlin-kmp, lobster, lua, nim, php, python, rust, swift, ts

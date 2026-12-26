@@ -6,7 +6,7 @@
 #
 # Every .capnp, .fbs and .thrift here is committed twice: once under
 # examples/generated as the demonstration output, and once under
-# plugin/factory/registry/testdata as the golden fixture the tests compare it
+# testdata/golden as the golden fixture the tests compare it
 # against. linguist's documentation.yml matches `^[Ee]xamples/` and its vendor.yml
 # matches `(^|/)testdata/`, so *both* copies are dropped from the language
 # statistics before detectability is ever consulted. That is why the sidebar
@@ -58,7 +58,7 @@ examples/** linguist-documentation=false
 # Golden fixtures: case inputs and expected output trees. The glob is deliberate
 # rather than a list of extensions — .thrift joined .fbs and .capnp here without
 # this file needing a line, and the next target will too.
-plugin/factory/registry/testdata/** text eol=lf
+testdata/golden/** text eol=lf
 
 # Committed generated output. Not gated by CI, but `just regen` rewrites it with
 # LF, so a CRLF checkout would show every line of every file as modified.
@@ -67,3 +67,10 @@ examples/generated/** text eol=lf
 # buffers.lock is the ordinal ledger. It is compared, never merged: a conflict in
 # it is a real conflict about wire compatibility and must be resolved by a human.
 buffers.lock -merge
+
+# The recorded baseline of what the old tool did (testdata/_baseline) is compared
+# byte for byte, so nothing under it may be converted in either direction. The
+# *.proto rule above would store the CRLF case input (comments/.../crlf.proto) with
+# LF and a fresh clone would test a different input; this rule comes last so that
+# it wins over every eol rule above for these paths.
+testdata/_baseline/** -text

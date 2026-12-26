@@ -1,0 +1,1 @@
+Error: strict: unknown rule "bogus" (valid rules: layout, lint, ordinal, target)

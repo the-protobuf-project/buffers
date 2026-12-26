@@ -1,0 +1,19 @@
+syntax = "proto3";
+package probe.pin.v1;
+import "buffers/v1/annotations.proto";
+
+message Pair {
+  string a = 1;
+  string b = 2;
+  string c = 3;
+}
+enum Pick {
+  PICK_UNSPECIFIED = 0;
+  PICK_X = 1;
+  PICK_Y = 2;
+}
+message Req { string n = 1; }
+service Svc {
+  rpc One(Req) returns (Pair);
+  rpc Two(Req) returns (Pair);
+}

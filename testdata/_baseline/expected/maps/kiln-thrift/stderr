@@ -1,0 +1,331 @@
+protoc-gen-buffers: warning: target: : uint64 has no Thrift equivalent; it is emitted as i64, which reinterprets every value above the signed maximum as negative
+    fix: use the signed proto type if the values fit it, so the reinterpretation is at least declared on both sides
+protoc-gen-buffers: warning: target: : fixed32 has no Thrift equivalent; it is emitted as i32, which reinterprets every value above the signed maximum as negative
+    fix: use the signed proto type if the values fit it, so the reinterpretation is at least declared on both sides
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/maps/v1/maps.proto:2:1
+  |
+2 | package probe.maps.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "MapsProto"`.
+ --> probe/maps/v1/maps.proto:2:1
+  |
+2 | package probe.maps.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_outer_classname = "MapsProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/maps/v1/maps.proto:2:1
+  |
+2 | package probe.maps.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_package = "com.probe.maps.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[proto::unused-import]: import "buffers/v1/annotations.proto" not used
+ --> probe/maps/v1/maps.proto:3:1
+  |
+3 | import "buffers/v1/annotations.proto";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: delete it
+  |
+3 |
+
+warning[core::0140::underscores]: Field names must not begin or end with underscore, or have adjacent underscores.
+ --> probe/maps/v1/maps.proto:7:22
+  |
+7 |   map<string, int32> my_map_ = 1;
+  |                      ^^^^^^^
+  = help: see https://linter.aip.dev/140/underscores
+help: rename it to my_map (maybe-incorrect)
+  |
+7 |   map<string, int32> my_map = 1;
+  |                      ~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "my_map_".
+ --> probe/maps/v1/maps.proto:7:22
+  |
+7 |   map<string, int32> my_map_ = 1;
+  |                      ^^^^^^^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0140::lower-snake]: Field `Camel_Case` must use lower_snake_case.
+ --> probe/maps/v1/maps.proto:8:19
+  |
+8 |   map<int32, Odd> Camel_Case = 2;
+  |                   ^^^^^^^^^^
+  = help: see https://linter.aip.dev/140/lower-snake
+help: rename it to camel_case (maybe-incorrect)
+  |
+8 |   map<int32, Odd> camel_case = 2;
+  |                   ~~~~~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "Camel_Case".
+ --> probe/maps/v1/maps.proto:8:19
+  |
+8 |   map<int32, Odd> Camel_Case = 2;
+  |                   ^^^^^^^^^^
+
+warning[core::0140::underscores]: Field names must not begin or end with underscore, or have adjacent underscores.
+ --> probe/maps/v1/maps.proto:9:23
+  |
+9 |   map<string, string> _lead = 3;
+  |                       ^^^^^
+help: rename it to lead (maybe-incorrect)
+  |
+9 |   map<string, string> lead = 3;
+  |                       ~~~~
+
+warning[core::0192::has-comments]: Missing comment over "_lead".
+ --> probe/maps/v1/maps.proto:9:23
+  |
+9 |   map<string, string> _lead = 3;
+  |                       ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "x1_y2".
+  --> probe/maps/v1/maps.proto:10:20
+   |
+10 |   map<bool, bytes> x1_y2 = 4;
+   |                    ^^^^^
+
+warning[core::0140::lower-snake]: Field `a__b` must use lower_snake_case.
+  --> probe/maps/v1/maps.proto:11:21
+   |
+11 |   map<uint64, Kind> a__b = 5;
+   |                     ^^^^
+help: rename it to a_b (maybe-incorrect)
+   |
+11 |   map<uint64, Kind> a_b = 5;
+   |                     ~~~
+
+warning[core::0140::underscores]: Field names must not begin or end with underscore, or have adjacent underscores.
+  --> probe/maps/v1/maps.proto:11:21
+   |
+11 |   map<uint64, Kind> a__b = 5;
+   |                     ^^^^
+help: rename it to a_b (maybe-incorrect)
+   |
+11 |   map<uint64, Kind> a_b = 5;
+   |                     ~~~
+
+warning[core::0192::has-comments]: Missing comment over "a__b".
+  --> probe/maps/v1/maps.proto:11:21
+   |
+11 |   map<uint64, Kind> a__b = 5;
+   |                     ^^^^
+
+warning[core::0140::lower-snake]: Field `URL` must use lower_snake_case.
+  --> probe/maps/v1/maps.proto:12:22
+   |
+12 |   map<sint32, Inner> URL = 6;
+   |                      ^^^
+help: rename it to url (maybe-incorrect)
+   |
+12 |   map<sint32, Inner> url = 6;
+   |                      ~~~
+
+warning[core::0192::has-comments]: Missing comment over "URL".
+  --> probe/maps/v1/maps.proto:12:22
+   |
+12 |   map<sint32, Inner> URL = 6;
+   |                      ^^^
+
+warning[core::0192::has-comments]: Missing comment over "entries".
+  --> probe/maps/v1/maps.proto:13:24
+   |
+13 |   map<fixed32, double> entries = 7;
+   |                        ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "map".
+  --> probe/maps/v1/maps.proto:14:22
+   |
+14 |   map<string, Inner> map = 8;
+   |                      ^^^
+
+warning[core::0192::has-comments]: Missing comment over "entry".
+  --> probe/maps/v1/maps.proto:15:22
+   |
+15 |   map<string, Inner> entry = 9;
+   |                      ^^^^^
+
+warning[core::0140::numbers]: No word in a field name should start with a number.
+  --> probe/maps/v1/maps.proto:16:22
+   |
+16 |   map<int64, string> v2_3d = 10;
+   |                      ^^^^^
+   = help: see https://linter.aip.dev/140/numbers
+
+warning[core::0192::has-comments]: Missing comment over "v2_3d".
+  --> probe/maps/v1/maps.proto:16:22
+   |
+16 |   map<int64, string> v2_3d = 10;
+   |                      ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "already_entry".
+  --> probe/maps/v1/maps.proto:17:22
+   |
+17 |   map<string, Inner> already_entry = 11;
+   |                      ^^^^^^^^^^^^^
+
+warning[core::0140::lower-snake]: Field `HTTPServer` must use lower_snake_case.
+  --> probe/maps/v1/maps.proto:18:22
+   |
+18 |   map<string, Inner> HTTPServer = 12;
+   |                      ^^^^^^^^^^
+help: rename it to http_server (maybe-incorrect)
+   |
+18 |   map<string, Inner> http_server = 12;
+   |                      ~~~~~~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "HTTPServer".
+  --> probe/maps/v1/maps.proto:18:22
+   |
+18 |   map<string, Inner> HTTPServer = 12;
+   |                      ^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Inner".
+  --> probe/maps/v1/maps.proto:19:11
+   |
+19 |   message Inner {
+   |           ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "v".
+  --> probe/maps/v1/maps.proto:20:12
+   |
+20 |     string v = 1;
+   |            ^
+
+warning[core::0192::has-comments]: Missing comment over "labels".
+  --> probe/maps/v1/maps.proto:21:25
+   |
+21 |     map<string, string> labels = 2;
+   |                         ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Kind".
+  --> probe/maps/v1/maps.proto:23:8
+   |
+23 |   enum Kind { KIND_ZERO = 0; KIND_ONE = 1; }
+   |        ^^^^
+
+warning[core::0126::unspecified]: The first enum value should be "KIND_UNSPECIFIED"
+  --> probe/maps/v1/maps.proto:23:15
+   |
+23 |   enum Kind { KIND_ZERO = 0; KIND_ONE = 1; }
+   |               ^^^^^^^^^
+   = help: see https://linter.aip.dev/126/unspecified
+help: rename it to KIND_UNSPECIFIED (maybe-incorrect)
+   |
+23 |   enum Kind { KIND_UNSPECIFIED = 0; KIND_ONE = 1; }
+   |               ~~~~~~~~~~~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "KIND_ZERO".
+  --> probe/maps/v1/maps.proto:23:15
+   |
+23 |   enum Kind { KIND_ZERO = 0; KIND_ONE = 1; }
+   |               ^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "KIND_ONE".
+  --> probe/maps/v1/maps.proto:23:30
+   |
+23 |   enum Kind { KIND_ZERO = 0; KIND_ONE = 1; }
+   |                              ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Holder".
+  --> probe/maps/v1/maps.proto:26:9
+   |
+26 | message Holder {
+   |         ^^^^^^
+
+warning[core::0140::prepositions]: Avoid using "by" in field names.
+  --> probe/maps/v1/maps.proto:27:26
+   |
+27 |   map<string, Odd.Inner> by_inner = 1;
+   |                          ^^^^^^^^
+   = help: see https://linter.aip.dev/140/prepositions
+
+warning[core::0192::has-comments]: Missing comment over "by_inner".
+  --> probe/maps/v1/maps.proto:27:26
+   |
+27 |   map<string, Odd.Inner> by_inner = 1;
+   |                          ^^^^^^^^
+
+warning[core::0140::prepositions]: Avoid using "by" in field names.
+  --> probe/maps/v1/maps.proto:28:23
+   |
+28 |   map<string, Holder> by_holder = 2;
+   |                       ^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "by_holder".
+  --> probe/maps/v1/maps.proto:28:23
+   |
+28 |   map<string, Holder> by_holder = 2;
+   |                       ^^^^^^^^^
+
+warning[core::0140::prepositions]: Avoid using "by" in field names.
+  --> probe/maps/v1/maps.proto:29:25
+   |
+29 |   map<string, Odd.Kind> by_kind = 3;
+   |                         ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "by_kind".
+  --> probe/maps/v1/maps.proto:29:25
+   |
+29 |   map<string, Odd.Kind> by_kind = 3;
+   |                         ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Nested".
+  --> probe/maps/v1/maps.proto:30:11
+   |
+30 |   message Nested {
+   |           ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "numbered".
+  --> probe/maps/v1/maps.proto:31:24
+   |
+31 |     map<int32, string> numbered = 1;
+   |                        ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "nested".
+  --> probe/maps/v1/maps.proto:33:10
+   |
+33 |   Nested nested = 4;
+   |          ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Labels".
+  --> probe/maps/v1/maps.proto:36:9
+   |
+36 | message Labels {
+   |         ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "labels".
+  --> probe/maps/v1/maps.proto:37:23
+   |
+37 |   map<string, string> labels = 1;
+   |                       ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "annotations".
+  --> probe/maps/v1/maps.proto:38:23
+   |
+38 |   map<string, string> annotations = 2;
+   |                       ^^^^^^^^^^^
+
+44 warnings

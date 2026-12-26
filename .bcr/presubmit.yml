@@ -1,0 +1,30 @@
+# kiln has no Windows release, so the tasks run on Linux and macOS only.
+matrix:
+  platform: ["debian13", "ubuntu2204", "macos", "macos_arm64"]
+  bazel: ["8.x", "9.x"]
+tasks:
+  verify_targets:
+    name: Build the plugin, the command line and the buffers.v1 options
+    platform: ${{ platform }}
+    bazel: ${{ bazel }}
+    build_targets:
+      - "@tpp_buffers//crates/protoc-gen-buffers"
+      - "@tpp_buffers//crates/buffers"
+      - "@tpp_buffers//:buffers_v1_proto"
+# e2e: a module that depends on tpp_buffers as a user would, and runs the plugin
+# on its own proto for the five targets.
+bcr_test_module:
+  module_path: "e2e"
+  matrix:
+    platform: ["debian13", "ubuntu2204", "macos", "macos_arm64"]
+    bazel: ["8.x", "9.x"]
+  tasks:
+    run_test_module:
+      name: Run the plugin from another module
+      platform: ${{ platform }}
+      bazel: ${{ bazel }}
+      build_targets:
+        - "//..."
+        - "@tpp_buffers//crates/protoc-gen-buffers"
+      test_targets:
+        - "//..."

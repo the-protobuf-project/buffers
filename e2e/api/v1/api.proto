@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package e2e.library.v1;
+
+// A shelf of books.
+message Shelf {
+  // The name of the shelf, "shelves/{shelf}".
+  string name = 1;
+
+  // The books on the shelf, by name.
+  repeated string books = 2;
+
+  // How the shelf is kept.
+  Kind kind = 3;
+
+  // The ways of keeping a shelf.
+  enum Kind {
+    // Not set.
+    KIND_UNSPECIFIED = 0;
+    // Open to everyone.
+    OPEN = 1;
+    // Behind glass.
+    LOCKED = 2;
+  }
+}
+
+// The request of GetShelf.
+message GetShelfRequest {
+  // The name of the shelf to get.
+  string name = 1;
+}
+
+// A library of shelves.
+service Library {
+  // Gets a shelf.
+  rpc GetShelf(GetShelfRequest) returns (Shelf);
+}

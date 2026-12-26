@@ -1,0 +1,268 @@
+protoc-gen-buffers: warning: target: probe.oneofs.v1.Shapes.shape: oneof "shape" has no ROS equivalent; its arms are emitted as ordinary fields with a SHAPE_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+protoc-gen-buffers: warning: target: probe.oneofs.v1.Shapes.plain: oneof "plain" has no ROS equivalent; its arms are emitted as ordinary fields with a PLAIN_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+protoc-gen-buffers: warning: target: probe.oneofs.v1.Shapes.tail: oneof "tail" has no ROS equivalent; its arms are emitted as ordinary fields with a TAIL_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+protoc-gen-buffers: warning: target: probe.oneofs.v1.Shapes.Nested.inner: oneof "inner" has no ROS equivalent; its arms are emitted as ordinary fields with a INNER_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+protoc-gen-buffers: warning: target: probe.oneofs.v1.OnlyOneof.which: oneof "which" has no ROS equivalent; its arms are emitted as ordinary fields with a WHICH_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+protoc-gen-buffers: warning: target: probe.oneofs.v1.Mixed.mid: oneof "mid" has no ROS equivalent; its arms are emitted as ordinary fields with a MID_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+protoc-gen-buffers: warning: target: probe.oneofs.v1.Mixed.last: oneof "last" has no ROS equivalent; its arms are emitted as ordinary fields with a LAST_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/oneofs/v1/oneofs.proto:2:1
+  |
+2 | package probe.oneofs.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "OneofsProto"`.
+ --> probe/oneofs/v1/oneofs.proto:2:1
+  |
+2 | package probe.oneofs.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_outer_classname = "OneofsProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/oneofs/v1/oneofs.proto:2:1
+  |
+2 | package probe.oneofs.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_package = "com.probe.oneofs.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0192::has-comments]: Missing comment over "Shapes".
+ --> probe/oneofs/v1/oneofs.proto:5:9
+  |
+5 | message Shapes {
+  |         ^^^^^^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "circle".
+  --> probe/oneofs/v1/oneofs.proto:10:12
+   |
+10 |     string circle = 1;
+   |            ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "square".
+  --> probe/oneofs/v1/oneofs.proto:11:12
+   |
+11 |     Square square = 2;
+   |            ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "side".
+  --> probe/oneofs/v1/oneofs.proto:12:11
+   |
+12 |     int32 side = 3;
+   |           ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "h1".
+  --> probe/oneofs/v1/oneofs.proto:18:12
+   |
+18 |     string h1 = 4;
+   |            ^^
+
+warning[core::0192::has-comments]: Missing comment over "h2".
+  --> probe/oneofs/v1/oneofs.proto:19:11
+   |
+19 |     int32 h2 = 5;
+   |           ^^
+
+warning[core::0192::has-comments]: Missing comment over "p1".
+  --> probe/oneofs/v1/oneofs.proto:23:12
+   |
+23 |     string p1 = 6;
+   |            ^^
+
+warning[core::0192::has-comments]: Missing comment over "p2".
+  --> probe/oneofs/v1/oneofs.proto:24:11
+   |
+24 |     bytes p2 = 7;
+   |           ^^
+
+warning[core::0192::has-comments]: Missing comment over "maybe".
+  --> probe/oneofs/v1/oneofs.proto:27:19
+   |
+27 |   optional string maybe = 8;
+   |                   ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "k".
+  --> probe/oneofs/v1/oneofs.proto:31:10
+   |
+31 |     Kind k = 9;
+   |          ^
+
+warning[core::0140::reserved-words]: "self" is a reserved word in a common language and should not be used.
+  --> probe/oneofs/v1/oneofs.proto:32:12
+   |
+32 |     Shapes self = 10;
+   |            ^^^^
+   = help: see https://linter.aip.dev/140/reserved-words
+
+warning[core::0192::has-comments]: Missing comment over "self".
+  --> probe/oneofs/v1/oneofs.proto:32:12
+   |
+32 |     Shapes self = 10;
+   |            ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "nested".
+  --> probe/oneofs/v1/oneofs.proto:33:12
+   |
+33 |     Nested nested = 11;
+   |            ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Nested".
+  --> probe/oneofs/v1/oneofs.proto:36:11
+   |
+36 |   message Nested {
+   |           ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "a".
+  --> probe/oneofs/v1/oneofs.proto:38:14
+   |
+38 |       string a = 1;
+   |              ^
+
+warning[core::0192::has-comments]: Missing comment over "b".
+  --> probe/oneofs/v1/oneofs.proto:39:13
+   |
+39 |       int32 b = 2;
+   |             ^
+
+warning[core::0192::has-comments]: Missing comment over "Square".
+  --> probe/oneofs/v1/oneofs.proto:43:11
+   |
+43 |   message Square {
+   |           ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "side".
+  --> probe/oneofs/v1/oneofs.proto:44:11
+   |
+44 |     int32 side = 1;
+   |           ^^^^
+
+warning[core::0191::file-layout]: Messages should precede all top-level enums.
+  --> probe/oneofs/v1/oneofs.proto:48:6
+   |
+48 | enum Kind {
+   |      ^^^^
+   = help: see https://linter.aip.dev/191/file-layout
+
+warning[core::0192::has-comments]: Missing comment over "Kind".
+  --> probe/oneofs/v1/oneofs.proto:48:6
+   |
+48 | enum Kind {
+   |      ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "KIND_UNSPECIFIED".
+  --> probe/oneofs/v1/oneofs.proto:49:3
+   |
+49 |   KIND_UNSPECIFIED = 0;
+   |   ^^^^^^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "KIND_ONE".
+  --> probe/oneofs/v1/oneofs.proto:50:3
+   |
+50 |   KIND_ONE = 1;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "OnlyOneof".
+  --> probe/oneofs/v1/oneofs.proto:53:9
+   |
+53 | message OnlyOneof {
+   |         ^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "x".
+  --> probe/oneofs/v1/oneofs.proto:55:11
+   |
+55 |     int32 x = 1;
+   |           ^
+
+warning[core::0192::has-comments]: Missing comment over "Mixed".
+  --> probe/oneofs/v1/oneofs.proto:59:9
+   |
+59 | message Mixed {
+   |         ^^^^^
+
+warning[core::0140::prepositions]: Avoid using "before" in field names.
+  --> probe/oneofs/v1/oneofs.proto:60:10
+   |
+60 |   string before = 1;
+   |          ^^^^^^
+   = help: see https://linter.aip.dev/140/prepositions
+
+warning[core::0192::has-comments]: Missing comment over "before".
+  --> probe/oneofs/v1/oneofs.proto:60:10
+   |
+60 |   string before = 1;
+   |          ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "m1".
+  --> probe/oneofs/v1/oneofs.proto:62:11
+   |
+62 |     int64 m1 = 2;
+   |           ^^
+
+warning[core::0192::has-comments]: Missing comment over "m2".
+  --> probe/oneofs/v1/oneofs.proto:63:11
+   |
+63 |     int64 m2 = 3;
+   |           ^^
+
+warning[core::0140::prepositions]: Avoid using "after" in field names.
+  --> probe/oneofs/v1/oneofs.proto:65:10
+   |
+65 |   string after = 4;
+   |          ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "after".
+  --> probe/oneofs/v1/oneofs.proto:65:10
+   |
+65 |   string after = 4;
+   |          ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "l1".
+  --> probe/oneofs/v1/oneofs.proto:68:12
+   |
+68 |     double l1 = 5;
+   |            ^^
+
+warning[core::0192::has-comments]: Missing comment over "l2".
+  --> probe/oneofs/v1/oneofs.proto:69:11
+   |
+69 |     float l2 = 6;
+   |           ^^
+
+warning[core::0192::has-comments]: Missing comment over "opt_a".
+  --> probe/oneofs/v1/oneofs.proto:71:18
+   |
+71 |   optional int32 opt_a = 7;
+   |                  ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "opt_b".
+  --> probe/oneofs/v1/oneofs.proto:72:18
+   |
+72 |   optional int32 opt_b = 8;
+   |                  ^^^^^
+
+38 warnings

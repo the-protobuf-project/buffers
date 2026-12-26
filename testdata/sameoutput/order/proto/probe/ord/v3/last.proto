@@ -1,0 +1,5 @@
+syntax = "proto3";
+package probe.ord.v3;
+
+message Last { int32 v = 1; }
+enum LastE { LASTE_ZERO = 0; }

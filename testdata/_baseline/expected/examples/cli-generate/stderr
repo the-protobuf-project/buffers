@@ -1,0 +1,4 @@
+warning: target: sensors.v1.SensorService.StreamReadings: StreamReadings has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+    fix: carry the stream on a transport that has one, and keep this method for the request/response half
+warning: target: sensors.v1.Reading.payload: oneof "payload" has no ROS equivalent; its arms are emitted as ordinary fields with a PAYLOAD_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case

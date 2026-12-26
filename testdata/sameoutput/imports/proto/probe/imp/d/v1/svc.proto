@@ -1,0 +1,8 @@
+syntax = "proto3";
+package probe.imp.d.v1;
+import "probe/imp/a/v1/base.proto";
+import "probe/imp/b/v1/item.proto";
+service S {
+  rpc Get(probe.imp.a.v1.Item) returns (probe.imp.b.v1.Item);
+  rpc Inner(probe.imp.a.v1.Item.Inner) returns (probe.imp.b.v1.Item.Inner);
+}

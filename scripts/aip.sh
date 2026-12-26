@@ -1,44 +1,81 @@
 #!/usr/bin/env bash
-# Run the Google API linter over every proto this repository owns.
+# Lint the protos this repository owns with kiln, as AIP lint, and fail on any
+# warning.
 #
-# There is no configuration file and no disabled rule. buffers generates
+# There is no configuration file and no disabled rule: kiln runs with its
+# defaults, and -D warnings turns every warning into an error. buffers generates
 # serialization schemas *from* AIP-shaped protos, and a vocabulary that does not
-# itself pass the linter would be telling its users to meet a bar it ducks. The
-# examples are held to the same standard for the same reason: they are what a
-# reader copies.
+# itself pass the linter would be telling its users to meet a bar it ducks.
 #
-# api-linter reads a FileDescriptorSet rather than resolving imports itself, so
-# buf builds one per module first.
+# Two modules are linted: protobuf/, the vocabulary users import, and
+# examples/proto, which readers copy and so is held to the same bar. Both
+# runs happen even if the first fails, so one pass reports every finding.
+#
+# kiln resolves imports itself, so unlike api-linter it needs no descriptor
+# set built first; each module is the file set, and protobuf/ is also an
+# include root for examples/proto.
+#
+# kiln is found through the KILN variable, else on PATH. Flags changed between
+# kiln releases, so a kiln older than the version below is refused rather than
+# run with flags it may read differently.
 set -euo pipefail
 
+min_version="0.4.4"
+
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-tmp="$(mktemp -d)"
-trap 'rm -rf "$tmp"' EXIT
 
-status=0
+kiln="${KILN:-}"
+if [ -z "$kiln" ]; then
+  kiln="$(command -v kiln || true)"
+fi
+if [ -z "$kiln" ] || [ ! -x "$kiln" ]; then
+  echo "aip.sh: kiln not found: set KILN to the kiln binary or put kiln on PATH" >&2
+  echo "aip.sh: kiln $min_version or newer is required" >&2
+  exit 127
+fi
 
-lint_module() {
-  local module="$1"
-  # Two statements, not one: bash expands the whole assignment list before
-  # binding any of it, so a `local a=$1 b=$a` reads an unset $a under `set -u`.
-  local set="$tmp/${module//\//_}.binpb"
-  buf build "$root/$module" -o "$set" --as-file-descriptor-set
+# `kiln --version` prints "kiln 0.4.4". Take the last word, and keep only
+# the numeric part so a suffix such as "-rc1" does not break the comparison.
+found="$("$kiln" --version 2>/dev/null | awk 'NR == 1 { print $NF }')"
+found="${found%%-*}"
+found="${found%%+*}"
 
-  # The files to lint are this module's own, relative to its module root — not
-  # its dependencies', which are someone else's to fix.
-  local files=()
-  while IFS= read -r f; do files+=("$f"); done < <(
-    cd "$root/$module" && find . -name '*.proto' | sed 's|^\./||' | sort
-  )
-
-  echo "==> $module (${#files[@]} files)"
-  if ! api-linter --descriptor-set-in="$set" --set-exit-status "${files[@]}"; then
-    status=1
-  fi
+# True when version $1 is at least version $2, compared field by field as
+# numbers; a missing field counts as 0.
+version_at_least() {
+  local IFS=.
+  local -a have want
+  read -r -a have <<<"$1"
+  read -r -a want <<<"$2"
+  local i h w
+  for i in 0 1 2; do
+    h="${have[$i]:-0}"
+    w="${want[$i]:-0}"
+    case "$h$w" in
+      *[!0-9]*) return 1 ;;
+    esac
+    if [ "$h" -gt "$w" ]; then return 0; fi
+    if [ "$h" -lt "$w" ]; then return 1; fi
+  done
+  return 0
 }
 
-lint_module protobuf
-lint_module examples/proto
+if ! version_at_least "$found" "$min_version"; then
+  echo "aip.sh: $kiln is kiln ${found:-of unknown version}; kiln $min_version or newer is required" >&2
+  echo "aip.sh: set KILN to a newer kiln binary, or upgrade the one on PATH" >&2
+  exit 1
+fi
+
+# Run from the repository root so a stray kiln.yaml in the caller's directory
+# cannot change the result, and capture the exit code instead of letting
+# `set -e` end the script before the closing line prints.
+cd "$root"
+echo "==> protobuf (kiln $found)"
+status=0
+"$kiln" -D warnings -I protobuf protobuf || status=$?
+
+echo "==> examples/proto"
+"$kiln" -D warnings -I examples/proto -I protobuf examples/proto || status=$?
 
 if [ "$status" -eq 0 ]; then
   echo "==> clean: no AIP findings"

@@ -1,0 +1,129 @@
+name: Rust checks
+
+# Checks that run kiln or the house scripts, and actionlint and shellcheck.
+# Each step is the line of a justfile recipe (named in the comment). The line limit
+# (check-lines.sh) and shellcheck (git ls-files '*.sh') cover every .sh file of the
+# repository, scripts/langs/real, scripts/baseline and scripts/check-bazel-tests.sh included.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  plugin-test:
+    name: kiln plugin test
+    # just rust-plugin-test
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # rust-toolchain.toml pins the channel; rustup installs it on first use.
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: Cache cargo
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: cargo-${{ runner.os }}-plugin-test-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: cargo-${{ runner.os }}-plugin-test-
+
+      # The one place that names the kiln version and its checksums.
+      - name: Set up kiln
+        uses: ./.github/actions/setup-kiln
+
+      - name: kiln plugin test
+        run: kiln plugin test crates/protoc-gen-buffers
+
+  scripts:
+    name: House scripts
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # check-go-stubs.sh reads the v0.2.4 tag with git.
+          fetch-depth: 0
+          fetch-tags: true
+
+      # check-go-stubs.sh builds the Go stubs.
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      # The one place that names the kiln version and its checksums.
+      - name: Set up kiln
+        uses: ./.github/actions/setup-kiln
+
+      # Every step runs even when an earlier one failed, so one pass shows all.
+      # just rust-check-pb: needs jq, which the runner image has.
+      - name: Hand-written prost types equal the protos
+        run: sh scripts/check-pb.sh
+
+      # just rust-audit
+      - name: House rules (doc comments, no unsafe, no unwrap)
+        if: ${{ !cancelled() }}
+        run: bash scripts/audit.sh
+
+      - name: File length of Rust, shell and workflow files
+        if: ${{ !cancelled() }}
+        run: bash scripts/check-lines.sh
+
+      # just rust-script-tests: neither needs a tool beyond sh.
+      - name: Every test file is a Bazel test target
+        if: ${{ !cancelled() }}
+        run: sh scripts/check-bazel-tests.sh
+
+      - name: Self-test of the accepted-differences check
+        if: ${{ !cancelled() }}
+        run: sh scripts/baseline/accepted-selftest.sh
+
+      # just rust-go-stubs
+      - name: Go option stubs are as in v0.2.4
+        if: ${{ !cancelled() }}
+        run: sh scripts/check-go-stubs.sh
+
+  lint:
+    name: actionlint and shellcheck
+    # just rust-actionlint
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Cache the pinned tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.buffers-tools
+          key: tools-lint-${{ runner.os }}-${{ hashFiles('scripts/release/ci-lint-tools.sh', 'scripts/release/lib-fetch.sh') }}
+
+      # Both are pinned in the script, with the sha256 of their release assets.
+      # actionlint runs shellcheck on every run: step when it is on PATH.
+      - name: Install actionlint and shellcheck
+        run: sh scripts/release/ci-lint-tools.sh
+
+      - name: actionlint
+        run: actionlint
+
+      - name: shellcheck
+        if: ${{ !cancelled() }}
+        run: git ls-files '*.sh' | xargs shellcheck

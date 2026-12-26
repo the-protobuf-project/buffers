@@ -1,0 +1,16 @@
+version: v1
+proto:
+  paths: [proto]
+  imports: [inc]
+out: out
+lock: buffers.lock
+strict: ordinal:error
+generate:
+  - target: flatbuffers
+    go_module: github.com/the-protobuf-project/buffers/examples/generated/_lang/flatbuffers/go
+  - target: capnp
+    go_module: github.com/the-protobuf-project/buffers/examples/generated/_lang/capnp/go
+  - target: thrift
+    go_module: github.com/the-protobuf-project/buffers/examples/generated/_lang/thrift/go
+  - target: ros
+  - target: wire

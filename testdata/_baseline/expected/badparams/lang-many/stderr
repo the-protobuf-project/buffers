@@ -1,0 +1,2 @@
+protoc-gen-buffers: warning: target: probe/tiny/v1/tiny.proto: capnp go output was requested, but probe/tiny/v1/tiny.proto declares no go_package; the generator will reject the emitted schema
+    fix: add `option go_package` to the .proto

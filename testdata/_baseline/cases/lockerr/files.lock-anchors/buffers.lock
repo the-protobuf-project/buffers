@@ -1,0 +1,3 @@
+version: 1
+messages: &m []
+enums: *m

@@ -1,0 +1,173 @@
+file path="probe/opt/v1/opt.proto" package="probe.opt.v1" doc="" namespace="opt.ns" ros_package="opt_pkg" jvm_package="com.opt" go_import="" go_package="" capnp_id=10535140504149675503 identifier="OPTF" extension="opt" includes=["other.fbs" "more.fbs"] generate=true
+message node="probe.opt.v1.Pt" name="Pt" package="probe.opt.v1" file="probe/opt/v1/opt.proto" doc="" layout="struct" capnp_id=10535140504149675504 ros_name="Pt" targets=[] skip=false original_order=true fbs_root=false map_entry=false wellknown="none"
+field owner="probe.opt.v1.Pt" node="probe.opt.v1.Pt.x" number=1 ordinal=0 ordinal_source="derived" name="x" doc="" kind="float" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Pt" node="probe.opt.v1.Pt.y" number=2 ordinal=5 ordinal_source="pinned" name="y" doc="" kind="float" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Pt" node="probe.opt.v1.Pt.z" number=3 ordinal=2 ordinal_source="derived" name="z" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.opt.v1.Root" name="Root" package="probe.opt.v1" file="probe/opt/v1/opt.proto" doc="" layout="table" capnp_id=15206311919114806631 ros_name="Root" targets=["flatbuffers" "capnp"] skip=false original_order=false fbs_root=true map_entry=false wellknown="none"
+field owner="probe.opt.v1.Root" node="probe.opt.v1.Root.id" number=1 ordinal=0 ordinal_source="derived" name="id" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=true shared=false max_len=16 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Root" node="probe.opt.v1.Root.samples" number=2 ordinal=1 ordinal_source="derived" name="samples" doc="" kind="float" message="" enum="" wellknown="none" repeated=true optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=true max_len=0 fixed_len=4 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Root" node="probe.opt.v1.Root.name" number=3 ordinal=2 ordinal_source="derived" name="name" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=32 fixed_len=0 ros_default="unnamed" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Root" node="probe.opt.v1.Root.hidden" number=4 ordinal=3 ordinal_source="derived" name="hidden" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=true key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Root" node="probe.opt.v1.Root.grouped" number=5 ordinal=4 ordinal_source="derived" name="grouped" doc="" kind="int64" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="g1" targets=[] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Root" node="probe.opt.v1.Root.grouped2" number=6 ordinal=5 ordinal_source="derived" name="grouped2" doc="" kind="int64" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="g1" targets=[] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Root" node="probe.opt.v1.Root.only_fb" number=7 ordinal=6 ordinal_source="derived" name="only_fb" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=["flatbuffers"] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Root" node="probe.opt.v1.Root.pt" number=8 ordinal=7 ordinal_source="derived" name="pt" doc="" kind="message" message="probe.opt.v1.Pt" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Root" node="probe.opt.v1.Root.pinned" number=9 ordinal=12 ordinal_source="pinned" name="pinned" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Root" node="probe.opt.v1.Root.ints" number=10 ordinal=9 ordinal_source="derived" name="ints" doc="" kind="int32" message="" enum="" wellknown="none" repeated=true optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=8 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Root" node="probe.opt.v1.Root.blob" number=11 ordinal=10 ordinal_source="derived" name="blob" doc="" kind="bytes" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=64 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.opt.v1.Skipped" name="Skipped" package="probe.opt.v1" file="probe/opt/v1/opt.proto" doc="" layout="table" capnp_id=14067205019477065291 ros_name="Skipped" targets=[] skip=true original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.opt.v1.Skipped" node="probe.opt.v1.Skipped.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.opt.v1.Typed" name="Typed" package="probe.opt.v1" file="probe/opt/v1/opt.proto" doc="" layout="table" capnp_id=14527496247512643280 ros_name="std_msgs/String" targets=["ros"] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.opt.v1.Typed" node="probe.opt.v1.Typed.data" number=1 ordinal=0 ordinal_source="derived" name="data" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+enum node="probe.opt.v1.Level" name="Level" package="probe.opt.v1" file="probe/opt/v1/opt.proto" doc="" underlying="uint8" underlying_code=2 bit_flags=false skip=false
+value enum="probe.opt.v1.Level" node="probe.opt.v1.LEVEL_UNSPECIFIED" name="LEVEL_UNSPECIFIED" number=0 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.opt.v1.Level" node="probe.opt.v1.LEVEL_LOW" name="LEVEL_LOW" number=1 ordinal=4 ordinal_source="pinned" doc="" skip=false
+value enum="probe.opt.v1.Level" node="probe.opt.v1.LEVEL_HIGH" name="LEVEL_HIGH" number=2 ordinal=2 ordinal_source="pinned" doc="" skip=false
+value enum="probe.opt.v1.Level" node="probe.opt.v1.LEVEL_OFF" name="LEVEL_OFF" number=3 ordinal=3 ordinal_source="derived" doc="" skip=true
+enum node="probe.opt.v1.Flags" name="Flags" package="probe.opt.v1" file="probe/opt/v1/opt.proto" doc="" underlying="uint16" underlying_code=4 bit_flags=true skip=false
+value enum="probe.opt.v1.Flags" node="probe.opt.v1.FLAGS_NONE" name="FLAGS_NONE" number=0 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.opt.v1.Flags" node="probe.opt.v1.FLAGS_A" name="FLAGS_A" number=1 ordinal=1 ordinal_source="derived" doc="" skip=false
+value enum="probe.opt.v1.Flags" node="probe.opt.v1.FLAGS_B" name="FLAGS_B" number=2 ordinal=2 ordinal_source="derived" doc="" skip=false
+value enum="probe.opt.v1.Flags" node="probe.opt.v1.FLAGS_C" name="FLAGS_C" number=4 ordinal=3 ordinal_source="derived" doc="" skip=false
+enum node="probe.opt.v1.Skipme" name="Skipme" package="probe.opt.v1" file="probe/opt/v1/opt.proto" doc="" underlying="unspecified" underlying_code=0 bit_flags=false skip=true
+value enum="probe.opt.v1.Skipme" node="probe.opt.v1.SKIPME_ZERO" name="SKIPME_ZERO" number=0 ordinal=0 ordinal_source="derived" doc="" skip=false
+enum node="probe.opt.v1.Widths" name="Widths" package="probe.opt.v1" file="probe/opt/v1/opt.proto" doc="" underlying="int64" underlying_code=7 bit_flags=false skip=false
+value enum="probe.opt.v1.Widths" node="probe.opt.v1.WIDTHS_ZERO" name="WIDTHS_ZERO" number=0 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.opt.v1.Widths" node="probe.opt.v1.WIDTHS_ONE" name="WIDTHS_ONE" number=1 ordinal=1 ordinal_source="derived" doc="" skip=false
+file path="probe/opt/v1/svc.proto" package="probe.opt.v1" doc="" namespace="probe.opt.v1" ros_package="opt_pkg" jvm_package="probe.opt.v1" go_import="" go_package="" capnp_id=9862306692890405962 identifier="" extension="" includes=[] generate=true
+import file="probe/opt/v1/svc.proto" index=0 path="probe/opt/v1/opt.proto"
+message node="probe.opt.v1.In" name="In" package="probe.opt.v1" file="probe/opt/v1/svc.proto" doc="" layout="table" capnp_id=18324435229394688532 ros_name="In" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.opt.v1.In" node="probe.opt.v1.In.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.opt.v1.Out" name="Out" package="probe.opt.v1" file="probe/opt/v1/svc.proto" doc="" layout="table" capnp_id=10432320885783980230 ros_name="Out" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.opt.v1.Out" node="probe.opt.v1.Out.b" number=1 ordinal=0 ordinal_source="derived" name="b" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.opt.v1.Ev" name="Ev" package="probe.opt.v1" file="probe/opt/v1/svc.proto" doc="" layout="table" capnp_id=17589019488548195144 ros_name="Ev" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.opt.v1.Ev" node="probe.opt.v1.Ev.c" number=1 ordinal=0 ordinal_source="derived" name="c" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Ev" node="probe.opt.v1.Ev.level" number=2 ordinal=1 ordinal_source="derived" name="level" doc="" kind="enum" message="" enum="probe.opt.v1.Level" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Ev" node="probe.opt.v1.Ev.flags" number=3 ordinal=2 ordinal_source="derived" name="flags" doc="" kind="enum" message="" enum="probe.opt.v1.Flags" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Ev" node="probe.opt.v1.Ev.pt" number=4 ordinal=3 ordinal_source="derived" name="pt" doc="" kind="message" message="probe.opt.v1.Pt" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.opt.v1.Ev" node="probe.opt.v1.Ev.r" number=5 ordinal=4 ordinal_source="derived" name="r" doc="" kind="message" message="probe.opt.v1.Root" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+service node="probe.opt.v1.Svc" name="Svc" package="probe.opt.v1" file="probe/opt/v1/svc.proto" doc="" capnp_interface=true capnp_id=10535140504149675505 ros_service=true targets=[] skip=false
+method service="probe.opt.v1.Svc" node="probe.opt.v1.Svc.Call" name="Call" doc="" input="probe.opt.v1.In" output="probe.opt.v1.Out" client_stream=false server_stream=false transport="call" topic="call" ros_name="Call" ordinal=3 ordinal_source="pinned" pattern="Custom" targets=[] skip=false
+method service="probe.opt.v1.Svc" node="probe.opt.v1.Svc.Publish" name="Publish" doc="" input="probe.opt.v1.In" output="probe.opt.v1.Out" client_stream=false server_stream=false transport="topic" topic="/opt/pub" ros_name="std_msgs/String" ordinal=1 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+method service="probe.opt.v1.Svc" node="probe.opt.v1.Svc.Act" name="Act" doc="" input="probe.opt.v1.In" output="probe.opt.v1.Ev" client_stream=false server_stream=false transport="action" topic="act" ros_name="Act" ordinal=9 ordinal_source="pinned" pattern="Custom" targets=[] skip=false
+method service="probe.opt.v1.Svc" node="probe.opt.v1.Svc.Hidden" name="Hidden" doc="" input="probe.opt.v1.In" output="probe.opt.v1.Out" client_stream=false server_stream=false transport="call" topic="hidden" ros_name="Hidden" ordinal=3 ordinal_source="derived" pattern="Custom" targets=[] skip=true
+method service="probe.opt.v1.Svc" node="probe.opt.v1.Svc.OnlyRos" name="OnlyRos" doc="" input="probe.opt.v1.In" output="probe.opt.v1.Out" client_stream=false server_stream=false transport="call" topic="only_ros" ros_name="OnlyRos" ordinal=4 ordinal_source="derived" pattern="Custom" targets=["ros"] skip=false
+method service="probe.opt.v1.Svc" node="probe.opt.v1.Svc.Plain" name="Plain" doc="" input="probe.opt.v1.In" output="probe.opt.v1.Out" client_stream=false server_stream=false transport="call" topic="plain" ros_name="Plain" ordinal=5 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+service node="probe.opt.v1.RosSvc" name="RosSvc" package="probe.opt.v1" file="probe/opt/v1/svc.proto" doc="" capnp_interface=true capnp_id=14625670359820710275 ros_service=true targets=["ros" "capnp"] skip=false
+method service="probe.opt.v1.RosSvc" node="probe.opt.v1.RosSvc.RosDo" name="RosDo" doc="" input="probe.opt.v1.In" output="probe.opt.v1.Out" client_stream=false server_stream=false transport="call" topic="ros_do" ros_name="RosDo" ordinal=0 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+service node="probe.opt.v1.NoIface" name="NoIface" package="probe.opt.v1" file="probe/opt/v1/svc.proto" doc="" capnp_interface=false capnp_id=12017045462294105759 ros_service=true targets=[] skip=false
+method service="probe.opt.v1.NoIface" node="probe.opt.v1.NoIface.NoDo" name="NoDo" doc="" input="probe.opt.v1.In" output="probe.opt.v1.Out" client_stream=false server_stream=false transport="call" topic="no_do" ros_name="NoDo" ordinal=0 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+service node="probe.opt.v1.SkipSvc" name="SkipSvc" package="probe.opt.v1" file="probe/opt/v1/svc.proto" doc="" capnp_interface=true capnp_id=10621281611168737398 ros_service=true targets=[] skip=true
+method service="probe.opt.v1.SkipSvc" node="probe.opt.v1.SkipSvc.SkDo" name="SkDo" doc="" input="probe.opt.v1.In" output="probe.opt.v1.Out" client_stream=false server_stream=false transport="call" topic="sk_do" ros_name="SkDo" ordinal=0 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+imported-message node="buffers.v1.EnumOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="buffers.v1.EnumValueOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.FieldOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="buffers.v1.FileOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MessageOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MethodOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="buffers.v1.OneofOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.ServiceOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.DescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.DescriptorProto.ExtensionRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.DescriptorProto.ReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.EnumDescriptorProto.EnumReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.EnumValueDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.EnumValueOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.ExtensionRangeOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.ExtensionRangeOptions.Declaration" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FeatureSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="google.protobuf.FeatureSet.ProtoLimitsFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSet.VisibilityFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSetDefaults" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FieldDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.FieldOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FieldOptions.EditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.FieldOptions.FeatureSupport" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FileDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FileDescriptorSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.FileOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=21
+imported-message node="google.protobuf.GeneratedCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.GeneratedCodeInfo.Annotation" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.MessageOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.MethodDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.MethodOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.OneofDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.OneofOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.ServiceDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.ServiceOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.SourceCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.SourceCodeInfo.Location" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.UninterpretedOption" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.UninterpretedOption.NamePart" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-enum node="buffers.v1.IntWidth" file="buffers/v1/schema.proto" values=9
+imported-enum node="buffers.v1.Layout" file="buffers/v1/schema.proto" values=3
+imported-enum node="buffers.v1.Transport" file="buffers/v1/rpc.proto" values=4
+imported-enum node="google.protobuf.Edition" file="google/protobuf/descriptor.proto" values=14
+imported-enum node="google.protobuf.ExtensionRangeOptions.VerificationState" file="google/protobuf/descriptor.proto" values=2
+imported-enum node="google.protobuf.FeatureSet.EnforceNamingStyle" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.EnumType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.FieldPresence" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.JsonFormat" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.MessageEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.RepeatedFieldEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.Utf8Validation" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.VisibilityFeature.DefaultSymbolVisibility" file="google/protobuf/descriptor.proto" values=5
+imported-enum node="google.protobuf.FieldDescriptorProto.Label" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldDescriptorProto.Type" file="google/protobuf/descriptor.proto" values=18
+imported-enum node="google.protobuf.FieldOptions.CType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.JSType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionRetention" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionTargetType" file="google/protobuf/descriptor.proto" values=10
+imported-enum node="google.protobuf.FileOptions.OptimizeMode" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.GeneratedCodeInfo.Annotation.Semantic" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.MethodOptions.IdempotencyLevel" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.SymbolVisibility" file="google/protobuf/descriptor.proto" values=3
+lock version=1
+lock-field message="probe.opt.v1.Ev" number=1 ordinal=0 name="c"
+lock-field message="probe.opt.v1.Ev" number=2 ordinal=1 name="level"
+lock-field message="probe.opt.v1.Ev" number=3 ordinal=2 name="flags"
+lock-field message="probe.opt.v1.Ev" number=4 ordinal=3 name="pt"
+lock-field message="probe.opt.v1.Ev" number=5 ordinal=4 name="r"
+lock-field message="probe.opt.v1.In" number=1 ordinal=0 name="a"
+lock-field message="probe.opt.v1.Out" number=1 ordinal=0 name="b"
+lock-field message="probe.opt.v1.Pt" number=1 ordinal=0 name="x"
+lock-field message="probe.opt.v1.Pt" number=2 ordinal=5 name="y"
+lock-field message="probe.opt.v1.Pt" number=3 ordinal=2 name="z"
+lock-field message="probe.opt.v1.Root" number=1 ordinal=0 name="id"
+lock-field message="probe.opt.v1.Root" number=2 ordinal=1 name="samples"
+lock-field message="probe.opt.v1.Root" number=3 ordinal=2 name="name"
+lock-field message="probe.opt.v1.Root" number=4 ordinal=3 name="hidden"
+lock-field message="probe.opt.v1.Root" number=5 ordinal=4 name="grouped"
+lock-field message="probe.opt.v1.Root" number=6 ordinal=5 name="grouped2"
+lock-field message="probe.opt.v1.Root" number=7 ordinal=6 name="only_fb"
+lock-field message="probe.opt.v1.Root" number=8 ordinal=7 name="pt"
+lock-field message="probe.opt.v1.Root" number=9 ordinal=12 name="pinned"
+lock-field message="probe.opt.v1.Root" number=10 ordinal=9 name="ints"
+lock-field message="probe.opt.v1.Root" number=11 ordinal=10 name="blob"
+lock-field message="probe.opt.v1.Skipped" number=1 ordinal=0 name="a"
+lock-field message="probe.opt.v1.Typed" number=1 ordinal=0 name="data"
+lock-value enum="probe.opt.v1.Flags" number=0 ordinal=0 name="FLAGS_NONE"
+lock-value enum="probe.opt.v1.Flags" number=1 ordinal=1 name="FLAGS_A"
+lock-value enum="probe.opt.v1.Flags" number=2 ordinal=2 name="FLAGS_B"
+lock-value enum="probe.opt.v1.Flags" number=4 ordinal=3 name="FLAGS_C"
+lock-value enum="probe.opt.v1.Level" number=0 ordinal=0 name="LEVEL_UNSPECIFIED"
+lock-value enum="probe.opt.v1.Level" number=1 ordinal=4 name="LEVEL_LOW"
+lock-value enum="probe.opt.v1.Level" number=2 ordinal=2 name="LEVEL_HIGH"
+lock-value enum="probe.opt.v1.Level" number=3 ordinal=3 name="LEVEL_OFF"
+lock-value enum="probe.opt.v1.Skipme" number=0 ordinal=0 name="SKIPME_ZERO"
+lock-value enum="probe.opt.v1.Widths" number=0 ordinal=0 name="WIDTHS_ZERO"
+lock-value enum="probe.opt.v1.Widths" number=1 ordinal=1 name="WIDTHS_ONE"
+lock-method service="probe.opt.v1.NoIface" name="NoDo" ordinal=0
+lock-method service="probe.opt.v1.RosSvc" name="RosDo" ordinal=0
+lock-method service="probe.opt.v1.SkipSvc" name="SkDo" ordinal=0
+lock-method service="probe.opt.v1.Svc" name="Call" ordinal=3
+lock-method service="probe.opt.v1.Svc" name="Publish" ordinal=1
+lock-method service="probe.opt.v1.Svc" name="Act" ordinal=9
+lock-method service="probe.opt.v1.Svc" name="Hidden" ordinal=3
+lock-method service="probe.opt.v1.Svc" name="OnlyRos" ordinal=4
+lock-method service="probe.opt.v1.Svc" name="Plain" ordinal=5
+diag index=0 rule="lint" node="probe.opt.v1.Svc.Publish" message="declared TRANSPORT_TOPIC on a unary method; its response will be published once per call rather than streamed" hint="add the `stream` keyword to the response, or use TRANSPORT_CALL"

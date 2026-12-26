@@ -1,0 +1,531 @@
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.st: google.protobuf.Struct is dynamically typed; Cap'n Proto has no equivalent and the field is emitted as AnyPointer, which no generated accessor can interpret
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.val: google.protobuf.Value is dynamically typed; Cap'n Proto has no equivalent and the field is emitted as AnyPointer, which no generated accessor can interpret
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.list: google.protobuf.ListValue is dynamically typed; Cap'n Proto has no equivalent and the field is emitted as AnyPointer, which no generated accessor can interpret
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: target: : google.protobuf.Value is dynamically typed; Cap'n Proto has no equivalent and the field is emitted as AnyPointer, which no generated accessor can interpret
+    fix: model the payload as a message if its shape is known
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+  --> probe/wkt/v1/wkt.proto:2:1
+   |
+ 2 | package probe.wkt.v1;
+   | ^^^^^^^^^^^^^^^^^^^^^
+   = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+   |
+13 |
+14 | option java_multiple_files = true;
+   | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+15 | message Wkt {
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "WktProto"`.
+  --> probe/wkt/v1/wkt.proto:2:1
+   |
+ 2 | package probe.wkt.v1;
+   | ^^^^^^^^^^^^^^^^^^^^^
+   = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+   |
+13 |
+14 | option java_outer_classname = "WktProto";
+   | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+15 | message Wkt {
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+  --> probe/wkt/v1/wkt.proto:2:1
+   |
+ 2 | package probe.wkt.v1;
+   | ^^^^^^^^^^^^^^^^^^^^^
+   = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+   |
+13 |
+14 | option java_package = "com.probe.wkt.v1";
+   | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+15 | message Wkt {
+
+warning[proto::unused-import]: import "buffers/v1/annotations.proto" not used
+ --> probe/wkt/v1/wkt.proto:3:1
+  |
+3 | import "buffers/v1/annotations.proto";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: delete it
+  |
+3 |
+
+warning[core::0192::has-comments]: Missing comment over "Wkt".
+  --> probe/wkt/v1/wkt.proto:13:9
+   |
+13 | message Wkt {
+   |         ^^^
+   = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0146::any]: Avoid using google.protobuf.Any fields in public APIs.
+  --> probe/wkt/v1/wkt.proto:14:3
+   |
+14 |   google.protobuf.Any any = 1;
+   |   ^^^^^^^^^^^^^^^^^^^
+   = help: see https://linter.aip.dev/146/any
+
+warning[core::0192::has-comments]: Missing comment over "any".
+  --> probe/wkt/v1/wkt.proto:14:23
+   |
+14 |   google.protobuf.Any any = 1;
+   |                       ^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "any" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:14:23
+   |
+14 |   google.protobuf.Any any = 1;
+   |                       ^^^
+   = help: see https://linter.aip.dev/203/field-behavior-required
+
+warning[core::0192::has-comments]: Missing comment over "dur".
+  --> probe/wkt/v1/wkt.proto:15:28
+   |
+15 |   google.protobuf.Duration dur = 2;
+   |                            ^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "dur" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:15:28
+   |
+15 |   google.protobuf.Duration dur = 2;
+   |                            ^^^
+
+warning[core::0192::has-comments]: Missing comment over "empty".
+  --> probe/wkt/v1/wkt.proto:16:25
+   |
+16 |   google.protobuf.Empty empty = 3;
+   |                         ^^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "empty" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:16:25
+   |
+16 |   google.protobuf.Empty empty = 3;
+   |                         ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "mask".
+  --> probe/wkt/v1/wkt.proto:17:29
+   |
+17 |   google.protobuf.FieldMask mask = 4;
+   |                             ^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "mask" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:17:29
+   |
+17 |   google.protobuf.FieldMask mask = 4;
+   |                             ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "st".
+  --> probe/wkt/v1/wkt.proto:18:26
+   |
+18 |   google.protobuf.Struct st = 5;
+   |                          ^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "st" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:18:26
+   |
+18 |   google.protobuf.Struct st = 5;
+   |                          ^^
+
+warning[core::0192::has-comments]: Missing comment over "val".
+  --> probe/wkt/v1/wkt.proto:19:25
+   |
+19 |   google.protobuf.Value val = 6;
+   |                         ^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "val" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:19:25
+   |
+19 |   google.protobuf.Value val = 6;
+   |                         ^^^
+
+warning[core::0192::has-comments]: Missing comment over "list".
+  --> probe/wkt/v1/wkt.proto:20:29
+   |
+20 |   google.protobuf.ListValue list = 7;
+   |                             ^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "list" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:20:29
+   |
+20 |   google.protobuf.ListValue list = 7;
+   |                             ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "nul".
+  --> probe/wkt/v1/wkt.proto:21:29
+   |
+21 |   google.protobuf.NullValue nul = 8;
+   |                             ^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "nul" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:21:29
+   |
+21 |   google.protobuf.NullValue nul = 8;
+   |                             ^^^
+
+warning[core::0142::time-field-names]: Timestamp fields should end in `_time`.
+  --> probe/wkt/v1/wkt.proto:22:29
+   |
+22 |   google.protobuf.Timestamp ts = 9;
+   |                             ^^
+   = help: see https://linter.aip.dev/142/time-field-names
+
+warning[core::0192::has-comments]: Missing comment over "ts".
+  --> probe/wkt/v1/wkt.proto:22:29
+   |
+22 |   google.protobuf.Timestamp ts = 9;
+   |                             ^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "ts" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:22:29
+   |
+22 |   google.protobuf.Timestamp ts = 9;
+   |                             ^^
+
+warning[core::0192::has-comments]: Missing comment over "w_double".
+  --> probe/wkt/v1/wkt.proto:23:31
+   |
+23 |   google.protobuf.DoubleValue w_double = 10;
+   |                               ^^^^^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "w_double" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:23:31
+   |
+23 |   google.protobuf.DoubleValue w_double = 10;
+   |                               ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "w_float".
+  --> probe/wkt/v1/wkt.proto:24:30
+   |
+24 |   google.protobuf.FloatValue w_float = 11;
+   |                              ^^^^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "w_float" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:24:30
+   |
+24 |   google.protobuf.FloatValue w_float = 11;
+   |                              ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "w_i64".
+  --> probe/wkt/v1/wkt.proto:25:30
+   |
+25 |   google.protobuf.Int64Value w_i64 = 12;
+   |                              ^^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "w_i64" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:25:30
+   |
+25 |   google.protobuf.Int64Value w_i64 = 12;
+   |                              ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "w_u64".
+  --> probe/wkt/v1/wkt.proto:26:31
+   |
+26 |   google.protobuf.UInt64Value w_u64 = 13;
+   |                               ^^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "w_u64" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:26:31
+   |
+26 |   google.protobuf.UInt64Value w_u64 = 13;
+   |                               ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "w_i32".
+  --> probe/wkt/v1/wkt.proto:27:30
+   |
+27 |   google.protobuf.Int32Value w_i32 = 14;
+   |                              ^^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "w_i32" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:27:30
+   |
+27 |   google.protobuf.Int32Value w_i32 = 14;
+   |                              ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "w_u32".
+  --> probe/wkt/v1/wkt.proto:28:31
+   |
+28 |   google.protobuf.UInt32Value w_u32 = 15;
+   |                               ^^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "w_u32" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:28:31
+   |
+28 |   google.protobuf.UInt32Value w_u32 = 15;
+   |                               ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "w_bool".
+  --> probe/wkt/v1/wkt.proto:29:29
+   |
+29 |   google.protobuf.BoolValue w_bool = 16;
+   |                             ^^^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "w_bool" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:29:29
+   |
+29 |   google.protobuf.BoolValue w_bool = 16;
+   |                             ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "w_str".
+  --> probe/wkt/v1/wkt.proto:30:31
+   |
+30 |   google.protobuf.StringValue w_str = 17;
+   |                               ^^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "w_str" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:30:31
+   |
+30 |   google.protobuf.StringValue w_str = 17;
+   |                               ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "w_bytes".
+  --> probe/wkt/v1/wkt.proto:31:30
+   |
+31 |   google.protobuf.BytesValue w_bytes = 18;
+   |                              ^^^^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "w_bytes" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:31:30
+   |
+31 |   google.protobuf.BytesValue w_bytes = 18;
+   |                              ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "sc".
+  --> probe/wkt/v1/wkt.proto:32:33
+   |
+32 |   google.protobuf.SourceContext sc = 19;
+   |                                 ^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "sc" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:32:33
+   |
+32 |   google.protobuf.SourceContext sc = 19;
+   |                                 ^^
+
+warning[core::0142::time-field-names]: Repeated Timestamp fields should end in `_time` or `_times`.
+  --> probe/wkt/v1/wkt.proto:33:38
+   |
+33 |   repeated google.protobuf.Timestamp tss = 20;
+   |                                      ^^^
+
+warning[core::0192::has-comments]: Missing comment over "tss".
+  --> probe/wkt/v1/wkt.proto:33:38
+   |
+33 |   repeated google.protobuf.Timestamp tss = 20;
+   |                                      ^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "tss" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:33:38
+   |
+33 |   repeated google.protobuf.Timestamp tss = 20;
+   |                                      ^^^
+
+warning[core::0146::any]: Avoid using google.protobuf.Any fields in public APIs.
+  --> probe/wkt/v1/wkt.proto:34:12
+   |
+34 |   repeated google.protobuf.Any anys = 21;
+   |            ^^^^^^^^^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "anys".
+  --> probe/wkt/v1/wkt.proto:34:32
+   |
+34 |   repeated google.protobuf.Any anys = 21;
+   |                                ^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "anys" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:34:32
+   |
+34 |   repeated google.protobuf.Any anys = 21;
+   |                                ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "durs".
+  --> probe/wkt/v1/wkt.proto:35:41
+   |
+35 |   map<string, google.protobuf.Duration> durs = 22;
+   |                                         ^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "durs" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:35:41
+   |
+35 |   map<string, google.protobuf.Duration> durs = 22;
+   |                                         ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "vals".
+  --> probe/wkt/v1/wkt.proto:36:38
+   |
+36 |   map<string, google.protobuf.Value> vals = 23;
+   |                                      ^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "vals" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/wkt/v1/wkt.proto:36:38
+   |
+36 |   map<string, google.protobuf.Value> vals = 23;
+   |                                      ^^^^
+
+warning[core::0142::time-field-names]: Timestamp fields should end in `_time`.
+  --> probe/wkt/v1/wkt.proto:38:31
+   |
+38 |     google.protobuf.Timestamp when = 24;
+   |                               ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "when".
+  --> probe/wkt/v1/wkt.proto:38:31
+   |
+38 |     google.protobuf.Timestamp when = 24;
+   |                               ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "span".
+  --> probe/wkt/v1/wkt.proto:39:30
+   |
+39 |     google.protobuf.Duration span = 25;
+   |                              ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "maybe".
+  --> probe/wkt/v1/wkt.proto:41:40
+   |
+41 |   optional google.protobuf.StringValue maybe = 26;
+   |                                        ^^^^^
+
+warning[core::0191::file-layout]: Services should precede all messages.
+  --> probe/wkt/v1/wkt.proto:43:9
+   |
+43 | service Svc {
+   |         ^^^
+   = help: see https://linter.aip.dev/191/file-layout
+
+warning[core::0192::has-comments]: Missing comment over "Svc".
+  --> probe/wkt/v1/wkt.proto:43:9
+   |
+43 | service Svc {
+   |         ^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/wkt/v1/wkt.proto:44:7
+   |
+44 |   rpc Ping(google.protobuf.Empty) returns (google.protobuf.Timestamp);
+   |       ^^^^
+   = help: see https://linter.aip.dev/127/http-annotation
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/wkt/v1/wkt.proto:44:7
+   |
+44 |   rpc Ping(google.protobuf.Empty) returns (google.protobuf.Timestamp);
+   |       ^^^^
+   = help: see https://linter.aip.dev/136/verb-noun
+
+warning[core::0192::has-comments]: Missing comment over "Ping".
+  --> probe/wkt/v1/wkt.proto:44:7
+   |
+44 |   rpc Ping(google.protobuf.Empty) returns (google.protobuf.Timestamp);
+   |       ^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "PingRequest".
+  --> probe/wkt/v1/wkt.proto:44:12
+   |
+44 |   rpc Ping(google.protobuf.Empty) returns (google.protobuf.Timestamp);
+   |            ^^^^^^^^^^^^^^^^^^^^^
+   = help: see https://linter.aip.dev/136/request-message-name
+help: use PingRequest (maybe-incorrect)
+   |
+44 |   rpc Ping(PingRequest) returns (google.protobuf.Timestamp);
+   |            ~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Timestamp".
+  --> probe/wkt/v1/wkt.proto:44:44
+   |
+44 |   rpc Ping(google.protobuf.Empty) returns (google.protobuf.Timestamp);
+   |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: see https://linter.aip.dev/136/response-message-name
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/wkt/v1/wkt.proto:45:7
+   |
+45 |   rpc Mask(google.protobuf.FieldMask) returns (google.protobuf.Empty);
+   |       ^^^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/wkt/v1/wkt.proto:45:7
+   |
+45 |   rpc Mask(google.protobuf.FieldMask) returns (google.protobuf.Empty);
+   |       ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Mask".
+  --> probe/wkt/v1/wkt.proto:45:7
+   |
+45 |   rpc Mask(google.protobuf.FieldMask) returns (google.protobuf.Empty);
+   |       ^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "MaskRequest".
+  --> probe/wkt/v1/wkt.proto:45:12
+   |
+45 |   rpc Mask(google.protobuf.FieldMask) returns (google.protobuf.Empty);
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use MaskRequest (maybe-incorrect)
+   |
+45 |   rpc Mask(MaskRequest) returns (google.protobuf.Empty);
+   |            ~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Empty".
+  --> probe/wkt/v1/wkt.proto:45:48
+   |
+45 |   rpc Mask(google.protobuf.FieldMask) returns (google.protobuf.Empty);
+   |                                                ^^^^^^^^^^^^^^^^^^^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/wkt/v1/wkt.proto:46:7
+   |
+46 |   rpc Get(Wkt) returns (google.protobuf.Struct);
+   |       ^^^
+
+warning[core::0131::method-signature]: Get methods should include `(google.api.method_signature) = "name"`
+  --> probe/wkt/v1/wkt.proto:46:7
+   |
+46 |   rpc Get(Wkt) returns (google.protobuf.Struct);
+   |       ^^^
+   = help: see https://linter.aip.dev/131/method-signature
+help: add the annotation (maybe-incorrect)
+   |
+13 | import "google/api/client.proto";
+   | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+14 | message Wkt {
+...
+46 |   rpc Get(Wkt) returns (google.protobuf.Struct) {
+   |                                                ~~
+47 |     option (google.api.method_signature) = "name";
+   | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+48 |   }
+   | ~~~
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/wkt/v1/wkt.proto:46:7
+   |
+46 |   rpc Get(Wkt) returns (google.protobuf.Struct);
+   |       ^^^
+
+warning[core::0192::has-comments]: Missing comment over "Get".
+  --> probe/wkt/v1/wkt.proto:46:7
+   |
+46 |   rpc Get(Wkt) returns (google.protobuf.Struct);
+   |       ^^^
+
+warning[core::0131::request-message-name]: Request message should be named after the RPC, i.e. "GetRequest".
+  --> probe/wkt/v1/wkt.proto:46:11
+   |
+46 |   rpc Get(Wkt) returns (google.protobuf.Struct);
+   |           ^^^
+   = help: see https://linter.aip.dev/131/request-message-name
+help: use GetRequest (maybe-incorrect)
+   |
+46 |   rpc Get(GetRequest) returns (google.protobuf.Struct);
+   |           ~~~~~~~~~~
+
+warning[core::0131::response-message-name]: Get RPCs should have the corresponding resource as the response message, such as "".
+  --> probe/wkt/v1/wkt.proto:46:25
+   |
+46 |   rpc Get(Wkt) returns (google.protobuf.Struct);
+   |                         ^^^^^^^^^^^^^^^^^^^^^^
+   = help: see https://linter.aip.dev/131/response-message-name
+
+77 warnings

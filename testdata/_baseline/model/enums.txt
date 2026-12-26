@@ -1,0 +1,187 @@
+file path="probe/enums/v1/enums.proto" package="probe.enums.v1" doc="" namespace="probe.enums.v1" ros_package="probe_enums_v1" jvm_package="probe.enums.v1" go_import="" go_package="" capnp_id=18026969115689551281 identifier="" extension="" includes=[] generate=true
+message node="probe.enums.v1.UsesEnums" name="UsesEnums" package="probe.enums.v1" file="probe/enums/v1/enums.proto" doc="" layout="table" capnp_id=15827388266416078795 ros_name="UsesEnums" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.enums.v1.UsesEnums" node="probe.enums.v1.UsesEnums.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="enum" message="" enum="probe.enums.v1.Aliased" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.enums.v1.UsesEnums" node="probe.enums.v1.UsesEnums.p" number=2 ordinal=1 ordinal_source="derived" name="p" doc="" kind="enum" message="" enum="probe.enums.v1.Plain" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.enums.v1.UsesEnums" node="probe.enums.v1.UsesEnums.as" number=3 ordinal=2 ordinal_source="derived" name="as" doc="" kind="enum" message="" enum="probe.enums.v1.Aliased" wellknown="none" repeated=true optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.enums.v1.UsesEnums" node="probe.enums.v1.UsesEnums.op" number=4 ordinal=3 ordinal_source="derived" name="op" doc="" kind="enum" message="" enum="probe.enums.v1.Plain" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.enums.v1.UsesEnums" node="probe.enums.v1.UsesEnums.d" number=5 ordinal=4 ordinal_source="derived" name="d" doc="" kind="enum" message="" enum="probe.enums.v1.UsesEnums.Nested.Deep" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.enums.v1.UsesEnums.Nested" name="Nested" package="probe.enums.v1" file="probe/enums/v1/enums.proto" doc="" layout="table" capnp_id=11462622191582202339 ros_name="Nested" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+enum node="probe.enums.v1.UsesEnums.Nested.Deep" name="Deep" package="probe.enums.v1" file="probe/enums/v1/enums.proto" doc="" underlying="unspecified" underlying_code=0 bit_flags=false skip=false
+value enum="probe.enums.v1.UsesEnums.Nested.Deep" node="probe.enums.v1.UsesEnums.Nested.DEEP_ZERO" name="DEEP_ZERO" number=0 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.UsesEnums.Nested.Deep" node="probe.enums.v1.UsesEnums.Nested.DEEP_ONE" name="DEEP_ONE" number=1 ordinal=1 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.UsesEnums.Nested.Deep" node="probe.enums.v1.UsesEnums.Nested.DEEP_UNO" name="DEEP_UNO" number=1 ordinal=1 ordinal_source="derived" doc="" skip=false
+enum node="probe.enums.v1.Aliased" name="Aliased" package="probe.enums.v1" file="probe/enums/v1/enums.proto" doc="" underlying="unspecified" underlying_code=0 bit_flags=false skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.N_ZERO" name="N_ZERO" number=0 ordinal=1 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.A1" name="A1" number=1 ordinal=2 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.A1_ALT" name="A1_ALT" number=1 ordinal=2 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.A2" name="A2" number=2 ordinal=3 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.A3" name="A3" number=3 ordinal=4 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.A3_B" name="A3_B" number=3 ordinal=4 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.A3_C" name="A3_C" number=3 ordinal=4 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.A4" name="A4" number=4 ordinal=5 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.V_TEN" name="V_TEN" number=10 ordinal=8 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.V_FIVE" name="V_FIVE" number=5 ordinal=6 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.V_TEN_B" name="V_TEN_B" number=10 ordinal=8 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.V_FIVE_B" name="V_FIVE_B" number=5 ordinal=6 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.V_SEVEN" name="V_SEVEN" number=7 ordinal=7 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.V_SEVEN_B" name="V_SEVEN_B" number=7 ordinal=7 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.N_ZERO_B" name="N_ZERO_B" number=0 ordinal=1 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.V_NEG" name="V_NEG" number=-3 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.V_NEG_B" name="V_NEG_B" number=-3 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.V_BIG" name="V_BIG" number=1000 ordinal=10 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.V_BIG_B" name="V_BIG_B" number=1000 ordinal=10 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Aliased" node="probe.enums.v1.V_LAST" name="V_LAST" number=11 ordinal=9 ordinal_source="derived" doc="" skip=false
+enum node="probe.enums.v1.Plain" name="Plain" package="probe.enums.v1" file="probe/enums/v1/enums.proto" doc="" underlying="unspecified" underlying_code=0 bit_flags=false skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_0" name="PLAIN_0" number=0 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_1" name="PLAIN_1" number=8 ordinal=6 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_2" name="PLAIN_2" number=15 ordinal=12 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_3" name="PLAIN_3" number=22 ordinal=18 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_4" name="PLAIN_4" number=6 ordinal=4 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_5" name="PLAIN_5" number=13 ordinal=10 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_6" name="PLAIN_6" number=20 ordinal=16 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_7" name="PLAIN_7" number=4 ordinal=2 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_8" name="PLAIN_8" number=11 ordinal=8 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_9" name="PLAIN_9" number=18 ordinal=14 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_10" name="PLAIN_10" number=2 ordinal=1 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_11" name="PLAIN_11" number=9 ordinal=7 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_12" name="PLAIN_12" number=16 ordinal=13 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_13" name="PLAIN_13" number=23 ordinal=19 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_14" name="PLAIN_14" number=7 ordinal=5 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_15" name="PLAIN_15" number=14 ordinal=11 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_16" name="PLAIN_16" number=21 ordinal=17 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_17" name="PLAIN_17" number=5 ordinal=3 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_18" name="PLAIN_18" number=12 ordinal=9 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Plain" node="probe.enums.v1.PLAIN_19" name="PLAIN_19" number=19 ordinal=15 ordinal_source="derived" doc="" skip=false
+file path="probe/enums/v1/legacy.proto" package="probe.enums.v1" doc="" namespace="probe.enums.v1" ros_package="probe_enums_v1" jvm_package="probe.enums.v1" go_import="" go_package="" capnp_id=16264441468269932197 identifier="" extension="" includes=[] generate=true
+message node="probe.enums.v1.OldUser" name="OldUser" package="probe.enums.v1" file="probe/enums/v1/legacy.proto" doc="" layout="table" capnp_id=12949519180738022970 ros_name="OldUser" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.enums.v1.OldUser" node="probe.enums.v1.OldUser.o" number=1 ordinal=0 ordinal_source="derived" name="o" doc="" kind="enum" message="" enum="probe.enums.v1.Old" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.enums.v1.OldUser" node="probe.enums.v1.OldUser.r" number=2 ordinal=1 ordinal_source="derived" name="r" doc="" kind="enum" message="" enum="probe.enums.v1.Old" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+enum node="probe.enums.v1.Old" name="Old" package="probe.enums.v1" file="probe/enums/v1/legacy.proto" doc="" underlying="unspecified" underlying_code=0 bit_flags=false skip=false
+value enum="probe.enums.v1.Old" node="probe.enums.v1.OLD_ONE" name="OLD_ONE" number=1 ordinal=1 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Old" node="probe.enums.v1.OLD_UNO" name="OLD_UNO" number=1 ordinal=1 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Old" node="probe.enums.v1.OLD_NEG" name="OLD_NEG" number=-1 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Old" node="probe.enums.v1.OLD_TWO" name="OLD_TWO" number=2 ordinal=2 ordinal_source="derived" doc="" skip=false
+value enum="probe.enums.v1.Old" node="probe.enums.v1.OLD_DOS" name="OLD_DOS" number=2 ordinal=2 ordinal_source="derived" doc="" skip=false
+imported-message node="buffers.v1.EnumOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="buffers.v1.EnumValueOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.FieldOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="buffers.v1.FileOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MessageOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MethodOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="buffers.v1.OneofOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.ServiceOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.DescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.DescriptorProto.ExtensionRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.DescriptorProto.ReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.EnumDescriptorProto.EnumReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.EnumValueDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.EnumValueOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.ExtensionRangeOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.ExtensionRangeOptions.Declaration" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FeatureSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="google.protobuf.FeatureSet.ProtoLimitsFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSet.VisibilityFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSetDefaults" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FieldDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.FieldOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FieldOptions.EditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.FieldOptions.FeatureSupport" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FileDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FileDescriptorSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.FileOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=21
+imported-message node="google.protobuf.GeneratedCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.GeneratedCodeInfo.Annotation" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.MessageOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.MethodDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.MethodOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.OneofDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.OneofOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.ServiceDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.ServiceOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.SourceCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.SourceCodeInfo.Location" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.UninterpretedOption" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.UninterpretedOption.NamePart" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-enum node="buffers.v1.IntWidth" file="buffers/v1/schema.proto" values=9
+imported-enum node="buffers.v1.Layout" file="buffers/v1/schema.proto" values=3
+imported-enum node="buffers.v1.Transport" file="buffers/v1/rpc.proto" values=4
+imported-enum node="google.protobuf.Edition" file="google/protobuf/descriptor.proto" values=14
+imported-enum node="google.protobuf.ExtensionRangeOptions.VerificationState" file="google/protobuf/descriptor.proto" values=2
+imported-enum node="google.protobuf.FeatureSet.EnforceNamingStyle" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.EnumType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.FieldPresence" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.JsonFormat" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.MessageEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.RepeatedFieldEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.Utf8Validation" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.VisibilityFeature.DefaultSymbolVisibility" file="google/protobuf/descriptor.proto" values=5
+imported-enum node="google.protobuf.FieldDescriptorProto.Label" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldDescriptorProto.Type" file="google/protobuf/descriptor.proto" values=18
+imported-enum node="google.protobuf.FieldOptions.CType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.JSType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionRetention" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionTargetType" file="google/protobuf/descriptor.proto" values=10
+imported-enum node="google.protobuf.FileOptions.OptimizeMode" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.GeneratedCodeInfo.Annotation.Semantic" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.MethodOptions.IdempotencyLevel" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.SymbolVisibility" file="google/protobuf/descriptor.proto" values=3
+lock version=1
+lock-field message="probe.enums.v1.OldUser" number=1 ordinal=0 name="o"
+lock-field message="probe.enums.v1.OldUser" number=2 ordinal=1 name="r"
+lock-field message="probe.enums.v1.UsesEnums" number=1 ordinal=0 name="a"
+lock-field message="probe.enums.v1.UsesEnums" number=2 ordinal=1 name="p"
+lock-field message="probe.enums.v1.UsesEnums" number=3 ordinal=2 name="as"
+lock-field message="probe.enums.v1.UsesEnums" number=4 ordinal=3 name="op"
+lock-field message="probe.enums.v1.UsesEnums" number=5 ordinal=4 name="d"
+lock-value enum="probe.enums.v1.Aliased" number=-3 ordinal=0 name="V_NEG_B"
+lock-value enum="probe.enums.v1.Aliased" number=-3 ordinal=0 name="V_NEG"
+lock-value enum="probe.enums.v1.Aliased" number=0 ordinal=1 name="N_ZERO_B"
+lock-value enum="probe.enums.v1.Aliased" number=0 ordinal=1 name="N_ZERO"
+lock-value enum="probe.enums.v1.Aliased" number=1 ordinal=2 name="A1"
+lock-value enum="probe.enums.v1.Aliased" number=1 ordinal=2 name="A1_ALT"
+lock-value enum="probe.enums.v1.Aliased" number=2 ordinal=3 name="A2"
+lock-value enum="probe.enums.v1.Aliased" number=3 ordinal=4 name="A3_B"
+lock-value enum="probe.enums.v1.Aliased" number=3 ordinal=4 name="A3_C"
+lock-value enum="probe.enums.v1.Aliased" number=3 ordinal=4 name="A3"
+lock-value enum="probe.enums.v1.Aliased" number=4 ordinal=5 name="A4"
+lock-value enum="probe.enums.v1.Aliased" number=5 ordinal=6 name="V_FIVE"
+lock-value enum="probe.enums.v1.Aliased" number=5 ordinal=6 name="V_FIVE_B"
+lock-value enum="probe.enums.v1.Aliased" number=7 ordinal=7 name="V_SEVEN"
+lock-value enum="probe.enums.v1.Aliased" number=7 ordinal=7 name="V_SEVEN_B"
+lock-value enum="probe.enums.v1.Aliased" number=10 ordinal=8 name="V_TEN"
+lock-value enum="probe.enums.v1.Aliased" number=10 ordinal=8 name="V_TEN_B"
+lock-value enum="probe.enums.v1.Aliased" number=11 ordinal=9 name="V_LAST"
+lock-value enum="probe.enums.v1.Aliased" number=1000 ordinal=10 name="V_BIG"
+lock-value enum="probe.enums.v1.Aliased" number=1000 ordinal=10 name="V_BIG_B"
+lock-value enum="probe.enums.v1.Old" number=-1 ordinal=0 name="OLD_NEG"
+lock-value enum="probe.enums.v1.Old" number=1 ordinal=1 name="OLD_ONE"
+lock-value enum="probe.enums.v1.Old" number=1 ordinal=1 name="OLD_UNO"
+lock-value enum="probe.enums.v1.Old" number=2 ordinal=2 name="OLD_TWO"
+lock-value enum="probe.enums.v1.Old" number=2 ordinal=2 name="OLD_DOS"
+lock-value enum="probe.enums.v1.Plain" number=0 ordinal=0 name="PLAIN_0"
+lock-value enum="probe.enums.v1.Plain" number=2 ordinal=1 name="PLAIN_10"
+lock-value enum="probe.enums.v1.Plain" number=4 ordinal=2 name="PLAIN_7"
+lock-value enum="probe.enums.v1.Plain" number=5 ordinal=3 name="PLAIN_17"
+lock-value enum="probe.enums.v1.Plain" number=6 ordinal=4 name="PLAIN_4"
+lock-value enum="probe.enums.v1.Plain" number=7 ordinal=5 name="PLAIN_14"
+lock-value enum="probe.enums.v1.Plain" number=8 ordinal=6 name="PLAIN_1"
+lock-value enum="probe.enums.v1.Plain" number=9 ordinal=7 name="PLAIN_11"
+lock-value enum="probe.enums.v1.Plain" number=11 ordinal=8 name="PLAIN_8"
+lock-value enum="probe.enums.v1.Plain" number=12 ordinal=9 name="PLAIN_18"
+lock-value enum="probe.enums.v1.Plain" number=13 ordinal=10 name="PLAIN_5"
+lock-value enum="probe.enums.v1.Plain" number=14 ordinal=11 name="PLAIN_15"
+lock-value enum="probe.enums.v1.Plain" number=15 ordinal=12 name="PLAIN_2"
+lock-value enum="probe.enums.v1.Plain" number=16 ordinal=13 name="PLAIN_12"
+lock-value enum="probe.enums.v1.Plain" number=18 ordinal=14 name="PLAIN_9"
+lock-value enum="probe.enums.v1.Plain" number=19 ordinal=15 name="PLAIN_19"
+lock-value enum="probe.enums.v1.Plain" number=20 ordinal=16 name="PLAIN_6"
+lock-value enum="probe.enums.v1.Plain" number=21 ordinal=17 name="PLAIN_16"
+lock-value enum="probe.enums.v1.Plain" number=22 ordinal=18 name="PLAIN_3"
+lock-value enum="probe.enums.v1.Plain" number=23 ordinal=19 name="PLAIN_13"
+lock-value enum="probe.enums.v1.UsesEnums.Nested.Deep" number=0 ordinal=0 name="DEEP_ZERO"
+lock-value enum="probe.enums.v1.UsesEnums.Nested.Deep" number=1 ordinal=1 name="DEEP_ONE"
+lock-value enum="probe.enums.v1.UsesEnums.Nested.Deep" number=1 ordinal=1 name="DEEP_UNO"

@@ -1,10 +1,19 @@
 # What protoc-gen-buffers is, declared for anything that has to compose plugins.
 #
-# protokit's manifest package parses and validates this file; it deliberately
-# resolves nothing — no module is fetched, no constraint is compared against a
-# real version. So this is useful for exactly two things today: telling a human
+# The format is protokit's plugin manifest, which store and cache declare too. The
+# plugin is written in Rust on kiln now and nothing in this repository reads the
+# file; it is kept for tools that compose plugins by this format. A reader of it
+# is meant to resolve nothing — no module is fetched, no constraint is compared
+# against a real version — so it is useful for exactly two things: telling a human
 # what the plugin expects, and failing fast when that declaration contradicts
-# itself. Decoding is strict, so every key below is one the schema knows.
+# itself. Decoding is strict, so every key below is one the schema knows, and none
+# of them is for a host program such as kiln, which the plugin needs on top of
+# everything below: kiln 0.4.4 or newer. Under protoc and buf the plugin starts
+# it, from PATH or from the path in KILN.
+#
+# The plugin is the program protoc-gen-buffers, built with cargo
+# (crates/protoc-gen-buffers) or taken from a release. protoc, buf and kiln find
+# it on PATH under that name.
 
 # The vocabulary this plugin owns and the key its FacetReader registers under.
 provides: buffers
@@ -12,7 +21,8 @@ provides: buffers
 # buffers runs on its own. Unlike protoc-gen-cache, which decorates another
 # plugin's output and is meaningless without it, a .fbs or .capnp schema is a
 # complete artifact: the protos and the AIP annotations on them are the only
-# input required.
+# input required. (kiln is the host's API graph, not another plugin, so it is not
+# listed here.)
 requires: []
 
 # Proto modules and the versions of them this plugin needs.
@@ -72,7 +82,7 @@ facets:
 #
 # buffers.lock is listed because it is a real output that a composing run must
 # not let a second plugin claim: it is the ordinal ledger, and two writers would
-# make it worthless. See protokit's buffers/lock.go.
+# make it worthless. See crates/buffers-core/src/ledger/lock.rs.
 outputs:
   - '**/*.fbs'
   - '**/*.capnp'

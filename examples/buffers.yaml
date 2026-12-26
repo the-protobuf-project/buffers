@@ -50,7 +50,7 @@ generate:
   # generates imports that resolve to nothing. capnpc-ts exits 0 on it, so unlike
   # the java case it would not fail the run, it would quietly produce output that
   # does not typecheck. The FlatBuffers entry above covers TypeScript; `buffers`
-  # warns if you ask for this one anyway. See langs/capnpts.go.
+  # warns if you ask for this one anyway. See crates/buffers-langs/src/capnpts.rs.
   - target: capnp
     languages: [c++, go, rust]
     lang_out: _lang/capnp

@@ -1,0 +1,13 @@
+{
+  "homepage": "https://github.com/the-protobuf-project/buffers",
+  "maintainers": [
+    {
+      "name": "Srikanth K",
+      "github": "oh-tarnished",
+      "github_user_id": 104291599
+    }
+  ],
+  "repository": ["github:the-protobuf-project/buffers"],
+  "versions": [],
+  "yanked_versions": {}
+}

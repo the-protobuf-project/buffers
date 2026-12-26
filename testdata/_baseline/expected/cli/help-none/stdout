@@ -1,0 +1,28 @@
+buffers converts AIP-annotated protobuf into FlatBuffers, Cap'n Proto, Apache
+Thrift, ROS 2 and Square Wire schema, and drives the toolchains that compile it.
+
+Every field is assigned a target slot that does not move between runs, recorded
+in buffers.lock. That file is the point of the tool: a proto field number and a
+Cap'n Proto ordinal are different numbering schemes, and a slot that silently
+shifts when someone deletes a field is a wire break that nothing else reports.
+
+Thrift is the exception, and needs no ledger: its field ids are proto field
+numbers, so nothing can shift.
+
+Usage:
+  buffers [command]
+
+Available Commands:
+  completion  Generate the autocompletion script for the specified shell
+  doctor      Check which schema compilers are installed, and print how to get the rest
+  generate    Render every configured target from the protos
+  help        Help about any command
+  init        Write a starter buffers.yaml
+  targets     List the targets, their languages, and which toolchains are installed
+  verify      Fail if regenerating would move a field's target slot
+
+Flags:
+  -h, --help      help for buffers
+  -v, --version   version for buffers
+
+Use "buffers [command] --help" for more information about a command.

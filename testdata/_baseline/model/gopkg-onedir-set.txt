@@ -1,0 +1,5 @@
+file path="v1/all.proto" package="probe.one.v1" doc="" namespace="probe.one.v1" ros_package="probe_one_v1" jvm_package="probe.one.v1" go_import="example.com/probe/one/v1" go_package="onev1" capnp_id=14592408714547608412 identifier="" extension="" includes=[] generate=true
+message node="probe.one.v1.All" name="All" package="probe.one.v1" file="v1/all.proto" doc="" layout="table" capnp_id=17059262522312078695 ros_name="All" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.one.v1.All" node="probe.one.v1.All.x" number=1 ordinal=0 ordinal_source="derived" name="x" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+lock version=1
+lock-field message="probe.one.v1.All" number=1 ordinal=0 name="x"

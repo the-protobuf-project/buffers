@@ -1,0 +1,160 @@
+load("@buffers_crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
+load("//bazel:tests.bzl", "KILN_DATA", "KILN_ENV", "MANIFEST_DATA", "integration_tests", "kiln_integration_tests", "manifest_env")
+
+# The lints of Cargo.toml ([workspace.lints]: unsafe_code, missing_docs, clippy)
+# are enforced by cargo build and cargo clippy, not repeated as rustc flags here.
+
+exports_files(["Cargo.toml"])
+
+# The command line as a library (src/lib.rs, crate buffers), which main.rs and
+# the tests use, as with Cargo, where the library and the binary share a name.
+rust_library(
+    name = "buffers_lib",
+    srcs = glob(
+        ["src/**/*.rs"],
+        exclude = ["src/main.rs"],
+    ),
+    crate_name = "buffers",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    proc_macro_deps = all_crate_deps(proc_macro = True),
+    deps = [
+        "//crates/buffers-core:buffers_core",
+        "//crates/buffers-langs:buffers_langs",
+    ] + all_crate_deps(normal = True),
+)
+
+# The buffers command line.
+rust_binary(
+    name = "buffers",
+    srcs = ["src/main.rs"],
+    crate_name = "buffers",
+    edition = "2024",
+    proc_macro_deps = all_crate_deps(proc_macro = True),
+    visibility = ["//visibility:public"],
+    deps = [":buffers_lib"],
+)
+
+# The tests inside the library (src/config/tests.rs).
+rust_test(
+    name = "unit_test",
+    crate = ":buffers_lib",
+    proc_macro_deps = all_crate_deps(proc_macro_dev = True),
+    deps = all_crate_deps(normal_dev = True),
+)
+
+# Every file of tests/ is a crate of its own, as with Cargo, with the library, the
+# normal and the dev crates. A rust_test that lists the binary in data gets
+# env!("CARGO_BIN_EXE_buffers") from rules_rust.
+_DEPS = [
+    ":buffers_lib",
+    "//crates/buffers-core:buffers_core",
+    "//crates/buffers-langs:buffers_langs",
+] + all_crate_deps(
+    normal = True,
+    normal_dev = True,
+)
+
+_PROC_MACROS = all_crate_deps(
+    proc_macro = True,
+    proc_macro_dev = True,
+)
+
+# Tests that use the library only. They read no repository file and start
+# neither the binary nor kiln (pipeline_kiln runs scripts it writes itself).
+integration_tests(
+    names = [
+        "cli_fsio",
+        "cli_pipeline",
+        "cli_target_flag",
+        "cli_verify_fake",
+        "config_cli",
+        "config_go_cases",
+        "config_load",
+        "config_paths",
+        "pipeline_edition",
+        "pipeline_kiln",
+    ],
+    proc_macro_deps = _PROC_MACROS,
+    deps = _DEPS,
+)
+
+# config_example and pipeline_inputs read examples/ through
+# CARGO_MANIFEST_DIR/../.. (bazel/tests.bzl).
+integration_tests(
+    data = MANIFEST_DATA + ["//:examples_data"],
+    names = [
+        "config_example",
+        "pipeline_inputs",
+    ],
+    proc_macro_deps = _PROC_MACROS,
+    rustc_env = manifest_env("crates/buffers"),
+    deps = _DEPS,
+)
+
+# These have the library run the real kiln (kiln::locate finds it through KILN)
+# over protos and descriptor sets, in-process: no binary, no working directory
+# of their own. pipeline_source also reads the examples.
+kiln_integration_tests(
+    names = [
+        "cli_lockpath",
+        "pipeline_builtin",
+        "pipeline_commands",
+        "pipeline_errors",
+        "pipeline_fileroot",
+        "pipeline_gopkg",
+        "pipeline_openenum",
+        "pipeline_sets",
+        "pipeline_setorder",
+        "pipeline_source",
+        "pipeline_spelling",
+        "pipeline_twin",
+    ],
+    package = "crates/buffers",
+    proc_macro_deps = _PROC_MACROS,
+    deps = _DEPS,
+)
+
+# cli_toolchains runs the binary with an empty PATH and no working directory of
+# its own, and compares with the recorded output of the Go tool.
+integration_tests(
+    data = MANIFEST_DATA + [
+        ":buffers",
+        "//:baseline_testdata",
+    ],
+    names = ["cli_toolchains"],
+    proc_macro_deps = _PROC_MACROS,
+    rustc_env = manifest_env("crates/buffers"),
+    deps = _DEPS,
+)
+
+# These run the binary with Command::current_dir in a temporary directory.
+# cli_doctor_c has the binary look for flatcc on a PATH of its own, and starts no kiln.
+integration_tests(
+    data = [":buffers"],
+    names = [
+        "cli_basic",
+        "cli_completion",
+        "cli_doctor_c",
+        "cli_errors",
+        "cli_generate",
+        "cli_init",
+        "cli_verify",
+    ],
+    proc_macro_deps = _PROC_MACROS,
+    deps = _DEPS,
+)
+
+# cli_flatcc runs the binary on protos in a temporary directory, with a fake flatcc
+# as the whole PATH, so the binary finds kiln only through KILN. KILN_ENV holds a
+# path relative to the runfiles root, and the test's working directory for the
+# binary is the temporary one: if kiln is not found there, the test has to make
+# KILN absolute (std::path::absolute) before it starts the binary.
+integration_tests(
+    data = KILN_DATA + [":buffers"],
+    env = KILN_ENV,
+    names = ["cli_flatcc"],
+    proc_macro_deps = _PROC_MACROS,
+    deps = _DEPS,
+)

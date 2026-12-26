@@ -1,0 +1,13 @@
+proto/probe/wkt/v1/wkt.proto:3:1: warning: Import buffers/v1/annotations.proto is unused.
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.st: google.protobuf.Struct is dynamically typed and has no Thrift equivalent; the field is emitted as a string carrying its JSON encoding
+    fix: model the payload as a message if its shape is known, or accept the JSON round trip
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.val: google.protobuf.Value is dynamically typed and has no Thrift equivalent; the field is emitted as a string carrying its JSON encoding
+    fix: model the payload as a message if its shape is known, or accept the JSON round trip
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.list: google.protobuf.ListValue is dynamically typed and has no Thrift equivalent; the field is emitted as a string carrying its JSON encoding
+    fix: model the payload as a message if its shape is known, or accept the JSON round trip
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.w_u64: uint64 has no Thrift equivalent; it is emitted as i64, which reinterprets every value above the signed maximum as negative
+    fix: use the signed proto type if the values fit it, so the reinterpretation is at least declared on both sides
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.w_u32: uint32 has no Thrift equivalent; it is emitted as i32, which reinterprets every value above the signed maximum as negative
+    fix: use the signed proto type if the values fit it, so the reinterpretation is at least declared on both sides
+protoc-gen-buffers: warning: target: : google.protobuf.Value is dynamically typed and has no Thrift equivalent; the field is emitted as a string carrying its JSON encoding
+    fix: model the payload as a message if its shape is known, or accept the JSON round trip

@@ -1,0 +1,47 @@
+proto/probe/wkt/v1/wkt.proto:3:1: warning: Import buffers/v1/annotations.proto is unused.
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.pick: oneof "pick" has no ROS equivalent; its arms are emitted as ordinary fields with a PICK_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.any: google.protobuf.Any has no ROS equivalent; the field is emitted as a string carrying its JSON encoding
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.st: google.protobuf.Struct has no ROS equivalent; the field is emitted as a string carrying its JSON encoding
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.val: google.protobuf.Value has no ROS equivalent; the field is emitted as a string carrying its JSON encoding
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.list: google.protobuf.ListValue has no ROS equivalent; the field is emitted as a string carrying its JSON encoding
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_double: google.protobuf.DoubleValue is unwrapped to float64; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_float: google.protobuf.FloatValue is unwrapped to float32; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_i64: google.protobuf.Int64Value is unwrapped to int64; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_u64: google.protobuf.UInt64Value is unwrapped to uint64; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_i32: google.protobuf.Int32Value is unwrapped to int32; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_u32: google.protobuf.UInt32Value is unwrapped to uint32; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_bool: google.protobuf.BoolValue is unwrapped to bool; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_str: google.protobuf.StringValue is unwrapped to string; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_bytes: google.protobuf.BytesValue is unwrapped to uint8[]; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.anys: google.protobuf.Any has no ROS equivalent; the field is emitted as a string carrying its JSON encoding
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.maybe: google.protobuf.StringValue is unwrapped to string; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: target: : google.protobuf.Value has no ROS equivalent; the field is emitted as a string carrying its JSON encoding
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.pick: oneof "pick" has no ROS equivalent; its arms are emitted as ordinary fields with a PICK_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.any: google.protobuf.Any has no ROS equivalent; the field is emitted as a string carrying its JSON encoding
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.st: google.protobuf.Struct has no ROS equivalent; the field is emitted as a string carrying its JSON encoding
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.val: google.protobuf.Value has no ROS equivalent; the field is emitted as a string carrying its JSON encoding
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.list: google.protobuf.ListValue has no ROS equivalent; the field is emitted as a string carrying its JSON encoding
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_double: google.protobuf.DoubleValue is unwrapped to float64; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_float: google.protobuf.FloatValue is unwrapped to float32; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_i64: google.protobuf.Int64Value is unwrapped to int64; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_u64: google.protobuf.UInt64Value is unwrapped to uint64; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_i32: google.protobuf.Int32Value is unwrapped to int32; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_u32: google.protobuf.UInt32Value is unwrapped to uint32; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_bool: google.protobuf.BoolValue is unwrapped to bool; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_str: google.protobuf.StringValue is unwrapped to string; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.w_bytes: google.protobuf.BytesValue is unwrapped to uint8[]; ROS has no optional, so a reader cannot distinguish an unset value from the zero value
+protoc-gen-buffers: warning: target: probe.wkt.v1.Wkt.anys: google.protobuf.Any has no ROS equivalent; the field is emitted as a string carrying its JSON encoding
+    fix: model the payload as a message if its shape is known
+protoc-gen-buffers: warning: lint: probe.wkt.v1.Wkt.maybe: google.protobuf.StringValue is unwrapped to string; ROS has no optional, so a reader cannot distinguish an unset value from the zero value

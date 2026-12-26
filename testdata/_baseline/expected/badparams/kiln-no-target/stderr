@@ -1,0 +1,61 @@
+error[kiln::generator-failed]: protoc-gen-buffers: required option "target" is missing — add opt: [target=capnp, flatbuffers, ros, thrift, wire] to your buf.gen.yaml plugin entry
+
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/tiny/v1/tiny.proto:2:1
+  |
+2 | package probe.tiny.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 |
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "TinyProto"`.
+ --> probe/tiny/v1/tiny.proto:2:1
+  |
+2 | package probe.tiny.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_outer_classname = "TinyProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 |
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/tiny/v1/tiny.proto:2:1
+  |
+2 | package probe.tiny.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_package = "com.probe.tiny.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 |
+
+warning[core::0192::has-comments]: Missing comment over "Tiny".
+ --> probe/tiny/v1/tiny.proto:4:9
+  |
+4 | message Tiny { string a = 1; int32 b = 2; }
+  |         ^^^^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "a".
+ --> probe/tiny/v1/tiny.proto:4:23
+  |
+4 | message Tiny { string a = 1; int32 b = 2; }
+  |                       ^
+
+warning[core::0192::has-comments]: Missing comment over "b".
+ --> probe/tiny/v1/tiny.proto:4:36
+  |
+4 | message Tiny { string a = 1; int32 b = 2; }
+  |                                    ^
+
+6 warnings, 1 error

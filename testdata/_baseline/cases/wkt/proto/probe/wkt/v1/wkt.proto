@@ -1,0 +1,47 @@
+syntax = "proto3";
+package probe.wkt.v1;
+import "buffers/v1/annotations.proto";
+
+import "google/protobuf/any.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/source_context.proto";
+message Wkt {
+  google.protobuf.Any any = 1;
+  google.protobuf.Duration dur = 2;
+  google.protobuf.Empty empty = 3;
+  google.protobuf.FieldMask mask = 4;
+  google.protobuf.Struct st = 5;
+  google.protobuf.Value val = 6;
+  google.protobuf.ListValue list = 7;
+  google.protobuf.NullValue nul = 8;
+  google.protobuf.Timestamp ts = 9;
+  google.protobuf.DoubleValue w_double = 10;
+  google.protobuf.FloatValue w_float = 11;
+  google.protobuf.Int64Value w_i64 = 12;
+  google.protobuf.UInt64Value w_u64 = 13;
+  google.protobuf.Int32Value w_i32 = 14;
+  google.protobuf.UInt32Value w_u32 = 15;
+  google.protobuf.BoolValue w_bool = 16;
+  google.protobuf.StringValue w_str = 17;
+  google.protobuf.BytesValue w_bytes = 18;
+  google.protobuf.SourceContext sc = 19;
+  repeated google.protobuf.Timestamp tss = 20;
+  repeated google.protobuf.Any anys = 21;
+  map<string, google.protobuf.Duration> durs = 22;
+  map<string, google.protobuf.Value> vals = 23;
+  oneof pick {
+    google.protobuf.Timestamp when = 24;
+    google.protobuf.Duration span = 25;
+  }
+  optional google.protobuf.StringValue maybe = 26;
+}
+service Svc {
+  rpc Ping(google.protobuf.Empty) returns (google.protobuf.Timestamp);
+  rpc Mask(google.protobuf.FieldMask) returns (google.protobuf.Empty);
+  rpc Get(Wkt) returns (google.protobuf.Struct);
+}

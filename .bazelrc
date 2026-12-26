@@ -1,0 +1,17 @@
+# Tests run without the network and print the log of a test that fails.
+test --sandbox_default_allow_network=false
+test --test_output=errors
+# Actions and tests do not inherit the PATH of the shell that starts Bazel, under
+# Bazel 8 as under Bazel 9, where this is the default.
+build --incompatible_strict_action_env
+# The compilers the end-to-end tests drive (flatc, capnp, thrift, go, npm) are the
+# machine's. Without them each of those tests skips itself; this makes a missing one
+# an error and gives the tests the machine's PATH and HOME:
+#   bazel test --config=toolchains //crates/protoc-gen-buffers:e2e_test //crates/buffers-langs:unit_test
+# flatcc (C for the flatbuffers target) must be on that PATH too. FLATCC_INCLUDE is
+# the include directory of flatcc, where the generated headers are compiled as C11;
+# the test that reads it skips when it is not set.
+test:toolchains --test_env=PATH
+test:toolchains --test_env=HOME
+test:toolchains --test_env=BUFFERS_REQUIRE_TOOLCHAINS=1
+test:toolchains --test_env=FLATCC_INCLUDE

@@ -1,0 +1,22 @@
+syntax = "proto3";
+package probe.rm.v1;
+
+message Item {
+  string a = 1;
+  string b = 2;
+  string c = 3;
+  string d = 4;
+  int32 e = 5;
+}
+enum Color {
+  COLOR_UNSPECIFIED = 0;
+  COLOR_RED = 1;
+  COLOR_GREEN = 2;
+  COLOR_BLUE = 3;
+}
+message Req { string n = 1; }
+service Svc {
+  rpc First(Req) returns (Item);
+  rpc Second(Req) returns (Item);
+  rpc Third(Req) returns (Item);
+}

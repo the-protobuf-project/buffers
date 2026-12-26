@@ -5,10 +5,10 @@
 Dependabot pull requests are not auto-merged: walle (the tpp-walle GitHub App)
 routes them to Infra & Devops, and a person merges once CI is green.
 
-Every update type, including majors, waits for that person. `protokit` is the IR
-engine this plugin is built on, and a major bump of it is the dependency change
-most likely to alter *generated output* rather than break the build; the golden
-and toolchain tests that run on every pull request are what show it.
+Every update type, including majors, waits for that person. `kiln-abi` is the
+contract this plugin is built on, and a new version of it is the dependency change
+most likely to alter *generated output* rather than break the build; the golden,
+baseline and toolchain tests that run on every pull request are what show it.
 
 Minor and patch updates are grouped into one weekly pull request; majors arrive
 individually, so a group diff is never the place a breaking bump hides.
@@ -33,16 +33,19 @@ gh api repos/the-protobuf-project/buffers/branches/main/protection/required_stat
 
 ## Release
 
-Tagging `v*` triggers two workflows:
+Tagging `v*` triggers one workflow, and it publishes no binaries:
 
 | Workflow | Does |
 |---|---|
-| `release.yaml` | GoReleaser: both binaries for 6 platforms, a Homebrew cask in the org tap, a GitHub release |
 | `publish.yaml` | `buf push`: the `buffers.v1` vocabulary to the BSR |
 
-Both need repository secrets, set under Settings → Secrets and variables → Actions:
+`release-rust.yaml` is run by hand with a version. It builds both binaries for 6
+platforms, `checksums.txt` and the Homebrew cask, and keeps them as workflow
+artifacts. Making the GitHub release and committing the cask to the org tap are
+steps no workflow does yet (docs/on-kiln.md, "Before releasing").
 
-- `HOMEBREW_TAP_GITHUB_TOKEN` — a PAT with `repo` scope on `the-protobuf-project/homebrew-tap`
+`publish.yaml` needs a repository secret, set under Settings → Secrets and variables → Actions:
+
 - `BUF_TOKEN` — a BSR token with write access to the organization
 
 `BUF_TOKEN` is the only env var `buf` reads for BSR credentials, so `publish.yaml`

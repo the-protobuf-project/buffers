@@ -3,15 +3,25 @@ version: v2
 # Renders the example protos with the build under test, into examples/generated.
 #
 # One invocation per target, because a protoc plugin is selected once per plugin
-# entry and each target owns its own output tree. `just examples` runs this with
-# ./bin prepended to PATH so a globally installed protoc-gen-buffers cannot
-# shadow the binary being tested.
+# entry and each target owns its own output tree. Run it with the build under test
+# first on PATH, so that a globally installed protoc-gen-buffers cannot shadow it:
+#
+#   cargo build --workspace --locked
+#   PATH="$PWD/target/debug:$PATH" buf generate --template buf.gen.example.yaml
+#
+# Every entry below sets "strategy: all": one plugin process for all the directories.
+# buf's default starts one process per directory; they take turns on buffers.lock and
+# keep each other's entries, so it works too, but one process is faster.
+#
+# kiln 0.4.4 or newer must be on PATH or named by KILN: the plugin starts it to
+# read the API graph.
 inputs:
   - directory: examples/proto
 
 plugins:
   - local: protoc-gen-buffers
     out: examples/generated/flatbuffers
+    strategy: all
     opt:
       - target=flatbuffers
       - lock=examples/generated/buffers.lock
@@ -27,13 +37,14 @@ plugins:
 
   - local: protoc-gen-buffers
     out: examples/generated/capnp
+    strategy: all
     opt:
       - target=capnp
       - lock=examples/generated/buffers.lock
       - strict=ordinal:error
-      # These two mirror examples/buffers.yaml. They have to: `just examples`
-      # renders through this plugin and `buffers generate` renders through the
-      # CLI, and if the options differ the two produce different schema for the
+      # These two mirror examples/buffers.yaml. They have to: this file renders
+      # through the plugin and `buffers generate` renders through the CLI, and if
+      # the options differ the two produce different schema for the
       # same protos — which the "committed examples are current" CI gate then
       # reports as a stale tree on every other run.
       - lang=c++
@@ -42,6 +53,7 @@ plugins:
 
   - local: protoc-gen-buffers
     out: examples/generated/thrift
+    strategy: all
     opt:
       - target=thrift
       - lock=examples/generated/buffers.lock
@@ -55,12 +67,14 @@ plugins:
 
   - local: protoc-gen-buffers
     out: examples/generated/ros
+    strategy: all
     opt:
       - target=ros
       - lock=examples/generated/buffers.lock
 
   - local: protoc-gen-buffers
     out: examples/generated/wire
+    strategy: all
     opt:
       - target=wire
       - lock=examples/generated/buffers.lock

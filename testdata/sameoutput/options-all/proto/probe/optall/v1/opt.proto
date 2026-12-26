@@ -1,0 +1,69 @@
+syntax = "proto3";
+package probe.optall.v1;
+import "buffers/v1/annotations.proto";
+
+option (buffers.v1.file) = {
+  namespace: "optall.ns.deep"
+  capnp_id: 1311768467294899711
+  ros_package: "optall_pkg"
+  jvm_package: "com.optall.jvm"
+  file_id: "OPTA"
+  file_extension: "oa"
+  fbs_include: ["a.fbs", "b/c.fbs"]
+};
+
+enum Color { COLOR_UNSPECIFIED = 0; COLOR_RED = 1; COLOR_GREEN = 2; }
+
+message AllScalars {
+  option (buffers.v1.message) = {layout: LAYOUT_STRUCT capnp_id: 1311768467294899712 fbs_original_order: true};
+  double d = 1; float f = 2; int32 i32 = 3; int64 i64 = 4; uint32 u32 = 5; uint64 u64 = 6;
+  sint32 s32 = 7; sint64 s64 = 8; fixed32 x32 = 9; fixed64 x64 = 10; sfixed32 y32 = 11; sfixed64 y64 = 12;
+  bool b = 13; Color c = 14; Inner inner = 15; fixed32 fl = 16 [(buffers.v1.field) = {ordinal: 30}];
+  message Inner { option (buffers.v1.message) = {layout: LAYOUT_STRUCT}; int32 a = 1; double b = 2; }
+}
+message Table {
+  option (buffers.v1.message) = {layout: LAYOUT_TABLE targets: ["flatbuffers", "capnp", "thrift"] fbs_root: true ros_type: "pkg/Table"};
+  string s = 1 [(buffers.v1.field) = {key: true max_len: 8 ros_default: "dflt" capnp_group: "g" targets: ["capnp"]}];
+  bytes by = 2 [(buffers.v1.field) = {max_len: 100 shared: true}];
+  repeated int32 r = 3 [(buffers.v1.field) = {fixed_len: 3 ordinal: 20}];
+  repeated string rs = 4 [(buffers.v1.field) = {max_len: 5}];
+  int32 skipped = 5 [(buffers.v1.field) = {skip: true}];
+  Color c = 6 [(buffers.v1.field) = {ordinal: 2 capnp_group: "g"}];
+  map<string, int32> m = 7 [(buffers.v1.field) = {max_len: 4}];
+  repeated Table kids = 8 [(buffers.v1.field) = {fixed_len: 2}];
+  oneof u {
+    option (buffers.v1.oneof) = {union_type: "Variant"};
+    int32 ui = 10;
+    string us = 11;
+    Table ut = 12;
+  }
+  oneof skipme {
+    option (buffers.v1.oneof) = {skip: true};
+    int32 si = 13;
+    string ss = 14;
+  }
+  oneof plain { int32 pi = 15; double pd = 16; }
+  optional int32 opt = 17 [(buffers.v1.field) = {ordinal: 40}];
+}
+message SkipMsg { option (buffers.v1.message) = {skip: true}; int32 a = 1; }
+message TargetsMsg { option (buffers.v1.message) = {targets: ["wire", "ros"]}; int32 a = 1; }
+message Holder { SkipMsg sk = 1; TargetsMsg tm = 2; }
+
+enum W8 { option (buffers.v1.enumeration) = {underlying: INT_WIDTH_INT8}; W8_ZERO = 0; W8_ONE = 1; }
+enum WU8 { option (buffers.v1.enumeration) = {underlying: INT_WIDTH_UINT8 bit_flags: true}; WU8_NONE = 0; WU8_A = 1; WU8_B = 2; WU8_C = 8; }
+enum W16 { option (buffers.v1.enumeration) = {underlying: INT_WIDTH_INT16}; W16_ZERO = 0; W16_ONE = 300; }
+enum WU16 { option (buffers.v1.enumeration) = {underlying: INT_WIDTH_UINT16 bit_flags: true}; WU16_NONE = 0; WU16_A = 1; WU16_B = 256; }
+enum W32 { option (buffers.v1.enumeration) = {underlying: INT_WIDTH_INT32}; W32_ZERO = 0; W32_NEG = -5; }
+enum WU32 { option (buffers.v1.enumeration) = {underlying: INT_WIDTH_UINT32 bit_flags: true}; WU32_NONE = 0; WU32_A = 1; WU32_B = 65536; WU32_C = 1073741824; }
+enum W64 { option (buffers.v1.enumeration) = {underlying: INT_WIDTH_INT64}; W64_ZERO = 0; W64_BIG = 2147483647; }
+enum WU64 { option (buffers.v1.enumeration) = {underlying: INT_WIDTH_UINT64 bit_flags: true}; WU64_NONE = 0; WU64_A = 1; WU64_B = 2; }
+enum WUnspec { option (buffers.v1.enumeration) = {underlying: INT_WIDTH_UNSPECIFIED}; WUNSPEC_ZERO = 0; }
+enum Pinned {
+  PINNED_UNSPECIFIED = 0;
+  PINNED_A = 1 [(buffers.v1.enum_value) = {ordinal: 10}];
+  PINNED_B = 2 [(buffers.v1.enum_value) = {ordinal: 3}];
+  PINNED_C = 3 [(buffers.v1.enum_value) = {skip: true}];
+  PINNED_D = 4;
+}
+enum SkipEnum { option (buffers.v1.enumeration) = {skip: true}; SKIP_ENUM_ZERO = 0; }
+message UsesEnums { W8 a = 1; WU8 b = 2; W16 c = 3; WU16 d = 4; W32 e = 5; WU32 f = 6; W64 g = 7; WU64 h = 8; Pinned p = 9; SkipEnum s = 10; repeated WU8 flags = 11; }

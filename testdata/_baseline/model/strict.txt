@@ -1,0 +1,34 @@
+file path="probe/rm/v1/rm.proto" package="probe.rm.v1" doc="" namespace="probe.rm.v1" ros_package="probe_rm_v1" jvm_package="probe.rm.v1" go_import="" go_package="" capnp_id=12919051344176470300 identifier="" extension="" includes=[] generate=true
+message node="probe.rm.v1.Item" name="Item" package="probe.rm.v1" file="probe/rm/v1/rm.proto" doc="" layout="table" capnp_id=11444388773824631448 ros_name="Item" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.rm.v1.Item" node="probe.rm.v1.Item.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.rm.v1.Item" node="probe.rm.v1.Item.b" number=2 ordinal=1 ordinal_source="derived" name="b" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.rm.v1.Item" node="probe.rm.v1.Item.d" number=4 ordinal=2 ordinal_source="derived" name="d" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.rm.v1.Item" node="probe.rm.v1.Item.e" number=5 ordinal=3 ordinal_source="derived" name="e" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.rm.v1.Item" node="probe.rm.v1.Item.f" number=6 ordinal=4 ordinal_source="derived" name="f" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.rm.v1.Req" name="Req" package="probe.rm.v1" file="probe/rm/v1/rm.proto" doc="" layout="table" capnp_id=11934814387626217184 ros_name="Req" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.rm.v1.Req" node="probe.rm.v1.Req.n" number=1 ordinal=0 ordinal_source="derived" name="n" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+enum node="probe.rm.v1.Color" name="Color" package="probe.rm.v1" file="probe/rm/v1/rm.proto" doc="" underlying="unspecified" underlying_code=0 bit_flags=false skip=false
+value enum="probe.rm.v1.Color" node="probe.rm.v1.COLOR_UNSPECIFIED" name="COLOR_UNSPECIFIED" number=0 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.rm.v1.Color" node="probe.rm.v1.COLOR_RED" name="COLOR_RED" number=1 ordinal=1 ordinal_source="derived" doc="" skip=false
+value enum="probe.rm.v1.Color" node="probe.rm.v1.COLOR_BLUE" name="COLOR_BLUE" number=3 ordinal=2 ordinal_source="derived" doc="" skip=false
+service node="probe.rm.v1.Svc" name="Svc" package="probe.rm.v1" file="probe/rm/v1/rm.proto" doc="" capnp_interface=true capnp_id=10668686365084535127 ros_service=true targets=[] skip=false
+method service="probe.rm.v1.Svc" node="probe.rm.v1.Svc.Push" name="Push" doc="" input="probe.rm.v1.Req" output="probe.rm.v1.Item" client_stream=true server_stream=false transport="call" topic="push" ros_name="Push" ordinal=0 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+method service="probe.rm.v1.Svc" node="probe.rm.v1.Svc.First" name="First" doc="" input="probe.rm.v1.Req" output="probe.rm.v1.Item" client_stream=false server_stream=false transport="call" topic="first" ros_name="First" ordinal=1 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+method service="probe.rm.v1.Svc" node="probe.rm.v1.Svc.Third" name="Third" doc="" input="probe.rm.v1.Req" output="probe.rm.v1.Item" client_stream=false server_stream=false transport="call" topic="third" ros_name="Third" ordinal=2 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+method service="probe.rm.v1.Svc" node="probe.rm.v1.Svc.Fourth" name="Fourth" doc="" input="probe.rm.v1.Req" output="probe.rm.v1.Item" client_stream=false server_stream=false transport="call" topic="fourth" ros_name="Fourth" ordinal=3 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+lock version=1
+lock-field message="probe.rm.v1.Item" number=1 ordinal=0 name="a"
+lock-field message="probe.rm.v1.Item" number=2 ordinal=1 name="b"
+lock-field message="probe.rm.v1.Item" number=4 ordinal=2 name="d"
+lock-field message="probe.rm.v1.Item" number=5 ordinal=3 name="e"
+lock-field message="probe.rm.v1.Item" number=6 ordinal=4 name="f"
+lock-field message="probe.rm.v1.Req" number=1 ordinal=0 name="n"
+lock-value enum="probe.rm.v1.Color" number=0 ordinal=0 name="COLOR_UNSPECIFIED"
+lock-value enum="probe.rm.v1.Color" number=1 ordinal=1 name="COLOR_RED"
+lock-value enum="probe.rm.v1.Color" number=3 ordinal=2 name="COLOR_BLUE"
+lock-method service="probe.rm.v1.Svc" name="Push" ordinal=0
+lock-method service="probe.rm.v1.Svc" name="First" ordinal=1
+lock-method service="probe.rm.v1.Svc" name="Third" ordinal=2
+lock-method service="probe.rm.v1.Svc" name="Fourth" ordinal=3
+diag index=0 rule="ordinal" node="probe.rm.v1.Item" message="field numbers 3 are unused and not reserved, so ordinals are assigned as if they never existed" hint="if a field was removed there, add `reserved 3;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one"
+diag index=1 rule="target" node="probe.rm.v1.Svc.Push" message="client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message" hint="model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip"

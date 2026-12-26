@@ -1,0 +1,62 @@
+//! Writing the ordinal ledger.
+//!
+//! The ledger is read with the working directory as its base, so it is written
+//! there too, directly, and not through the response of the plugin, which lands
+//! in an output directory the plugin is never told. Both ends then name one
+//! file, and runs of several targets share it. A run writes it whether or not
+//! the schema's problems fail the build afterwards. Runs take turns, and the file
+//! is replaced in one step (see `buffers_core::ledger::guard` and `replace`).
+
+use buffers_core::goio::go_text;
+use buffers_core::ledger::{Lock, WriteError, replace};
+use std::io;
+use std::path::Path;
+
+/// Makes a directory and its parents, with mode 0755 where the system has modes.
+fn make_dir(dir: &Path) -> io::Result<()> {
+    let mut b = std::fs::DirBuilder::new();
+    b.recursive(true);
+    #[cfg(unix)]
+    std::os::unix::fs::DirBuilderExt::mode(&mut b, 0o755);
+    b.create(dir)
+}
+
+/// Says which directory Go's MkdirAll would name when making dir failed, and
+/// why: the first part of the path that exists and is no directory, or else the
+/// first part that does not exist yet.
+fn mkdir_failure<'a>(dir: &'a Path, e: &io::Error) -> (&'a Path, String) {
+    let mut chain: Vec<&Path> = dir.ancestors().collect();
+    chain.reverse();
+    if let Some(p) = chain
+        .iter()
+        .find(|p| std::fs::metadata(p).is_ok_and(|m| !m.is_dir()))
+    {
+        return (p, "not a directory".into());
+    }
+    let missing = chain
+        .iter()
+        .find(|p| !p.as_os_str().is_empty() && !p.exists());
+    (missing.copied().unwrap_or(dir), go_text(e))
+}
+
+/// Persists the ledger at path. An empty path, or no ledger, writes nothing.
+/// The directory of path is made when it is not the working directory.
+pub fn write_lock(lock: Option<&Lock>, path: &str) -> Result<(), String> {
+    let Some(lock) = lock.filter(|_| !path.is_empty()) else {
+        return Ok(());
+    };
+    let body = lock.marshal();
+    if let Some(dir) = Path::new(path)
+        .parent()
+        .filter(|d| !d.as_os_str().is_empty())
+    {
+        make_dir(dir).map_err(|e| {
+            let (at, why) = mkdir_failure(dir, &e);
+            format!("create {}: mkdir {}: {why}", dir.display(), at.display())
+        })?;
+    }
+    replace(Path::new(path), body.as_bytes()).map_err(|e| {
+        let (WriteError::Open(e) | WriteError::Write(e)) = e;
+        format!("write {path}: open {path}: {}", go_text(&e))
+    })
+}

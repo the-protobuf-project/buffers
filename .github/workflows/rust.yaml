@@ -1,0 +1,162 @@
+name: Rust
+
+# Rust checks that need no kiln: format, clippy, tests with every toolchain installed, cargo deny.
+# Each job runs the line of the justfile recipe named in its comment, so a developer can run the same.
+# Windows is not tested: setup-kiln has no Windows branch (kiln runs the plugin).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  fmt:
+    name: Rust format
+    # just rust-fmt
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # rust-toolchain.toml pins the channel; rustup installs it on first use.
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: cargo fmt
+        run: cargo fmt --all --check
+
+  clippy:
+    name: Rust clippy
+    # just rust-clippy
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # rust-toolchain.toml pins the channel; rustup installs it on first use.
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: Cache cargo
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: cargo-${{ runner.os }}-clippy-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: cargo-${{ runner.os }}-clippy-
+
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+  test:
+    name: Rust test (${{ matrix.os }})
+    # just rust-test-strict
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The e2e tests build and run generated Go (flatbuffers, thrift).
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      # The e2e TypeScript test installs tsc with npm into a temp directory by itself.
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+      # rust-toolchain.toml pins the channel; rustup installs it on first use.
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: Cache cargo
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: cargo-${{ runner.os }}-test-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: cargo-${{ runner.os }}-test-
+
+      - name: Cache the pinned tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.buffers-tools
+          key: tools-toolchains-${{ runner.os }}-${{ hashFiles('scripts/release/ci-toolchains.sh', 'scripts/release/lib-fetch.sh') }}
+
+      # flatc, flatcc, capnp, thrift, capnpc-go, capnpc-rust at pinned versions; where
+      # each comes from is written at the top of the script. flatcc is built from its
+      # source archive; the script puts it on PATH and sets FLATCC_INCLUDE (GITHUB_ENV)
+      # for the tests that compile the C headers it generates.
+      - name: Install flatc, flatcc, capnp, thrift, capnpc-go and capnpc-rust
+        run: sh scripts/release/ci-toolchains.sh
+
+      # The plugin tests start kiln, so it is on PATH and in KILN.
+      # The one place that names the kiln version and its checksums.
+      - name: Set up kiln
+        uses: ./.github/actions/setup-kiln
+
+      # A missing compiler fails its test under BUFFERS_REQUIRE_TOOLCHAINS=1; this
+      # step names it first.
+      - name: Every toolchain is present
+        run: |
+          for t in flatc flatcc capnp thrift capnpc-go capnpc-rust go node npm; do
+            command -v "$t" || { echo "::error::$t is not on PATH"; exit 1; }
+          done
+          test -d "${FLATCC_INCLUDE:?FLATCC_INCLUDE is not set}/flatcc" || { echo "::error::FLATCC_INCLUDE has no flatcc headers"; exit 1; }
+
+      # This job runs the tests of the toolchains that CI installs. The table of
+      # languages that need downloaded runtimes (Kotlin, Dart, ...) is run by hand
+      # with scripts/langs/real/*.sh, not here.
+      - name: cargo test
+        env:
+          BUFFERS_REQUIRE_TOOLCHAINS: '1'
+        run: cargo test --workspace --locked
+
+  deny:
+    name: cargo deny
+    # just rust-deny
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # rust-toolchain.toml pins the channel; rustup installs it on first use.
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: Cache the pinned tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.buffers-tools
+          key: tools-lint-${{ runner.os }}-${{ hashFiles('scripts/release/ci-lint-tools.sh', 'scripts/release/lib-fetch.sh') }}
+
+      # cargo-deny is pinned in the script, with the sha256 of its release asset.
+      - name: Install cargo-deny
+        run: sh scripts/release/ci-lint-tools.sh
+
+      - name: cargo deny check
+        run: cargo deny check

@@ -1,0 +1,65 @@
+# Recorded runs whose output now differs from testdata/_baseline/expected on purpose.
+# Columns, separated by a tab: RUN (case/run, as the directory under expected/),
+# KIND, ROW (the row of docs/differences.md that explains it).
+#
+# scripts/diff-baseline.sh checks the list both ways. A run that differs and is not
+# listed fails; a listed run that no longer differs fails; a listed run that differs
+# in more than its KIND allows fails. The set of files, the exit code, every file
+# below its header, the other stream and lock.after must equal the recording.
+# KIND is one of:
+#   stdout        only stdout differs (help and completion layout, ROW C1, C11).
+#   stderr        only stderr differs (the YAML reader's sentences, ROW C8, E12).
+#   thrift-order  only .thrift files differ, each with the same header lines and the
+#                 same top-level declarations, byte for byte, in another order: a
+#                 struct or union comes after what it holds, because Thrift's C++
+#                 generator needs a type declared before a struct holds it by value.
+#   added-lines   only stdout differs, by added lines: the recorded stdout is a
+#                 subsequence of the new one (ROW N1: doctor and targets show flatcc).
+cli/completion-bash	stdout	C11
+cli/completion-unknown	stdout	C11
+cli/doctor	added-lines	N1
+cli/doctor-strict	added-lines	N1
+cli/help-cmd	stdout	C1
+cli/help-completion	stdout	C1
+cli/help-doctor	stdout	C1
+cli/help-flag	stdout	C1
+cli/help-generate	stdout	C1
+cli/help-generate-via-help	stdout	C1
+cli/help-help	stdout	C1
+cli/help-init	stdout	C1
+cli/help-none	stdout	C1
+cli/help-short	stdout	C1
+cli/help-targets	stdout	C1
+cli/help-verify	stdout	C1
+cli/md-doctor	added-lines	N1
+cli/md-doctor-strict	added-lines	N1
+cli/md-targets	added-lines	N1
+cli/targets	added-lines	N1
+cli/v-badyaml	stderr	C8
+cli/v-unknownkey	stderr	C8
+cli/v-wrongtype	stderr	C8
+cli/verify-malformed	stderr	C8
+examples/buf-thrift-opts	thrift-order	H16
+examples/cli-generate	thrift-order	H16
+examples/cli-generate-paths	thrift-order	H16
+examples/kiln-thrift-opts	thrift-order	H16
+examples/protoc-thrift	thrift-order	H16
+examples/protoc-thrift-opts	thrift-order	H16
+lockerr/buf-lock-malformed	stderr	E12
+lockerr/kiln-lock-malformed	stderr	E12
+lockerr/lock-malformed	stderr	E12
+maps/buf-thrift	thrift-order	H16
+maps/kiln-thrift	thrift-order	H16
+maps/protoc-thrift	thrift-order	H16
+nested/kiln-thrift	thrift-order	H16
+nested/protoc-thrift	thrift-order	H16
+oneofs/kiln-thrift	thrift-order	H16
+oneofs/protoc-thrift	thrift-order	H16
+proto2/cli-generate	thrift-order	H16
+proto2/kiln-thrift	thrift-order	H16
+proto2/protoc-thrift	thrift-order	H16
+proto3/cli-generate	thrift-order	H16
+proto3/kiln-thrift	thrift-order	H16
+proto3/protoc-thrift	thrift-order	H16
+recursion/kiln-thrift	thrift-order	H16
+recursion/protoc-thrift	thrift-order	H16

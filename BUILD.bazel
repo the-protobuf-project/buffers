@@ -1,0 +1,71 @@
+load("@protobuf//bazel:proto_library.bzl", "proto_library")
+
+# The Cargo files, for crate_universe (MODULE.bazel) and for the tests.
+exports_files([
+    "Cargo.toml",
+    "Cargo.lock",
+    "Cargo.Bazel.lock",
+    "rust-toolchain.toml",
+    "testdata/accepted-differences.tsv",
+])
+
+# The buffers.v1 options. Other modules depend on this to annotate their
+# protos:
+#
+#   proto_library(deps = ["@tpp_buffers//:buffers_v1_proto"])
+#
+# Imports are written "buffers/v1/annotations.proto", relative to protobuf/.
+# The protos are listed here, not in protobuf/buffers/v1, which has no BUILD file.
+proto_library(
+    name = "buffers_v1_proto",
+    srcs = glob(["protobuf/buffers/v1/*.proto"]),
+    strip_import_prefix = "/protobuf",
+    visibility = ["//visibility:public"],
+    deps = ["@protobuf//:descriptor_proto"],
+)
+
+# The .proto files themselves, for tests and tools that compile from a directory.
+filegroup(
+    name = "buffers_v1_srcs",
+    srcs = glob(["protobuf/buffers/v1/*.proto"]),
+    visibility = ["//visibility:public"],
+)
+
+# What the tests of the crates read, through CARGO_MANIFEST_DIR/../.. (see
+# bazel/tests.bzl): the recorded cases, models and results of the Go tool (not the
+# Go program that recorded them, which is not read), the include directory of
+# the baseline protos, and the examples with their committed ledger.
+filegroup(
+    name = "baseline_testdata",
+    testonly = True,
+    srcs = glob(
+        ["testdata/_baseline/**"],
+        exclude = ["testdata/_baseline/dumper/**"],
+    ) + [
+        ":buffers_v1_srcs",
+        ":examples_data",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+# The example protos, descriptor set, config and generated schemas. The compiled
+# language code that "just langs" writes to examples/generated/_lang is not part
+# of the repository.
+filegroup(
+    name = "examples_data",
+    testonly = True,
+    srcs = glob(
+        ["examples/**"],
+        exclude = ["examples/generated/_lang/**"],
+    ),
+    visibility = ["//visibility:public"],
+)
+
+# The files that the Go plugin wrote and its tests compared with. The end-to-end
+# tests of protoc-gen-buffers compare with them too.
+filegroup(
+    name = "go_goldens",
+    testonly = True,
+    srcs = glob(["testdata/golden/**"]),
+    visibility = ["//visibility:public"],
+)

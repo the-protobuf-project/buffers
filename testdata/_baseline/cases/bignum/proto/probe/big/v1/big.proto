@@ -1,0 +1,33 @@
+syntax = "proto3";
+package probe.big.v1;
+import "buffers/v1/annotations.proto";
+
+message Big {
+  reserved 100 to 9000;
+  int32 a = 1;
+  int32 hi = 536870911;
+  int32 mid = 20000;
+  int32 gap = 9500;
+  string z = 9001;
+  int64 w = 18999;
+  int64 v = 20000000;
+}
+message Span {
+  reserved 1 to 8192;
+  int32 x = 8193;
+  int32 y = 8194;
+}
+message AllReserved { reserved 1 to max; }
+message Dense {
+  int32 f1 = 1; int32 f2 = 2; int32 f3 = 3; int32 f4 = 4; int32 f5 = 5;
+  int32 f6 = 6; int32 f7 = 7; int32 f8 = 8; int32 f9 = 9; int32 f10 = 10;
+  int32 f64 = 64; int32 f65 = 65; int32 f255 = 255; int32 f256 = 256;
+  int32 f65535 = 65535; int32 f65536 = 65536;
+}
+enum Wide {
+  WIDE_ZERO = 0;
+  WIDE_MAX = 2147483647;
+  WIDE_MIN = -2147483648;
+  WIDE_NEG = -1;
+  WIDE_MID = 70000;
+}

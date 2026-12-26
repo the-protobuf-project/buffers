@@ -1,0 +1,38 @@
+syntax = "proto3";
+package probe.svc.v2;
+import "probe/svc/v1/types.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+message Local { int32 n = 1; }
+service Shapes {
+  rpc Unary(probe.svc.v1.Req) returns (probe.svc.v1.Resp);
+  rpc ClientStream(stream probe.svc.v1.Req) returns (probe.svc.v1.Resp);
+  rpc ServerStream(probe.svc.v1.Req) returns (stream probe.svc.v1.Resp);
+  rpc Bidi(stream probe.svc.v1.Req) returns (stream probe.svc.v1.Resp);
+  rpc Nested(probe.svc.v1.Resp.Detail) returns (stream Local);
+  rpc Wkt(google.protobuf.Empty) returns (google.protobuf.Timestamp);
+  rpc WktStream(stream google.protobuf.Timestamp) returns (stream google.protobuf.Empty);
+}
+service Many {
+  option deprecated = true;
+  rpc Method1(stream probe.svc.v1.Req) returns (probe.svc.v1.Resp);
+  rpc Method2(probe.svc.v1.Req) returns (stream probe.svc.v1.Resp);
+  rpc Method3(stream probe.svc.v1.Req) returns (stream probe.svc.v1.Resp);
+  rpc Method4(probe.svc.v1.Req) returns (probe.svc.v1.Resp);
+  rpc Method5(stream probe.svc.v1.Req) returns (probe.svc.v1.Resp);
+  rpc Method6(probe.svc.v1.Req) returns (stream probe.svc.v1.Resp);
+  rpc Method7(stream probe.svc.v1.Req) returns (stream probe.svc.v1.Resp);
+  rpc Method8(probe.svc.v1.Req) returns (probe.svc.v1.Resp);
+  rpc Method9(stream probe.svc.v1.Req) returns (probe.svc.v1.Resp);
+  rpc Method10(probe.svc.v1.Req) returns (stream probe.svc.v1.Resp);
+  rpc Method11(stream probe.svc.v1.Req) returns (stream probe.svc.v1.Resp);
+  rpc Method12(probe.svc.v1.Req) returns (probe.svc.v1.Resp);
+  rpc Method13(stream probe.svc.v1.Req) returns (probe.svc.v1.Resp);
+  rpc Method14(probe.svc.v1.Req) returns (stream probe.svc.v1.Resp);
+  rpc Method15(stream probe.svc.v1.Req) returns (stream probe.svc.v1.Resp);
+  rpc Method16(probe.svc.v1.Req) returns (probe.svc.v1.Resp);
+}
+service Empty {}
+service EmptyToo {}
+service Ordered { rpc Z(Local) returns (Local); rpc A(Local) returns (Local); rpc M(Local) returns (Local); }

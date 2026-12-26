@@ -1,0 +1,5 @@
+syntax = "proto3";
+package probe.dep.v1;
+import "dep/d.proto";
+option go_package = "example.com/a/v1;av1";
+message A { probe.dep.D d = 1; }

@@ -1,0 +1,175 @@
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/col/v1/col.proto:2:1
+  |
+2 | package probe.col.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message In { string a = 1; }
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "ColProto"`.
+ --> probe/col/v1/col.proto:2:1
+  |
+2 | package probe.col.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_outer_classname = "ColProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message In { string a = 1; }
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/col/v1/col.proto:2:1
+  |
+2 | package probe.col.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_package = "com.probe.col.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message In { string a = 1; }
+
+warning[core::0192::has-comments]: Missing comment over "In".
+ --> probe/col/v1/col.proto:3:9
+  |
+3 | message In { string a = 1; }
+  |         ^^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "a".
+ --> probe/col/v1/col.proto:3:21
+  |
+3 | message In { string a = 1; }
+  |                     ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "a" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/col/v1/col.proto:3:21
+  |
+3 | message In { string a = 1; }
+  |                     ^
+  = help: see https://linter.aip.dev/203/field-behavior-required
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "a" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/col/v1/col.proto:3:21
+  |
+3 | message In { string a = 1; }
+  |                     ^
+
+warning[core::0192::has-comments]: Missing comment over "Out".
+ --> probe/col/v1/col.proto:4:9
+  |
+4 | message Out { string b = 1; }
+  |         ^^^
+
+warning[core::0192::has-comments]: Missing comment over "b".
+ --> probe/col/v1/col.proto:4:22
+  |
+4 | message Out { string b = 1; }
+  |                      ^
+
+warning[core::0191::file-layout]: Services should precede all messages.
+ --> probe/col/v1/col.proto:5:9
+  |
+5 | service First { rpc Do(In) returns (Out); }
+  |         ^^^^^
+  = help: see https://linter.aip.dev/191/file-layout
+
+warning[core::0192::has-comments]: Missing comment over "First".
+ --> probe/col/v1/col.proto:5:9
+  |
+5 | service First { rpc Do(In) returns (Out); }
+  |         ^^^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+ --> probe/col/v1/col.proto:5:21
+  |
+5 | service First { rpc Do(In) returns (Out); }
+  |                     ^^
+  = help: see https://linter.aip.dev/127/http-annotation
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+ --> probe/col/v1/col.proto:5:21
+  |
+5 | service First { rpc Do(In) returns (Out); }
+  |                     ^^
+  = help: see https://linter.aip.dev/136/verb-noun
+
+warning[core::0192::has-comments]: Missing comment over "Do".
+ --> probe/col/v1/col.proto:5:21
+  |
+5 | service First { rpc Do(In) returns (Out); }
+  |                     ^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "DoRequest".
+ --> probe/col/v1/col.proto:5:24
+  |
+5 | service First { rpc Do(In) returns (Out); }
+  |                        ^^
+  = help: see https://linter.aip.dev/136/request-message-name
+help: use DoRequest (maybe-incorrect)
+  |
+5 | service First { rpc Do(DoRequest) returns (Out); }
+  |                        ~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Out".
+ --> probe/col/v1/col.proto:5:37
+  |
+5 | service First { rpc Do(In) returns (Out); }
+  |                                     ^^^
+  = help: see https://linter.aip.dev/136/response-message-name
+
+warning[core::0191::file-layout]: Services should precede all messages.
+ --> probe/col/v1/col.proto:6:9
+  |
+6 | service Second { rpc Do(In) returns (Out); }
+  |         ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Second".
+ --> probe/col/v1/col.proto:6:9
+  |
+6 | service Second { rpc Do(In) returns (Out); }
+  |         ^^^^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+ --> probe/col/v1/col.proto:6:22
+  |
+6 | service Second { rpc Do(In) returns (Out); }
+  |                      ^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+ --> probe/col/v1/col.proto:6:22
+  |
+6 | service Second { rpc Do(In) returns (Out); }
+  |                      ^^
+
+warning[core::0192::has-comments]: Missing comment over "Do".
+ --> probe/col/v1/col.proto:6:22
+  |
+6 | service Second { rpc Do(In) returns (Out); }
+  |                      ^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "DoRequest".
+ --> probe/col/v1/col.proto:6:25
+  |
+6 | service Second { rpc Do(In) returns (Out); }
+  |                         ^^
+help: use DoRequest (maybe-incorrect)
+  |
+6 | service Second { rpc Do(DoRequest) returns (Out); }
+  |                         ~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Out".
+ --> probe/col/v1/col.proto:6:38
+  |
+6 | service Second { rpc Do(In) returns (Out); }
+  |                                      ^^^
+
+23 warnings

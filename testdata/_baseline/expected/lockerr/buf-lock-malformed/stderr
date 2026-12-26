@@ -1,0 +1,1 @@
+Failure: plugin @BIN@/protoc-gen-buffers: parse buffers.lock: yaml: line 2: found a tab character that violates indentation

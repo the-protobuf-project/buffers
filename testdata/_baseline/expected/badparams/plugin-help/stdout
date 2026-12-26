@@ -1,0 +1,2 @@
+error: "required option \"target\" is missing \342\200\224 add opt: [target=capnp, flatbuffers, ros, thrift, wire] to your buf.gen.yaml plugin entry"
+supported_features: 1

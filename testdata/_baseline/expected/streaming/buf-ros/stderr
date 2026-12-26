@@ -1,0 +1,6 @@
+protoc-gen-buffers: warning: target: probe.stream.v1.OnlyClient.Upload: client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message
+    fix: model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip
+protoc-gen-buffers: warning: target: probe.stream.v1.Stream.Bidi: client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message
+    fix: model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip
+protoc-gen-buffers: warning: target: probe.stream.v1.Stream.ClientStream: client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message
+    fix: model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip

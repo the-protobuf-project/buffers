@@ -7,7 +7,7 @@
 version: 2
 updates:
   - package-ecosystem: 'gomod'
-    directory: '/' # single module: the plugin, the CLI, and the generated stubs
+    directory: '/' # one module: the generated Go stubs of the options
     schedule:
       interval: 'weekly'
       day: 'monday'
@@ -22,6 +22,25 @@ updates:
       # generated output, and a group diff is the wrong place to notice that.
       go-minor-and-patch:
         patterns: ['*']
+        update-types: ['minor', 'patch']
+
+  - package-ecosystem: 'cargo'
+    directory: '/' # the Cargo workspace: buffers-core, buffers-langs, protoc-gen-buffers, buffers
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    open-pull-requests-limit: 5
+    labels:
+      - 'dependencies'
+      - 'rust'
+    groups:
+      # Same rule as the Go group: routine bumps in one weekly PR, majors as
+      # individual PRs. kiln-abi is pinned with = and moves together with
+      # .github/actions/setup-kiln, so it is left out of the group and gets its
+      # own PR, where both are changed by hand.
+      cargo-minor-and-patch:
+        patterns: ['*']
+        exclude-patterns: ['kiln-abi']
         update-types: ['minor', 'patch']
 
   - package-ecosystem: 'github-actions'

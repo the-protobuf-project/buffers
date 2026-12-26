@@ -1,0 +1,4 @@
+syntax = "proto3";
+package probe.gp.v1;
+import "probe/gp/v1/b.proto";
+message A { string x = 1; B b = 2; }

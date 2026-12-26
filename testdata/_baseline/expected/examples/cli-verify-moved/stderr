@@ -1,0 +1,3 @@
+Error: 1 schema problem(s):
+  - ordinal: sensors.v1.CreateSensorRequest.parent: buffers.lock records ordinal 7 for field number 1, but this build derives 0; the ledger wins, because a consumer compiled against 7 is still reading it
+    fix: a field was probably removed without a `reserved` declaration — add it, and the two will agree again

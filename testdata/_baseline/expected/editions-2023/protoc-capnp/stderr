@@ -1,0 +1,3 @@
+probe/ed23/v1/ed.proto: is an editions file, but code generator protoc-gen-buffers hasn't been updated to support editions yet.  Please ask the owner of this code generator to add support or switch back to proto2/proto3.
+
+See https://protobuf.dev/editions/overview/ for more information.--buffers_out: 

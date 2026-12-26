@@ -1,0 +1,2 @@
+Error: buffers.yaml: 1 problem(s):
+  - version is required ("v1" is the only supported value)

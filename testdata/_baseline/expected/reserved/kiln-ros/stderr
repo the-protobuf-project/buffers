@@ -1,0 +1,199 @@
+protoc-gen-buffers: warning: ordinal: probe.resv.v1.Holes: field numbers 2 to 4, 7 to 19 are unused and not reserved, so ordinals are assigned as if they never existed
+    fix: if a field was removed there, add `reserved 2 to 4, 7 to 19;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one
+protoc-gen-buffers: warning: ordinal: probe.resv.v1.R: field numbers 8 to 23 are unused and not reserved, so ordinals are assigned as if they never existed
+    fix: if a field was removed there, add `reserved 8 to 23;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/resv/v1/resv.proto:2:1
+  |
+2 | package probe.resv.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "ResvProto"`.
+ --> probe/resv/v1/resv.proto:2:1
+  |
+2 | package probe.resv.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_outer_classname = "ResvProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/resv/v1/resv.proto:2:1
+  |
+2 | package probe.resv.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_package = "com.probe.resv.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[proto::unused-import]: import "buffers/v1/annotations.proto" not used
+ --> probe/resv/v1/resv.proto:3:1
+  |
+3 | import "buffers/v1/annotations.proto";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: delete it
+  |
+3 |
+
+warning[core::0190::message-case]: Message name "R" must use UpperCamelCase.
+ --> probe/resv/v1/resv.proto:5:9
+  |
+5 | message R {
+  |         ^
+  = help: see https://linter.aip.dev/190/message-case
+
+warning[core::0192::has-comments]: Missing comment over "R".
+ --> probe/resv/v1/resv.proto:5:9
+  |
+5 | message R {
+  |         ^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "a".
+ --> probe/resv/v1/resv.proto:8:9
+  |
+8 |   int32 a = 1;
+  |         ^
+
+warning[core::0192::has-comments]: Missing comment over "b".
+ --> probe/resv/v1/resv.proto:9:9
+  |
+9 |   int32 b = 3;
+  |         ^
+
+warning[core::0192::has-comments]: Missing comment over "c".
+  --> probe/resv/v1/resv.proto:10:9
+   |
+10 |   int32 c = 7;
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "d".
+  --> probe/resv/v1/resv.proto:11:9
+   |
+11 |   int32 d = 99;
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "e".
+  --> probe/resv/v1/resv.proto:12:9
+   |
+12 |   int32 e = 201;
+   |         ^
+
+warning[core::0191::file-layout]: Messages should precede all top-level enums.
+  --> probe/resv/v1/resv.proto:14:6
+   |
+14 | enum RE {
+   |      ^^
+   = help: see https://linter.aip.dev/191/file-layout
+
+warning[core::0192::has-comments]: Missing comment over "RE".
+  --> probe/resv/v1/resv.proto:14:6
+   |
+14 | enum RE {
+   |      ^^
+
+warning[core::0126::unspecified]: The first enum value should be "RE_UNSPECIFIED"
+  --> probe/resv/v1/resv.proto:17:3
+   |
+17 |   RE_ZERO = 0;
+   |   ^^^^^^^
+   = help: see https://linter.aip.dev/126/unspecified
+help: rename it to RE_UNSPECIFIED (maybe-incorrect)
+   |
+17 |   RE_UNSPECIFIED = 0;
+   |   ~~~~~~~~~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "RE_ZERO".
+  --> probe/resv/v1/resv.proto:17:3
+   |
+17 |   RE_ZERO = 0;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "RE_ONE".
+  --> probe/resv/v1/resv.proto:18:3
+   |
+18 |   RE_ONE = 1;
+   |   ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "RE_TWO".
+  --> probe/resv/v1/resv.proto:19:3
+   |
+19 |   RE_TWO = 2;
+   |   ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "RE_EIGHT".
+  --> probe/resv/v1/resv.proto:20:3
+   |
+20 |   RE_EIGHT = 8;
+   |   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "OnlyReserved".
+  --> probe/resv/v1/resv.proto:22:9
+   |
+22 | message OnlyReserved { reserved 1 to 10; }
+   |         ^^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Adjacent".
+  --> probe/resv/v1/resv.proto:23:9
+   |
+23 | message Adjacent {
+   |         ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "x".
+  --> probe/resv/v1/resv.proto:26:9
+   |
+26 |   int32 x = 6;
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "Holes".
+  --> probe/resv/v1/resv.proto:28:9
+   |
+28 | message Holes {
+   |         ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "a".
+  --> probe/resv/v1/resv.proto:29:9
+   |
+29 |   int32 a = 1;
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "b".
+  --> probe/resv/v1/resv.proto:30:9
+   |
+30 |   int32 b = 5;
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "c".
+  --> probe/resv/v1/resv.proto:31:9
+   |
+31 |   int32 c = 6;
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "d".
+  --> probe/resv/v1/resv.proto:32:9
+   |
+32 |   int32 d = 20;
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "Everything".
+  --> probe/resv/v1/resv.proto:34:9
+   |
+34 | message Everything { reserved 1 to max; }
+   |         ^^^^^^^^^^
+
+27 warnings

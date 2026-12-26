@@ -1,0 +1,13 @@
+/* Leading block comment before syntax, with non-ascii: ñ ü 中文. */
+syntax = "proto3";
+package probe.cm.v1;
+/*
+ * Block with leading stars.
+ */
+message Stars { /* inline */ int32 a = 1; }
+message Tabs {
+	//	Tabbed	comment
+	int32	a	=	1;	//	trailing	tab
+}
+// Windows-ish: trailing spaces   
+message Spaces { int32 a = 1; }

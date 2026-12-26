@@ -1,0 +1,6 @@
+protoc-gen-buffers: warning: lint: probe.opt.v1.Svc.Publish: declared TRANSPORT_TOPIC on a unary method; its response will be published once per call rather than streamed
+    fix: add the `stream` keyword to the response, or use TRANSPORT_CALL
+protoc-gen-buffers: warning: ordinal: probe.opt.v1.Pt: Cap'n Proto requires ordinals 0..5 with no gaps; [1 3 4] are unused
+    fix: an explicit (buffers.v1.field).ordinal left a hole; remove the pin and let the ordinal be derived
+protoc-gen-buffers: warning: ordinal: probe.opt.v1.Root: Cap'n Proto requires ordinals 0..12 with no gaps; [8 11] are unused
+    fix: an explicit (buffers.v1.field).ordinal left a hole; remove the pin and let the ordinal be derived

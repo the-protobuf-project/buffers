@@ -1,0 +1,3 @@
+syntax = "proto3";
+package probe.oe.v1;
+message Fine { int32 x = 1; }

@@ -1,0 +1,6 @@
+# Build output of cargo.
+target
+# A module of its own that depends on this one (run bazel test from e2e/).
+e2e
+# Scratch worktrees of this repository.
+.worktrees

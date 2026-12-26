@@ -1,0 +1,876 @@
+protoc-gen-buffers: warning: ordinal: probe.v1.Node: field numbers 12 to 27 are unused and not reserved, so ordinals are assigned as if they never existed
+    fix: if a field was removed there, add `reserved 12 to 27;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one
+protoc-gen-buffers: warning: target: probe.v1.NodeService.Chat: client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message
+    fix: model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip
+protoc-gen-buffers: warning: target: probe.v1.NodeService.Push: client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message
+    fix: model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip
+protoc-gen-buffers: warning: target: probe.p3.v1.Scalars.f_uint32: uint32 has no Thrift equivalent; it is emitted as i32, which reinterprets every value above the signed maximum as negative
+    fix: use the signed proto type if the values fit it, so the reinterpretation is at least declared on both sides
+protoc-gen-buffers: warning: target: probe.p3.v1.Scalars.f_uint64: uint64 has no Thrift equivalent; it is emitted as i64, which reinterprets every value above the signed maximum as negative
+    fix: use the signed proto type if the values fit it, so the reinterpretation is at least declared on both sides
+protoc-gen-buffers: warning: target: probe.p3.v1.Scalars.f_fixed32: fixed32 has no Thrift equivalent; it is emitted as i32, which reinterprets every value above the signed maximum as negative
+    fix: use the signed proto type if the values fit it, so the reinterpretation is at least declared on both sides
+protoc-gen-buffers: warning: target: probe.p3.v1.Scalars.f_fixed64: fixed64 has no Thrift equivalent; it is emitted as i64, which reinterprets every value above the signed maximum as negative
+    fix: use the signed proto type if the values fit it, so the reinterpretation is at least declared on both sides
+protoc-gen-buffers: warning: target: probe.v1.NodeService.Watch: Watch has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+    fix: carry the stream on a transport that has one, and keep this method for the request/response half
+protoc-gen-buffers: warning: target: probe.v1.NodeService.Push: Push has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+    fix: carry the stream on a transport that has one, and keep this method for the request/response half
+protoc-gen-buffers: warning: target: probe.v1.NodeService.Chat: Chat has no Thrift form — Thrift is one request to one response — so it is emitted as a unary call and the generated client returns a single message
+    fix: carry the stream on a transport that has one, and keep this method for the request/response half
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/p3/v1/other.proto:2:1
+  |
+2 | package probe.p3.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+5 |
+6 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+7 | message Uses {
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "OtherProto"`.
+ --> probe/p3/v1/other.proto:2:1
+  |
+2 | package probe.p3.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+5 |
+6 | option java_outer_classname = "OtherProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+7 | message Uses {
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/p3/v1/other.proto:2:1
+  |
+2 | package probe.p3.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+5 |
+6 | option java_package = "com.probe.p3.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+7 | message Uses {
+
+warning[core::0192::has-comments]: Missing comment over "Uses".
+ --> probe/p3/v1/other.proto:5:9
+  |
+5 | message Uses {
+  |         ^^^^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "s".
+ --> probe/p3/v1/other.proto:6:11
+  |
+6 |   Scalars s = 1;
+  |           ^
+
+warning[core::0192::has-comments]: Missing comment over "r".
+ --> probe/p3/v1/other.proto:7:22
+  |
+7 |   probe.p3.v2.Remote r = 2;
+  |                      ^
+
+warning[core::0215::foreign-type-reference]: foreign type referenced, current field in "probe.p3.v1" message in "probe.p3.v2"
+ --> probe/p3/v1/other.proto:7:22
+  |
+7 |   probe.p3.v2.Remote r = 2;
+  |                      ^
+  = help: see https://linter.aip.dev/215/foreign-type-reference
+
+warning[core::0192::has-comments]: Missing comment over "k".
+ --> probe/p3/v1/other.proto:8:27
+  |
+8 |   probe.p3.v2.Remote.Kind k = 3;
+  |                           ^
+
+warning[core::0192::has-comments]: Missing comment over "rs".
+ --> probe/p3/v1/other.proto:9:31
+  |
+9 |   repeated probe.p3.v2.Remote rs = 4;
+  |                               ^^
+
+warning[core::0215::foreign-type-reference]: foreign type referenced, current field in "probe.p3.v1" message in "probe.p3.v2"
+ --> probe/p3/v1/other.proto:9:31
+  |
+9 |   repeated probe.p3.v2.Remote rs = 4;
+  |                               ^^
+
+warning[core::0192::has-comments]: Missing comment over "m".
+  --> probe/p3/v1/other.proto:10:8
+   |
+10 |   Mode m = 5;
+   |        ^
+
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/p3/v1/scalars.proto:2:1
+  |
+2 | package probe.p3.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "ScalarsProto"`.
+ --> probe/p3/v1/scalars.proto:2:1
+  |
+2 | package probe.p3.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_outer_classname = "ScalarsProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/p3/v1/scalars.proto:2:1
+  |
+2 | package probe.p3.v1;
+  | ^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_package = "com.probe.p3.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[proto::unused-import]: import "buffers/v1/annotations.proto" not used
+ --> probe/p3/v1/scalars.proto:3:1
+  |
+3 | import "buffers/v1/annotations.proto";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: delete it
+  |
+3 |
+
+warning[core::0192::has-comments]: Missing comment over "f_double".
+ --> probe/p3/v1/scalars.proto:7:10
+  |
+7 |   double f_double = 1;
+  |          ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "f_float".
+ --> probe/p3/v1/scalars.proto:8:9
+  |
+8 |   float f_float = 2;
+  |         ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "f_int32".
+ --> probe/p3/v1/scalars.proto:9:9
+  |
+9 |   int32 f_int32 = 3;
+  |         ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "f_int64".
+  --> probe/p3/v1/scalars.proto:10:9
+   |
+10 |   int64 f_int64 = 4;
+   |         ^^^^^^^
+
+warning[core::0141::forbidden-types]: Use "int32" instead of "uint32".
+  --> probe/p3/v1/scalars.proto:11:3
+   |
+11 |   uint32 f_uint32 = 5;
+   |   ^^^^^^
+   = help: see https://linter.aip.dev/141/forbidden-types
+help: use int32 (maybe-incorrect)
+   |
+11 |   int32 f_uint32 = 5;
+   |   ~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "f_uint32".
+  --> probe/p3/v1/scalars.proto:11:10
+   |
+11 |   uint32 f_uint32 = 5;
+   |          ^^^^^^^^
+
+warning[core::0141::forbidden-types]: Use "int64" instead of "uint64".
+  --> probe/p3/v1/scalars.proto:12:3
+   |
+12 |   uint64 f_uint64 = 6;
+   |   ^^^^^^
+help: use int64 (maybe-incorrect)
+   |
+12 |   int64 f_uint64 = 6;
+   |   ~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "f_uint64".
+  --> probe/p3/v1/scalars.proto:12:10
+   |
+12 |   uint64 f_uint64 = 6;
+   |          ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "f_sint32".
+  --> probe/p3/v1/scalars.proto:13:10
+   |
+13 |   sint32 f_sint32 = 7;
+   |          ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "f_sint64".
+  --> probe/p3/v1/scalars.proto:14:10
+   |
+14 |   sint64 f_sint64 = 8;
+   |          ^^^^^^^^
+
+warning[core::0141::forbidden-types]: Use "int32" instead of "fixed32".
+  --> probe/p3/v1/scalars.proto:15:3
+   |
+15 |   fixed32 f_fixed32 = 9;
+   |   ^^^^^^^
+help: use int32 (maybe-incorrect)
+   |
+15 |   int32 f_fixed32 = 9;
+   |   ~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "f_fixed32".
+  --> probe/p3/v1/scalars.proto:15:11
+   |
+15 |   fixed32 f_fixed32 = 9;
+   |           ^^^^^^^^^
+
+warning[core::0141::forbidden-types]: Use "int64" instead of "fixed64".
+  --> probe/p3/v1/scalars.proto:16:3
+   |
+16 |   fixed64 f_fixed64 = 10;
+   |   ^^^^^^^
+help: use int64 (maybe-incorrect)
+   |
+16 |   int64 f_fixed64 = 10;
+   |   ~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "f_fixed64".
+  --> probe/p3/v1/scalars.proto:16:11
+   |
+16 |   fixed64 f_fixed64 = 10;
+   |           ^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "f_sfixed32".
+  --> probe/p3/v1/scalars.proto:17:12
+   |
+17 |   sfixed32 f_sfixed32 = 11;
+   |            ^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "f_sfixed64".
+  --> probe/p3/v1/scalars.proto:18:12
+   |
+18 |   sfixed64 f_sfixed64 = 12;
+   |            ^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "f_bool".
+  --> probe/p3/v1/scalars.proto:19:8
+   |
+19 |   bool f_bool = 13;
+   |        ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "f_string".
+  --> probe/p3/v1/scalars.proto:20:10
+   |
+20 |   string f_string = 14;
+   |          ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "f_bytes".
+  --> probe/p3/v1/scalars.proto:21:9
+   |
+21 |   bytes f_bytes = 15;
+   |         ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "r_int32".
+  --> probe/p3/v1/scalars.proto:22:18
+   |
+22 |   repeated int32 r_int32 = 16;
+   |                  ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "r_string".
+  --> probe/p3/v1/scalars.proto:23:19
+   |
+23 |   repeated string r_string = 17;
+   |                   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "r_bytes".
+  --> probe/p3/v1/scalars.proto:24:18
+   |
+24 |   repeated bytes r_bytes = 18;
+   |                  ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "r_mode".
+  --> probe/p3/v1/scalars.proto:25:17
+   |
+25 |   repeated Mode r_mode = 19;
+   |                 ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "o_int64".
+  --> probe/p3/v1/scalars.proto:26:18
+   |
+26 |   optional int64 o_int64 = 20;
+   |                  ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "o_string".
+  --> probe/p3/v1/scalars.proto:27:19
+   |
+27 |   optional string o_string = 21;
+   |                   ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "o_mode".
+  --> probe/p3/v1/scalars.proto:28:17
+   |
+28 |   optional Mode o_mode = 22;
+   |                 ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "o_inner".
+  --> probe/p3/v1/scalars.proto:29:18
+   |
+29 |   optional Inner o_inner = 23;
+   |                  ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "inner".
+  --> probe/p3/v1/scalars.proto:30:9
+   |
+30 |   Inner inner = 24;
+   |         ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "inners".
+  --> probe/p3/v1/scalars.proto:31:18
+   |
+31 |   repeated Inner inners = 25;
+   |                  ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "mode".
+  --> probe/p3/v1/scalars.proto:32:8
+   |
+32 |   Mode mode = 26;
+   |        ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "m_int".
+  --> probe/p3/v1/scalars.proto:33:22
+   |
+33 |   map<string, int32> m_int = 27;
+   |                      ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "m_inner".
+  --> probe/p3/v1/scalars.proto:34:21
+   |
+34 |   map<int64, Inner> m_inner = 28;
+   |                     ^^^^^^^
+
+warning[core::0123::resource-annotation]: Resource messages should include a `google.api.resource` annotation.
+  --> probe/p3/v1/scalars.proto:37:9
+   |
+37 | message Inner {
+   |         ^^^^^
+   = help: see https://linter.aip.dev/123/resource-annotation
+
+warning[core::0192::has-comments]: Missing comment over "Inner".
+  --> probe/p3/v1/scalars.proto:37:9
+   |
+37 | message Inner {
+   |         ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "name".
+  --> probe/p3/v1/scalars.proto:38:10
+   |
+38 |   string name = 1;
+   |          ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Mode".
+  --> probe/p3/v1/scalars.proto:41:6
+   |
+41 | enum Mode {
+   |      ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "MODE_UNSPECIFIED".
+  --> probe/p3/v1/scalars.proto:42:3
+   |
+42 |   MODE_UNSPECIFIED = 0;
+   |   ^^^^^^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "MODE_A".
+  --> probe/p3/v1/scalars.proto:43:3
+   |
+43 |   MODE_A = 1;
+   |   ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "MODE_B".
+  --> probe/p3/v1/scalars.proto:44:3
+   |
+44 |   MODE_B = 2;
+   |   ^^^^^^
+
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/p3/v2/pkg.proto:2:1
+  |
+2 | package probe.p3.v2;
+  | ^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message Remote {
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "PkgProto"`.
+ --> probe/p3/v2/pkg.proto:2:1
+  |
+2 | package probe.p3.v2;
+  | ^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_outer_classname = "PkgProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message Remote {
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/p3/v2/pkg.proto:2:1
+  |
+2 | package probe.p3.v2;
+  | ^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+3 |
+4 | option java_package = "com.probe.p3.v2";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5 | message Remote {
+
+warning[core::0192::has-comments]: Missing comment over "Remote".
+ --> probe/p3/v2/pkg.proto:3:9
+  |
+3 | message Remote {
+  |         ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Kind".
+ --> probe/p3/v2/pkg.proto:4:8
+  |
+4 |   enum Kind { KIND_UNSPECIFIED = 0; KIND_X = 1; }
+  |        ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "KIND_UNSPECIFIED".
+ --> probe/p3/v2/pkg.proto:4:15
+  |
+4 |   enum Kind { KIND_UNSPECIFIED = 0; KIND_X = 1; }
+  |               ^^^^^^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "KIND_X".
+ --> probe/p3/v2/pkg.proto:4:37
+  |
+4 |   enum Kind { KIND_UNSPECIFIED = 0; KIND_X = 1; }
+  |                                     ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "id".
+ --> probe/p3/v2/pkg.proto:5:10
+  |
+5 |   string id = 1;
+  |          ^^
+
+warning[core::0192::has-comments]: Missing comment over "kind".
+ --> probe/p3/v2/pkg.proto:6:8
+  |
+6 |   Kind kind = 2;
+  |        ^^^^
+
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/v1/all.proto:2:1
+  |
+2 | package probe.v1;
+  | ^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+5 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 | // Leading comment on Kind.
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "AllProto"`.
+ --> probe/v1/all.proto:2:1
+  |
+2 | package probe.v1;
+  | ^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+5 | option java_outer_classname = "AllProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 | // Leading comment on Kind.
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/v1/all.proto:2:1
+  |
+2 | package probe.v1;
+  | ^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+5 | option java_package = "com.probe.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 | // Leading comment on Kind.
+
+warning[core::0191::file-layout]: Messages should precede all top-level enums.
+ --> probe/v1/all.proto:6:6
+  |
+6 | enum Kind {
+  |      ^^^^
+  = help: see https://linter.aip.dev/191/file-layout
+
+warning[core::0192::has-comments]: Missing comment over "KIND_UNSPECIFIED".
+ --> probe/v1/all.proto:8:3
+  |
+8 |   KIND_UNSPECIFIED = 0;
+  |   ^^^^^^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "KIND_A".
+ --> probe/v1/all.proto:9:3
+  |
+9 |   KIND_A = 1 [(buffers.v1.enum_value) = {ordinal: 5}];
+  |   ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "KIND_GONE".
+  --> probe/v1/all.proto:10:3
+   |
+10 |   KIND_GONE = 7 [(buffers.v1.enum_value) = {skip: true}];
+   |   ^^^^^^^^^
+
+warning[core::0123::resource-annotation]: Resource messages should include a `google.api.resource` annotation.
+  --> probe/v1/all.proto:13:9
+   |
+13 | message Node {
+   |         ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "name".
+  --> probe/v1/all.proto:17:10
+   |
+17 |   string name = 1 [(buffers.v1.field) = {max_len: 32}];
+   |          ^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "name" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/v1/all.proto:17:10
+   |
+17 |   string name = 1 [(buffers.v1.field) = {max_len: 32}];
+   |          ^^^^
+   = help: see https://linter.aip.dev/203/field-behavior-required
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "name" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/v1/all.proto:17:10
+   |
+17 |   string name = 1 [(buffers.v1.field) = {max_len: 32}];
+   |          ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "parent".
+  --> probe/v1/all.proto:18:8
+   |
+18 |   Node parent = 2; // trailing comment
+   |        ^^^^^^
+
+warning[core::0192::only-leading-comments]: "parent" should have only leading (not trailing) public comments.
+  --> probe/v1/all.proto:18:8
+   |
+18 |   Node parent = 2; // trailing comment
+   |        ^^^^^^
+   = help: see https://linter.aip.dev/192/only-leading-comments
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "parent" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/v1/all.proto:18:8
+   |
+18 |   Node parent = 2; // trailing comment
+   |        ^^^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "parent" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/v1/all.proto:18:8
+   |
+18 |   Node parent = 2; // trailing comment
+   |        ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "children".
+  --> probe/v1/all.proto:19:21
+   |
+19 |   map<string, Node> children = 3;
+   |                     ^^^^^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "children" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/v1/all.proto:19:21
+   |
+19 |   map<string, Node> children = 3;
+   |                     ^^^^^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "children" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/v1/all.proto:19:21
+   |
+19 |   map<string, Node> children = 3;
+   |                     ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "weight".
+  --> probe/v1/all.proto:20:18
+   |
+20 |   optional int32 weight = 5;
+   |                  ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "circle".
+  --> probe/v1/all.proto:23:12
+   |
+23 |     string circle = 6;
+   |            ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "square".
+  --> probe/v1/all.proto:24:11
+   |
+24 |     Inner square = 7;
+   |           ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Inner".
+  --> probe/v1/all.proto:26:11
+   |
+26 |   message Inner { int64 side = 1; }
+   |           ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "side".
+  --> probe/v1/all.proto:26:25
+   |
+26 |   message Inner { int64 side = 1; }
+   |                         ^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "side" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/v1/all.proto:26:25
+   |
+26 |   message Inner { int64 side = 1; }
+   |                         ^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "side" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/v1/all.proto:26:25
+   |
+26 |   message Inner { int64 side = 1; }
+   |                         ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "kinds".
+  --> probe/v1/all.proto:27:17
+   |
+27 |   repeated Kind kinds = 8;
+   |                 ^^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "kinds" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/v1/all.proto:27:17
+   |
+27 |   repeated Kind kinds = 8;
+   |                 ^^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "kinds" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/v1/all.proto:27:17
+   |
+27 |   repeated Kind kinds = 8;
+   |                 ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "blob".
+  --> probe/v1/all.proto:28:9
+   |
+28 |   bytes blob = 536870911 [(buffers.v1.field) = {skip: true}];
+   |         ^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "blob" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/v1/all.proto:28:9
+   |
+28 |   bytes blob = 536870911 [(buffers.v1.field) = {skip: true}];
+   |         ^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "blob" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/v1/all.proto:28:9
+   |
+28 |   bytes blob = 536870911 [(buffers.v1.field) = {skip: true}];
+   |         ^^^^
+
+warning[core::0123::resource-annotation]: Resource messages should include a `google.api.resource` annotation.
+  --> probe/v1/all.proto:30:9
+   |
+30 | message Req { string name = 1; }
+   |         ^^^
+
+warning[core::0192::has-comments]: Missing comment over "Req".
+  --> probe/v1/all.proto:30:9
+   |
+30 | message Req { string name = 1; }
+   |         ^^^
+
+warning[core::0192::has-comments]: Missing comment over "name".
+  --> probe/v1/all.proto:30:22
+   |
+30 | message Req { string name = 1; }
+   |                      ^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "name" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/v1/all.proto:30:22
+   |
+30 | message Req { string name = 1; }
+   |                      ^^^^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "name" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/v1/all.proto:30:22
+   |
+30 | message Req { string name = 1; }
+   |                      ^^^^
+
+warning[core::0191::file-layout]: Services should precede all messages.
+  --> probe/v1/all.proto:31:9
+   |
+31 | service NodeService {
+   |         ^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "NodeService".
+  --> probe/v1/all.proto:31:9
+   |
+31 | service NodeService {
+   |         ^^^^^^^^^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/v1/all.proto:33:7
+   |
+33 |   rpc Get(Req) returns (Node) { option (buffers.v1.method) = {ordinal: 3}; }
+   |       ^^^
+   = help: see https://linter.aip.dev/127/http-annotation
+
+warning[core::0131::method-signature]: Get methods should include `(google.api.method_signature) = "name"`
+  --> probe/v1/all.proto:33:7
+   |
+33 |   rpc Get(Req) returns (Node) { option (buffers.v1.method) = {ordinal: 3}; }
+   |       ^^^
+   = help: see https://linter.aip.dev/131/method-signature
+help: add the annotation (maybe-incorrect)
+   |
+ 4 | import "google/api/client.proto";
+   | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 5 | option (buffers.v1.file) = {namespace: "probe.ns" capnp_id: 1234605616436508552};
+...
+33 |   rpc Get(Req) returns (Node) { option (buffers.v1.method) = {ordinal: 3}; option (google.api.method_signature) = "name"; }
+   |                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/v1/all.proto:33:7
+   |
+33 |   rpc Get(Req) returns (Node) { option (buffers.v1.method) = {ordinal: 3}; }
+   |       ^^^
+   = help: see https://linter.aip.dev/136/verb-noun
+
+warning[core::0192::has-comments]: Missing comment over "Get".
+  --> probe/v1/all.proto:33:7
+   |
+33 |   rpc Get(Req) returns (Node) { option (buffers.v1.method) = {ordinal: 3}; }
+   |       ^^^
+
+warning[core::0131::request-message-name]: Request message should be named after the RPC, i.e. "GetRequest".
+  --> probe/v1/all.proto:33:11
+   |
+33 |   rpc Get(Req) returns (Node) { option (buffers.v1.method) = {ordinal: 3}; }
+   |           ^^^
+   = help: see https://linter.aip.dev/131/request-message-name
+help: use GetRequest (maybe-incorrect)
+   |
+33 |   rpc Get(GetRequest) returns (Node) { option (buffers.v1.method) = {ordinal: 3}; }
+   |           ~~~~~~~~~~
+
+warning[core::0131::response-message-name]: Get RPCs should have the corresponding resource as the response message, such as "".
+  --> probe/v1/all.proto:33:25
+   |
+33 |   rpc Get(Req) returns (Node) { option (buffers.v1.method) = {ordinal: 3}; }
+   |                         ^^^^
+   = help: see https://linter.aip.dev/131/response-message-name
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/v1/all.proto:34:7
+   |
+34 |   rpc Watch(Req) returns (stream Node);
+   |       ^^^^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/v1/all.proto:34:7
+   |
+34 |   rpc Watch(Req) returns (stream Node);
+   |       ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Watch".
+  --> probe/v1/all.proto:34:7
+   |
+34 |   rpc Watch(Req) returns (stream Node);
+   |       ^^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "WatchRequest".
+  --> probe/v1/all.proto:34:13
+   |
+34 |   rpc Watch(Req) returns (stream Node);
+   |             ^^^
+   = help: see https://linter.aip.dev/136/request-message-name
+help: use WatchRequest (maybe-incorrect)
+   |
+34 |   rpc Watch(WatchRequest) returns (stream Node);
+   |             ~~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Node".
+  --> probe/v1/all.proto:34:34
+   |
+34 |   rpc Watch(Req) returns (stream Node);
+   |                                  ^^^^
+   = help: see https://linter.aip.dev/136/response-message-name
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/v1/all.proto:35:7
+   |
+35 |   rpc Push(stream Node) returns (Req);
+   |       ^^^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/v1/all.proto:35:7
+   |
+35 |   rpc Push(stream Node) returns (Req);
+   |       ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Push".
+  --> probe/v1/all.proto:35:7
+   |
+35 |   rpc Push(stream Node) returns (Req);
+   |       ^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "PushRequest".
+  --> probe/v1/all.proto:35:19
+   |
+35 |   rpc Push(stream Node) returns (Req);
+   |                   ^^^^
+help: use PushRequest (maybe-incorrect)
+   |
+35 |   rpc Push(stream PushRequest) returns (Req);
+   |                   ~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Req".
+  --> probe/v1/all.proto:35:34
+   |
+35 |   rpc Push(stream Node) returns (Req);
+   |                                  ^^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/v1/all.proto:36:7
+   |
+36 |   rpc Chat(stream Node) returns (stream Node);
+   |       ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Chat".
+  --> probe/v1/all.proto:36:7
+   |
+36 |   rpc Chat(stream Node) returns (stream Node);
+   |       ^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "ChatRequest".
+  --> probe/v1/all.proto:36:19
+   |
+36 |   rpc Chat(stream Node) returns (stream Node);
+   |                   ^^^^
+help: use ChatRequest (maybe-incorrect)
+   |
+36 |   rpc Chat(stream ChatRequest) returns (stream Node);
+   |                   ~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Node".
+  --> probe/v1/all.proto:36:41
+   |
+36 |   rpc Chat(stream Node) returns (stream Node);
+   |                                         ^^^^
+
+121 warnings

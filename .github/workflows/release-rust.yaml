@@ -1,0 +1,160 @@
+name: Release (Rust)
+
+# This runs only by hand (workflow_dispatch), and nothing in the repository makes a
+# release: pushing a v* tag runs publish.yaml (the protos, to the BSR) and builds no
+# binaries. Up to v0.2.4 GoReleaser did. What is left to decide is in
+# docs/on-kiln.md, "Before releasing".
+#
+# It builds both binaries for every platform GoReleaser covered, names the
+# archives as GoReleaser did (buffers_VERSION_OS_ARCH.tar.gz, .zip on Windows,
+# with both binaries, LICENSE and README.md) and uploads them, with checksums.txt
+# and the Homebrew cask, as workflow artifacts. It creates no release, pushes
+# nothing to the tap and publishes nothing.
+#
+# Linux uses musl targets so that the binaries stay static, as the Go ones were.
+# Windows arm64 is built here, but kiln has no windows-arm64 release yet (kiln
+# issue 113), so the plugin cannot run there until it has one.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version without the leading v, e.g. 0.3.0 (names the archives)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+# One release build at a time; a started build is never cancelled.
+concurrency:
+  group: release-rust
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  VERSION: ${{ inputs.version }}
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }}/${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: linux,   arch: amd64, runner: ubuntu-24.04,     target: x86_64-unknown-linux-musl }
+          - { os: linux,   arch: arm64, runner: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl }
+          - { os: darwin,  arch: amd64, runner: macos-15-intel,   target: x86_64-apple-darwin }
+          - { os: darwin,  arch: arm64, runner: macos-latest,     target: aarch64-apple-darwin }
+          - { os: windows, arch: amd64, runner: windows-latest,   target: x86_64-pc-windows-msvc }
+          - { os: windows, arch: arm64, runner: windows-11-arm,   target: aarch64-pc-windows-msvc }
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # rust-toolchain.toml pins the channel; the target is added to it.
+      - name: Install the pinned Rust toolchain and the target
+        shell: bash
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustup target add "${{ matrix.target }}"
+
+      - name: Install musl tools
+        if: matrix.os == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+
+      # Dispatched from a tag, the tag must be the version that names the archives.
+      - name: The version is the tag
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          [[ "$TAG" == "v$VERSION" ]] || { echo "::error::tag $TAG is not v$VERSION"; exit 1; }
+
+      # BUFFERS_VERSION is read at build time (option_env!) by both binaries; the
+      # version is the tag without its v, as GoReleaser's {{.Version}} was.
+      - name: Build both binaries
+        env:
+          BUFFERS_VERSION: ${{ env.VERSION }}
+        run: cargo build --release --locked --target ${{ matrix.target }} -p protoc-gen-buffers -p buffers
+
+      - name: Both binaries report the version
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+          OS: ${{ matrix.os }}
+        run: |
+          set -euo pipefail
+          ext=""
+          [[ "$OS" == windows ]] && ext=".exe"
+          "target/$TARGET/release/buffers$ext" --version | grep -F "buffers version $VERSION"
+          "target/$TARGET/release/protoc-gen-buffers$ext" --version | grep -F "$VERSION"
+
+      - name: Archive
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+          OS: ${{ matrix.os }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          name="buffers_${VERSION}_${OS}_${ARCH}"
+          ext=""
+          [[ "$OS" == windows ]] && ext=".exe"
+          mkdir -p dist
+          for b in protoc-gen-buffers buffers; do
+            cp "target/$TARGET/release/$b$ext" "dist/$b$ext"
+          done
+          cp LICENSE README.md dist/
+          cd dist
+          if [[ "$OS" == windows ]]; then
+            7z a -tzip "$name.zip" protoc-gen-buffers.exe buffers.exe LICENSE README.md
+          else
+            tar -czf "$name.tar.gz" protoc-gen-buffers buffers LICENSE README.md
+          fi
+
+      - name: Upload the archive
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: archive-${{ matrix.os }}-${{ matrix.arch }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+          if-no-files-found: error
+
+  checksums:
+    name: checksums.txt and cask
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Download the archives
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: archive-*
+          path: dist
+          merge-multiple: true
+
+      - name: Write checksums.txt and the cask
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum -- *.tar.gz *.zip | sort -k2 > checksums.txt
+          cat checksums.txt
+          cd ..
+          sh scripts/release/cask.sh "$VERSION" dist/checksums.txt > dist/buffers.rb
+          cat dist/buffers.rb
+
+      # Artifacts only. Nothing is released and nothing is pushed to the tap;
+      # committing dist/buffers.rb to Casks/ of homebrew-tap stays a later step.
+      - name: Upload checksums.txt and the cask
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: checksums-and-cask
+          path: |
+            dist/checksums.txt
+            dist/buffers.rb
+          if-no-files-found: error

@@ -1,0 +1,773 @@
+protoc-gen-buffers: warning: lint: probe.opt.v1.Svc.Publish: declared TRANSPORT_TOPIC on a unary method; its response will be published once per call rather than streamed
+    fix: add the `stream` keyword to the response, or use TRANSPORT_CALL
+protoc-gen-buffers: warning: lint: probe.opt.v1: proto package probe.opt.v1 maps to two JVM packages (com.opt and probe.opt.v1); Wire generates one package per proto package and the last one wins
+    fix: set the same (buffers.v1.file).jvm_package on every file of the package
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+  --> probe/opt/v1/opt.proto:2:1
+   |
+ 2 | package probe.opt.v1;
+   | ^^^^^^^^^^^^^^^^^^^^^
+   = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+   |
+14 | option java_multiple_files = true;
+   | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+15 |
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "OptProto"`.
+  --> probe/opt/v1/opt.proto:2:1
+   |
+ 2 | package probe.opt.v1;
+   | ^^^^^^^^^^^^^^^^^^^^^
+   = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+   |
+14 | option java_outer_classname = "OptProto";
+   | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+15 |
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+  --> probe/opt/v1/opt.proto:2:1
+   |
+ 2 | package probe.opt.v1;
+   | ^^^^^^^^^^^^^^^^^^^^^
+   = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+   |
+14 | option java_package = "com.probe.opt.v1";
+   | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+15 |
+
+warning[core::0192::has-comments]: Missing comment over "Pt".
+  --> probe/opt/v1/opt.proto:15:9
+   |
+15 | message Pt {
+   |         ^^
+   = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "x".
+  --> probe/opt/v1/opt.proto:21:9
+   |
+21 |   float x = 1;
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "y".
+  --> probe/opt/v1/opt.proto:22:9
+   |
+22 |   float y = 2 [(buffers.v1.field) = {ordinal: 5}];
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "z".
+  --> probe/opt/v1/opt.proto:23:9
+   |
+23 |   int32 z = 3;
+   |         ^
+
+warning[core::0123::resource-annotation]: Resource messages should include a `google.api.resource` annotation.
+  --> probe/opt/v1/opt.proto:26:9
+   |
+26 | message Root {
+   |         ^^^^
+   = help: see https://linter.aip.dev/123/resource-annotation
+
+warning[core::0192::has-comments]: Missing comment over "Root".
+  --> probe/opt/v1/opt.proto:26:9
+   |
+26 | message Root {
+   |         ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "id".
+  --> probe/opt/v1/opt.proto:32:10
+   |
+32 |   string id = 1 [(buffers.v1.field) = {key: true max_len: 16}];
+   |          ^^
+
+warning[core::0192::has-comments]: Missing comment over "samples".
+  --> probe/opt/v1/opt.proto:33:18
+   |
+33 |   repeated float samples = 2 [(buffers.v1.field) = {fixed_len: 4 shared: true}];
+   |                  ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "name".
+  --> probe/opt/v1/opt.proto:34:10
+   |
+34 |   string name = 3 [(buffers.v1.field) = {max_len: 32 ros_default: "unnamed"}];
+   |          ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "hidden".
+  --> probe/opt/v1/opt.proto:35:10
+   |
+35 |   string hidden = 4 [(buffers.v1.field) = {skip: true}];
+   |          ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "grouped".
+  --> probe/opt/v1/opt.proto:36:9
+   |
+36 |   int64 grouped = 5 [(buffers.v1.field) = {capnp_group: "g1"}];
+   |         ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "grouped2".
+  --> probe/opt/v1/opt.proto:37:9
+   |
+37 |   int64 grouped2 = 6 [(buffers.v1.field) = {capnp_group: "g1"}];
+   |         ^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "only_fb".
+  --> probe/opt/v1/opt.proto:38:9
+   |
+38 |   int32 only_fb = 7 [(buffers.v1.field) = {targets: ["flatbuffers"]}];
+   |         ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "pt".
+  --> probe/opt/v1/opt.proto:39:6
+   |
+39 |   Pt pt = 8;
+   |      ^^
+
+warning[core::0192::has-comments]: Missing comment over "pinned".
+  --> probe/opt/v1/opt.proto:40:9
+   |
+40 |   int32 pinned = 9 [(buffers.v1.field) = {ordinal: 12}];
+   |         ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "ints".
+  --> probe/opt/v1/opt.proto:41:18
+   |
+41 |   repeated int32 ints = 10 [(buffers.v1.field) = {max_len: 8}];
+   |                  ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "blob".
+  --> probe/opt/v1/opt.proto:42:9
+   |
+42 |   bytes blob = 11 [(buffers.v1.field) = {max_len: 64}];
+   |         ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Skipped".
+  --> probe/opt/v1/opt.proto:45:9
+   |
+45 | message Skipped {
+   |         ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "a".
+  --> probe/opt/v1/opt.proto:47:10
+   |
+47 |   string a = 1;
+   |          ^
+
+warning[core::0192::has-comments]: Missing comment over "Typed".
+  --> probe/opt/v1/opt.proto:50:9
+   |
+50 | message Typed {
+   |         ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "data".
+  --> probe/opt/v1/opt.proto:52:10
+   |
+52 |   string data = 1;
+   |          ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Level".
+  --> probe/opt/v1/opt.proto:55:6
+   |
+55 | enum Level {
+   |      ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "LEVEL_UNSPECIFIED".
+  --> probe/opt/v1/opt.proto:57:3
+   |
+57 |   LEVEL_UNSPECIFIED = 0;
+   |   ^^^^^^^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "LEVEL_LOW".
+  --> probe/opt/v1/opt.proto:58:3
+   |
+58 |   LEVEL_LOW = 1 [(buffers.v1.enum_value) = {ordinal: 4}];
+   |   ^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "LEVEL_HIGH".
+  --> probe/opt/v1/opt.proto:59:3
+   |
+59 |   LEVEL_HIGH = 2 [(buffers.v1.enum_value) = {ordinal: 2}];
+   |   ^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "LEVEL_OFF".
+  --> probe/opt/v1/opt.proto:60:3
+   |
+60 |   LEVEL_OFF = 3 [(buffers.v1.enum_value) = {skip: true}];
+   |   ^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Flags".
+  --> probe/opt/v1/opt.proto:63:6
+   |
+63 | enum Flags {
+   |      ^^^^^
+
+warning[core::0126::unspecified]: The first enum value should be "FLAGS_UNSPECIFIED"
+  --> probe/opt/v1/opt.proto:65:3
+   |
+65 |   FLAGS_NONE = 0;
+   |   ^^^^^^^^^^
+   = help: see https://linter.aip.dev/126/unspecified
+help: rename it to FLAGS_UNSPECIFIED (maybe-incorrect)
+   |
+65 |   FLAGS_UNSPECIFIED = 0;
+   |   ~~~~~~~~~~~~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "FLAGS_NONE".
+  --> probe/opt/v1/opt.proto:65:3
+   |
+65 |   FLAGS_NONE = 0;
+   |   ^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "FLAGS_A".
+  --> probe/opt/v1/opt.proto:66:3
+   |
+66 |   FLAGS_A = 1;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "FLAGS_B".
+  --> probe/opt/v1/opt.proto:67:3
+   |
+67 |   FLAGS_B = 2;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "FLAGS_C".
+  --> probe/opt/v1/opt.proto:68:3
+   |
+68 |   FLAGS_C = 4;
+   |   ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Skipme".
+  --> probe/opt/v1/opt.proto:71:6
+   |
+71 | enum Skipme {
+   |      ^^^^^^
+
+warning[core::0126::unspecified]: The first enum value should be "SKIPME_UNSPECIFIED"
+  --> probe/opt/v1/opt.proto:73:3
+   |
+73 |   SKIPME_ZERO = 0;
+   |   ^^^^^^^^^^^
+help: rename it to SKIPME_UNSPECIFIED (maybe-incorrect)
+   |
+73 |   SKIPME_UNSPECIFIED = 0;
+   |   ~~~~~~~~~~~~~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "SKIPME_ZERO".
+  --> probe/opt/v1/opt.proto:73:3
+   |
+73 |   SKIPME_ZERO = 0;
+   |   ^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Widths".
+  --> probe/opt/v1/opt.proto:76:6
+   |
+76 | enum Widths {
+   |      ^^^^^^
+
+warning[core::0126::unspecified]: The first enum value should be "WIDTHS_UNSPECIFIED"
+  --> probe/opt/v1/opt.proto:78:3
+   |
+78 |   WIDTHS_ZERO = 0;
+   |   ^^^^^^^^^^^
+help: rename it to WIDTHS_UNSPECIFIED (maybe-incorrect)
+   |
+78 |   WIDTHS_UNSPECIFIED = 0;
+   |   ~~~~~~~~~~~~~~~~~~
+
+warning[core::0192::has-comments]: Missing comment over "WIDTHS_ZERO".
+  --> probe/opt/v1/opt.proto:78:3
+   |
+78 |   WIDTHS_ZERO = 0;
+   |   ^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "WIDTHS_ONE".
+  --> probe/opt/v1/opt.proto:79:3
+   |
+79 |   WIDTHS_ONE = 1;
+   |   ^^^^^^^^^^
+
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/opt/v1/svc.proto:2:1
+  |
+2 | package probe.opt.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+7 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+8 | message In { string a = 1; }
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "SvcProto"`.
+ --> probe/opt/v1/svc.proto:2:1
+  |
+2 | package probe.opt.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+7 | option java_outer_classname = "SvcProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+8 | message In { string a = 1; }
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/opt/v1/svc.proto:2:1
+  |
+2 | package probe.opt.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+help: add the option (maybe-incorrect)
+  |
+7 | option java_package = "com.probe.opt.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+8 | message In { string a = 1; }
+
+warning[core::0192::has-comments]: Missing comment over "In".
+ --> probe/opt/v1/svc.proto:7:9
+  |
+7 | message In { string a = 1; }
+  |         ^^
+
+warning[core::0192::has-comments]: Missing comment over "a".
+ --> probe/opt/v1/svc.proto:7:21
+  |
+7 | message In { string a = 1; }
+  |                     ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "a" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/opt/v1/svc.proto:7:21
+  |
+7 | message In { string a = 1; }
+  |                     ^
+  = help: see https://linter.aip.dev/203/field-behavior-required
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "a" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/opt/v1/svc.proto:7:21
+  |
+7 | message In { string a = 1; }
+  |                     ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "a" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/opt/v1/svc.proto:7:21
+  |
+7 | message In { string a = 1; }
+  |                     ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "a" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/opt/v1/svc.proto:7:21
+  |
+7 | message In { string a = 1; }
+  |                     ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "a" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/opt/v1/svc.proto:7:21
+  |
+7 | message In { string a = 1; }
+  |                     ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "a" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/opt/v1/svc.proto:7:21
+  |
+7 | message In { string a = 1; }
+  |                     ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "a" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/opt/v1/svc.proto:7:21
+  |
+7 | message In { string a = 1; }
+  |                     ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "a" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/opt/v1/svc.proto:7:21
+  |
+7 | message In { string a = 1; }
+  |                     ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "a" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+ --> probe/opt/v1/svc.proto:7:21
+  |
+7 | message In { string a = 1; }
+  |                     ^
+
+warning[core::0192::has-comments]: Missing comment over "Out".
+ --> probe/opt/v1/svc.proto:8:9
+  |
+8 | message Out { string b = 1; }
+  |         ^^^
+
+warning[core::0192::has-comments]: Missing comment over "b".
+ --> probe/opt/v1/svc.proto:8:22
+  |
+8 | message Out { string b = 1; }
+  |                      ^
+
+warning[core::0192::has-comments]: Missing comment over "Ev".
+ --> probe/opt/v1/svc.proto:9:9
+  |
+9 | message Ev { string c = 1; Level level = 2; Flags flags = 3; Pt pt = 4; Root r = 5; }
+  |         ^^
+
+warning[core::0192::has-comments]: Missing comment over "c".
+ --> probe/opt/v1/svc.proto:9:21
+  |
+9 | message Ev { string c = 1; Level level = 2; Flags flags = 3; Pt pt = 4; Root r = 5; }
+  |                     ^
+
+warning[core::0192::has-comments]: Missing comment over "level".
+ --> probe/opt/v1/svc.proto:9:34
+  |
+9 | message Ev { string c = 1; Level level = 2; Flags flags = 3; Pt pt = 4; Root r = 5; }
+  |                                  ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "flags".
+ --> probe/opt/v1/svc.proto:9:51
+  |
+9 | message Ev { string c = 1; Level level = 2; Flags flags = 3; Pt pt = 4; Root r = 5; }
+  |                                                   ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "pt".
+ --> probe/opt/v1/svc.proto:9:65
+  |
+9 | message Ev { string c = 1; Level level = 2; Flags flags = 3; Pt pt = 4; Root r = 5; }
+  |                                                                 ^^
+
+warning[core::0192::has-comments]: Missing comment over "r".
+ --> probe/opt/v1/svc.proto:9:78
+  |
+9 | message Ev { string c = 1; Level level = 2; Flags flags = 3; Pt pt = 4; Root r = 5; }
+  |                                                                              ^
+
+warning[core::0191::file-layout]: Services should precede all messages.
+  --> probe/opt/v1/svc.proto:10:9
+   |
+10 | service Svc {
+   |         ^^^
+   = help: see https://linter.aip.dev/191/file-layout
+
+warning[core::0192::has-comments]: Missing comment over "Svc".
+  --> probe/opt/v1/svc.proto:10:9
+   |
+10 | service Svc {
+   |         ^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/opt/v1/svc.proto:12:7
+   |
+12 |   rpc Call(In) returns (Out) { option (buffers.v1.method) = {ordinal: 3 transport: TRANSPORT_CALL}; }
+   |       ^^^^
+   = help: see https://linter.aip.dev/127/http-annotation
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/opt/v1/svc.proto:12:7
+   |
+12 |   rpc Call(In) returns (Out) { option (buffers.v1.method) = {ordinal: 3 transport: TRANSPORT_CALL}; }
+   |       ^^^^
+   = help: see https://linter.aip.dev/136/verb-noun
+
+warning[core::0192::has-comments]: Missing comment over "Call".
+  --> probe/opt/v1/svc.proto:12:7
+   |
+12 |   rpc Call(In) returns (Out) { option (buffers.v1.method) = {ordinal: 3 transport: TRANSPORT_CALL}; }
+   |       ^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "CallRequest".
+  --> probe/opt/v1/svc.proto:12:12
+   |
+12 |   rpc Call(In) returns (Out) { option (buffers.v1.method) = {ordinal: 3 transport: TRANSPORT_CALL}; }
+   |            ^^
+   = help: see https://linter.aip.dev/136/request-message-name
+help: use CallRequest (maybe-incorrect)
+   |
+12 |   rpc Call(CallRequest) returns (Out) { option (buffers.v1.method) = {ordinal: 3 transport: TRANSPORT_CALL}; }
+   |            ~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Out".
+  --> probe/opt/v1/svc.proto:12:25
+   |
+12 |   rpc Call(In) returns (Out) { option (buffers.v1.method) = {ordinal: 3 transport: TRANSPORT_CALL}; }
+   |                         ^^^
+   = help: see https://linter.aip.dev/136/response-message-name
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/opt/v1/svc.proto:13:7
+   |
+13 |   rpc Publish(In) returns (Out) { option (buffers.v1.method) = {transport: TRANSPORT_TOPIC topic: "/opt/pub" ros_type: "std_msgs/String"}; }
+   |       ^^^^^^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/opt/v1/svc.proto:13:7
+   |
+13 |   rpc Publish(In) returns (Out) { option (buffers.v1.method) = {transport: TRANSPORT_TOPIC topic: "/opt/pub" ros_type: "std_msgs/String"}; }
+   |       ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Publish".
+  --> probe/opt/v1/svc.proto:13:7
+   |
+13 |   rpc Publish(In) returns (Out) { option (buffers.v1.method) = {transport: TRANSPORT_TOPIC topic: "/opt/pub" ros_type: "std_msgs/String"}; }
+   |       ^^^^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "PublishRequest".
+  --> probe/opt/v1/svc.proto:13:15
+   |
+13 |   rpc Publish(In) returns (Out) { option (buffers.v1.method) = {transport: TRANSPORT_TOPIC topic: "/opt/pub" ros_type: "std_msgs/String"}; }
+   |               ^^
+help: use PublishRequest (maybe-incorrect)
+   |
+13 |   rpc Publish(PublishRequest) returns (Out) { option (buffers.v1.method) = {transport: TRANSPORT_TOPIC topic: "/opt/pub" ros_type: "std_msgs/String"}; }
+   |               ~~~~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Out".
+  --> probe/opt/v1/svc.proto:13:28
+   |
+13 |   rpc Publish(In) returns (Out) { option (buffers.v1.method) = {transport: TRANSPORT_TOPIC topic: "/opt/pub" ros_type: "std_msgs/String"}; }
+   |                            ^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/opt/v1/svc.proto:14:7
+   |
+14 |   rpc Act(In) returns (Ev) { option (buffers.v1.method) = {transport: TRANSPORT_ACTION ordinal: 9}; }
+   |       ^^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/opt/v1/svc.proto:14:7
+   |
+14 |   rpc Act(In) returns (Ev) { option (buffers.v1.method) = {transport: TRANSPORT_ACTION ordinal: 9}; }
+   |       ^^^
+
+warning[core::0192::has-comments]: Missing comment over "Act".
+  --> probe/opt/v1/svc.proto:14:7
+   |
+14 |   rpc Act(In) returns (Ev) { option (buffers.v1.method) = {transport: TRANSPORT_ACTION ordinal: 9}; }
+   |       ^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "ActRequest".
+  --> probe/opt/v1/svc.proto:14:11
+   |
+14 |   rpc Act(In) returns (Ev) { option (buffers.v1.method) = {transport: TRANSPORT_ACTION ordinal: 9}; }
+   |           ^^
+help: use ActRequest (maybe-incorrect)
+   |
+14 |   rpc Act(ActRequest) returns (Ev) { option (buffers.v1.method) = {transport: TRANSPORT_ACTION ordinal: 9}; }
+   |           ~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Ev".
+  --> probe/opt/v1/svc.proto:14:24
+   |
+14 |   rpc Act(In) returns (Ev) { option (buffers.v1.method) = {transport: TRANSPORT_ACTION ordinal: 9}; }
+   |                        ^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/opt/v1/svc.proto:15:7
+   |
+15 |   rpc Hidden(In) returns (Out) { option (buffers.v1.method) = {skip: true}; }
+   |       ^^^^^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/opt/v1/svc.proto:15:7
+   |
+15 |   rpc Hidden(In) returns (Out) { option (buffers.v1.method) = {skip: true}; }
+   |       ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Hidden".
+  --> probe/opt/v1/svc.proto:15:7
+   |
+15 |   rpc Hidden(In) returns (Out) { option (buffers.v1.method) = {skip: true}; }
+   |       ^^^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "HiddenRequest".
+  --> probe/opt/v1/svc.proto:15:14
+   |
+15 |   rpc Hidden(In) returns (Out) { option (buffers.v1.method) = {skip: true}; }
+   |              ^^
+help: use HiddenRequest (maybe-incorrect)
+   |
+15 |   rpc Hidden(HiddenRequest) returns (Out) { option (buffers.v1.method) = {skip: true}; }
+   |              ~~~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Out".
+  --> probe/opt/v1/svc.proto:15:27
+   |
+15 |   rpc Hidden(In) returns (Out) { option (buffers.v1.method) = {skip: true}; }
+   |                           ^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/opt/v1/svc.proto:16:7
+   |
+16 |   rpc OnlyRos(In) returns (Out) { option (buffers.v1.method) = {targets: ["ros"]}; }
+   |       ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "OnlyRos".
+  --> probe/opt/v1/svc.proto:16:7
+   |
+16 |   rpc OnlyRos(In) returns (Out) { option (buffers.v1.method) = {targets: ["ros"]}; }
+   |       ^^^^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "OnlyRosRequest".
+  --> probe/opt/v1/svc.proto:16:15
+   |
+16 |   rpc OnlyRos(In) returns (Out) { option (buffers.v1.method) = {targets: ["ros"]}; }
+   |               ^^
+help: use OnlyRosRequest (maybe-incorrect)
+   |
+16 |   rpc OnlyRos(OnlyRosRequest) returns (Out) { option (buffers.v1.method) = {targets: ["ros"]}; }
+   |               ~~~~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Out".
+  --> probe/opt/v1/svc.proto:16:28
+   |
+16 |   rpc OnlyRos(In) returns (Out) { option (buffers.v1.method) = {targets: ["ros"]}; }
+   |                            ^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/opt/v1/svc.proto:17:7
+   |
+17 |   rpc Plain(In) returns (Out);
+   |       ^^^^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/opt/v1/svc.proto:17:7
+   |
+17 |   rpc Plain(In) returns (Out);
+   |       ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Plain".
+  --> probe/opt/v1/svc.proto:17:7
+   |
+17 |   rpc Plain(In) returns (Out);
+   |       ^^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "PlainRequest".
+  --> probe/opt/v1/svc.proto:17:13
+   |
+17 |   rpc Plain(In) returns (Out);
+   |             ^^
+help: use PlainRequest (maybe-incorrect)
+   |
+17 |   rpc Plain(PlainRequest) returns (Out);
+   |             ~~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Out".
+  --> probe/opt/v1/svc.proto:17:26
+   |
+17 |   rpc Plain(In) returns (Out);
+   |                          ^^^
+
+warning[core::0191::file-layout]: Services should precede all messages.
+  --> probe/opt/v1/svc.proto:19:9
+   |
+19 | service RosSvc {
+   |         ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "RosSvc".
+  --> probe/opt/v1/svc.proto:19:9
+   |
+19 | service RosSvc {
+   |         ^^^^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/opt/v1/svc.proto:21:7
+   |
+21 |   rpc RosDo(In) returns (Out);
+   |       ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "RosDo".
+  --> probe/opt/v1/svc.proto:21:7
+   |
+21 |   rpc RosDo(In) returns (Out);
+   |       ^^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "RosDoRequest".
+  --> probe/opt/v1/svc.proto:21:13
+   |
+21 |   rpc RosDo(In) returns (Out);
+   |             ^^
+help: use RosDoRequest (maybe-incorrect)
+   |
+21 |   rpc RosDo(RosDoRequest) returns (Out);
+   |             ~~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Out".
+  --> probe/opt/v1/svc.proto:21:26
+   |
+21 |   rpc RosDo(In) returns (Out);
+   |                          ^^^
+
+warning[core::0191::file-layout]: Services should precede all messages.
+  --> probe/opt/v1/svc.proto:23:9
+   |
+23 | service NoIface {
+   |         ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "NoIface".
+  --> probe/opt/v1/svc.proto:23:9
+   |
+23 | service NoIface {
+   |         ^^^^^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/opt/v1/svc.proto:25:7
+   |
+25 |   rpc NoDo(In) returns (Out);
+   |       ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "NoDo".
+  --> probe/opt/v1/svc.proto:25:7
+   |
+25 |   rpc NoDo(In) returns (Out);
+   |       ^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "NoDoRequest".
+  --> probe/opt/v1/svc.proto:25:12
+   |
+25 |   rpc NoDo(In) returns (Out);
+   |            ^^
+help: use NoDoRequest (maybe-incorrect)
+   |
+25 |   rpc NoDo(NoDoRequest) returns (Out);
+   |            ~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Out".
+  --> probe/opt/v1/svc.proto:25:25
+   |
+25 |   rpc NoDo(In) returns (Out);
+   |                         ^^^
+
+warning[core::0191::file-layout]: Services should precede all messages.
+  --> probe/opt/v1/svc.proto:27:9
+   |
+27 | service SkipSvc {
+   |         ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "SkipSvc".
+  --> probe/opt/v1/svc.proto:27:9
+   |
+27 | service SkipSvc {
+   |         ^^^^^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/opt/v1/svc.proto:29:7
+   |
+29 |   rpc SkDo(In) returns (Out);
+   |       ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "SkDo".
+  --> probe/opt/v1/svc.proto:29:7
+   |
+29 |   rpc SkDo(In) returns (Out);
+   |       ^^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "SkDoRequest".
+  --> probe/opt/v1/svc.proto:29:12
+   |
+29 |   rpc SkDo(In) returns (Out);
+   |            ^^
+help: use SkDoRequest (maybe-incorrect)
+   |
+29 |   rpc SkDo(SkDoRequest) returns (Out);
+   |            ~~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Out".
+  --> probe/opt/v1/svc.proto:29:25
+   |
+29 |   rpc SkDo(In) returns (Out);
+   |                         ^^^
+
+113 warnings

@@ -1,0 +1,208 @@
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/recur/v1/recur.proto:2:1
+  |
+2 | package probe.recur.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "RecurProto"`.
+ --> probe/recur/v1/recur.proto:2:1
+  |
+2 | package probe.recur.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_outer_classname = "RecurProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/recur/v1/recur.proto:2:1
+  |
+2 | package probe.recur.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_package = "com.probe.recur.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[proto::unused-import]: import "buffers/v1/annotations.proto" not used
+ --> probe/recur/v1/recur.proto:3:1
+  |
+3 | import "buffers/v1/annotations.proto";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: delete it
+  |
+3 |
+
+warning[core::0192::has-comments]: Missing comment over "Node".
+ --> probe/recur/v1/recur.proto:5:9
+  |
+5 | message Node {
+  |         ^^^^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "next".
+ --> probe/recur/v1/recur.proto:6:8
+  |
+6 |   Node next = 1;
+  |        ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "children".
+ --> probe/recur/v1/recur.proto:7:17
+  |
+7 |   repeated Node children = 2;
+  |                 ^^^^^^^^
+
+warning[core::0122::name-suffix]: Fields should not use the `_name` suffix.
+ --> probe/recur/v1/recur.proto:8:21
+  |
+8 |   map<string, Node> by_name = 3;
+  |                     ^^^^^^^
+  = help: see https://linter.aip.dev/122/name-suffix
+help: rename it to by (maybe-incorrect)
+  |
+8 |   map<string, Node> by = 3;
+  |                     ~~
+
+warning[core::0140::prepositions]: Avoid using "by" in field names.
+ --> probe/recur/v1/recur.proto:8:21
+  |
+8 |   map<string, Node> by_name = 3;
+  |                     ^^^^^^^
+  = help: see https://linter.aip.dev/140/prepositions
+
+warning[core::0192::has-comments]: Missing comment over "by_name".
+ --> probe/recur/v1/recur.proto:8:21
+  |
+8 |   map<string, Node> by_name = 3;
+  |                     ^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "left".
+  --> probe/recur/v1/recur.proto:10:10
+   |
+10 |     Node left = 4;
+   |          ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "leaf".
+  --> probe/recur/v1/recur.proto:11:10
+   |
+11 |     Leaf leaf = 5;
+   |          ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "maybe".
+  --> probe/recur/v1/recur.proto:13:17
+   |
+13 |   optional Node maybe = 6;
+   |                 ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Leaf".
+  --> probe/recur/v1/recur.proto:15:9
+   |
+15 | message Leaf { Tree tree = 1; }
+   |         ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "tree".
+  --> probe/recur/v1/recur.proto:15:21
+   |
+15 | message Leaf { Tree tree = 1; }
+   |                     ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Tree".
+  --> probe/recur/v1/recur.proto:16:9
+   |
+16 | message Tree {
+   |         ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "leaves".
+  --> probe/recur/v1/recur.proto:17:17
+   |
+17 |   repeated Leaf leaves = 1;
+   |                 ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "parent".
+  --> probe/recur/v1/recur.proto:18:8
+   |
+18 |   Tree parent = 2;
+   |        ^^^^^^
+
+warning[core::0190::message-case]: Message name "A" must use UpperCamelCase.
+  --> probe/recur/v1/recur.proto:20:9
+   |
+20 | message A { B b = 1; }
+   |         ^
+   = help: see https://linter.aip.dev/190/message-case
+
+warning[core::0192::has-comments]: Missing comment over "A".
+  --> probe/recur/v1/recur.proto:20:9
+   |
+20 | message A { B b = 1; }
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "b".
+  --> probe/recur/v1/recur.proto:20:15
+   |
+20 | message A { B b = 1; }
+   |               ^
+
+warning[core::0190::message-case]: Message name "B" must use UpperCamelCase.
+  --> probe/recur/v1/recur.proto:21:9
+   |
+21 | message B { C c = 1; }
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "B".
+  --> probe/recur/v1/recur.proto:21:9
+   |
+21 | message B { C c = 1; }
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "c".
+  --> probe/recur/v1/recur.proto:21:15
+   |
+21 | message B { C c = 1; }
+   |               ^
+
+warning[core::0190::message-case]: Message name "C" must use UpperCamelCase.
+  --> probe/recur/v1/recur.proto:22:9
+   |
+22 | message C {
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "C".
+  --> probe/recur/v1/recur.proto:22:9
+   |
+22 | message C {
+   |         ^
+
+warning[core::0192::has-comments]: Missing comment over "a".
+  --> probe/recur/v1/recur.proto:23:5
+   |
+23 |   A a = 1;
+   |     ^
+
+warning[core::0140::reserved-words]: "as" is a reserved word in a common language and should not be used.
+  --> probe/recur/v1/recur.proto:24:14
+   |
+24 |   repeated A as = 2;
+   |              ^^
+   = help: see https://linter.aip.dev/140/reserved-words
+
+warning[core::0192::has-comments]: Missing comment over "as".
+  --> probe/recur/v1/recur.proto:24:14
+   |
+24 |   repeated A as = 2;
+   |              ^^
+
+29 warnings

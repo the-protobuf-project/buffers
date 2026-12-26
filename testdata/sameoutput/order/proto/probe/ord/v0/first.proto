@@ -1,0 +1,6 @@
+syntax = "proto3";
+package probe.ord.v0;
+import "probe/ord/v3/last.proto";
+message First { int32 v = 1; }
+enum FirstE { FIRSTE_ZERO = 0; }
+message FUse { probe.ord.v3.Last l = 1; }

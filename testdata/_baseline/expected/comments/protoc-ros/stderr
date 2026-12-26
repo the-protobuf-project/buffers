@@ -1,0 +1,3 @@
+proto/probe/c/v1/shapes.proto:8:1: warning: Import buffers/v1/annotations.proto is unused.
+protoc-gen-buffers: warning: target: probe.c.v1.A.pick: oneof "pick" has no ROS equivalent; its arms are emitted as ordinary fields with a PICK_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case

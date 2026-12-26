@@ -1,0 +1,2 @@
+protoc-gen-buffers: no such flag -target:warn
+--buffers_out: protoc-gen-buffers: Plugin failed with status code 1.

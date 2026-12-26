@@ -1,0 +1,107 @@
+syntax = "proto2";
+package probe.p2.v1;
+
+enum Mode { MODE_A = 1; MODE_B = 2; MODE_C = 5; }
+
+message Base {
+  extensions 100 to 199;
+  extensions 1000 to max;
+  optional int32 id = 1;
+}
+extend Base { optional int32 ext_a = 100; repeated string ext_b = 101; optional Mode ext_mode = 102; optional Leaf ext_leaf = 103; }
+message Leaf { optional string v = 1; }
+
+message Defaults {
+  required int32 req_i = 1;
+  required string req_s = 2;
+  optional int32 d_i32 = 3 [default = -7];
+  optional int64 d_i64 = 4 [default = 9000000000];
+  optional uint32 d_u32 = 5 [default = 4000000000];
+  optional uint64 d_u64 = 6 [default = 18446744073709551615];
+  optional sint32 d_s32 = 7 [default = -1];
+  optional bool d_b = 8 [default = true];
+  optional float d_f = 9 [default = 1.5];
+  optional double d_d = 10 [default = -2.25e10];
+  optional float d_inf = 11 [default = inf];
+  optional double d_ninf = 12 [default = -inf];
+  optional float d_nan = 13 [default = nan];
+  optional string d_s = 14 [default = "he said \"hi\"\n\t\\ caf\xc3\xa9"];
+  optional bytes d_by = 15 [default = "\000\001\377abc"];
+  optional Mode d_e = 16 [default = MODE_C];
+  optional fixed32 d_x32 = 17 [default = 3];
+  optional sfixed64 d_y64 = 18 [default = -3];
+  repeated int32 rep = 19;
+  repeated int32 packed = 20 [packed = true];
+  optional int32 deprecated_f = 21 [deprecated = true];
+  optional string json_f = 22 [json_name = "customJson"];
+}
+
+message Groups {
+  optional group Opt = 1 { optional int32 a = 1; optional group Inner = 2 { optional string z = 1; } }
+  repeated group Rep = 3 { required int32 b = 1; }
+  required group Req = 5 { optional bool c = 1; }
+  oneof pick {
+    group InOne = 7 { optional int32 d = 1; }
+    string alt = 8;
+  }
+  message Sub { extensions 10 to 20; }
+  extend Sub { optional int32 sub_ext = 10; }
+  extend Base { optional string nested_ext = 150; }
+  map<string, Leaf> by_leaf = 9;
+}
+
+message Tree {
+  optional Tree left = 1;
+  repeated Tree kids = 2;
+  map<string, Tree> named = 3;
+  oneof v { Tree single = 4; int32 leaf = 5; string text = 6; }
+  optional MsgSet ms = 7;
+  message MsgSet { optional Tree t = 1; }
+}
+message Big {
+  oneof o {
+    int32 f1 = 1;
+    string f2 = 2;
+    bool f3 = 3;
+    double f4 = 4;
+    bytes f5 = 5;
+    Leaf f6 = 6;
+    Mode f7 = 7;
+    Tree f8 = 8;
+    fixed64 f9 = 9;
+    sint32 f10 = 10;
+    int32 f11 = 11;
+    string f12 = 12;
+    bool f13 = 13;
+    double f14 = 14;
+    bytes f15 = 15;
+    Leaf f16 = 16;
+    Mode f17 = 17;
+    Tree f18 = 18;
+    fixed64 f19 = 19;
+    sint32 f20 = 20;
+    int32 f21 = 21;
+    string f22 = 22;
+    bool f23 = 23;
+    double f24 = 24;
+    bytes f25 = 25;
+    Leaf f26 = 26;
+    Mode f27 = 27;
+    Tree f28 = 28;
+    fixed64 f29 = 29;
+    sint32 f30 = 30;
+    int32 f31 = 31;
+    string f32 = 32;
+    bool f33 = 33;
+    double f34 = 34;
+    bytes f35 = 35;
+    Leaf f36 = 36;
+    Mode f37 = 37;
+    Tree f38 = 38;
+    fixed64 f39 = 39;
+    sint32 f40 = 40;
+  }
+  reserved 100 to 110, 200;
+  reserved "gone", "bye";
+  optional int32 kept = 120;
+}

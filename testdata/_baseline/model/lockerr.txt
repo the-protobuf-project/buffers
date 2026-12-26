@@ -1,0 +1,7 @@
+file path="probe/tiny/v1/tiny.proto" package="probe.tiny.v1" doc="" namespace="probe.tiny.v1" ros_package="probe_tiny_v1" jvm_package="probe.tiny.v1" go_import="" go_package="" capnp_id=15719143111438238747 identifier="" extension="" includes=[] generate=true
+message node="probe.tiny.v1.Tiny" name="Tiny" package="probe.tiny.v1" file="probe/tiny/v1/tiny.proto" doc="" layout="table" capnp_id=15444425275356801270 ros_name="Tiny" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.tiny.v1.Tiny" node="probe.tiny.v1.Tiny.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.tiny.v1.Tiny" node="probe.tiny.v1.Tiny.b" number=2 ordinal=1 ordinal_source="derived" name="b" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+lock version=1
+lock-field message="probe.tiny.v1.Tiny" number=1 ordinal=0 name="a"
+lock-field message="probe.tiny.v1.Tiny" number=2 ordinal=1 name="b"

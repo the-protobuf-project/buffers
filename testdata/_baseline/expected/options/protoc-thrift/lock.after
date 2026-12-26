@@ -1,0 +1,169 @@
+# buffers.lock — the ordinal ledger. Generated; commit it.
+#
+# Every field, enum value and method this plugin has assigned a target slot to is
+# recorded here by its proto field number. A later build that would assign a
+# different slot reports the disagreement instead of shipping it.
+#
+# That matters because the slot is a wire format. A consumer compiled against a
+# schema where a field sat at ordinal 5 reads ordinal 5 forever, and if a rebuild
+# moves something else there, nothing — not protoc, not capnp, not flatc, not the
+# consumer — reports an error. It just reads the wrong field.
+#
+# Do not edit by hand, and do not resolve a merge conflict in this file textually.
+# A conflict here means two branches each assigned a slot; deciding which one wins
+# is a compatibility decision, so .gitattributes marks the file -merge to keep git
+# from guessing.
+version: 1
+messages:
+  - message: probe.opt.v1.Ev
+    fields:
+      - number: 1
+        ordinal: 0
+        name: c
+      - number: 2
+        ordinal: 1
+        name: level
+      - number: 3
+        ordinal: 2
+        name: flags
+      - number: 4
+        ordinal: 3
+        name: pt
+      - number: 5
+        ordinal: 4
+        name: r
+  - message: probe.opt.v1.In
+    fields:
+      - number: 1
+        ordinal: 0
+        name: a
+  - message: probe.opt.v1.Out
+    fields:
+      - number: 1
+        ordinal: 0
+        name: b
+  - message: probe.opt.v1.Pt
+    fields:
+      - number: 1
+        ordinal: 0
+        name: x
+      - number: 2
+        ordinal: 5
+        name: "y"
+      - number: 3
+        ordinal: 2
+        name: z
+  - message: probe.opt.v1.Root
+    fields:
+      - number: 1
+        ordinal: 0
+        name: id
+      - number: 2
+        ordinal: 1
+        name: samples
+      - number: 3
+        ordinal: 2
+        name: name
+      - number: 4
+        ordinal: 3
+        name: hidden
+      - number: 5
+        ordinal: 4
+        name: grouped
+      - number: 6
+        ordinal: 5
+        name: grouped2
+      - number: 7
+        ordinal: 6
+        name: only_fb
+      - number: 8
+        ordinal: 7
+        name: pt
+      - number: 9
+        ordinal: 12
+        name: pinned
+      - number: 10
+        ordinal: 9
+        name: ints
+      - number: 11
+        ordinal: 10
+        name: blob
+  - message: probe.opt.v1.Skipped
+    fields:
+      - number: 1
+        ordinal: 0
+        name: a
+  - message: probe.opt.v1.Typed
+    fields:
+      - number: 1
+        ordinal: 0
+        name: data
+enums:
+  - enum: probe.opt.v1.Flags
+    values:
+      - number: 0
+        ordinal: 0
+        name: FLAGS_NONE
+      - number: 1
+        ordinal: 1
+        name: FLAGS_A
+      - number: 2
+        ordinal: 2
+        name: FLAGS_B
+      - number: 4
+        ordinal: 3
+        name: FLAGS_C
+  - enum: probe.opt.v1.Level
+    values:
+      - number: 0
+        ordinal: 0
+        name: LEVEL_UNSPECIFIED
+      - number: 1
+        ordinal: 4
+        name: LEVEL_LOW
+      - number: 2
+        ordinal: 2
+        name: LEVEL_HIGH
+      - number: 3
+        ordinal: 3
+        name: LEVEL_OFF
+  - enum: probe.opt.v1.Skipme
+    values:
+      - number: 0
+        ordinal: 0
+        name: SKIPME_ZERO
+  - enum: probe.opt.v1.Widths
+    values:
+      - number: 0
+        ordinal: 0
+        name: WIDTHS_ZERO
+      - number: 1
+        ordinal: 1
+        name: WIDTHS_ONE
+services:
+  - service: probe.opt.v1.NoIface
+    methods:
+      - name: NoDo
+        ordinal: 0
+  - service: probe.opt.v1.RosSvc
+    methods:
+      - name: RosDo
+        ordinal: 0
+  - service: probe.opt.v1.SkipSvc
+    methods:
+      - name: SkDo
+        ordinal: 0
+  - service: probe.opt.v1.Svc
+    methods:
+      - name: Call
+        ordinal: 3
+      - name: Publish
+        ordinal: 1
+      - name: Act
+        ordinal: 9
+      - name: Hidden
+        ordinal: 3
+      - name: OnlyRos
+        ordinal: 4
+      - name: Plain
+        ordinal: 5

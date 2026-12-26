@@ -1,0 +1,4 @@
+protoc-gen-buffers: warning: ordinal: probe.tiny.v1.Tiny.a: buffers.lock records ordinal 1 for field number 1, but this build derives 0; the ledger wins, because a consumer compiled against 1 is still reading it
+    fix: a field was probably removed without a `reserved` declaration — add it, and the two will agree again
+protoc-gen-buffers: warning: ordinal: probe.tiny.v1.Tiny.b: ordinal 1 is already taken by probe.tiny.v1.Tiny.a
+    fix: two fields on one slot cannot both be read; remove one of the (buffers.v1.field).ordinal pins

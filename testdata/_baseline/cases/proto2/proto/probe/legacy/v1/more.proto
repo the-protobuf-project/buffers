@@ -1,0 +1,38 @@
+syntax = "proto2";
+package probe.legacy.v1;
+import "buffers/v1/annotations.proto";
+
+message Legacy2 {
+  required int32 a = 1;
+  optional bytes blob = 2 [default = "\x01\xff"];
+  optional bool flag = 3 [default = true];
+  optional double d = 4 [default = 1.5];
+  optional float inf = 5 [default = inf];
+  repeated Legacy2 kids = 6;
+  optional group Opt = 7 {
+    required string v = 1;
+  }
+  repeated group Items = 8 {
+    optional int32 n = 1;
+  }
+  oneof choice {
+    string s = 9;
+    group G = 10 {
+      optional int32 z = 1;
+    }
+  }
+  optional string name = 11 [default = "anon"];
+  optional Level level = 12 [default = HIGH];
+  extensions 200 to max;
+  enum Level { LOW = 0; HIGH = 1; }
+}
+extend Legacy2 {
+  optional int32 ext_a = 200;
+  repeated string ext_b = 201;
+}
+message Holder {
+  extend Legacy2 {
+    optional Holder nested_ext = 300;
+  }
+  optional Legacy2 held = 1;
+}

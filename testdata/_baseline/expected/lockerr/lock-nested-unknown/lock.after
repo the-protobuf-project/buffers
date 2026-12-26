@@ -1,0 +1,4 @@
+version: 1
+messages:
+  - message: probe.tiny.v1.Tiny
+    bogus: 1

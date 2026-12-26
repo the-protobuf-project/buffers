@@ -1,0 +1,5 @@
+version: "  "
+proto:
+  paths: [proto]
+generate:
+  - target: capnp

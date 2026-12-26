@@ -1,0 +1,4 @@
+syntax = "proto3";
+package probe.oe.v1;
+import "probe/oe/v1/oe.proto";
+message Holder3 { optional Closed c = 1; }

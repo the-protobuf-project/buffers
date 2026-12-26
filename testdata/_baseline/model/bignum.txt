@@ -1,0 +1,138 @@
+file path="probe/big/v1/big.proto" package="probe.big.v1" doc="" namespace="probe.big.v1" ros_package="probe_big_v1" jvm_package="probe.big.v1" go_import="" go_package="" capnp_id=9379608010342560283 identifier="" extension="" includes=[] generate=true
+message node="probe.big.v1.Big" name="Big" package="probe.big.v1" file="probe/big/v1/big.proto" doc="" layout="table" capnp_id=15938751199232228709 ros_name="Big" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.big.v1.Big" node="probe.big.v1.Big.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Big" node="probe.big.v1.Big.z" number=9001 ordinal=1 ordinal_source="derived" name="z" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Big" node="probe.big.v1.Big.gap" number=9500 ordinal=2 ordinal_source="derived" name="gap" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Big" node="probe.big.v1.Big.w" number=18999 ordinal=3 ordinal_source="derived" name="w" doc="" kind="int64" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Big" node="probe.big.v1.Big.mid" number=20000 ordinal=4 ordinal_source="derived" name="mid" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Big" node="probe.big.v1.Big.v" number=20000000 ordinal=5 ordinal_source="derived" name="v" doc="" kind="int64" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Big" node="probe.big.v1.Big.hi" number=536870911 ordinal=6 ordinal_source="derived" name="hi" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.big.v1.Span" name="Span" package="probe.big.v1" file="probe/big/v1/big.proto" doc="" layout="table" capnp_id=16716943514222138829 ros_name="Span" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.big.v1.Span" node="probe.big.v1.Span.x" number=8193 ordinal=0 ordinal_source="derived" name="x" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Span" node="probe.big.v1.Span.y" number=8194 ordinal=1 ordinal_source="derived" name="y" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.big.v1.AllReserved" name="AllReserved" package="probe.big.v1" file="probe/big/v1/big.proto" doc="" layout="table" capnp_id=16588916156898332673 ros_name="AllReserved" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+message node="probe.big.v1.Dense" name="Dense" package="probe.big.v1" file="probe/big/v1/big.proto" doc="" layout="table" capnp_id=10393248681640920372 ros_name="Dense" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f1" number=1 ordinal=0 ordinal_source="derived" name="f1" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f2" number=2 ordinal=1 ordinal_source="derived" name="f2" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f3" number=3 ordinal=2 ordinal_source="derived" name="f3" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f4" number=4 ordinal=3 ordinal_source="derived" name="f4" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f5" number=5 ordinal=4 ordinal_source="derived" name="f5" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f6" number=6 ordinal=5 ordinal_source="derived" name="f6" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f7" number=7 ordinal=6 ordinal_source="derived" name="f7" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f8" number=8 ordinal=7 ordinal_source="derived" name="f8" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f9" number=9 ordinal=8 ordinal_source="derived" name="f9" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f10" number=10 ordinal=9 ordinal_source="derived" name="f10" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f64" number=64 ordinal=10 ordinal_source="derived" name="f64" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f65" number=65 ordinal=11 ordinal_source="derived" name="f65" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f255" number=255 ordinal=12 ordinal_source="derived" name="f255" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f256" number=256 ordinal=13 ordinal_source="derived" name="f256" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f65535" number=65535 ordinal=14 ordinal_source="derived" name="f65535" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.big.v1.Dense" node="probe.big.v1.Dense.f65536" number=65536 ordinal=15 ordinal_source="derived" name="f65536" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+enum node="probe.big.v1.Wide" name="Wide" package="probe.big.v1" file="probe/big/v1/big.proto" doc="" underlying="unspecified" underlying_code=0 bit_flags=false skip=false
+value enum="probe.big.v1.Wide" node="probe.big.v1.WIDE_ZERO" name="WIDE_ZERO" number=0 ordinal=2 ordinal_source="derived" doc="" skip=false
+value enum="probe.big.v1.Wide" node="probe.big.v1.WIDE_MAX" name="WIDE_MAX" number=2147483647 ordinal=4 ordinal_source="derived" doc="" skip=false
+value enum="probe.big.v1.Wide" node="probe.big.v1.WIDE_MIN" name="WIDE_MIN" number=-2147483648 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.big.v1.Wide" node="probe.big.v1.WIDE_NEG" name="WIDE_NEG" number=-1 ordinal=1 ordinal_source="derived" doc="" skip=false
+value enum="probe.big.v1.Wide" node="probe.big.v1.WIDE_MID" name="WIDE_MID" number=70000 ordinal=3 ordinal_source="derived" doc="" skip=false
+imported-message node="buffers.v1.EnumOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="buffers.v1.EnumValueOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.FieldOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="buffers.v1.FileOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MessageOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MethodOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="buffers.v1.OneofOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.ServiceOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.DescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.DescriptorProto.ExtensionRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.DescriptorProto.ReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.EnumDescriptorProto.EnumReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.EnumValueDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.EnumValueOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.ExtensionRangeOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.ExtensionRangeOptions.Declaration" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FeatureSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="google.protobuf.FeatureSet.ProtoLimitsFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSet.VisibilityFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSetDefaults" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FieldDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.FieldOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FieldOptions.EditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.FieldOptions.FeatureSupport" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FileDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FileDescriptorSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.FileOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=21
+imported-message node="google.protobuf.GeneratedCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.GeneratedCodeInfo.Annotation" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.MessageOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.MethodDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.MethodOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.OneofDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.OneofOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.ServiceDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.ServiceOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.SourceCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.SourceCodeInfo.Location" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.UninterpretedOption" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.UninterpretedOption.NamePart" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-enum node="buffers.v1.IntWidth" file="buffers/v1/schema.proto" values=9
+imported-enum node="buffers.v1.Layout" file="buffers/v1/schema.proto" values=3
+imported-enum node="buffers.v1.Transport" file="buffers/v1/rpc.proto" values=4
+imported-enum node="google.protobuf.Edition" file="google/protobuf/descriptor.proto" values=14
+imported-enum node="google.protobuf.ExtensionRangeOptions.VerificationState" file="google/protobuf/descriptor.proto" values=2
+imported-enum node="google.protobuf.FeatureSet.EnforceNamingStyle" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.EnumType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.FieldPresence" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.JsonFormat" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.MessageEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.RepeatedFieldEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.Utf8Validation" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.VisibilityFeature.DefaultSymbolVisibility" file="google/protobuf/descriptor.proto" values=5
+imported-enum node="google.protobuf.FieldDescriptorProto.Label" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldDescriptorProto.Type" file="google/protobuf/descriptor.proto" values=18
+imported-enum node="google.protobuf.FieldOptions.CType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.JSType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionRetention" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionTargetType" file="google/protobuf/descriptor.proto" values=10
+imported-enum node="google.protobuf.FileOptions.OptimizeMode" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.GeneratedCodeInfo.Annotation.Semantic" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.MethodOptions.IdempotencyLevel" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.SymbolVisibility" file="google/protobuf/descriptor.proto" values=3
+lock version=1
+lock-field message="probe.big.v1.Big" number=1 ordinal=0 name="a"
+lock-field message="probe.big.v1.Big" number=9001 ordinal=1 name="z"
+lock-field message="probe.big.v1.Big" number=9500 ordinal=2 name="gap"
+lock-field message="probe.big.v1.Big" number=18999 ordinal=3 name="w"
+lock-field message="probe.big.v1.Big" number=20000 ordinal=4 name="mid"
+lock-field message="probe.big.v1.Big" number=20000000 ordinal=5 name="v"
+lock-field message="probe.big.v1.Big" number=536870911 ordinal=6 name="hi"
+lock-field message="probe.big.v1.Dense" number=1 ordinal=0 name="f1"
+lock-field message="probe.big.v1.Dense" number=2 ordinal=1 name="f2"
+lock-field message="probe.big.v1.Dense" number=3 ordinal=2 name="f3"
+lock-field message="probe.big.v1.Dense" number=4 ordinal=3 name="f4"
+lock-field message="probe.big.v1.Dense" number=5 ordinal=4 name="f5"
+lock-field message="probe.big.v1.Dense" number=6 ordinal=5 name="f6"
+lock-field message="probe.big.v1.Dense" number=7 ordinal=6 name="f7"
+lock-field message="probe.big.v1.Dense" number=8 ordinal=7 name="f8"
+lock-field message="probe.big.v1.Dense" number=9 ordinal=8 name="f9"
+lock-field message="probe.big.v1.Dense" number=10 ordinal=9 name="f10"
+lock-field message="probe.big.v1.Dense" number=64 ordinal=10 name="f64"
+lock-field message="probe.big.v1.Dense" number=65 ordinal=11 name="f65"
+lock-field message="probe.big.v1.Dense" number=255 ordinal=12 name="f255"
+lock-field message="probe.big.v1.Dense" number=256 ordinal=13 name="f256"
+lock-field message="probe.big.v1.Dense" number=65535 ordinal=14 name="f65535"
+lock-field message="probe.big.v1.Dense" number=65536 ordinal=15 name="f65536"
+lock-field message="probe.big.v1.Span" number=8193 ordinal=0 name="x"
+lock-field message="probe.big.v1.Span" number=8194 ordinal=1 name="y"
+lock-value enum="probe.big.v1.Wide" number=-2147483648 ordinal=0 name="WIDE_MIN"
+lock-value enum="probe.big.v1.Wide" number=-1 ordinal=1 name="WIDE_NEG"
+lock-value enum="probe.big.v1.Wide" number=0 ordinal=2 name="WIDE_ZERO"
+lock-value enum="probe.big.v1.Wide" number=70000 ordinal=3 name="WIDE_MID"
+lock-value enum="probe.big.v1.Wide" number=2147483647 ordinal=4 name="WIDE_MAX"
+diag index=0 rule="ordinal" node="probe.big.v1.Big" message="field numbers 2 to 17 are unused and not reserved, so ordinals are assigned as if they never existed" hint="if a field was removed there, add `reserved 2 to 17;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one"
+diag index=1 rule="ordinal" node="probe.big.v1.Big" message="reserved ranges would occupy more than 8192 ordinals, so they were not expanded; ordinals are derived from the live fields alone and cannot reconstruct a deleted field's slot" hint="narrow the reserved ranges to the numbers actually used, or rely on buffers.lock to hold the slots"
+diag index=2 rule="ordinal" node="probe.big.v1.Dense" message="field numbers 11 to 26 are unused and not reserved, so ordinals are assigned as if they never existed" hint="if a field was removed there, add `reserved 11 to 26;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one"
+diag index=3 rule="ordinal" node="probe.big.v1.Span" message="reserved ranges would occupy more than 8192 ordinals, so they were not expanded; ordinals are derived from the live fields alone and cannot reconstruct a deleted field's slot" hint="narrow the reserved ranges to the numbers actually used, or rely on buffers.lock to hold the slots"

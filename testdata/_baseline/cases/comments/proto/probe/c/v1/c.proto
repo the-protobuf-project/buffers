@@ -1,0 +1,26 @@
+syntax = "proto3";
+package probe.c.v1;
+
+// Top detached.
+
+//   Indented leading line one.
+//
+// After blank.   
+//	tab line
+message A {
+  /* block
+   * comment */
+  string a = 1;
+  /** doc style */
+  string b = 2; // trailing b
+  //no space
+  string c = 3;
+  // Oneof comment here.
+  oneof pick {
+    // arm comment
+    string x = 4;
+    int32 y = 5;
+  }
+  ///triple
+  string d = 6;
+}

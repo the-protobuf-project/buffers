@@ -1,0 +1,28 @@
+// Builds one Sensor, serialises it and reads three fields back.
+package main
+
+import (
+	"fmt"
+	"os"
+
+	flatbuffers "github.com/google/flatbuffers/go"
+
+	"MODULE/sensorsv1"
+)
+
+func main() {
+	b := flatbuffers.NewBuilder(0)
+	name := b.CreateString("robots/r1/sensors/s1")
+	sensorsv1.SensorStart(b)
+	sensorsv1.SensorAddName(b, name)
+	sensorsv1.SensorAddKind(b, sensorsv1.SensorKindSENSOR_KIND_IMU)
+	sensorsv1.SensorAddRateHz(b, 12.5)
+	b.Finish(sensorsv1.SensorEnd(b))
+
+	s := sensorsv1.GetRootAsSensor(b.FinishedBytes(), 0)
+	if string(s.Name()) != "robots/r1/sensors/s1" || s.RateHz() != 12.5 || s.Kind() != sensorsv1.SensorKindSENSOR_KIND_IMU {
+		fmt.Fprintln(os.Stderr, "fields differ:", string(s.Name()), s.RateHz(), s.Kind())
+		os.Exit(1)
+	}
+	fmt.Println("round trip ok")
+}

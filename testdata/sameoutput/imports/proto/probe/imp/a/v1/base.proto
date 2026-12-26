@@ -1,0 +1,33 @@
+syntax = "proto3";
+// Base types.
+package probe.imp.a.v1;
+import "buffers/v1/annotations.proto";
+option (buffers.v1.file) = {
+  namespace: "imp.base.ns"
+  capnp_id: 1311768467294899001
+  ros_package: "imp_base"
+  jvm_package: "com.imp.base"
+  file_id: "IMPB"
+  file_extension: "bas"
+  fbs_include: ["x.fbs", "y.fbs", "z.fbs"]
+};
+option go_package = "example.com/imp/a;impa";
+option java_package = "com.example.imp.a";
+option java_multiple_files = true;
+option java_outer_classname = "BaseProto";
+
+// An item of A.
+message Item {
+  // Inner of A.
+  message Inner { string name = 1; // trailing inner
+    enum Kind { KIND_UNSPECIFIED = 0; KIND_X = 1; }
+    Kind kind = 2;
+  }
+  // Mode of A.
+  enum Mode { MODE_UNSPECIFIED = 0; MODE_FAST = 1; }
+  Inner inner = 1;
+  Mode mode = 2;
+  map<string, Inner> by_name = 3;
+}
+// Top enum of A.
+enum Level { LEVEL_UNSPECIFIED = 0; LEVEL_HIGH = 1; }

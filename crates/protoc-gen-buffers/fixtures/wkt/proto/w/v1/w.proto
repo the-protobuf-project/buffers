@@ -1,0 +1,5 @@
+syntax = "proto3";
+package probe.w.v1;
+import "google/protobuf/timestamp.proto";
+option go_package = "example.com/w/v1;wv1";
+message W { google.protobuf.Timestamp at = 1; }

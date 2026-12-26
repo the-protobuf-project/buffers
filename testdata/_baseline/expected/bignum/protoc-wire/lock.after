@@ -1,0 +1,116 @@
+# buffers.lock — the ordinal ledger. Generated; commit it.
+#
+# Every field, enum value and method this plugin has assigned a target slot to is
+# recorded here by its proto field number. A later build that would assign a
+# different slot reports the disagreement instead of shipping it.
+#
+# That matters because the slot is a wire format. A consumer compiled against a
+# schema where a field sat at ordinal 5 reads ordinal 5 forever, and if a rebuild
+# moves something else there, nothing — not protoc, not capnp, not flatc, not the
+# consumer — reports an error. It just reads the wrong field.
+#
+# Do not edit by hand, and do not resolve a merge conflict in this file textually.
+# A conflict here means two branches each assigned a slot; deciding which one wins
+# is a compatibility decision, so .gitattributes marks the file -merge to keep git
+# from guessing.
+version: 1
+messages:
+  - message: probe.big.v1.Big
+    fields:
+      - number: 1
+        ordinal: 0
+        name: a
+      - number: 9001
+        ordinal: 1
+        name: z
+      - number: 9500
+        ordinal: 2
+        name: gap
+      - number: 18999
+        ordinal: 3
+        name: w
+      - number: 20000
+        ordinal: 4
+        name: mid
+      - number: 20000000
+        ordinal: 5
+        name: v
+      - number: 536870911
+        ordinal: 6
+        name: hi
+  - message: probe.big.v1.Dense
+    fields:
+      - number: 1
+        ordinal: 0
+        name: f1
+      - number: 2
+        ordinal: 1
+        name: f2
+      - number: 3
+        ordinal: 2
+        name: f3
+      - number: 4
+        ordinal: 3
+        name: f4
+      - number: 5
+        ordinal: 4
+        name: f5
+      - number: 6
+        ordinal: 5
+        name: f6
+      - number: 7
+        ordinal: 6
+        name: f7
+      - number: 8
+        ordinal: 7
+        name: f8
+      - number: 9
+        ordinal: 8
+        name: f9
+      - number: 10
+        ordinal: 9
+        name: f10
+      - number: 64
+        ordinal: 10
+        name: f64
+      - number: 65
+        ordinal: 11
+        name: f65
+      - number: 255
+        ordinal: 12
+        name: f255
+      - number: 256
+        ordinal: 13
+        name: f256
+      - number: 65535
+        ordinal: 14
+        name: f65535
+      - number: 65536
+        ordinal: 15
+        name: f65536
+  - message: probe.big.v1.Span
+    fields:
+      - number: 8193
+        ordinal: 0
+        name: x
+      - number: 8194
+        ordinal: 1
+        name: "y"
+enums:
+  - enum: probe.big.v1.Wide
+    values:
+      - number: -2147483648
+        ordinal: 0
+        name: WIDE_MIN
+      - number: -1
+        ordinal: 1
+        name: WIDE_NEG
+      - number: 0
+        ordinal: 2
+        name: WIDE_ZERO
+      - number: 70000
+        ordinal: 3
+        name: WIDE_MID
+      - number: 2147483647
+        ordinal: 4
+        name: WIDE_MAX

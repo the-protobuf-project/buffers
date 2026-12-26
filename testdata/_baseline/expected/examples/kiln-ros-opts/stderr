@@ -1,0 +1,2 @@
+protoc-gen-buffers: warning: target: sensors.v1.Reading.payload: oneof "payload" has no ROS equivalent; its arms are emitted as ordinary fields with a PAYLOAD_CASE constant block, and nothing enforces that only one is set
+    fix: readers must check the case field; writers must set exactly one arm and the matching case

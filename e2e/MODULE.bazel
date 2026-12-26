@@ -1,0 +1,34 @@
+# Run with Bazel 8.9.0 and 9.4.0 (bazel test //...). See ../MODULE.bazel.
+
+"""A module that depends on tpp_buffers as any other would: its own proto goes
+through protoc-gen-buffers under kiln, once for each of the five targets, and a
+test checks the files. The BCR's presubmit builds and tests it against each
+release (see .bcr/presubmit.yml).
+"""
+
+module(name = "tpp_buffers.e2e")
+
+bazel_dep(name = "tpp_buffers", version = "0.3.0")
+
+# The copy of tpp_buffers in this repository. The BCR's presubmit points this
+# at the release instead.
+local_path_override(
+    module_name = "tpp_buffers",
+    path = "..",
+)
+
+bazel_dep(name = "protobuf", version = "37.0")
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "rules_shell", version = "0.6.1")
+
+# kiln is not in the registry. The same pinned release binaries that tpp_buffers
+# tests with: its dev dependency is not visible here, so this module declares
+# them itself.
+kiln = use_extension("@tpp_buffers//bazel:kiln.bzl", "kiln")
+use_repo(
+    kiln,
+    "kiln_darwin_amd64",
+    "kiln_darwin_arm64",
+    "kiln_linux_amd64",
+    "kiln_linux_arm64",
+)

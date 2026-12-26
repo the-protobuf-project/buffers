@@ -1,0 +1,55 @@
+# Model dump
+
+What the old Go code builds, frozen as text, so that a rebuilt message graph can be compared with it.
+(This note lives inside model/ because the names MODEL and model cannot coexist on a case-insensitive file system.)
+
+## Format
+
+One node per line: a kind word, then key=value tokens. Strings are Go-quoted (%q), booleans
+are true or false, numbers are decimal, lists are ["a" "b"] ([] when empty). A reference
+to another node is the node name or the file path it points at; there are no pointers and
+no map iteration order. Lines follow the Schema's own order: files, then within a file its
+imports, messages (each followed by its resource, reserved slots, fields, oneofs, nested
+messages, nested enums), enums, services (each followed by its methods). After the files
+come the imported types the Schema indexes (imported-message, imported-enum, sorted by node),
+the ledger the build recorded (lock, lock-field, lock-value, lock-method) and the diagnostics
+(diag, in the Schema's sorted order, with index). Map fields are followed by map-key and
+map-value lines. Ordinals, their source (derived, pinned, ...), layouts, transports and
+well-known kinds are written as the Schema's own String names.
+
+## How it was recorded
+
+Run `scripts/baseline/record-model.sh OUT_DIR` from the repository root (needs go and protoc
+on PATH; OUT_DIR must be empty or absent). It builds the dumper and records every case as below.
+Compare OUT_DIR with this directory using `diff -r`; only this MODEL note should differ.
+
+The dumper (../dumper/) is a protoc plugin. It builds the Schema as protoc-gen-buffers does
+(same Go-package synthesis, same annotation reader and vocabulary, ledger off, no strict,
+proto3 optional only, no editions) and writes one file, model.txt. Plugin parameters are
+accepted and ignored: the model does not depend on them. For each case under cases/, protoc
+ran with the dumper over every .proto of proto/ (and of the link file's directories), with
+-I proto -I inc, inc being include/. A case protoc or the plugin refuses is stored as
+CASE.err (the error text), otherwise as CASE.txt. The script was run twice into
+separate directories and each was compared with this directory; both were identical.
+
+Versions: libprotoc 37.0, Go 1.27.5, protokit v1.4.6, google.golang.org/protobuf v1.36.12.
+The baseline binary (v0.2.4) was built with protokit v1.4.3; PROVENANCE records that main
+(protokit v1.4.6) was checked equal. The dumper uses the versions of go.mod.
+
+Cases with .err: editions-2023 and editions-2024 (the plugin declares no editions support;
+protoc refuses), gopkg-onedir, gopkg-mixed-onedir and gopkg-top (invalid Go import path from
+the Go-package synthesis). The text of these errors names the dumper where the real plugin
+would name protoc-gen-buffers, and the plugin's own error line starts with "dumper:".
+
+## What the dump cannot reach
+
+- Message.reserved (the unexported `reserved N to M;` ranges) is not readable. Its effect
+  is visible through the reserved slots (Message.Reserved) and the ordinals.
+- The reason a message was not packed for LAYOUT_STRUCT exists only inside the diagnostic
+  text (rule "layout"); the Schema has no field for it.
+- Diagnostics that targets add after Build are not in the Schema, so they are not in the
+  dump.
+- Spans and positions: the Schema has none.
+- Fields of an imported type are counted, not listed (imported-message has fields=N).
+- Run parameters (target=, lock=, strict) change nothing in the build the dumper makes, so
+  one model per case stands for all its runs.

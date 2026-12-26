@@ -1,0 +1,77 @@
+error[kiln::generator-failed]: protoc-gen-buffers does not support editions, which probe/ed24/v1/ed.proto uses
+
+warning[core::0191::proto-version]: All API proto files must use proto3 syntax.
+ --> probe/ed24/v1/ed.proto:1:1
+  |
+1 | edition = "2024";
+  | ^^^^^^^^^^^^^^^^^
+  = help: use syntax = "proto3";
+  = help: see https://linter.aip.dev/191/proto-version
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/ed24/v1/ed.proto:2:1
+  |
+2 | package probe.ed24.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_package = "com.probe.ed24.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 | message Ed {
+
+warning[proto::unused-import]: unused import "buffers/v1/annotations.proto"
+ --> probe/ed24/v1/ed.proto:3:1
+  |
+3 | import "buffers/v1/annotations.proto";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  = help: no symbols from this file are referenced
+help: delete it
+  |
+3 | message Ed {
+
+warning[core::0192::has-comments]: Missing comment over "Ed".
+ --> probe/ed24/v1/ed.proto:4:9
+  |
+4 | message Ed {
+  |         ^^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "a".
+ --> probe/ed24/v1/ed.proto:5:10
+  |
+5 |   string a = 1;
+  |          ^
+
+warning[core::0192::has-comments]: Missing comment over "b".
+ --> probe/ed24/v1/ed.proto:6:9
+  |
+6 |   int32 b = 2;
+  |         ^
+
+warning[core::0192::has-comments]: Missing comment over "child".
+ --> probe/ed24/v1/ed.proto:7:6
+  |
+7 |   Ed child = 3;
+  |      ^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Mode".
+ --> probe/ed24/v1/ed.proto:9:6
+  |
+9 | enum Mode { MODE_UNSPECIFIED = 0; MODE_TWO = 2; }
+  |      ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "MODE_UNSPECIFIED".
+ --> probe/ed24/v1/ed.proto:9:13
+  |
+9 | enum Mode { MODE_UNSPECIFIED = 0; MODE_TWO = 2; }
+  |             ^^^^^^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "MODE_TWO".
+ --> probe/ed24/v1/ed.proto:9:35
+  |
+9 | enum Mode { MODE_UNSPECIFIED = 0; MODE_TWO = 2; }
+  |                                   ^^^^^^^^
+
+10 warnings, 1 error

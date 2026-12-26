@@ -1,0 +1,13 @@
+Error: 6 schema problem(s):
+  - ordinal: probe.rm.v1.COLOR_BLUE: buffers.lock records ordinal 3 for enum value 3, but this build derives 2; the ledger wins
+    fix: an enum value was probably removed; Cap'n Proto enumerants are positional, so removing one moves every later value
+  - ordinal: probe.rm.v1.Item: field numbers 3 are unused and not reserved, so ordinals are assigned as if they never existed
+    fix: if a field was removed there, add `reserved 3;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one
+  - ordinal: probe.rm.v1.Item.d: buffers.lock records ordinal 3 for field number 4, but this build derives 2; the ledger wins, because a consumer compiled against 3 is still reading it
+    fix: a field was probably removed without a `reserved` declaration — add it, and the two will agree again
+  - ordinal: probe.rm.v1.Item.e: buffers.lock records ordinal 4 for field number 5, but this build derives 3; the ledger wins, because a consumer compiled against 4 is still reading it
+    fix: a field was probably removed without a `reserved` declaration — add it, and the two will agree again
+  - ordinal: probe.rm.v1.Item.f: ordinal 4 is already taken by probe.rm.v1.Item.e
+    fix: two fields on one slot cannot both be read; remove one of the (buffers.v1.field).ordinal pins
+  - ordinal: probe.rm.v1.Svc.First: buffers.lock records method ordinal 0, but this build derives 1; the ledger wins
+    fix: a method was inserted or removed above this one; Cap'n Proto method ordinals are positional

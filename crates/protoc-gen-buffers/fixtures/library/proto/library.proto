@@ -1,0 +1,28 @@
+// The service, in edition 2023.
+edition = "2023";
+
+package example.library.v1;
+
+import "book.proto";
+import "google/api/client.proto";
+import "google/api/field_behavior.proto";
+import "google/api/resource.proto";
+
+// Lends books.
+service Library {
+  option (google.api.default_host) = "library.example.com";
+
+  // Gets a book.
+  rpc GetBook(GetBookRequest) returns (Book) {
+    option (google.api.method_signature) = "name";
+  }
+}
+
+// The request of GetBook.
+message GetBookRequest {
+  // The name of the book to get.
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference).type = "library.example.com/Book"
+  ];
+}

@@ -1,0 +1,168 @@
+file path="probe/wkt/v1/wkt.proto" package="probe.wkt.v1" doc="" namespace="probe.wkt.v1" ros_package="probe_wkt_v1" jvm_package="probe.wkt.v1" go_import="" go_package="" capnp_id=12626441383571972487 identifier="" extension="" includes=[] generate=true
+import file="probe/wkt/v1/wkt.proto" index=0 path="google/protobuf/any.proto"
+import file="probe/wkt/v1/wkt.proto" index=1 path="google/protobuf/duration.proto"
+import file="probe/wkt/v1/wkt.proto" index=2 path="google/protobuf/empty.proto"
+import file="probe/wkt/v1/wkt.proto" index=3 path="google/protobuf/field_mask.proto"
+import file="probe/wkt/v1/wkt.proto" index=4 path="google/protobuf/source_context.proto"
+import file="probe/wkt/v1/wkt.proto" index=5 path="google/protobuf/struct.proto"
+import file="probe/wkt/v1/wkt.proto" index=6 path="google/protobuf/timestamp.proto"
+import file="probe/wkt/v1/wkt.proto" index=7 path="google/protobuf/wrappers.proto"
+message node="probe.wkt.v1.Wkt" name="Wkt" package="probe.wkt.v1" file="probe/wkt/v1/wkt.proto" doc="" layout="table" capnp_id=15930004461923147030 ros_name="Wkt" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.any" number=1 ordinal=0 ordinal_source="derived" name="any" doc="" kind="message" message="google.protobuf.Any" enum="" wellknown="google.protobuf.Any" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.dur" number=2 ordinal=1 ordinal_source="derived" name="dur" doc="" kind="message" message="google.protobuf.Duration" enum="" wellknown="google.protobuf.Duration" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.empty" number=3 ordinal=2 ordinal_source="derived" name="empty" doc="" kind="message" message="google.protobuf.Empty" enum="" wellknown="google.protobuf.Empty" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.mask" number=4 ordinal=3 ordinal_source="derived" name="mask" doc="" kind="message" message="google.protobuf.FieldMask" enum="" wellknown="google.protobuf.FieldMask" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.st" number=5 ordinal=4 ordinal_source="derived" name="st" doc="" kind="message" message="google.protobuf.Struct" enum="" wellknown="google.protobuf.Struct" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.val" number=6 ordinal=5 ordinal_source="derived" name="val" doc="" kind="message" message="google.protobuf.Value" enum="" wellknown="google.protobuf.Value" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.list" number=7 ordinal=6 ordinal_source="derived" name="list" doc="" kind="message" message="google.protobuf.ListValue" enum="" wellknown="google.protobuf.ListValue" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.nul" number=8 ordinal=7 ordinal_source="derived" name="nul" doc="" kind="enum" message="" enum="google.protobuf.NullValue" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.ts" number=9 ordinal=8 ordinal_source="derived" name="ts" doc="" kind="message" message="google.protobuf.Timestamp" enum="" wellknown="google.protobuf.Timestamp" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.w_double" number=10 ordinal=9 ordinal_source="derived" name="w_double" doc="" kind="message" message="google.protobuf.DoubleValue" enum="" wellknown="google.protobuf.DoubleValue" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.w_float" number=11 ordinal=10 ordinal_source="derived" name="w_float" doc="" kind="message" message="google.protobuf.FloatValue" enum="" wellknown="google.protobuf.FloatValue" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.w_i64" number=12 ordinal=11 ordinal_source="derived" name="w_i64" doc="" kind="message" message="google.protobuf.Int64Value" enum="" wellknown="google.protobuf.Int64Value" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.w_u64" number=13 ordinal=12 ordinal_source="derived" name="w_u64" doc="" kind="message" message="google.protobuf.UInt64Value" enum="" wellknown="google.protobuf.UInt64Value" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.w_i32" number=14 ordinal=13 ordinal_source="derived" name="w_i32" doc="" kind="message" message="google.protobuf.Int32Value" enum="" wellknown="google.protobuf.Int32Value" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.w_u32" number=15 ordinal=14 ordinal_source="derived" name="w_u32" doc="" kind="message" message="google.protobuf.UInt32Value" enum="" wellknown="google.protobuf.UInt32Value" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.w_bool" number=16 ordinal=15 ordinal_source="derived" name="w_bool" doc="" kind="message" message="google.protobuf.BoolValue" enum="" wellknown="google.protobuf.BoolValue" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.w_str" number=17 ordinal=16 ordinal_source="derived" name="w_str" doc="" kind="message" message="google.protobuf.StringValue" enum="" wellknown="google.protobuf.StringValue" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.w_bytes" number=18 ordinal=17 ordinal_source="derived" name="w_bytes" doc="" kind="message" message="google.protobuf.BytesValue" enum="" wellknown="google.protobuf.BytesValue" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.sc" number=19 ordinal=18 ordinal_source="derived" name="sc" doc="" kind="message" message="google.protobuf.SourceContext" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.tss" number=20 ordinal=19 ordinal_source="derived" name="tss" doc="" kind="message" message="google.protobuf.Timestamp" enum="" wellknown="google.protobuf.Timestamp" repeated=true optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.anys" number=21 ordinal=20 ordinal_source="derived" name="anys" doc="" kind="message" message="google.protobuf.Any" enum="" wellknown="google.protobuf.Any" repeated=true optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.durs" number=22 ordinal=21 ordinal_source="derived" name="durs" doc="" kind="map" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=true map_value_set=true
+map-key owner="probe.wkt.v1.Wkt.durs" node="" number=1 ordinal=0 ordinal_source="derived" name="key" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+map-value owner="probe.wkt.v1.Wkt.durs" node="" number=2 ordinal=0 ordinal_source="derived" name="value" doc="" kind="message" message="google.protobuf.Duration" enum="" wellknown="google.protobuf.Duration" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.vals" number=23 ordinal=22 ordinal_source="derived" name="vals" doc="" kind="map" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=true map_value_set=true
+map-key owner="probe.wkt.v1.Wkt.vals" node="" number=1 ordinal=0 ordinal_source="derived" name="key" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+map-value owner="probe.wkt.v1.Wkt.vals" node="" number=2 ordinal=0 ordinal_source="derived" name="value" doc="" kind="message" message="google.protobuf.Value" enum="" wellknown="google.protobuf.Value" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.when" number=24 ordinal=23 ordinal_source="derived" name="when" doc="" kind="message" message="google.protobuf.Timestamp" enum="" wellknown="google.protobuf.Timestamp" repeated=false optional=false oneof="probe.wkt.v1.Wkt.pick" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.span" number=25 ordinal=24 ordinal_source="derived" name="span" doc="" kind="message" message="google.protobuf.Duration" enum="" wellknown="google.protobuf.Duration" repeated=false optional=false oneof="probe.wkt.v1.Wkt.pick" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt" node="probe.wkt.v1.Wkt.maybe" number=26 ordinal=25 ordinal_source="derived" name="maybe" doc="" kind="message" message="google.protobuf.StringValue" enum="" wellknown="google.protobuf.StringValue" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+oneof node="probe.wkt.v1.Wkt.pick" name="pick" doc="" parent="probe.wkt.v1.Wkt" union_name="WktPick" skip=false arms=["probe.wkt.v1.Wkt.when" "probe.wkt.v1.Wkt.span"]
+message node="probe.wkt.v1.Wkt.DursEntry" name="DursEntry" package="probe.wkt.v1" file="probe/wkt/v1/wkt.proto" doc="" layout="table" capnp_id=9484504859522460516 ros_name="DursEntry" targets=[] skip=false original_order=false fbs_root=false map_entry=true wellknown="none"
+field owner="probe.wkt.v1.Wkt.DursEntry" node="probe.wkt.v1.Wkt.DursEntry.key" number=1 ordinal=0 ordinal_source="derived" name="key" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt.DursEntry" node="probe.wkt.v1.Wkt.DursEntry.value" number=2 ordinal=0 ordinal_source="derived" name="value" doc="" kind="message" message="google.protobuf.Duration" enum="" wellknown="google.protobuf.Duration" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.wkt.v1.Wkt.ValsEntry" name="ValsEntry" package="probe.wkt.v1" file="probe/wkt/v1/wkt.proto" doc="" layout="table" capnp_id=9236483756318000688 ros_name="ValsEntry" targets=[] skip=false original_order=false fbs_root=false map_entry=true wellknown="none"
+field owner="probe.wkt.v1.Wkt.ValsEntry" node="probe.wkt.v1.Wkt.ValsEntry.key" number=1 ordinal=0 ordinal_source="derived" name="key" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.wkt.v1.Wkt.ValsEntry" node="probe.wkt.v1.Wkt.ValsEntry.value" number=2 ordinal=0 ordinal_source="derived" name="value" doc="" kind="message" message="google.protobuf.Value" enum="" wellknown="google.protobuf.Value" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+service node="probe.wkt.v1.Svc" name="Svc" package="probe.wkt.v1" file="probe/wkt/v1/wkt.proto" doc="" capnp_interface=true capnp_id=15075646241262968809 ros_service=true targets=[] skip=false
+method service="probe.wkt.v1.Svc" node="probe.wkt.v1.Svc.Ping" name="Ping" doc="" input="google.protobuf.Empty" output="google.protobuf.Timestamp" client_stream=false server_stream=false transport="call" topic="ping" ros_name="Ping" ordinal=0 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+method service="probe.wkt.v1.Svc" node="probe.wkt.v1.Svc.Mask" name="Mask" doc="" input="google.protobuf.FieldMask" output="google.protobuf.Empty" client_stream=false server_stream=false transport="call" topic="mask" ros_name="Mask" ordinal=1 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+method service="probe.wkt.v1.Svc" node="probe.wkt.v1.Svc.Get" name="Get" doc="" input="probe.wkt.v1.Wkt" output="google.protobuf.Struct" client_stream=false server_stream=false transport="call" topic="get" ros_name="Get" ordinal=2 ordinal_source="derived" pattern="Get" targets=[] skip=false
+imported-message node="buffers.v1.EnumOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="buffers.v1.EnumValueOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.FieldOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="buffers.v1.FileOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MessageOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MethodOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="buffers.v1.OneofOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.ServiceOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.Any" file="google/protobuf/any.proto" layout="table" map_entry=false wellknown="google.protobuf.Any" fields=2
+imported-message node="google.protobuf.BoolValue" file="google/protobuf/wrappers.proto" layout="table" map_entry=false wellknown="google.protobuf.BoolValue" fields=1
+imported-message node="google.protobuf.BytesValue" file="google/protobuf/wrappers.proto" layout="table" map_entry=false wellknown="google.protobuf.BytesValue" fields=1
+imported-message node="google.protobuf.DescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.DescriptorProto.ExtensionRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.DescriptorProto.ReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.DoubleValue" file="google/protobuf/wrappers.proto" layout="table" map_entry=false wellknown="google.protobuf.DoubleValue" fields=1
+imported-message node="google.protobuf.Duration" file="google/protobuf/duration.proto" layout="table" map_entry=false wellknown="google.protobuf.Duration" fields=2
+imported-message node="google.protobuf.Empty" file="google/protobuf/empty.proto" layout="table" map_entry=false wellknown="google.protobuf.Empty" fields=0
+imported-message node="google.protobuf.EnumDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.EnumDescriptorProto.EnumReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.EnumValueDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.EnumValueOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.ExtensionRangeOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.ExtensionRangeOptions.Declaration" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FeatureSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="google.protobuf.FeatureSet.ProtoLimitsFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSet.VisibilityFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSetDefaults" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FieldDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.FieldMask" file="google/protobuf/field_mask.proto" layout="table" map_entry=false wellknown="google.protobuf.FieldMask" fields=1
+imported-message node="google.protobuf.FieldOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FieldOptions.EditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.FieldOptions.FeatureSupport" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FileDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FileDescriptorSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.FileOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=21
+imported-message node="google.protobuf.FloatValue" file="google/protobuf/wrappers.proto" layout="table" map_entry=false wellknown="google.protobuf.FloatValue" fields=1
+imported-message node="google.protobuf.GeneratedCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.GeneratedCodeInfo.Annotation" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.Int32Value" file="google/protobuf/wrappers.proto" layout="table" map_entry=false wellknown="google.protobuf.Int32Value" fields=1
+imported-message node="google.protobuf.Int64Value" file="google/protobuf/wrappers.proto" layout="table" map_entry=false wellknown="google.protobuf.Int64Value" fields=1
+imported-message node="google.protobuf.ListValue" file="google/protobuf/struct.proto" layout="table" map_entry=false wellknown="google.protobuf.ListValue" fields=1
+imported-message node="google.protobuf.MessageOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.MethodDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.MethodOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.OneofDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.OneofOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.ServiceDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.ServiceOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.SourceCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.SourceCodeInfo.Location" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.SourceContext" file="google/protobuf/source_context.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.StringValue" file="google/protobuf/wrappers.proto" layout="table" map_entry=false wellknown="google.protobuf.StringValue" fields=1
+imported-message node="google.protobuf.Struct" file="google/protobuf/struct.proto" layout="table" map_entry=false wellknown="google.protobuf.Struct" fields=1
+imported-message node="google.protobuf.Struct.FieldsEntry" file="google/protobuf/struct.proto" layout="table" map_entry=true wellknown="none" fields=2
+imported-message node="google.protobuf.Timestamp" file="google/protobuf/timestamp.proto" layout="table" map_entry=false wellknown="google.protobuf.Timestamp" fields=2
+imported-message node="google.protobuf.UInt32Value" file="google/protobuf/wrappers.proto" layout="table" map_entry=false wellknown="google.protobuf.UInt32Value" fields=1
+imported-message node="google.protobuf.UInt64Value" file="google/protobuf/wrappers.proto" layout="table" map_entry=false wellknown="google.protobuf.UInt64Value" fields=1
+imported-message node="google.protobuf.UninterpretedOption" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.UninterpretedOption.NamePart" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.Value" file="google/protobuf/struct.proto" layout="table" map_entry=false wellknown="google.protobuf.Value" fields=6
+imported-enum node="buffers.v1.IntWidth" file="buffers/v1/schema.proto" values=9
+imported-enum node="buffers.v1.Layout" file="buffers/v1/schema.proto" values=3
+imported-enum node="buffers.v1.Transport" file="buffers/v1/rpc.proto" values=4
+imported-enum node="google.protobuf.Edition" file="google/protobuf/descriptor.proto" values=14
+imported-enum node="google.protobuf.ExtensionRangeOptions.VerificationState" file="google/protobuf/descriptor.proto" values=2
+imported-enum node="google.protobuf.FeatureSet.EnforceNamingStyle" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.EnumType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.FieldPresence" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.JsonFormat" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.MessageEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.RepeatedFieldEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.Utf8Validation" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.VisibilityFeature.DefaultSymbolVisibility" file="google/protobuf/descriptor.proto" values=5
+imported-enum node="google.protobuf.FieldDescriptorProto.Label" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldDescriptorProto.Type" file="google/protobuf/descriptor.proto" values=18
+imported-enum node="google.protobuf.FieldOptions.CType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.JSType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionRetention" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionTargetType" file="google/protobuf/descriptor.proto" values=10
+imported-enum node="google.protobuf.FileOptions.OptimizeMode" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.GeneratedCodeInfo.Annotation.Semantic" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.MethodOptions.IdempotencyLevel" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.NullValue" file="google/protobuf/struct.proto" values=1
+imported-enum node="google.protobuf.SymbolVisibility" file="google/protobuf/descriptor.proto" values=3
+lock version=1
+lock-field message="probe.wkt.v1.Wkt" number=1 ordinal=0 name="any"
+lock-field message="probe.wkt.v1.Wkt" number=2 ordinal=1 name="dur"
+lock-field message="probe.wkt.v1.Wkt" number=3 ordinal=2 name="empty"
+lock-field message="probe.wkt.v1.Wkt" number=4 ordinal=3 name="mask"
+lock-field message="probe.wkt.v1.Wkt" number=5 ordinal=4 name="st"
+lock-field message="probe.wkt.v1.Wkt" number=6 ordinal=5 name="val"
+lock-field message="probe.wkt.v1.Wkt" number=7 ordinal=6 name="list"
+lock-field message="probe.wkt.v1.Wkt" number=8 ordinal=7 name="nul"
+lock-field message="probe.wkt.v1.Wkt" number=9 ordinal=8 name="ts"
+lock-field message="probe.wkt.v1.Wkt" number=10 ordinal=9 name="w_double"
+lock-field message="probe.wkt.v1.Wkt" number=11 ordinal=10 name="w_float"
+lock-field message="probe.wkt.v1.Wkt" number=12 ordinal=11 name="w_i64"
+lock-field message="probe.wkt.v1.Wkt" number=13 ordinal=12 name="w_u64"
+lock-field message="probe.wkt.v1.Wkt" number=14 ordinal=13 name="w_i32"
+lock-field message="probe.wkt.v1.Wkt" number=15 ordinal=14 name="w_u32"
+lock-field message="probe.wkt.v1.Wkt" number=16 ordinal=15 name="w_bool"
+lock-field message="probe.wkt.v1.Wkt" number=17 ordinal=16 name="w_str"
+lock-field message="probe.wkt.v1.Wkt" number=18 ordinal=17 name="w_bytes"
+lock-field message="probe.wkt.v1.Wkt" number=19 ordinal=18 name="sc"
+lock-field message="probe.wkt.v1.Wkt" number=20 ordinal=19 name="tss"
+lock-field message="probe.wkt.v1.Wkt" number=21 ordinal=20 name="anys"
+lock-field message="probe.wkt.v1.Wkt" number=22 ordinal=21 name="durs"
+lock-field message="probe.wkt.v1.Wkt" number=23 ordinal=22 name="vals"
+lock-field message="probe.wkt.v1.Wkt" number=24 ordinal=23 name="when"
+lock-field message="probe.wkt.v1.Wkt" number=25 ordinal=24 name="span"
+lock-field message="probe.wkt.v1.Wkt" number=26 ordinal=25 name="maybe"
+lock-method service="probe.wkt.v1.Svc" name="Ping" ordinal=0
+lock-method service="probe.wkt.v1.Svc" name="Mask" ordinal=1
+lock-method service="probe.wkt.v1.Svc" name="Get" ordinal=2

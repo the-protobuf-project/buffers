@@ -1,0 +1,6 @@
+version: v1
+proto:
+  descriptor_set: nosuch.binpb
+out: out
+generate:
+  - target: capnp

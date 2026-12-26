@@ -1,0 +1,15 @@
+version: v1
+proto:
+  descriptor_set: descriptors.binpb
+out: out
+lock: buffers.lock
+strict: ordinal:error
+generate:
+  - target: flatbuffers
+    go_module: github.com/the-protobuf-project/buffers/examples/generated/_lang/flatbuffers/go
+  - target: capnp
+    go_module: github.com/the-protobuf-project/buffers/examples/generated/_lang/capnp/go
+  - target: thrift
+    go_module: github.com/the-protobuf-project/buffers/examples/generated/_lang/thrift/go
+  - target: ros
+  - target: wire

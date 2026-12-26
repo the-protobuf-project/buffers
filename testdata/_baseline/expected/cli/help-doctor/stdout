@@ -1,0 +1,14 @@
+Reports every external compiler buffers can drive, whether it is on this
+machine, and the exact command to install the ones that are not — chosen for the
+package manager you actually have.
+
+Nothing here is required to emit schema. buffers renders .fbs, .capnp, .thrift
+and .msg with no toolchain at all; these are only needed when a generate asks
+for a language.
+
+Usage:
+  buffers doctor [flags]
+
+Flags:
+  -h, --help     help for doctor
+      --strict   exit non-zero when anything is missing, for a CI preflight

@@ -1,0 +1,13 @@
+protoc-flatbuffers protoc target=flatbuffers
+protoc-capnp protoc target=capnp
+protoc-thrift protoc target=thrift
+protoc-ros protoc target=ros
+protoc-wire protoc target=wire
+kiln-flatbuffers kiln target=flatbuffers
+kiln-capnp kiln target=capnp
+kiln-thrift kiln target=thrift
+kiln-ros kiln target=ros
+kiln-wire kiln target=wire
+protoc-capnp-strict protoc target=capnp,strict=ordinal:error
+protoc-capnp-nolock protoc target=capnp,lock=
+buf-capnp buf target=capnp

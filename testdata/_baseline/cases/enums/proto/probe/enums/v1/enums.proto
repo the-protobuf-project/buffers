@@ -1,0 +1,57 @@
+syntax = "proto3";
+package probe.enums.v1;
+import "buffers/v1/annotations.proto";
+
+enum Aliased {
+  option allow_alias = true;
+  N_ZERO = 0;
+  A1 = 1;
+  A1_ALT = 1;
+  A2 = 2;
+  A3 = 3;
+  A3_B = 3;
+  A3_C = 3;
+  A4 = 4;
+  V_TEN = 10;
+  V_FIVE = 5;
+  V_TEN_B = 10;
+  V_FIVE_B = 5;
+  V_SEVEN = 7;
+  V_SEVEN_B = 7;
+  N_ZERO_B = 0;
+  V_NEG = -3;
+  V_NEG_B = -3;
+  V_BIG = 1000;
+  V_BIG_B = 1000;
+  V_LAST = 11;
+}
+enum Plain {
+  PLAIN_0 = 0;
+  PLAIN_1 = 8;
+  PLAIN_2 = 15;
+  PLAIN_3 = 22;
+  PLAIN_4 = 6;
+  PLAIN_5 = 13;
+  PLAIN_6 = 20;
+  PLAIN_7 = 4;
+  PLAIN_8 = 11;
+  PLAIN_9 = 18;
+  PLAIN_10 = 2;
+  PLAIN_11 = 9;
+  PLAIN_12 = 16;
+  PLAIN_13 = 23;
+  PLAIN_14 = 7;
+  PLAIN_15 = 14;
+  PLAIN_16 = 21;
+  PLAIN_17 = 5;
+  PLAIN_18 = 12;
+  PLAIN_19 = 19;
+}
+message UsesEnums {
+  Aliased a = 1;
+  Plain p = 2;
+  repeated Aliased as = 3;
+  optional Plain op = 4;
+  Nested.Deep d = 5;
+  message Nested { enum Deep { option allow_alias = true; DEEP_ZERO = 0; DEEP_ONE = 1; DEEP_UNO = 1; } }
+}

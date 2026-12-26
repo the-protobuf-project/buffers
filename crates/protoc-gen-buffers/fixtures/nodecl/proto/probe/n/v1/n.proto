@@ -1,0 +1,3 @@
+syntax = "proto3";
+package probe.n.v1;
+message N { string x = 1; }

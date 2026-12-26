@@ -1,0 +1,4 @@
+protoc-gen-buffers: warning: ordinal: probe.tiny.v1.Tiny.a: buffers.lock records ordinal 2 for field number 1, but this build derives 0; the ledger wins, because a consumer compiled against 2 is still reading it
+    fix: a field was probably removed without a `reserved` declaration — add it, and the two will agree again
+protoc-gen-buffers: warning: ordinal: probe.tiny.v1.Tiny: Cap'n Proto requires ordinals 0..2 with no gaps; [0] is unused
+    fix: an explicit (buffers.v1.field).ordinal left a hole; remove the pin and let the ordinal be derived

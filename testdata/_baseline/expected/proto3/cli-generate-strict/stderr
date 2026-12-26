@@ -1,0 +1,3 @@
+Error: 1 schema problem(s):
+  - ordinal: probe.v1.Node: field numbers 12 to 27 are unused and not reserved, so ordinals are assigned as if they never existed
+    fix: if a field was removed there, add `reserved 12 to 27;` — without it every field after the hole has shifted down one slot and existing consumers now read the wrong one

@@ -1,0 +1,30 @@
+load("@protobuf//bazel:proto_library.bzl", "proto_library")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+load("@tpp_buffers//bazel:defs.bzl", "TARGETS", "buffers_generate")
+load("@tpp_buffers//bazel:kiln.bzl", "kiln_binary")
+
+# The pinned kiln release of this platform.
+kiln_binary(name = "kiln")
+
+proto_library(
+    name = "api_proto",
+    srcs = ["api/v1/api.proto"],
+)
+
+# One directory of files for each target, from the one proto: gen_flatbuffers,
+# gen_capnp, gen_thrift, gen_ros and gen_wire. The plugin is the default of the
+# rule, @tpp_buffers//crates/protoc-gen-buffers, built by Bazel.
+[buffers_generate(
+    name = "gen_" + target,
+    kiln = ":kiln",
+    proto = ":api_proto",
+    target = target,
+) for target in TARGETS]
+
+# Every directory has files besides its ledger, and none of them is empty.
+sh_test(
+    name = "outputs_test",
+    srcs = ["outputs_test.sh"],
+    args = ["$(rootpath :gen_%s)" % target for target in TARGETS],
+    data = [":gen_" + target for target in TARGETS],
+)

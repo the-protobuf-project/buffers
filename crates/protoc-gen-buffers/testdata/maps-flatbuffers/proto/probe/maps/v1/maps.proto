@@ -1,0 +1,39 @@
+syntax = "proto3";
+package probe.maps.v1;
+import "buffers/v1/annotations.proto";
+
+// Maps whose field names stress the entry-name rule.
+message Odd {
+  map<string, int32> my_map_ = 1;
+  map<int32, Odd> Camel_Case = 2;
+  map<string, string> _lead = 3;
+  map<bool, bytes> x1_y2 = 4;
+  map<uint64, Kind> a__b = 5;
+  map<sint32, Inner> URL = 6;
+  map<fixed32, double> entries = 7;
+  map<string, Inner> map = 8;
+  map<string, Inner> entry = 9;
+  map<int64, string> v2_3d = 10;
+  map<string, Inner> already_entry = 11;
+  map<string, Inner> HTTPServer = 12;
+  message Inner {
+    string v = 1;
+    map<string, string> labels = 2;
+  }
+  enum Kind { KIND_ZERO = 0; KIND_ONE = 1; }
+}
+
+message Holder {
+  map<string, Odd.Inner> by_inner = 1;
+  map<string, Holder> by_holder = 2;
+  map<string, Odd.Kind> by_kind = 3;
+  message Nested {
+    map<int32, string> numbered = 1;
+  }
+  Nested nested = 4;
+}
+
+message Labels {
+  map<string, string> labels = 1;
+  map<string, string> annotations = 2;
+}

@@ -1,0 +1,5 @@
+proto/probe/maps/v1/maps.proto:3:1: warning: Import buffers/v1/annotations.proto is unused.
+protoc-gen-buffers: warning: target: : uint64 has no Thrift equivalent; it is emitted as i64, which reinterprets every value above the signed maximum as negative
+    fix: use the signed proto type if the values fit it, so the reinterpretation is at least declared on both sides
+protoc-gen-buffers: warning: target: : fixed32 has no Thrift equivalent; it is emitted as i32, which reinterprets every value above the signed maximum as negative
+    fix: use the signed proto type if the values fit it, so the reinterpretation is at least declared on both sides

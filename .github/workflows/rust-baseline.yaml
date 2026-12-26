@@ -1,0 +1,136 @@
+name: Rust baseline
+
+# Comparison with the Go tool v0.2.4: the recorded baseline, and old and new binaries run side by side.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # The recorded runs that differ on purpose are listed in testdata/accepted-differences.tsv
+  # (the reasons are in docs/differences.md). The comparison checks the list both ways: a
+  # difference that is not listed fails, a listed run that no longer differs fails, and a
+  # listed run that differs in more than its KIND allows fails. There is no
+  # continue-on-error. The recording was made on macOS (runs whose id starts with md- read
+  # the compilers of the machine), so this runs on macOS with the recorded versions:
+  # protoc 37.0, buf 1.76.0, flatc 26.12.11, capnp 1.6.1, thrift 0.25.0. The runner
+  # image has other tools (Go, Node) that the recording machine may not have; whether
+  # that changes an md- run is not known until the job has run.
+  baseline:
+    name: Baseline (v0.2.4, recorded on macOS)
+    # just rust-baseline
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # rust-toolchain.toml pins the channel; rustup installs it on first use.
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: Cache cargo
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: cargo-${{ runner.os }}-baseline-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: cargo-${{ runner.os }}-baseline-
+
+      - name: Cache the pinned tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.buffers-tools
+          key: tools-hosts-${{ runner.os }}-${{ hashFiles('scripts/release/ci-hosts.sh', 'scripts/release/ci-toolchains.sh', 'scripts/release/lib-fetch.sh') }}
+
+      - name: Install protoc and buf
+        run: sh scripts/release/ci-hosts.sh
+
+      # Only the compilers the recording had: no capnpc-go and no capnpc-rust.
+      # Homebrew must give capnp 1.6.1 and thrift 0.25.0, or the script stops.
+      - name: Install flatc, capnp and thrift
+        run: sh scripts/release/ci-toolchains.sh compilers
+
+      # The one place that names the kiln version and its checksums.
+      - name: Set up kiln
+        uses: ./.github/actions/setup-kiln
+
+      - name: Build both binaries
+        run: cargo build --workspace --locked
+
+      # Every case, with the debug binaries; only the listed differences pass.
+      - name: Compare with the recorded baseline
+        run: sh scripts/diff-baseline.sh target/debug
+
+  # Old and new binaries on the same protos, on every host that is installed. The
+  # old ones are built here from the tag v0.2.4 with the Go of the recording. It
+  # has not been run yet. A thrift file with the same declarations in another order
+  # (row H16) is printed as REORDERED and does not fail; any other difference does.
+  same-output:
+    name: Same output (v0.2.4 Go build and Rust build)
+    # just rust-same-output
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # build-old.sh reads the tag v0.2.4 with git.
+          fetch-depth: 0
+          fetch-tags: true
+
+      # The Go of the recording (PROVENANCE), which builds the old tag.
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.5'
+          cache: false
+      # rust-toolchain.toml pins the channel; rustup installs it on first use.
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: Cache cargo
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: cargo-${{ runner.os }}-same-output-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: cargo-${{ runner.os }}-same-output-
+
+      - name: Cache the pinned tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.buffers-tools
+          key: tools-hosts-${{ runner.os }}-${{ hashFiles('scripts/release/ci-hosts.sh', 'scripts/release/ci-toolchains.sh', 'scripts/release/lib-fetch.sh') }}
+
+      - name: Install protoc and buf
+        run: sh scripts/release/ci-hosts.sh
+
+      # The one place that names the kiln version and its checksums.
+      - name: Set up kiln
+        uses: ./.github/actions/setup-kiln
+
+      - name: Build the old binaries from v0.2.4
+        run: sh scripts/release/build-old.sh v0.2.4 target/old-v0.2.4
+
+      - name: Build the new binaries
+        run: cargo build --workspace --locked
+
+      - name: Compare old and new
+        run: sh scripts/same-output.sh target/old-v0.2.4 target/debug

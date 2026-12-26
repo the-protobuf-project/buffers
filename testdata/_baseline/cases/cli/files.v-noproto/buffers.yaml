@@ -1,0 +1,4 @@
+version: v1
+out: out
+generate:
+  - target: capnp

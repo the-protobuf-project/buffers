@@ -1,0 +1,80 @@
+syntax = "proto3";
+package probe.opt.v1;
+import "buffers/v1/annotations.proto";
+
+option (buffers.v1.file) = {
+  namespace: "opt.ns"
+  capnp_id: 1311768467294899695
+  ros_package: "opt_pkg"
+  jvm_package: "com.opt"
+  file_id: "OPTF"
+  file_extension: "opt"
+  fbs_include: ["other.fbs", "more.fbs"]
+};
+
+message Pt {
+  option (buffers.v1.message) = {
+    layout: LAYOUT_STRUCT
+    capnp_id: 1311768467294899696
+    fbs_original_order: true
+  };
+  float x = 1;
+  float y = 2 [(buffers.v1.field) = {ordinal: 5}];
+  int32 z = 3;
+}
+
+message Root {
+  option (buffers.v1.message) = {
+    layout: LAYOUT_TABLE
+    targets: ["flatbuffers", "capnp"]
+    fbs_root: true
+  };
+  string id = 1 [(buffers.v1.field) = {key: true max_len: 16}];
+  repeated float samples = 2 [(buffers.v1.field) = {fixed_len: 4 shared: true}];
+  string name = 3 [(buffers.v1.field) = {max_len: 32 ros_default: "unnamed"}];
+  string hidden = 4 [(buffers.v1.field) = {skip: true}];
+  int64 grouped = 5 [(buffers.v1.field) = {capnp_group: "g1"}];
+  int64 grouped2 = 6 [(buffers.v1.field) = {capnp_group: "g1"}];
+  int32 only_fb = 7 [(buffers.v1.field) = {targets: ["flatbuffers"]}];
+  Pt pt = 8;
+  int32 pinned = 9 [(buffers.v1.field) = {ordinal: 12}];
+  repeated int32 ints = 10 [(buffers.v1.field) = {max_len: 8}];
+  bytes blob = 11 [(buffers.v1.field) = {max_len: 64}];
+}
+
+message Skipped {
+  option (buffers.v1.message) = {skip: true};
+  string a = 1;
+}
+
+message Typed {
+  option (buffers.v1.message) = {ros_type: "std_msgs/String" targets: ["ros"]};
+  string data = 1;
+}
+
+enum Level {
+  option (buffers.v1.enumeration) = {underlying: INT_WIDTH_UINT8};
+  LEVEL_UNSPECIFIED = 0;
+  LEVEL_LOW = 1 [(buffers.v1.enum_value) = {ordinal: 4}];
+  LEVEL_HIGH = 2 [(buffers.v1.enum_value) = {ordinal: 2}];
+  LEVEL_OFF = 3 [(buffers.v1.enum_value) = {skip: true}];
+}
+
+enum Flags {
+  option (buffers.v1.enumeration) = {underlying: INT_WIDTH_UINT16 bit_flags: true};
+  FLAGS_NONE = 0;
+  FLAGS_A = 1;
+  FLAGS_B = 2;
+  FLAGS_C = 4;
+}
+
+enum Skipme {
+  option (buffers.v1.enumeration) = {skip: true};
+  SKIPME_ZERO = 0;
+}
+
+enum Widths {
+  option (buffers.v1.enumeration) = {underlying: INT_WIDTH_INT64};
+  WIDTHS_ZERO = 0;
+  WIDTHS_ONE = 1;
+}

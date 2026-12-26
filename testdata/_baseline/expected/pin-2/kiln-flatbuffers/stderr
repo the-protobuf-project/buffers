@@ -1,0 +1,209 @@
+protoc-gen-buffers: warning: ordinal: probe.pin.v1.Pair.a: (buffers.v1.field).ordinal pins 2, but buffers.lock records 0; the pin wins and the ledger will be rewritten
+    fix: if the pin is correct this is a one-time adoption; if it is not, every consumer reading slot 0 will start reading the wrong field
+protoc-gen-buffers: warning: ordinal: probe.pin.v1.Pair.c: ordinal 2 is already taken by probe.pin.v1.Pair.a
+    fix: two fields on one slot cannot both be read; remove one of the (buffers.v1.field).ordinal pins
+warning[core::0191::java-multiple-files]: Proto files must set `option java_multiple_files = true;`
+ --> probe/pin/v1/pin.proto:2:1
+  |
+2 | package probe.pin.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-multiple-files
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_multiple_files = true;
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-outer-classname]: Proto files should set `option java_outer_classname = "PinProto"`.
+ --> probe/pin/v1/pin.proto:2:1
+  |
+2 | package probe.pin.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-outer-classname
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_outer_classname = "PinProto";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0191::java-package]: Proto files must set `option java_package`.
+ --> probe/pin/v1/pin.proto:2:1
+  |
+2 | package probe.pin.v1;
+  | ^^^^^^^^^^^^^^^^^^^^^
+  = help: see https://linter.aip.dev/191/java-package
+help: add the option (maybe-incorrect)
+  |
+4 |
+5 | option java_package = "com.probe.pin.v1";
+  | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 |
+
+warning[core::0192::has-comments]: Missing comment over "Pair".
+ --> probe/pin/v1/pin.proto:5:9
+  |
+5 | message Pair {
+  |         ^^^^
+  = help: see https://linter.aip.dev/192/has-comments
+
+warning[core::0192::has-comments]: Missing comment over "a".
+ --> probe/pin/v1/pin.proto:6:10
+  |
+6 |   string a = 1 [(buffers.v1.field) = {ordinal: 2}];
+  |          ^
+
+warning[core::0192::has-comments]: Missing comment over "b".
+ --> probe/pin/v1/pin.proto:7:10
+  |
+7 |   string b = 2 [(buffers.v1.field) = {ordinal: 1}];
+  |          ^
+
+warning[core::0192::has-comments]: Missing comment over "c".
+ --> probe/pin/v1/pin.proto:8:10
+  |
+8 |   string c = 3;
+  |          ^
+
+warning[core::0191::file-layout]: Messages should precede all top-level enums.
+  --> probe/pin/v1/pin.proto:10:6
+   |
+10 | enum Pick {
+   |      ^^^^
+   = help: see https://linter.aip.dev/191/file-layout
+
+warning[core::0192::has-comments]: Missing comment over "Pick".
+  --> probe/pin/v1/pin.proto:10:6
+   |
+10 | enum Pick {
+   |      ^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PICK_UNSPECIFIED".
+  --> probe/pin/v1/pin.proto:11:3
+   |
+11 |   PICK_UNSPECIFIED = 0;
+   |   ^^^^^^^^^^^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PICK_X".
+  --> probe/pin/v1/pin.proto:12:3
+   |
+12 |   PICK_X = 1 [(buffers.v1.enum_value) = {ordinal: 2}];
+   |   ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "PICK_Y".
+  --> probe/pin/v1/pin.proto:13:3
+   |
+13 |   PICK_Y = 2 [(buffers.v1.enum_value) = {ordinal: 1}];
+   |   ^^^^^^
+
+warning[core::0192::has-comments]: Missing comment over "Req".
+  --> probe/pin/v1/pin.proto:15:9
+   |
+15 | message Req { string n = 1; }
+   |         ^^^
+
+warning[core::0192::has-comments]: Missing comment over "n".
+  --> probe/pin/v1/pin.proto:15:22
+   |
+15 | message Req { string n = 1; }
+   |                      ^
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "n" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/pin/v1/pin.proto:15:22
+   |
+15 | message Req { string n = 1; }
+   |                      ^
+   = help: see https://linter.aip.dev/203/field-behavior-required
+
+warning[core::0203::field-behavior-required]: google.api.field_behavior annotation must be set on "n" and contain one of, "{"IMMUTABLE", "OPTIONAL", "OUTPUT_ONLY", "REQUIRED"}"
+  --> probe/pin/v1/pin.proto:15:22
+   |
+15 | message Req { string n = 1; }
+   |                      ^
+
+warning[core::0191::file-layout]: Services should precede all messages.
+  --> probe/pin/v1/pin.proto:16:9
+   |
+16 | service Svc {
+   |         ^^^
+
+warning[core::0192::has-comments]: Missing comment over "Svc".
+  --> probe/pin/v1/pin.proto:16:9
+   |
+16 | service Svc {
+   |         ^^^
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/pin/v1/pin.proto:17:7
+   |
+17 |   rpc One(Req) returns (Pair) { option (buffers.v1.method) = {ordinal: 2}; }
+   |       ^^^
+   = help: see https://linter.aip.dev/127/http-annotation
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/pin/v1/pin.proto:17:7
+   |
+17 |   rpc One(Req) returns (Pair) { option (buffers.v1.method) = {ordinal: 2}; }
+   |       ^^^
+   = help: see https://linter.aip.dev/136/verb-noun
+
+warning[core::0192::has-comments]: Missing comment over "One".
+  --> probe/pin/v1/pin.proto:17:7
+   |
+17 |   rpc One(Req) returns (Pair) { option (buffers.v1.method) = {ordinal: 2}; }
+   |       ^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "OneRequest".
+  --> probe/pin/v1/pin.proto:17:11
+   |
+17 |   rpc One(Req) returns (Pair) { option (buffers.v1.method) = {ordinal: 2}; }
+   |           ^^^
+   = help: see https://linter.aip.dev/136/request-message-name
+help: use OneRequest (maybe-incorrect)
+   |
+17 |   rpc One(OneRequest) returns (Pair) { option (buffers.v1.method) = {ordinal: 2}; }
+   |           ~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Pair".
+  --> probe/pin/v1/pin.proto:17:25
+   |
+17 |   rpc One(Req) returns (Pair) { option (buffers.v1.method) = {ordinal: 2}; }
+   |                         ^^^^
+   = help: see https://linter.aip.dev/136/response-message-name
+
+warning[core::0127::http-annotation]: RPCs must include HTTP definitions using the `google.api.http` annotation.
+  --> probe/pin/v1/pin.proto:18:7
+   |
+18 |   rpc Two(Req) returns (Pair) { option (buffers.v1.method) = {ordinal: 1}; }
+   |       ^^^
+
+warning[core::0136::verb-noun]: Custom methods should be named using a verb followed by a noun.
+  --> probe/pin/v1/pin.proto:18:7
+   |
+18 |   rpc Two(Req) returns (Pair) { option (buffers.v1.method) = {ordinal: 1}; }
+   |       ^^^
+
+warning[core::0192::has-comments]: Missing comment over "Two".
+  --> probe/pin/v1/pin.proto:18:7
+   |
+18 |   rpc Two(Req) returns (Pair) { option (buffers.v1.method) = {ordinal: 1}; }
+   |       ^^^
+
+warning[core::0136::request-message-name]: Request message should be named after the RPC, i.e. "TwoRequest".
+  --> probe/pin/v1/pin.proto:18:11
+   |
+18 |   rpc Two(Req) returns (Pair) { option (buffers.v1.method) = {ordinal: 1}; }
+   |           ^^^
+help: use TwoRequest (maybe-incorrect)
+   |
+18 |   rpc Two(TwoRequest) returns (Pair) { option (buffers.v1.method) = {ordinal: 1}; }
+   |           ~~~~~~~~~~
+
+warning[core::0136::response-message-name]: Custom methods should return a message matching the RPC name, with a `Response` suffix, or the resource being operated on, not "Pair".
+  --> probe/pin/v1/pin.proto:18:25
+   |
+18 |   rpc Two(Req) returns (Pair) { option (buffers.v1.method) = {ordinal: 1}; }
+   |                         ^^^^
+
+28 warnings

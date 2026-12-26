@@ -1,0 +1,14 @@
+file path="probe/col/v1/col.proto" package="probe.col.v1" doc="" namespace="probe.col.v1" ros_package="probe_col_v1" jvm_package="probe.col.v1" go_import="" go_package="" capnp_id=14999302038882359262 identifier="" extension="" includes=[] generate=true
+message node="probe.col.v1.In" name="In" package="probe.col.v1" file="probe/col/v1/col.proto" doc="" layout="table" capnp_id=10834610847511402701 ros_name="In" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.col.v1.In" node="probe.col.v1.In.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.col.v1.Out" name="Out" package="probe.col.v1" file="probe/col/v1/col.proto" doc="" layout="table" capnp_id=11884890597234031984 ros_name="Out" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.col.v1.Out" node="probe.col.v1.Out.b" number=1 ordinal=0 ordinal_source="derived" name="b" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+service node="probe.col.v1.First" name="First" package="probe.col.v1" file="probe/col/v1/col.proto" doc="" capnp_interface=true capnp_id=13088920875983443138 ros_service=true targets=[] skip=false
+method service="probe.col.v1.First" node="probe.col.v1.First.Do" name="Do" doc="" input="probe.col.v1.In" output="probe.col.v1.Out" client_stream=false server_stream=false transport="call" topic="do" ros_name="Do" ordinal=0 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+service node="probe.col.v1.Second" name="Second" package="probe.col.v1" file="probe/col/v1/col.proto" doc="" capnp_interface=true capnp_id=13888006585642345379 ros_service=true targets=[] skip=false
+method service="probe.col.v1.Second" node="probe.col.v1.Second.Do" name="Do" doc="" input="probe.col.v1.In" output="probe.col.v1.Out" client_stream=false server_stream=false transport="call" topic="do" ros_name="Do" ordinal=0 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+lock version=1
+lock-field message="probe.col.v1.In" number=1 ordinal=0 name="a"
+lock-field message="probe.col.v1.Out" number=1 ordinal=0 name="b"
+lock-method service="probe.col.v1.First" name="Do" ordinal=0
+lock-method service="probe.col.v1.Second" name="Do" ordinal=0

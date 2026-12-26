@@ -1,0 +1,127 @@
+file path="probe/nested/v1/nested.proto" package="probe.nested.v1" doc="" namespace="probe.nested.v1" ros_package="probe_nested_v1" jvm_package="probe.nested.v1" go_import="" go_package="" capnp_id=15556181115253176555 identifier="" extension="" includes=[] generate=true
+message node="probe.nested.v1.Outer" name="Outer" package="probe.nested.v1" file="probe/nested/v1/nested.proto" doc="" layout="table" capnp_id=13799948419594916329 ros_name="Outer" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.nested.v1.Outer" node="probe.nested.v1.Outer.mid" number=1 ordinal=0 ordinal_source="derived" name="mid" doc="" kind="message" message="probe.nested.v1.Outer.Mid" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.nested.v1.Outer" node="probe.nested.v1.Outer.deep" number=2 ordinal=1 ordinal_source="derived" name="deep" doc="" kind="message" message="probe.nested.v1.Outer.Mid.Inner" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.nested.v1.Outer" node="probe.nested.v1.Outer.leaf" number=3 ordinal=2 ordinal_source="derived" name="leaf" doc="" kind="message" message="probe.nested.v1.Outer.Mid.Inner.Leaf" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.nested.v1.Outer" node="probe.nested.v1.Outer.other" number=4 ordinal=3 ordinal_source="derived" name="other" doc="" kind="message" message="probe.nested.v1.Outer.Other" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.nested.v1.Outer" node="probe.nested.v1.Outer.status" number=5 ordinal=4 ordinal_source="derived" name="status" doc="" kind="enum" message="" enum="probe.nested.v1.Outer.Status" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.nested.v1.Outer.Mid" name="Mid" package="probe.nested.v1" file="probe/nested/v1/nested.proto" doc="" layout="table" capnp_id=16583756830429303000 ros_name="Mid" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.nested.v1.Outer.Mid" node="probe.nested.v1.Outer.Mid.inner" number=1 ordinal=0 ordinal_source="derived" name="inner" doc="" kind="message" message="probe.nested.v1.Outer.Mid.Inner" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.nested.v1.Outer.Mid" node="probe.nested.v1.Outer.Mid.other" number=2 ordinal=1 ordinal_source="derived" name="other" doc="" kind="message" message="probe.nested.v1.Outer.Other.Inner" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.nested.v1.Outer.Mid" node="probe.nested.v1.Outer.Mid.e" number=3 ordinal=2 ordinal_source="derived" name="e" doc="" kind="enum" message="" enum="probe.nested.v1.Outer.Mid.EM" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.nested.v1.Outer.Mid.Inner" name="Inner" package="probe.nested.v1" file="probe/nested/v1/nested.proto" doc="" layout="table" capnp_id=9410404102715245572 ros_name="Inner" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.nested.v1.Outer.Mid.Inner" node="probe.nested.v1.Outer.Mid.Inner.e" number=1 ordinal=0 ordinal_source="derived" name="e" doc="" kind="enum" message="" enum="probe.nested.v1.Outer.Mid.Inner.E" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.nested.v1.Outer.Mid.Inner" node="probe.nested.v1.Outer.Mid.Inner.leaf" number=2 ordinal=1 ordinal_source="derived" name="leaf" doc="" kind="message" message="probe.nested.v1.Outer.Mid.Inner.Leaf" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.nested.v1.Outer.Mid.Inner.Leaf" name="Leaf" package="probe.nested.v1" file="probe/nested/v1/nested.proto" doc="" layout="table" capnp_id=13867388690089225705 ros_name="Leaf" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.nested.v1.Outer.Mid.Inner.Leaf" node="probe.nested.v1.Outer.Mid.Inner.Leaf.v" number=1 ordinal=0 ordinal_source="derived" name="v" doc="" kind="int32" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+enum node="probe.nested.v1.Outer.Mid.Inner.E" name="E" package="probe.nested.v1" file="probe/nested/v1/nested.proto" doc="" underlying="unspecified" underlying_code=0 bit_flags=false skip=false
+value enum="probe.nested.v1.Outer.Mid.Inner.E" node="probe.nested.v1.Outer.Mid.Inner.E0" name="E0" number=0 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.nested.v1.Outer.Mid.Inner.E" node="probe.nested.v1.Outer.Mid.Inner.E1" name="E1" number=1 ordinal=1 ordinal_source="derived" doc="" skip=false
+enum node="probe.nested.v1.Outer.Mid.EM" name="EM" package="probe.nested.v1" file="probe/nested/v1/nested.proto" doc="" underlying="unspecified" underlying_code=0 bit_flags=false skip=false
+value enum="probe.nested.v1.Outer.Mid.EM" node="probe.nested.v1.Outer.Mid.EM0" name="EM0" number=0 ordinal=0 ordinal_source="derived" doc="" skip=false
+message node="probe.nested.v1.Outer.Other" name="Other" package="probe.nested.v1" file="probe/nested/v1/nested.proto" doc="" layout="table" capnp_id=16977030470800365911 ros_name="Other" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+message node="probe.nested.v1.Outer.Other.Inner" name="Inner" package="probe.nested.v1" file="probe/nested/v1/nested.proto" doc="" layout="table" capnp_id=17878542672816950967 ros_name="Inner" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.nested.v1.Outer.Other.Inner" node="probe.nested.v1.Outer.Other.Inner.s" number=1 ordinal=0 ordinal_source="derived" name="s" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+enum node="probe.nested.v1.Outer.Status" name="Status" package="probe.nested.v1" file="probe/nested/v1/nested.proto" doc="" underlying="unspecified" underlying_code=0 bit_flags=false skip=false
+value enum="probe.nested.v1.Outer.Status" node="probe.nested.v1.Outer.STATUS_UNSPECIFIED" name="STATUS_UNSPECIFIED" number=0 ordinal=0 ordinal_source="derived" doc="" skip=false
+value enum="probe.nested.v1.Outer.Status" node="probe.nested.v1.Outer.STATUS_OK" name="STATUS_OK" number=1 ordinal=1 ordinal_source="derived" doc="" skip=false
+message node="probe.nested.v1.Sibling" name="Sibling" package="probe.nested.v1" file="probe/nested/v1/nested.proto" doc="" layout="table" capnp_id=10400287142876473285 ros_name="Sibling" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.nested.v1.Sibling" node="probe.nested.v1.Sibling.e" number=1 ordinal=0 ordinal_source="derived" name="e" doc="" kind="enum" message="" enum="probe.nested.v1.Outer.Mid.Inner.E" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.nested.v1.Sibling" node="probe.nested.v1.Sibling.o" number=2 ordinal=1 ordinal_source="derived" name="o" doc="" kind="message" message="probe.nested.v1.Outer.Other.Inner" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.nested.v1.Sibling" node="probe.nested.v1.Sibling.st" number=3 ordinal=2 ordinal_source="derived" name="st" doc="" kind="enum" message="" enum="probe.nested.v1.Outer.Status" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.nested.v1.Inner" name="Inner" package="probe.nested.v1" file="probe/nested/v1/nested.proto" doc="" layout="table" capnp_id=16886364763164378091 ros_name="Inner" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.nested.v1.Inner" node="probe.nested.v1.Inner.top" number=1 ordinal=0 ordinal_source="derived" name="top" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.nested.v1.Uses" name="Uses" package="probe.nested.v1" file="probe/nested/v1/nested.proto" doc="" layout="table" capnp_id=15463335071141255662 ros_name="Uses" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.nested.v1.Uses" node="probe.nested.v1.Uses.i" number=1 ordinal=0 ordinal_source="derived" name="i" doc="" kind="message" message="probe.nested.v1.Inner" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.nested.v1.Uses" node="probe.nested.v1.Uses.j" number=2 ordinal=1 ordinal_source="derived" name="j" doc="" kind="message" message="probe.nested.v1.Outer.Mid.Inner" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+imported-message node="buffers.v1.EnumOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="buffers.v1.EnumValueOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.FieldOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="buffers.v1.FileOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MessageOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MethodOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="buffers.v1.OneofOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.ServiceOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.DescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.DescriptorProto.ExtensionRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.DescriptorProto.ReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.EnumDescriptorProto.EnumReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.EnumValueDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.EnumValueOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.ExtensionRangeOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.ExtensionRangeOptions.Declaration" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FeatureSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="google.protobuf.FeatureSet.ProtoLimitsFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSet.VisibilityFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSetDefaults" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FieldDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.FieldOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FieldOptions.EditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.FieldOptions.FeatureSupport" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FileDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FileDescriptorSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.FileOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=21
+imported-message node="google.protobuf.GeneratedCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.GeneratedCodeInfo.Annotation" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.MessageOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.MethodDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.MethodOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.OneofDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.OneofOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.ServiceDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.ServiceOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.SourceCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.SourceCodeInfo.Location" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.UninterpretedOption" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.UninterpretedOption.NamePart" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-enum node="buffers.v1.IntWidth" file="buffers/v1/schema.proto" values=9
+imported-enum node="buffers.v1.Layout" file="buffers/v1/schema.proto" values=3
+imported-enum node="buffers.v1.Transport" file="buffers/v1/rpc.proto" values=4
+imported-enum node="google.protobuf.Edition" file="google/protobuf/descriptor.proto" values=14
+imported-enum node="google.protobuf.ExtensionRangeOptions.VerificationState" file="google/protobuf/descriptor.proto" values=2
+imported-enum node="google.protobuf.FeatureSet.EnforceNamingStyle" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.EnumType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.FieldPresence" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.JsonFormat" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.MessageEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.RepeatedFieldEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.Utf8Validation" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.VisibilityFeature.DefaultSymbolVisibility" file="google/protobuf/descriptor.proto" values=5
+imported-enum node="google.protobuf.FieldDescriptorProto.Label" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldDescriptorProto.Type" file="google/protobuf/descriptor.proto" values=18
+imported-enum node="google.protobuf.FieldOptions.CType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.JSType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionRetention" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionTargetType" file="google/protobuf/descriptor.proto" values=10
+imported-enum node="google.protobuf.FileOptions.OptimizeMode" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.GeneratedCodeInfo.Annotation.Semantic" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.MethodOptions.IdempotencyLevel" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.SymbolVisibility" file="google/protobuf/descriptor.proto" values=3
+lock version=1
+lock-field message="probe.nested.v1.Inner" number=1 ordinal=0 name="top"
+lock-field message="probe.nested.v1.Outer" number=1 ordinal=0 name="mid"
+lock-field message="probe.nested.v1.Outer" number=2 ordinal=1 name="deep"
+lock-field message="probe.nested.v1.Outer" number=3 ordinal=2 name="leaf"
+lock-field message="probe.nested.v1.Outer" number=4 ordinal=3 name="other"
+lock-field message="probe.nested.v1.Outer" number=5 ordinal=4 name="status"
+lock-field message="probe.nested.v1.Outer.Mid" number=1 ordinal=0 name="inner"
+lock-field message="probe.nested.v1.Outer.Mid" number=2 ordinal=1 name="other"
+lock-field message="probe.nested.v1.Outer.Mid" number=3 ordinal=2 name="e"
+lock-field message="probe.nested.v1.Outer.Mid.Inner" number=1 ordinal=0 name="e"
+lock-field message="probe.nested.v1.Outer.Mid.Inner" number=2 ordinal=1 name="leaf"
+lock-field message="probe.nested.v1.Outer.Mid.Inner.Leaf" number=1 ordinal=0 name="v"
+lock-field message="probe.nested.v1.Outer.Other.Inner" number=1 ordinal=0 name="s"
+lock-field message="probe.nested.v1.Sibling" number=1 ordinal=0 name="e"
+lock-field message="probe.nested.v1.Sibling" number=2 ordinal=1 name="o"
+lock-field message="probe.nested.v1.Sibling" number=3 ordinal=2 name="st"
+lock-field message="probe.nested.v1.Uses" number=1 ordinal=0 name="i"
+lock-field message="probe.nested.v1.Uses" number=2 ordinal=1 name="j"
+lock-value enum="probe.nested.v1.Outer.Mid.EM" number=0 ordinal=0 name="EM0"
+lock-value enum="probe.nested.v1.Outer.Mid.Inner.E" number=0 ordinal=0 name="E0"
+lock-value enum="probe.nested.v1.Outer.Mid.Inner.E" number=1 ordinal=1 name="E1"
+lock-value enum="probe.nested.v1.Outer.Status" number=0 ordinal=0 name="STATUS_UNSPECIFIED"
+lock-value enum="probe.nested.v1.Outer.Status" number=1 ordinal=1 name="STATUS_OK"

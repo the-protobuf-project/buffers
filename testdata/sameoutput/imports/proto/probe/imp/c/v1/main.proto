@@ -1,0 +1,26 @@
+syntax = "proto3";
+package probe.imp.c.v1;
+import "probe/imp/c/v1/public.proto";
+import "probe/imp/b/v1/item.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/any.proto";
+option (buffers.v1.file) = {namespace: "imp.main" ros_package: "imp_main"};
+
+// Uses both Items.
+message Use {
+  // From A.
+  probe.imp.a.v1.Item a = 1;
+  // From B.
+  probe.imp.b.v1.Item b = 2;
+  probe.imp.a.v1.Item.Inner ai = 3;
+  probe.imp.b.v1.Item.Inner bi = 4;
+  probe.imp.a.v1.Item.Inner.Kind kind = 5;
+  probe.imp.a.v1.Item.Mode mode = 6;
+  probe.imp.a.v1.Level la = 7;
+  probe.imp.b.v1.Level lb = 8;
+  FromPublic p = 9;
+  google.protobuf.Timestamp ts = 10;
+  google.protobuf.Any any = 11;
+  repeated probe.imp.a.v1.Item items = 12;
+  map<string, probe.imp.b.v1.Item> bm = 13;
+}

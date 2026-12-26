@@ -1,0 +1,107 @@
+file path="probe/recur/v1/recur.proto" package="probe.recur.v1" doc="" namespace="probe.recur.v1" ros_package="probe_recur_v1" jvm_package="probe.recur.v1" go_import="" go_package="" capnp_id=18195466243954941560 identifier="" extension="" includes=[] generate=true
+message node="probe.recur.v1.Node" name="Node" package="probe.recur.v1" file="probe/recur/v1/recur.proto" doc="" layout="table" capnp_id=11158058748532710661 ros_name="Node" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.recur.v1.Node" node="probe.recur.v1.Node.next" number=1 ordinal=0 ordinal_source="derived" name="next" doc="" kind="message" message="probe.recur.v1.Node" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.recur.v1.Node" node="probe.recur.v1.Node.children" number=2 ordinal=1 ordinal_source="derived" name="children" doc="" kind="message" message="probe.recur.v1.Node" enum="" wellknown="none" repeated=true optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.recur.v1.Node" node="probe.recur.v1.Node.by_name" number=3 ordinal=2 ordinal_source="derived" name="by_name" doc="" kind="map" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=true map_value_set=true
+map-key owner="probe.recur.v1.Node.by_name" node="" number=1 ordinal=0 ordinal_source="derived" name="key" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+map-value owner="probe.recur.v1.Node.by_name" node="" number=2 ordinal=0 ordinal_source="derived" name="value" doc="" kind="message" message="probe.recur.v1.Node" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.recur.v1.Node" node="probe.recur.v1.Node.left" number=4 ordinal=3 ordinal_source="derived" name="left" doc="" kind="message" message="probe.recur.v1.Node" enum="" wellknown="none" repeated=false optional=false oneof="probe.recur.v1.Node.v" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.recur.v1.Node" node="probe.recur.v1.Node.leaf" number=5 ordinal=4 ordinal_source="derived" name="leaf" doc="" kind="message" message="probe.recur.v1.Leaf" enum="" wellknown="none" repeated=false optional=false oneof="probe.recur.v1.Node.v" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.recur.v1.Node" node="probe.recur.v1.Node.maybe" number=6 ordinal=5 ordinal_source="derived" name="maybe" doc="" kind="message" message="probe.recur.v1.Node" enum="" wellknown="none" repeated=false optional=true oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+oneof node="probe.recur.v1.Node.v" name="v" doc="" parent="probe.recur.v1.Node" union_name="NodeV" skip=false arms=["probe.recur.v1.Node.left" "probe.recur.v1.Node.leaf"]
+message node="probe.recur.v1.Node.ByNameEntry" name="ByNameEntry" package="probe.recur.v1" file="probe/recur/v1/recur.proto" doc="" layout="table" capnp_id=11857163722612274631 ros_name="ByNameEntry" targets=[] skip=false original_order=false fbs_root=false map_entry=true wellknown="none"
+field owner="probe.recur.v1.Node.ByNameEntry" node="probe.recur.v1.Node.ByNameEntry.key" number=1 ordinal=0 ordinal_source="derived" name="key" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.recur.v1.Node.ByNameEntry" node="probe.recur.v1.Node.ByNameEntry.value" number=2 ordinal=0 ordinal_source="derived" name="value" doc="" kind="message" message="probe.recur.v1.Node" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.recur.v1.Leaf" name="Leaf" package="probe.recur.v1" file="probe/recur/v1/recur.proto" doc="" layout="table" capnp_id=12015523651166685114 ros_name="Leaf" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.recur.v1.Leaf" node="probe.recur.v1.Leaf.tree" number=1 ordinal=0 ordinal_source="derived" name="tree" doc="" kind="message" message="probe.recur.v1.Tree" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.recur.v1.Tree" name="Tree" package="probe.recur.v1" file="probe/recur/v1/recur.proto" doc="" layout="table" capnp_id=11565400158543419552 ros_name="Tree" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.recur.v1.Tree" node="probe.recur.v1.Tree.leaves" number=1 ordinal=0 ordinal_source="derived" name="leaves" doc="" kind="message" message="probe.recur.v1.Leaf" enum="" wellknown="none" repeated=true optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.recur.v1.Tree" node="probe.recur.v1.Tree.parent" number=2 ordinal=1 ordinal_source="derived" name="parent" doc="" kind="message" message="probe.recur.v1.Tree" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.recur.v1.A" name="A" package="probe.recur.v1" file="probe/recur/v1/recur.proto" doc="" layout="table" capnp_id=10933991353978837473 ros_name="A" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.recur.v1.A" node="probe.recur.v1.A.b" number=1 ordinal=0 ordinal_source="derived" name="b" doc="" kind="message" message="probe.recur.v1.B" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.recur.v1.B" name="B" package="probe.recur.v1" file="probe/recur/v1/recur.proto" doc="" layout="table" capnp_id=9285828364892392209 ros_name="B" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.recur.v1.B" node="probe.recur.v1.B.c" number=1 ordinal=0 ordinal_source="derived" name="c" doc="" kind="message" message="probe.recur.v1.C" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.recur.v1.C" name="C" package="probe.recur.v1" file="probe/recur/v1/recur.proto" doc="" layout="table" capnp_id=10693010041992090431 ros_name="C" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.recur.v1.C" node="probe.recur.v1.C.a" number=1 ordinal=0 ordinal_source="derived" name="a" doc="" kind="message" message="probe.recur.v1.A" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+field owner="probe.recur.v1.C" node="probe.recur.v1.C.as" number=2 ordinal=1 ordinal_source="derived" name="as" doc="" kind="message" message="probe.recur.v1.A" enum="" wellknown="none" repeated=true optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+imported-message node="buffers.v1.EnumOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="buffers.v1.EnumValueOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.FieldOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="buffers.v1.FileOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MessageOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MethodOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="buffers.v1.OneofOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.ServiceOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.DescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.DescriptorProto.ExtensionRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.DescriptorProto.ReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.EnumDescriptorProto.EnumReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.EnumValueDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.EnumValueOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.ExtensionRangeOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.ExtensionRangeOptions.Declaration" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FeatureSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="google.protobuf.FeatureSet.ProtoLimitsFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSet.VisibilityFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSetDefaults" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FieldDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.FieldOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FieldOptions.EditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.FieldOptions.FeatureSupport" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FileDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FileDescriptorSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.FileOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=21
+imported-message node="google.protobuf.GeneratedCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.GeneratedCodeInfo.Annotation" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.MessageOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.MethodDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.MethodOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.OneofDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.OneofOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.ServiceDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.ServiceOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.SourceCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.SourceCodeInfo.Location" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.UninterpretedOption" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.UninterpretedOption.NamePart" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-enum node="buffers.v1.IntWidth" file="buffers/v1/schema.proto" values=9
+imported-enum node="buffers.v1.Layout" file="buffers/v1/schema.proto" values=3
+imported-enum node="buffers.v1.Transport" file="buffers/v1/rpc.proto" values=4
+imported-enum node="google.protobuf.Edition" file="google/protobuf/descriptor.proto" values=14
+imported-enum node="google.protobuf.ExtensionRangeOptions.VerificationState" file="google/protobuf/descriptor.proto" values=2
+imported-enum node="google.protobuf.FeatureSet.EnforceNamingStyle" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.EnumType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.FieldPresence" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.JsonFormat" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.MessageEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.RepeatedFieldEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.Utf8Validation" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.VisibilityFeature.DefaultSymbolVisibility" file="google/protobuf/descriptor.proto" values=5
+imported-enum node="google.protobuf.FieldDescriptorProto.Label" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldDescriptorProto.Type" file="google/protobuf/descriptor.proto" values=18
+imported-enum node="google.protobuf.FieldOptions.CType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.JSType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionRetention" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionTargetType" file="google/protobuf/descriptor.proto" values=10
+imported-enum node="google.protobuf.FileOptions.OptimizeMode" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.GeneratedCodeInfo.Annotation.Semantic" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.MethodOptions.IdempotencyLevel" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.SymbolVisibility" file="google/protobuf/descriptor.proto" values=3
+lock version=1
+lock-field message="probe.recur.v1.A" number=1 ordinal=0 name="b"
+lock-field message="probe.recur.v1.B" number=1 ordinal=0 name="c"
+lock-field message="probe.recur.v1.C" number=1 ordinal=0 name="a"
+lock-field message="probe.recur.v1.C" number=2 ordinal=1 name="as"
+lock-field message="probe.recur.v1.Leaf" number=1 ordinal=0 name="tree"
+lock-field message="probe.recur.v1.Node" number=1 ordinal=0 name="next"
+lock-field message="probe.recur.v1.Node" number=2 ordinal=1 name="children"
+lock-field message="probe.recur.v1.Node" number=3 ordinal=2 name="by_name"
+lock-field message="probe.recur.v1.Node" number=4 ordinal=3 name="left"
+lock-field message="probe.recur.v1.Node" number=5 ordinal=4 name="leaf"
+lock-field message="probe.recur.v1.Node" number=6 ordinal=5 name="maybe"
+lock-field message="probe.recur.v1.Tree" number=1 ordinal=0 name="leaves"
+lock-field message="probe.recur.v1.Tree" number=2 ordinal=1 name="parent"

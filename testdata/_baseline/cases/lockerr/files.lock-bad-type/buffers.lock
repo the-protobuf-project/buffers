@@ -1,0 +1,7 @@
+version: 1
+messages:
+  - message: probe.tiny.v1.Tiny
+    fields:
+      - number: x
+        ordinal: 1
+        name: a

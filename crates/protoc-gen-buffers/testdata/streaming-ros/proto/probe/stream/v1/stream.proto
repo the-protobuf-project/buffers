@@ -1,0 +1,19 @@
+syntax = "proto3";
+package probe.stream.v1;
+import "buffers/v1/annotations.proto";
+
+message Req { string n = 1; }
+message Resp { string v = 1; }
+service Stream {
+  rpc Unary(Req) returns (Resp);
+  rpc ClientStream(stream Req) returns (Resp);
+  rpc ServerStream(Req) returns (stream Resp);
+  rpc Bidi(stream Req) returns (stream Resp);
+}
+service Empty {}
+service OnlyServer {
+  rpc Watch(Req) returns (stream Resp);
+}
+service OnlyClient {
+  rpc Upload(stream Req) returns (Resp);
+}

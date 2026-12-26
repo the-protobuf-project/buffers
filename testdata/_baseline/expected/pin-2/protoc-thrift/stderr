@@ -1,0 +1,4 @@
+protoc-gen-buffers: warning: ordinal: probe.pin.v1.Pair.a: (buffers.v1.field).ordinal pins 2, but buffers.lock records 0; the pin wins and the ledger will be rewritten
+    fix: if the pin is correct this is a one-time adoption; if it is not, every consumer reading slot 0 will start reading the wrong field
+protoc-gen-buffers: warning: ordinal: probe.pin.v1.Pair.c: ordinal 2 is already taken by probe.pin.v1.Pair.a
+    fix: two fields on one slot cannot both be read; remove one of the (buffers.v1.field).ordinal pins

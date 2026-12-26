@@ -1,0 +1,94 @@
+file path="probe/stream/v1/stream.proto" package="probe.stream.v1" doc="" namespace="probe.stream.v1" ros_package="probe_stream_v1" jvm_package="probe.stream.v1" go_import="" go_package="" capnp_id=17137077261560463867 identifier="" extension="" includes=[] generate=true
+message node="probe.stream.v1.Req" name="Req" package="probe.stream.v1" file="probe/stream/v1/stream.proto" doc="" layout="table" capnp_id=10845292971724589356 ros_name="Req" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.stream.v1.Req" node="probe.stream.v1.Req.n" number=1 ordinal=0 ordinal_source="derived" name="n" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+message node="probe.stream.v1.Resp" name="Resp" package="probe.stream.v1" file="probe/stream/v1/stream.proto" doc="" layout="table" capnp_id=10136817426531228428 ros_name="Resp" targets=[] skip=false original_order=false fbs_root=false map_entry=false wellknown="none"
+field owner="probe.stream.v1.Resp" node="probe.stream.v1.Resp.v" number=1 ordinal=0 ordinal_source="derived" name="v" doc="" kind="string" message="" enum="" wellknown="none" repeated=false optional=false oneof="" behavior=[] ref_type="" ref_child=false format="" skip=false key=false shared=false max_len=0 fixed_len=0 ros_default="" capnp_group="" targets=[] map_key_set=false map_value_set=false
+service node="probe.stream.v1.Stream" name="Stream" package="probe.stream.v1" file="probe/stream/v1/stream.proto" doc="" capnp_interface=true capnp_id=17472245504266655383 ros_service=true targets=[] skip=false
+method service="probe.stream.v1.Stream" node="probe.stream.v1.Stream.Unary" name="Unary" doc="" input="probe.stream.v1.Req" output="probe.stream.v1.Resp" client_stream=false server_stream=false transport="call" topic="unary" ros_name="Unary" ordinal=0 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+method service="probe.stream.v1.Stream" node="probe.stream.v1.Stream.ClientStream" name="ClientStream" doc="" input="probe.stream.v1.Req" output="probe.stream.v1.Resp" client_stream=true server_stream=false transport="call" topic="client_stream" ros_name="ClientStream" ordinal=1 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+method service="probe.stream.v1.Stream" node="probe.stream.v1.Stream.ServerStream" name="ServerStream" doc="" input="probe.stream.v1.Req" output="probe.stream.v1.Resp" client_stream=false server_stream=true transport="topic" topic="server_stream" ros_name="ServerStream" ordinal=2 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+method service="probe.stream.v1.Stream" node="probe.stream.v1.Stream.Bidi" name="Bidi" doc="" input="probe.stream.v1.Req" output="probe.stream.v1.Resp" client_stream=true server_stream=true transport="topic" topic="bidi" ros_name="Bidi" ordinal=3 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+service node="probe.stream.v1.Empty" name="Empty" package="probe.stream.v1" file="probe/stream/v1/stream.proto" doc="" capnp_interface=false capnp_id=15874897167380343062 ros_service=false targets=[] skip=false
+service node="probe.stream.v1.OnlyServer" name="OnlyServer" package="probe.stream.v1" file="probe/stream/v1/stream.proto" doc="" capnp_interface=true capnp_id=12755926991379152020 ros_service=false targets=[] skip=false
+method service="probe.stream.v1.OnlyServer" node="probe.stream.v1.OnlyServer.Watch" name="Watch" doc="" input="probe.stream.v1.Req" output="probe.stream.v1.Resp" client_stream=false server_stream=true transport="topic" topic="watch" ros_name="Watch" ordinal=0 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+service node="probe.stream.v1.OnlyClient" name="OnlyClient" package="probe.stream.v1" file="probe/stream/v1/stream.proto" doc="" capnp_interface=true capnp_id=10119448073370980826 ros_service=true targets=[] skip=false
+method service="probe.stream.v1.OnlyClient" node="probe.stream.v1.OnlyClient.Upload" name="Upload" doc="" input="probe.stream.v1.Req" output="probe.stream.v1.Resp" client_stream=true server_stream=false transport="call" topic="upload" ros_name="Upload" ordinal=0 ordinal_source="derived" pattern="Custom" targets=[] skip=false
+imported-message node="buffers.v1.EnumOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="buffers.v1.EnumValueOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.FieldOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="buffers.v1.FileOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MessageOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="buffers.v1.MethodOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="buffers.v1.OneofOptions" file="buffers/v1/schema.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="buffers.v1.ServiceOptions" file="buffers/v1/rpc.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.DescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.DescriptorProto.ExtensionRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.DescriptorProto.ReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.EnumDescriptorProto.EnumReservedRange" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.EnumOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.EnumValueDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.EnumValueOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.ExtensionRangeOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.ExtensionRangeOptions.Declaration" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FeatureSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=9
+imported-message node="google.protobuf.FeatureSet.ProtoLimitsFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSet.VisibilityFeature" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=0
+imported-message node="google.protobuf.FeatureSetDefaults" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.FieldDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=11
+imported-message node="google.protobuf.FieldOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FieldOptions.EditionDefault" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.FieldOptions.FeatureSupport" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.FileDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=14
+imported-message node="google.protobuf.FileDescriptorSet" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.FileOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=21
+imported-message node="google.protobuf.GeneratedCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.GeneratedCodeInfo.Annotation" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.MessageOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.MethodDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=6
+imported-message node="google.protobuf.MethodOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=4
+imported-message node="google.protobuf.OneofDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.OneofOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-message node="google.protobuf.ServiceDescriptorProto" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.ServiceOptions" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=3
+imported-message node="google.protobuf.SourceCodeInfo" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=1
+imported-message node="google.protobuf.SourceCodeInfo.Location" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=5
+imported-message node="google.protobuf.UninterpretedOption" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=7
+imported-message node="google.protobuf.UninterpretedOption.NamePart" file="google/protobuf/descriptor.proto" layout="table" map_entry=false wellknown="none" fields=2
+imported-enum node="buffers.v1.IntWidth" file="buffers/v1/schema.proto" values=9
+imported-enum node="buffers.v1.Layout" file="buffers/v1/schema.proto" values=3
+imported-enum node="buffers.v1.Transport" file="buffers/v1/rpc.proto" values=4
+imported-enum node="google.protobuf.Edition" file="google/protobuf/descriptor.proto" values=14
+imported-enum node="google.protobuf.ExtensionRangeOptions.VerificationState" file="google/protobuf/descriptor.proto" values=2
+imported-enum node="google.protobuf.FeatureSet.EnforceNamingStyle" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.EnumType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.FieldPresence" file="google/protobuf/descriptor.proto" values=4
+imported-enum node="google.protobuf.FeatureSet.JsonFormat" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.MessageEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.RepeatedFieldEncoding" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.Utf8Validation" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FeatureSet.VisibilityFeature.DefaultSymbolVisibility" file="google/protobuf/descriptor.proto" values=5
+imported-enum node="google.protobuf.FieldDescriptorProto.Label" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldDescriptorProto.Type" file="google/protobuf/descriptor.proto" values=18
+imported-enum node="google.protobuf.FieldOptions.CType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.JSType" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionRetention" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.FieldOptions.OptionTargetType" file="google/protobuf/descriptor.proto" values=10
+imported-enum node="google.protobuf.FileOptions.OptimizeMode" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.GeneratedCodeInfo.Annotation.Semantic" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.MethodOptions.IdempotencyLevel" file="google/protobuf/descriptor.proto" values=3
+imported-enum node="google.protobuf.SymbolVisibility" file="google/protobuf/descriptor.proto" values=3
+lock version=1
+lock-field message="probe.stream.v1.Req" number=1 ordinal=0 name="n"
+lock-field message="probe.stream.v1.Resp" number=1 ordinal=0 name="v"
+lock-method service="probe.stream.v1.OnlyClient" name="Upload" ordinal=0
+lock-method service="probe.stream.v1.OnlyServer" name="Watch" ordinal=0
+lock-method service="probe.stream.v1.Stream" name="Unary" ordinal=0
+lock-method service="probe.stream.v1.Stream" name="ClientStream" ordinal=1
+lock-method service="probe.stream.v1.Stream" name="ServerStream" ordinal=2
+lock-method service="probe.stream.v1.Stream" name="Bidi" ordinal=3
+diag index=0 rule="target" node="probe.stream.v1.OnlyClient.Upload" message="client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message" hint="model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip"
+diag index=1 rule="target" node="probe.stream.v1.Stream.Bidi" message="client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message" hint="model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip"
+diag index=2 rule="target" node="probe.stream.v1.Stream.ClientStream" message="client streaming has no equivalent in any buffers target; the method is emitted as a call over its input message" hint="model the stream as a topic the client publishes to, or exclude the method with (buffers.v1.method).skip"

@@ -1,0 +1,3 @@
+syntax = "proto3";
+package probe.top;
+message Top { string x = 1; }

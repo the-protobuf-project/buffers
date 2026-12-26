@@ -1,0 +1,11 @@
+syntax = "proto3";
+package probe.p3.v1;
+import "probe/p3/v1/scalars.proto";
+import "probe/p3/v2/pkg.proto";
+message Uses {
+  Scalars s = 1;
+  probe.p3.v2.Remote r = 2;
+  probe.p3.v2.Remote.Kind k = 3;
+  repeated probe.p3.v2.Remote rs = 4;
+  Mode m = 5;
+}

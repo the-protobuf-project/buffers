@@ -1,0 +1,5 @@
+syntax = "proto3";
+package probe.ord.v1;
+
+message Two { int32 v = 1; }
+enum TwoE { TWOE_ZERO = 0; }

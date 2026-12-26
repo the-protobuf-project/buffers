@@ -1,0 +1,7 @@
+List the targets, their languages, and which toolchains are installed
+
+Usage:
+  buffers targets [flags]
+
+Flags:
+  -h, --help   help for targets

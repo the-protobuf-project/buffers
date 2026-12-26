@@ -1,0 +1,7 @@
+syntax = "proto3";
+package probe.imp.b.v1;
+option go_package = "example.com/imp/b;impb";
+
+// An item of B (same name as A's).
+message Item { int64 id = 1; message Inner { bool flag = 1; } Inner inner = 2; }
+enum Level { LEVEL_UNSPECIFIED = 0; LEVEL_LOW = 1; }

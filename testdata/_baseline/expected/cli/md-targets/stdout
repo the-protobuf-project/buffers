@@ -1,0 +1,23 @@
+TARGET       SCHEMA       TOOLCHAIN                            LANGUAGES
+flatbuffers  .fbs         flatc (installed)                    cpp, csharp, dart, go, java, kotlin, kotlin-kmp, lobster, lua, nim, php, python, rust, swift, ts
+capnp        .capnp       capnp (installed)                    c++, cpp, go, rust, java, kotlin, python, ts, csharp
+thrift       .thrift      thrift (installed)                   c_glib, cl, cpp, d, dart, delphi, erl, go, gv, haxe, html, java, javame, js, json, kotlin, lua, markdown, mmd, netstd, ocaml, perl, php, py, rb, rs, st, swift, xml, xsd
+ros          .msg/.srv    n/a — driven by the consuming build  c, cpp, python
+wire         .gradle.kts  n/a — driven by the consuming build  kotlin, java, swift
+
+ros and wire have no standalone compiler by design: rosidl generates from a .msg
+during a colcon build, and Wire generates from .proto during a Gradle build. In
+both cases the build system owns the invocation, so buffers emits the definitions
+and the wiring and stops there.
+
+Cap'n Proto ships only its C++ generator. Every other language is a separate
+capnpc-<lang> binary you install; the list below shows which are on PATH.
+
+CAPNP GENERATOR         STATUS         INSTALL
+c++ (built into capnp)  installed      
+csharp (capnpc-csharp)  not installed  see https://github.com/c80k/capnproto-dotnet
+go (capnpc-go)          installed      
+java (capnpc-java)      not installed  see https://github.com/capnproto/capnproto-java
+kotlin (capnpc-java)    not installed  see https://github.com/capnproto/capnproto-java
+rust (capnpc-rust)      installed      
+ts (capnpc-ts)          not installed  npm install -g capnpc-ts
