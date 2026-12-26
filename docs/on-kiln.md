@@ -60,7 +60,7 @@ The header block is the one thing not compared: the compiler line of it differs 
 
 ## Before releasing
 
-One list. Item 3 is done; the others are not.
+One list. Items 3 and 4 are done; the others are not.
 
 1. **Remove the Go tree and GoReleaser**, in a commit of their own, after the decisions below: `plugin/cmd` and `plugin/factory`, `scripts/docaudit`, `.golangci.yaml`, `.github/release/goreleaser.yaml`, `release.yaml` (`release-rust.yaml` takes over the tag trigger; it runs by hand only until then), the Go jobs of `test.yaml` and `lint.yaml`, the Go recipes of `justfile` and the Go part of `scripts/audit.sh`. `go.mod` shrinks to the protobuf runtime and its header comment, which describes protokit, is rewritten; `go.sum` follows. `plugin/pb` stays, and `just rust-go-stubs` must pass before and after. Four things read the Go tree and need a decision first:
    - `plugin/factory/registry/testdata/golden` is read by `crates/protoc-gen-buffers/tests/e2e/golden.rs` and `style.rs` and by `go_goldens` in `BUILD.bazel`: keep the directory, or move it and change those three together. The goldens themselves are never rewritten.
@@ -69,7 +69,7 @@ One list. Item 3 is done; the others are not.
    - [out-of-scope.md](out-of-scope.md) cites files of the Go tree and lines of the README by number, and the README has changed.
 2. **What is left for Bazel.** Bazel has run (9.4.0 and 8.9.0; see R5 in [differences.md](differences.md)). Under Bazel, kiln-abi comes from crates.io through crate_universe at the version `Cargo.lock` pins (0.4.4), like every other crate, with no overrides (R8). Change kiln-abi only in `Cargo.toml`: `cargo update -p kiln-abi`, then `CARGO_BAZEL_REPIN=1 bazel build //...` to regenerate `Cargo.Bazel.lock`. Nothing else in `MODULE.bazel` changes. CI has no Bazel job that has run.
 3. **The timing table.** Done: [timing.md](timing.md) and the timing section of the README hold the table, with the scripts, the method and the raw numbers.
-4. **The decisions in [differences.md](differences.md).** Settled: E13, E14, H16, R8 and the accepted list ("done as decided on 2026-12-26" or "accepted by the maintainer, 2026-12-26"). Every other row still waits for the maintainer: accept, change or confirm gone.
+4. **The decisions in [differences.md](differences.md).** Done: every row is settled.
 5. **kiln issues.** Five are filed (the-protobuf-project/kiln#118 to #122). Each has a repro against kiln 0.4.4.
    - *ir: Oneof has no options, comment or span* (the-protobuf-project/kiln#118). `oneof shape { option (buffers.v1.oneof) = {union_type: "ShapeU"}; string circle = 6; }` under a comment, then `kiln --emit=ir-json -I . -I PROTO_ROOT .` gives `"oneofs":[{"name":"shape"}]`; the options of file, message, field, enum, enum value, service and method of the same file are there. Expected: a oneof is a node like the others.
    - *ir: File has no comment* (the-protobuf-project/kiln#119). A file whose first lines are `// Doc on syntax.` and `syntax = "proto3";` gives `{"name","span","package","syntax","json_format"}` and no comment; the comment is path 12 of protoc's source info.
@@ -79,11 +79,11 @@ One list. Item 3 is done; the others are not.
    - Already open: kiln issue 113, no windows-arm64 release. The Windows arm64 archive is built but the plugin cannot run there until kiln has one; whether the amd64 kiln runs under emulation is not tested.
 6. **Version stamping.** Both binaries read `BUFFERS_VERSION` when they are built and say `dev` without it. `release-rust.yaml` sets it from the tag and checks both `--version` outputs. Nothing sets it for a Bazel build, and the Bazel source archive that `.bcr/source.template.json` names (`tpp_buffers-VERSION.tar.gz`) is not made by any workflow; `version` in `MODULE.bazel` is meant to be stamped from the tag and is not. The crates say 0.1.0 in `Cargo.toml` and are not published.
 7. **The first release.** `release-rust.yaml` has never run, and none of the other new workflows has run: no CI workflow has run yet, so the CI steps added since (below) have not been seen passing. The checks workflow now runs `scripts/check-bazel-tests.sh` (every `tests/*.rs` file is a Bazel test target) and the self-test of the accepted-differences check. CI also builds flatcc 0.6.4 from its pinned source archive (the project publishes no checksum, so the sha256 was measured) and sets `FLATCC_INCLUDE`. The Homebrew cask (`scripts/release/cask.sh`, which depends on the kiln cask) was written from what GoReleaser wrote and has not been compared with it. `cargo-deny` is not pinned and the `actionlint` pin is unverified (see R4).
-8. **What the README claims about languages.** The language table was measured cell by cell on one machine ([languages.md](languages.md)). Java was generated only, thrift `c_glib` and Dart were not compiled, and ros and wire are schema only.
+8. **What the README claims about languages.** The language table was measured cell by cell on one machine ([languages.md](languages.md)). Java was generated only, thrift `c_glib` and thrift Dart were not compiled, and ros and wire are schema only.
 
 ## Follow-ups
 
 Not part of the release; each is to be decided on its own.
 
 - flatcc refuses five constructs the .fbs output can hold (see N1 in [differences.md](differences.md)): whether to change the emitted .fbs for them is a separate decision.
-- An atomic, merged write of buffers.lock (temp file and rename; keep the entries of files the run was not given): a behaviour change, to be decided on its own. It would make strategy: all unnecessary under buf (L16 in [differences.md](differences.md)).
+- A package spread over several directories still loses the lock entries of the other directories under buf's default strategy (L16 in [differences.md](differences.md)): the lock does not say which file an entry came from.

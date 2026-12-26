@@ -192,10 +192,12 @@ plugins:
       - strict=ordinal:error  # fail the build when a slot moves
 ```
 
-With buf and more than one proto directory, the plugin needs `strategy: all` for a
-complete `buffers.lock`. buf's default runs one plugin process per directory; each
-process rewrites the lock with the files it was given, and the last one wins, so the
-lock holds one directory's entries only. Three lines of `buf.gen.yaml`:
+buf's default runs one plugin process per proto directory, all on one `buffers.lock`.
+The processes take turns, and each keeps the entries of the packages it was not given,
+so the lock is complete either way. Up to v0.2.4 the last process won and the lock held
+one directory only. Set `strategy: all` when one package is spread over several
+directories, because a process replaces every entry of its own packages; it is also
+faster when there are many directories:
 
 ```yaml
   - local: protoc-gen-buffers
@@ -203,7 +205,8 @@ lock holds one directory's entries only. Three lines of `buf.gen.yaml`:
     strategy: all
 ```
 
-(the `opt:` list stays as above). The generated files are the same either way.
+(the `opt:` list stays as above). The generated files are the same either way. A package
+that was deleted leaves its entries in the lock until `buffers generate` rewrites it whole.
 
 ### With kiln
 
@@ -256,9 +259,9 @@ a dash means it does not. `ros` and `wire` are narrow by design rather than by l
 each hands the schema to a build system, colcon for ros and Gradle for wire, and reaches
 the languages that build system supports.
 
-FlatBuffers reaches the most languages: it generates code for all ten below, and seven
-of those are proven by a round trip. Its Rust and Dart output does not compile yet for a
-schema that spans several files or directories; the table says what works instead.
+FlatBuffers reaches the most languages: it generates code for all ten below, and nine
+of those are proven by a round trip. Java is the tenth: its files are generated and were
+not compiled here.
 
 Everything below was earned against this repository's own emitted schema rather
 than read off a feature list. [docs/languages.md](docs/languages.md) repeats it cell
@@ -289,19 +292,19 @@ there comes from a command that it names. How the cells were checked:
 | **C** | yes, through `flatcc` (round trip), for the files it accepts; new in this version | – | generated only: `c_glib`, no runtime here | schema only | – |
 | **C++** | yes (round trip) | yes, built in (round trip) | yes (compiled) | schema only | – |
 | **Go** | yes (round trip) | fails: `capnpc-go` on an enums-only file (`undefined: capnp`) | yes (compiled) | – | – |
-| **Rust** | fails: flatc's multi-file Rust output does not compile | yes, `capnpc-rust` (compiled) | yes, `rs` (compiled) | – | – |
+| **Rust** | yes (round trip) | yes, `capnpc-rust` (compiled) | yes, `rs` (compiled) | – | – |
 | **Python** | yes (round trip) | yes, runtime-loaded (round trip) | fails: four files share one namespace, so `ttypes.py` is overwritten | schema only | – |
 | **Java** | generated only | fails: `capnpc-java` aborts on the service interface | generated only | – | schema only |
 | **Kotlin** | yes (round trip); `kotlin-kmp` fails | fails: the same `capnpc-java` | yes (compiled) | – | schema only |
-| **Dart** | fails: import paths across directories | no generator exists | not run: needs pub.dev | – | – |
+| **Dart** | yes (round trip) | no generator exists | not run: needs pub.dev | – | – |
 | **Swift** | yes (round trip) | no generator exists | no generator in thrift 0.25.0; varies by version | – | schema only |
 | **TypeScript** | yes (round trip) | fails: cross-file imports (`TS2307`) | by hand only, `buffers` refuses `js:ts` | – | – |
 
 Every cell above that does not say yes carries a caveat, and `buffers` reports
 the ones it can foresee rather than letting you meet them as a crash. Each failing
-cell fails the same way on the files of v0.2.4. Two values differ from v0.2.4: the C
-cell, which v0.2.4 refuses, and Thrift C++, which compiled here and did not with
-v0.2.4 (the declaration order of the emitted `.thrift`). The cell by cell table is
+cell fails the same way on the files of v0.2.4. Four values differ from v0.2.4: the C
+cell, which v0.2.4 refuses; FlatBuffers Rust and Dart, which did not compile; and Thrift
+C++, which did not either (the declaration order of the emitted `.thrift`). The cell by cell table is
 [docs/languages.md](docs/languages.md):
 
 - **Python needs no Cap'n Proto generator, and none exists.** pycapnp loads the
@@ -328,13 +331,18 @@ v0.2.4 (the declaration order of the emitted `.thrift`). The cell by cell table 
   checked by hand, 108 are accepted. flatcc is optional in `buffers doctor`, which
   counts it for `--strict` only when `buffers.yaml` asks for `c`. The plugin never
   starts it. See [docs/languages.md](docs/languages.md).
-- **FlatBuffers Rust does not compile.** flatc writes one Rust file per schema file,
-  and `sensors_generated.rs` names `Vector3` without a path (`E0425: cannot find type`).
-  v0.2.4 writes the same files. [docs/languages.md](docs/languages.md)
-- **FlatBuffers Dart and Kotlin-KMP do not compile.** Dart: the import of a file in
-  another directory points at a path that does not exist (the geometry round trip
-  alone passes). Kotlin-KMP: `unresolved reference 'Sensor'`, and 15 of the 23 files
-  flatc writes hold only the header. FlatBuffers Kotlin (the JVM one) round-trips. v0.2.4 is the
+- **FlatBuffers Rust is one module tree.** `buffers` runs flatc once over all the
+  schemas and gets a `mod.rs` and one file per type (`sensors/v_1/sensor_generated.rs`);
+  add the directory to your crate as a module. v0.2.4 wrote one file per schema, which
+  did not compile (`E0425: cannot find type`); delete those files when you upgrade.
+  flatc's Rust still fails for a message named `A` and for some namespaces that repeat
+  a part of their own name. [docs/languages.md](docs/languages.md)
+- **FlatBuffers Dart gets its imports corrected.** flatc writes imports between
+  directories that point at no file, so `buffers` rewrites those lines; the files keep
+  their names and places. A field whose name starts with `_` still fails.
+  [docs/languages.md](docs/languages.md)
+- **FlatBuffers Kotlin-KMP does not compile:** `unresolved reference 'Sensor'`, and 15
+  of the 23 files flatc writes hold only the header. FlatBuffers Kotlin (the JVM one) round-trips. v0.2.4 is the
   same. [docs/languages.md](docs/languages.md)
 - **Cap'n Proto Go fails on this schema.** `capnpc-go` writes `capnp.EnumList`
   without the import into a file that holds only enums; `buffers` warns first. v0.2.4
@@ -953,7 +961,9 @@ Under `kiln` the new plugin is level with the old one (large: 793.9 against
 758.0 ms, within the spread), under `protoc` it is level when warm (large: 465.0
 against 473.7 ms) and slower when cold (800.3), and under `buf` it is slower both
 ways (large: 780.9 cold and 408.2 warm against 307.4); in these runs it was not
-clearly faster in any cell. All cells, the spread, the load readings and the
+clearly faster in any cell. The `buf` rows are from before the plugin processes took
+turns on `buffers.lock`; with that, large under `buf` is 866.9 cold and 538.5 warm
+against 306.7, and `strategy: all` brings it down. All cells, the spread, the load readings and the
 method are in [docs/timing.md](docs/timing.md).
 
 ## Bazel

@@ -124,7 +124,7 @@ The tables are the output of the script, pasted.
 | `c` | round trip (cc -std=c11 -fsyntax-only on 18 headers; cc flatcc_main.c libflatccrt.a; run) | new (N1) |
 | `cpp` | round trip (c++ -std=c++17 -c per *_generated.h; c++ fb_main.cc; run) | yes |
 | `csharp` | generated only (dotnet is not installed) | yes |
-| `dart` | fails (dart analyze (path dependency on flat_buffers); dart run bin/main.dart: error - sensors/v1/sensors_sensors.v1_generated.dart:12:8 - Target of URI doesn't exist: './wellknown_buffers.wellknown_generated.dart' - uri_does_not_exist (1 error(s); geometry round trip ok)) | yes |
+| `dart` | round trip (dart analyze (path dependency on flat_buffers); dart run bin/main.dart) | no: N3 |
 | `go` | round trip (go build ./..., go run ./roundtrip) | yes |
 | `java` | generated only (javac needs the flatbuffers jar, not on this machine) | yes |
 | `kotlin` | round trip (kotlinc -cp flatbuffers-java 26.12.11 (built from source) over every generated .kt and Main.kt; java) | yes |
@@ -134,7 +134,7 @@ The tables are the output of the script, pasted.
 | `nim` | generated only (the generator exited 0 and wrote no file) | yes |
 | `php` | generated only (php is not installed) | yes |
 | `python` | round trip (python3 -P -s python/flatbuffers.py (PYTHONPATH: pip-flatbuffers, the generated directory)) | yes |
-| `rust` | fails (cargo check --offline: src/sensors_generated.rs:416:47: error[E0425]: cannot find type `Vector3` in this scope: not found in this scope src/sensors_generated.rs:420:42: error[E0425]: cannot find type `Vector3` in this scope: not found in this scope src/sensors_generated.rs:430:36: error[E0425]: cannot find type `Vector3` in this scope: not found in this scope ) | yes |
+| `rust` | round trip (cargo check --offline, cargo run --offline --bin roundtrip) | no: N2 |
 | `swift` | round trip (swift build (package over flatbuffers swift/Sources and the generated files); run Roundtrip) | yes |
 | `ts` | round trip (tsc --strict --module nodenext over every .ts and roundtrip.ts, node out/roundtrip.js) | yes |
 
@@ -217,14 +217,14 @@ The tables are the output of the script, pasted.
 
 | Value | flatbuffers | capnp | thrift | ros | wire | all |
 |---|---|---|---|---|---|---|
-| round trip | 7 | 3 | 0 | 0 | 0 | 10 |
+| round trip | 9 | 3 | 0 | 0 | 0 | 12 |
 | compiled | 0 | 1 | 4 | 0 | 0 | 5 |
 | type-checked | 0 | 0 | 0 | 0 | 0 | 0 |
 | syntax-checked | 0 | 0 | 6 | 0 | 0 | 6 |
 | generated only | 6 | 0 | 17 | 0 | 0 | 23 |
 | not run | 0 | 0 | 1 | 3 | 3 | 7 |
 | fails as v0.2.4 reports it | 0 | 3 | 1 | 0 | 0 | 4 |
-| fails | 3 | 2 | 1 | 0 | 0 | 6 |
+| fails | 1 | 2 | 1 | 0 | 0 | 4 |
 
 ### Differences from v0.2.4
 
@@ -280,8 +280,6 @@ them, so v0.2.4 fails the same way on the same files.
 | Cell | What the check found |
 |---|---|
 | flatbuffers `kotlin-kmp` | `unresolved reference 'Sensor'`: 15 of the 23 files that flatc writes hold only the header |
-| flatbuffers `dart` | the import between two files of different directories points at a file that does not exist (`sensors_sensors.v1_generated.dart` imports `./wellknown_buffers.wellknown_generated.dart`); the geometry round trip alone passes |
-| flatbuffers `rust` | flatc writes one Rust file per schema file and `sensors_generated.rs` names `Vector3` without a path, so rustc reports E0425 |
 | capnp `go` | `enums.capnp.go` uses `capnp` without importing it; `buffers` warns of it before it runs: capnpc-go does that for a file that holds only enums |
 | capnp `java`, `kotlin` | capnpc-java is found, and aborts on the interface of `sensors_service.proto` (`interfaces not implemented`); `buffers` warns of it first |
 | capnp `ts` | `TS2307`: the cross-file imports of both generators are relative to the schema root; `buffers` warns of it first |
@@ -293,8 +291,6 @@ them, so v0.2.4 fails the same way on the same files.
 
 Not done; for the maintainer to decide. Each would change what buffers emits or passes to a compiler, so none was done. Each is the same on the files of v0.2.4.
 
-- FlatBuffers Rust: flatc writes one file per schema and names cross-file types without a path; pass flatc's `--rust-module-root-file`, or qualify the types, or use one file.
-- FlatBuffers Dart: the import of a file in another directory points at a path that does not exist; the cause is flatc's file naming across directories.
 - FlatBuffers Kotlin-KMP: flatc leaves 15 of 23 files with only the header; cause not found.
 - Cap'n Proto Go: capnpc-go omits the import in a file that holds only enums; a patched capnpc-go, or one message in that file.
 - Cap'n Proto Java and Kotlin: capnpc-java aborts on the service interface (exclude the service with `(buffers.v1.service).targets`), and it writes a class name from the file name `wellknown.capnp` that javac refuses.
@@ -381,8 +377,8 @@ The versions on the machine of this run; `TOOLS_DIR` holds the others (see
   real thrift headers). With v0.2.4 it failed with `field has incomplete type
   'PointCloud'`: the approved declaration order (H16) puts a struct before the
   structs that hold it.
-- **FlatBuffers C, C++, Go, Kotlin, Python, Swift and TypeScript round-trip** against
-  the real runtime; Rust, Dart and Kotlin-KMP do not compile (see above).
+- **FlatBuffers C, C++, Dart, Go, Kotlin, Python, Rust, Swift and TypeScript round-trip**
+  against the real runtime; Kotlin-KMP does not compile (see above).
 - **Cap'n Proto C++ and Python round-trip**, Rust compiles, Go, Kotlin and
   TypeScript fail for the reasons the tool warns about.
 - **Thrift** compiles for `cpp`, `go`, `rs` and `kotlin`; Dart needs packages from
@@ -451,6 +447,32 @@ output of the recorded baseline), 108 are accepted and 25 refused:
 `buffers doctor` and `buffers targets` show flatcc and say it is optional.
 `buffers doctor --strict` counts it as missing only when the `buffers.yaml` in the
 working directory asks for language `c` on the `flatbuffers` target.
+
+## FlatBuffers Rust and Dart, fixed since v0.2.4
+
+The table was run again on 2026-12-26 after these two fixes. The Rust and Dart cells
+are from that run and every other cell came out as before, except the three Kotlin cells
+that need `kotlinc`: it was no longer in `TOOLS_DIR`, so they were not run again and
+the table keeps their earlier values. The Kotlin output did not change.
+
+**Rust.** `buffers` runs flatc once, over a temporary schema that includes all the
+others, with `--rust-module-root-file --gen-all` (`crates/buffers-langs/src/flatcrust.rs`).
+The output is a `mod.rs` and one file per type. v0.2.4 wrote one file per schema in
+other places; `buffers` does not delete those.
+
+**Dart.** flatc runs as before and `buffers` then corrects the import lines, and the
+enum names of other packages (`crates/buffers-langs/src/dartimports.rs`).
+
+Both were also tried on the schemas of the 19 recorded cases that generate for both
+languages. What still fails is in flatc's own output:
+
+| Language | Cases that pass | What fails |
+|---|---|---|
+| Dart | 18 of 19 | a field whose name starts with `_` (Dart makes it private) |
+| Rust | 15 of 19 | a message named `A` (it clashes with the name of a generic parameter of flatc's code); a namespace such as `probe.opt.v1` that uses a type of `opt.ns`, which rustc looks up in the inner `opt` |
+
+The four Rust cases are comments, gopkg-none, options and recursion. The cause of
+recursion was taken to be the message named `A` and was not confirmed.
 
 ## Source check
 

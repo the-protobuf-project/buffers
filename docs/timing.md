@@ -122,8 +122,8 @@ failed run, so these two cells were timed again, old then new, with the load at
 4.37, and the second pass passed at the first attempt. The first-pass rows of the
 old plugin for these two cells are replaced by the second-pass rows, so that the
 pair comes from one moment. For these two cells the warm numbers (376.4 and 577.2) are from the first pass, when the old plugin measured 325.1 (capnp) and 562.7 (ros); the raw file keeps both passes. This is the lock race of `buf` with several proto
-directories described at the end of this file. The old plugin did not fail in
-any of its runs here.
+directories described at the end of this file, and it is fixed since. The old plugin
+did not fail in any of its runs here, but it has the same fault.
 
 In the large case the `ros` target is the slowest target under every host, for both plugins.
 
@@ -182,49 +182,41 @@ tool has one value, in the cold column; its warm column stays empty.
 | large | protoc | ros | 801.6 (734.8-3311.7) | 1012.3 (998.3-1108.2) | 688.4 (677.0-728.5) |
 | large | protoc | wire | 457.2 (445.3-476.6) | 782.2 (766.8-827.1) | 450.2 (437.0-468.4) |
 
-## Seen while timing
+## After the lock fix
 
-The notes below are from an earlier check, not from the runs above.
+The tables above were measured before `buffers.lock` was made safe for several
+processes (row L16 in [differences.md](differences.md)). Under `buf` with its default
+strategy the processes now take turns, which costs time. One cell was timed again, 21
+runs, on 2026-12-26: large, `buf`, flatbuffers.
 
-The tree is the synthetic large tree of `scripts/bench/gen-large.sh`: 24 files
-in four directories, one package each. The target is flatbuffers, `buf` is
-1.76.0, and `buf.gen.yaml` is the one `time.sh` writes. It has no strategy
-line, so `buf` uses its default: one plugin process per directory, all at the
-same time, all on one `buffers.lock`.
+| | Old (Go) | New cold | New warm |
+| --- | --- | --- | --- |
+| before the fix (11 runs) | 307.4 | 780.9 | 408.2 |
+| after the fix (21 runs) | 306.7 | 866.9 | 538.5 |
 
-New plugin, 40 runs warm and 40 cold ("warm" means one unmeasured run filled
-the Context cache first; "cold" means the cache was emptied before every run):
+The other `buf` cells, `kiln` and `protoc` were not timed again. `kiln` and `protoc`
+start one process, so there is nobody to wait for.
 
-- The lock left behind holds the entries of one package only: 630 entries,
-  17238 lines, sha1 1d62dcabda38... in 78 runs and 7d80df088b2a... in 1 run.
-  `strategy: all` gives all four packages: 2532 entries, sha1 7eff80539282...
-  in 80 of 80 runs.
-- 1 run of 80 failed with `Failure: plugin PATH/protoc-gen-buffers: parse
-  buffers.lock: EOF` (PATH stands for the directory of the plugin binary).
-- The generated files were the same in every successful run.
+`strategy: all` starts one process and is faster. Five alternating passes of 11 runs
+on the same cell, on a busy machine (load average 30 to 42), so only the comparison
+counts and not the numbers (one default pass is missing: its output was lost):
 
-Old plugin v0.2.4, 5 runs on the same tree with the same `buf.gen.yaml`: exit
-0 five times. The lock is 1d62dcabda38... in 4 runs (package `bench.p3` only)
-and 7d80df088b2a... in 1 run (package `bench.p2` only, 17311 lines). The old
-plugin was measured for the lock content and was not timed. The failure with
-EOF was not seen in these 5 runs; 5 are too few to say it cannot happen, as Go
-reads with `os.ReadFile` and writes with `os.WriteFile`, the same sequence.
+| | Runs | Cold median (minimum) | Warm median (minimum) |
+| --- | --- | --- | --- |
+| buf's default | 44 | 1213.6 (872.7) | 626.4 (524.2) |
+| `strategy: all` | 55 | 770.5 (705.4) | 581.4 (353.0) |
 
-So the old and the new plugin leave byte-identical locks, including the
-variation.
+## The lock under buf
 
-Reading: each process gets the files of one directory, writes the ledger of
-what it was given, and the last writer wins. The write is not atomic (kept from
-Go on purpose, row L10 in `docs/differences.md`), so a reader can meet an empty
-file. This was not measured with a tracer.
+`buf` starts one plugin process per directory, all at the same time, all on one
+`buffers.lock`. In v0.2.4 the last writer won, and a reader could meet a half-written
+file. The first version of the port did the same, which is why two cells above needed a
+second pass. Measured on a tree of eight directories with two targets:
 
-Meaning: this is behaviour of v0.2.4 that the port reproduces, not a
-difference. Under `buf` with more than one proto directory, the lock is only
-complete with `strategy: all` (which `scripts/same-output.sh` uses). `protoc`,
-`kiln` and the `buffers` CLI give the plugin all files in one process.
-Neither the old nor the new README says so. Possible decisions for the
-maintainer, none taken, each a change of behaviour:
+| | Runs | Failed | Incomplete lock |
+| --- | --- | --- | --- |
+| v0.2.4 | 30 | 5 | 30 |
+| new | 300 | 0 | 0 |
 
-- say `strategy: all` in the README and `buf.gen.example.yaml`;
-- make the write atomic;
-- have the plugin keep entries of files it was not given.
+An earlier version of this page said that the old plugin did not fail. That came from
+too few runs on an easier tree.
