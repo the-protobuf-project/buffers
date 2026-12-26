@@ -10,8 +10,13 @@ use std::fs;
 /// The kind of difference this test accepts.
 const KIND: &str = "thrift-order";
 
-/// The runs the list accepts, as `case/run`. Each line is `RUN KIND ROW`, tab
-/// separated; lines that start with `#` are comments.
+/// The other kinds the list holds. `scripts/baseline/accepted.sh` checks them;
+/// this test skips their lines.
+const OTHER_KINDS: [&str; 3] = ["stdout", "stderr", "added-lines"];
+
+/// The runs of kind `thrift-order`, as `case/run`. Each line is `RUN KIND ROW`,
+/// tab separated; lines that start with `#` are comments. Lines of the other
+/// known kinds are skipped; any other kind panics.
 pub fn read() -> Vec<String> {
     let path = root().join("testdata/accepted-differences.tsv");
     let text = fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
@@ -27,9 +32,8 @@ pub fn read() -> Vec<String> {
             "{}: want RUN, KIND, ROW: {line:?}",
             path.display()
         );
-        assert_eq!(
-            cols[1],
-            KIND,
+        assert!(
+            cols[1] == KIND || OTHER_KINDS.contains(&cols[1]),
             "{}: unknown kind in {line:?}",
             path.display()
         );
@@ -38,6 +42,9 @@ pub fn read() -> Vec<String> {
             "{}: no row in {line:?}",
             path.display()
         );
+        if cols[1] != KIND {
+            continue;
+        }
         out.push(cols[0].to_string());
     }
     out
