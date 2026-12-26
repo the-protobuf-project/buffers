@@ -1,9 +1,6 @@
 .DS_Store
 dist/*
 
-# Dev binaries built by the justfile (just build / just dev).
-/bin/
-
 # Compiled language output from `just langs` — produced by flatc, capnp and
 # thrift, not by this repository, and regenerated on demand. The *schema* under
 # examples/generated is committed; the code compiled from it is not.

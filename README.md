@@ -999,6 +999,8 @@ a streaming method and a packed struct in one tree, which is most of the hard
 cases in one place. Nothing in the plugin knows what a sensor is.
 
 ```sh
+just ci                 # most of what CI checks, in one go
+just examples           # render the example protos into examples/generated
 just rust-lint          # rustfmt, clippy with warnings as errors, cargo deny
 just rust-test          # unit + golden + toolchain tests; a missing compiler skips its test
 just rust-test-strict   # the same, and a missing compiler (flatc, capnp, thrift, go, npm) fails

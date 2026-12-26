@@ -60,13 +60,9 @@ The header block is the one thing not compared: the compiler line of it differs 
 
 ## Before releasing
 
-One list. Items 3 and 4 are done; the others are not.
+One list. Items 3 and 4 are done; the others are not. The Go generator, protokit and GoReleaser are gone; `plugin/pb` stays, and `just rust-go-stubs` checks that it is as in v0.2.4.
 
-1. **Remove the Go tree and GoReleaser**, in a commit of their own, after the decisions below: `plugin/cmd` and `plugin/factory`, `scripts/docaudit`, `.golangci.yaml`, `.github/release/goreleaser.yaml`, `release.yaml` (`release-rust.yaml` takes over the tag trigger; it runs by hand only until then), the Go jobs of `test.yaml` and `lint.yaml`, the Go recipes of `justfile` and the Go part of `scripts/audit.sh`. `go.mod` shrinks to the protobuf runtime and its header comment, which describes protokit, is rewritten; `go.sum` follows. `plugin/pb` stays, and `just rust-go-stubs` must pass before and after. Four things read the Go tree and need a decision first:
-   - `plugin/factory/registry/testdata/golden` is read by `crates/protoc-gen-buffers/tests/e2e/golden.rs` and `style.rs` and by `go_goldens` in `BUILD.bazel`: keep the directory, or move it and change those three together. The goldens themselves are never rewritten.
-   - `testdata/_baseline/dumper` imports `plugin/factory/source`: it needs the sources of v0.2.4 (as `build-old.sh` takes them from the tag) or a module of its own; `scripts/baseline/record-model.sh` builds it.
-   - `examples/buffers.yaml` and `.gitignore` name `just langs`, and `just examples` and `just ci` have no Rust recipe yet: the README says how to render the examples with the Rust build, and what replaces these recipes is open.
-   - [out-of-scope.md](out-of-scope.md) cites files of the Go tree and lines of the README by number, and the README has changed.
+1. **Publishing a release.** The Go tree and GoReleaser are removed, and with them the only workflow that made a release. `release-rust.yaml` is run by hand and keeps the archives, `checksums.txt` and the cask as workflow artifacts. Still to decide: who creates the GitHub release and commits the cask to the tap (GoReleaser did both), and whether a `v*` tag starts it. Until then a tag publishes the protos to the BSR (`publish.yaml`) and no binaries.
 2. **What is left for Bazel.** Bazel has run (9.4.0 and 8.9.0; see R5 in [differences.md](differences.md)). Under Bazel, kiln-abi comes from crates.io through crate_universe at the version `Cargo.lock` pins (0.4.4), like every other crate, with no overrides (R8). Change kiln-abi only in `Cargo.toml`: `cargo update -p kiln-abi`, then `CARGO_BAZEL_REPIN=1 bazel build //...` to regenerate `Cargo.Bazel.lock`. Nothing else in `MODULE.bazel` changes. CI has no Bazel job that has run.
 3. **The timing table.** Done: [timing.md](timing.md) and the timing section of the README hold the table, with the scripts, the method and the raw numbers.
 4. **The decisions in [differences.md](differences.md).** Done: every row is settled.

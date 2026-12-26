@@ -7,7 +7,7 @@
 version: 2
 updates:
   - package-ecosystem: 'gomod'
-    directory: '/' # single module: the plugin, the CLI, and the generated stubs
+    directory: '/' # one module: the generated Go stubs of the options
     schedule:
       interval: 'weekly'
       day: 'monday'

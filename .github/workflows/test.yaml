@@ -10,84 +10,6 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    name: Test (Go)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: go.mod
-          cache: true
-
-      # The toolchain tests compile every emitted schema with the real
-      # compilers, and skip when the binary is absent — a machine without flatc
-      # is a normal machine, and this repository's correctness does not depend on
-      # what happens to be installed on it. Installing them here is therefore not
-      # optional dressing: it is what makes the strongest test in the suite
-      # actually run rather than silently pass.
-      - name: Install capnp and thrift
-        run: |
-          sudo apt-get update
-          # libcapnp-dev, not just capnproto: Ubuntu splits the compiler from
-          # the schema files it needs. `capnproto` ships /usr/bin/capnp and
-          # nothing under /usr/include/capnp, so every generated schema fails to
-          # compile with "Import failed: /capnp/c++.capnp" — which reads as a
-          # defect in the emitted schema and is a missing package.
-          # thrift-compiler is Ubuntu's name for the Apache Thrift compiler, and
-          # unlike flatc the archive version is new enough: the floor the emitted
-          # schema needs is 0.13, for the Go generator's package_prefix option.
-          sudo apt-get install -y capnproto libcapnp-dev thrift-compiler
-          capnp --version
-          thrift --version
-          test -f /usr/include/capnp/c++.capnp
-
-      # flatc from a release rather than from apt, which still ships 2.0.8 —
-      # older than --go-module-name (flatbuffers 23.1.4). The code tolerates that
-      # flatc and says what it costs, but a CI that only ever saw the old one
-      # would skip the test proving generated Go compiles, which is the whole
-      # point of having it.
-      - name: Install flatc
-        env:
-          FLATC_VERSION: '25.2.10'
-        run: |
-          curl -fsSL -o /tmp/flatc.zip \
-            "https://github.com/google/flatbuffers/releases/download/v${FLATC_VERSION}/Linux.flatc.binary.g++-13.zip"
-          unzip -q -o /tmp/flatc.zip -d /tmp/flatc
-          sudo install -m 0755 /tmp/flatc/flatc /usr/local/bin/flatc
-          flatc --version
-          grep -q -- --go-module-name <<< "$(flatc --help)"
-
-      # Cap'n Proto ships only its C++ generator. capnpc-go is what makes the Go
-      # path testable at all, and the Go path is the one carrying the annotation
-      # machinery — a schema missing $Go.package compiles fine as C++ and fails
-      # only here.
-      - name: Install capnpc-go
-        run: go install capnproto.org/go/capnp/v3/capnpc-go@latest
-
-      # capnpc-rust is the second plugin the example config compiles through, and
-      # the one that proves the emitted schema suits a generator with no
-      # annotation block of its own — unlike Go and Java, Rust needs nothing
-      # written into the .capnp, so a schema that only ever compiled as Go could
-      # be carrying a Go-shaped assumption and nobody would know.
-      - name: Install capnpc-rust
-        run: cargo install capnpc --locked
-
-      - name: Download dependencies
-        run: go mod download
-
-      - name: Test
-        run: go test -race ./...
-
-      # The generated schema is the deliverable, so the ledger this repository
-      # ships for its own examples has to satisfy the guarantee the tool sells.
-      # If `buffers verify` cannot pass here, no consumer should trust it either.
-      - name: Verify the ordinal ledger
-        run: go run ./plugin/cmd/buffers verify --config examples/buffers.yaml
-
   examples:
     name: Examples reproduce
     runs-on: ubuntu-latest
@@ -115,18 +37,18 @@ jobs:
           version: 1.72.0
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
-      # The example config compiles the emitted schema into ten languages, so
-      # this job needs the same toolchains the test job does.
-      - name: Install toolchains
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y capnproto libcapnp-dev thrift-compiler
-          curl -fsSL -o /tmp/flatc.zip \
-            "https://github.com/google/flatbuffers/releases/download/v25.2.10/Linux.flatc.binary.g++-13.zip"
-          unzip -q -o /tmp/flatc.zip -d /tmp/flatc
-          sudo install -m 0755 /tmp/flatc/flatc /usr/local/bin/flatc
-          go install capnproto.org/go/capnp/v3/capnpc-go@latest
-          cargo install capnpc --locked
+      # rust-toolchain.toml pins the channel; rustup installs it on first use.
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      # The example config compiles the emitted schema into ten languages, so this
+      # job needs the compilers the Rust test job has, at the same pinned versions.
+      - name: Install the compilers
+        run: sh scripts/release/ci-toolchains.sh
+
+      # The one place that names the kiln version and its checksums.
+      - name: Set up kiln
+        uses: ./.github/actions/setup-kiln
 
       # examples/descriptors.binpb is committed because the examples import
       # googleapis, which buf resolves from the BSR — the golden tests would
@@ -143,35 +65,11 @@ jobs:
       # them without updating them is a change to the documentation too.
       - name: Committed examples are current
         run: |
-          go run ./plugin/cmd/buffers generate --config examples/buffers.yaml
+          cargo run --locked -p buffers -- generate --config examples/buffers.yaml
           git diff --exit-code -- examples/generated/ \
             || (echo "::error::examples/generated is stale — run 'just examples' and commit" && exit 1)
 
-  build:
-    name: Build (${{ matrix.goos }}/${{ matrix.goarch }})
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        goos: [linux, darwin, windows]
-        goarch: [amd64, arm64]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: go.mod
-          cache: true
-
-      # Both entry points are built for every platform. They are deliberately
-      # separate binaries — the plugin never shells out to a toolchain — so a
-      # break in one does not show up in the other's build.
-      - name: Build binaries
-        env:
-          CGO_ENABLED: 0
-          GOOS: ${{ matrix.goos }}
-          GOARCH: ${{ matrix.goarch }}
-        run: |
-          go build -ldflags "-s -w" -o /dev/null ./plugin/cmd/protoc-gen-buffers
-          go build -ldflags "-s -w" -o /dev/null ./plugin/cmd/buffers
+      # The ledger this repository ships for its own examples has to satisfy the
+      # guarantee the tool sells.
+      - name: Verify the ordinal ledger
+        run: cargo run --locked -p buffers -- verify --config examples/buffers.yaml

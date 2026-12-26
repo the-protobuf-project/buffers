@@ -1,11 +1,12 @@
 name: Release (Rust)
 
-# Prepared, NOT switched on: this runs only by hand (workflow_dispatch). It takes
-# over the tag trigger when the Go build is removed; until then release.yaml and
-# .github/release/goreleaser.yaml are untouched and still make every release.
+# This runs only by hand (workflow_dispatch), and nothing in the repository makes a
+# release: pushing a v* tag runs publish.yaml (the protos, to the BSR) and builds no
+# binaries. Up to v0.2.4 GoReleaser did. What is left to decide is in
+# docs/on-kiln.md, "Before releasing".
 #
-# It builds both binaries for every platform GoReleaser covers, names the
-# archives as GoReleaser does (buffers_VERSION_OS_ARCH.tar.gz, .zip on Windows,
+# It builds both binaries for every platform GoReleaser covered, names the
+# archives as GoReleaser did (buffers_VERSION_OS_ARCH.tar.gz, .zip on Windows,
 # with both binaries, LICENSE and README.md) and uploads them, with checksums.txt
 # and the Homebrew cask, as workflow artifacts. It creates no release, pushes
 # nothing to the tap and publishes nothing.

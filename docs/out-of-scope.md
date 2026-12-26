@@ -3,7 +3,8 @@
 The port of buffers to Rust on kiln 0.4.4 reproduces v0.2.4 and adds nothing. Three
 pieces of work are NOT part of it. This file writes down what each would need.
 
-Every statement about current code names its file. "Not checked" means nobody ran
+Every statement about current code names its file; a path under `plugin/factory` is in
+the Go tool, at the tag v0.2.4, and line numbers are from the day this was written. "Not checked" means nobody ran
 or read it. The proposals are in the private repository the-protobuf-project/proposals
 (commit dff3e76): `embedded/0027-bounded-schemas.md` and
 `embedded/0029-embedded-codegen.md`, both Draft. A draft is a plan, not a promise. A last section is not a piece of work but a limit of the thrift output, written down so that nobody expects more of it.

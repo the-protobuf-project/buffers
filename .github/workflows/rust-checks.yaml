@@ -63,7 +63,7 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
-      # audit.sh runs the Go doc audit; check-go-stubs.sh builds the Go stubs.
+      # check-go-stubs.sh builds the Go stubs.
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
@@ -75,13 +75,8 @@ jobs:
         uses: ./.github/actions/setup-kiln
 
       # Every step runs even when an earlier one failed, so one pass shows all.
-      # just rust-aip: kiln -D warnings on the protos, no rule turned off.
-      - name: AIP lint of the protos
-        run: sh scripts/aip.sh
-
       # just rust-check-pb: needs jq, which the runner image has.
       - name: Hand-written prost types equal the protos
-        if: ${{ !cancelled() }}
         run: sh scripts/check-pb.sh
 
       # just rust-audit

@@ -8,7 +8,7 @@
 # CASE.txt. The result is meant to match testdata/_baseline/model.
 #
 # Usage, from the repository root:  scripts/baseline/record-model.sh OUT_DIR
-# OUT_DIR must not exist or must be empty. Needs go and protoc on PATH.
+# OUT_DIR must not exist or must be empty. Needs go and protoc on PATH, and the tag v0.2.4.
 set -eu
 
 die() { echo "record-model: $*" >&2; exit 2; }
@@ -31,7 +31,11 @@ out=$(cd "$out" && pwd -P)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT INT TERM
 
-go build -o "$tmp/bin/protoc-gen-dump" ./testdata/_baseline/dumper
+# The dumper is built on the generator it dumps, which is in git history only.
+mkdir -p "$tmp/src"
+git archive v0.2.4 | tar -x -C "$tmp/src" || die "cannot read the tag v0.2.4 (git fetch --tags)"
+cp -R "$data/dumper" "$tmp/src/dumper"
+(cd "$tmp/src" && go build -o "$tmp/bin/protoc-gen-dump" ./dumper)
 
 for cdir in "$data"/cases/*; do
   c=$(basename "$cdir")

@@ -10,41 +10,6 @@ permissions:
   contents: read
 
 jobs:
-  go:
-    name: Lint (Go)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: go.mod
-          cache: true
-
-      - name: gofmt
-        run: |
-          unformatted="$(gofmt -l plugin)"
-          if [ -n "$unformatted" ]; then
-            echo "::error::unformatted files (run: just fmt)"
-            echo "$unformatted"
-            exit 1
-          fi
-
-      - name: go vet
-        run: go vet ./...
-
-      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
-        with:
-          version: latest
-
-      # Two house rules no linter covers: golangci-lint's lll is per-line rather
-      # than per-file, and revive's comment rule ignores unexported declarations,
-      # which most of this codebase is.
-      - name: House rules (file length, doc comments)
-        run: ./scripts/audit.sh
-
   proto:
     name: Lint (Proto)
     runs-on: ubuntu-latest
@@ -80,40 +45,22 @@ jobs:
 
   aip:
     name: Lint (AIP)
+    # just rust-aip
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: go.mod
-          cache: true
-
-      - name: Install buf
-        uses: bufbuild/buf-setup-action@a47c93e0b1648d5651a065437926377d060baa99 # v1.50.0
-        with:
-          # Pinned, not floated. buf-setup-action's default is far behind
-          # (1.50.0 at time of writing) and a FileDescriptorSet's bytes depend on
-          # the compiler that produced them — so an unpinned buf made the
-          # "descriptor set is current" gate compare a 1.72 artifact against a
-          # 1.50 rebuild and fail on a difference that was purely tooling.
-          #
-          # Keep this in step with the buf a contributor runs locally; `just
-          # regen` is what rebuilds the committed artifacts.
-          version: 1.72.0
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Install api-linter
-        run: go install github.com/googleapis/api-linter/cmd/api-linter@latest
+      # The one place that names the kiln version and its checksums.
+      - name: Set up kiln
+        uses: ./.github/actions/setup-kiln
 
       # No config file and no disabled rule, for both the published vocabulary
       # and the examples. This plugin generates schema *from* AIP-shaped protos;
       # holding its users to a bar it ducks itself would be incoherent. The
       # examples are included because they are what a reader copies.
-      - name: api-linter
-        run: ./scripts/aip.sh
+      - name: AIP lint of the protos
+        run: sh scripts/aip.sh
 
   diagrams:
     name: Diagrams

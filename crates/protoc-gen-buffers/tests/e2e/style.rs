@@ -44,8 +44,12 @@ fn has_todo(line: &str) -> bool {
 }
 
 /// Whether a path is output of this plugin: a golden file or one of the examples,
-/// not protoc's own output nor a binary descriptor set.
+/// not protoc's own output, nor a binary descriptor set, nor what flatc, capnp and
+/// thrift write to `_lang` (`just langs`; git ignores it).
 fn checked(path: &str) -> bool {
+    if path.contains("/_lang/") {
+        return false;
+    }
     if path.contains("testdata/") && !path.contains("/golden/") {
         return false;
     }
@@ -80,10 +84,7 @@ fn problems(root: &Path) -> (usize, Vec<String>) {
 #[test]
 fn generated_files_have_no_separators_and_no_todo_markers() {
     let root = repo_root();
-    for dir in [
-        "plugin/factory/registry/testdata/golden",
-        "examples/generated",
-    ] {
+    for dir in ["testdata/golden", "examples/generated"] {
         let (files, found) = problems(&root.join(dir));
         assert!(files > 0, "no files under {dir}");
         assert!(found.is_empty(), "{}", found.join("\n"));

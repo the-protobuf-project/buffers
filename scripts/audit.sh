@@ -1,45 +1,21 @@
 #!/usr/bin/env bash
 # Reports the house rules this repository holds itself to.
 #
-# Go (plugin/):
-#   1. every Go file is under 200 lines, comments included
-#   2. every declaration carries a doc comment
-# Rust (crates/), skipped with a note while crates/ does not exist:
-#   3. no file over 200 lines (scripts/check-lines.sh, all file kinds)
-#   4. no unsafe block, fn, impl or trait
-#   5. no .unwrap( or .expect( outside test code
-#   6. every pub fn, struct, enum, trait, type, const, static, mod and union
+# For the Rust code (crates/):
+#   1. no file over 200 lines (scripts/check-lines.sh, all file kinds)
+#   2. no unsafe block, fn, impl or trait
+#   3. no .unwrap( or .expect( outside test code
+#   4. every pub fn, struct, enum, trait, type, const, static, mod and union
 #      has a /// or //! doc comment directly above it (attributes may sit between)
 #
-# Checked here rather than by a linter because no linter enforces them: lll is
-# per-line, and revive's exported-comment rule ignores unexported declarations.
+# Checked here because no linter enforces the first, and the others are read
+# without a build.
 set -uo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root" || exit 1
 
-limit="${1:-200}"
 status=0
-
-echo "==> files over $limit lines"
-over="$(find plugin -name '*.go' -not -path '*/pb/*' -exec wc -l {} \; \
-  | awk -v n="$limit" '$1 > n {printf "  %5d  %s\n", $1, $2}' | sort -rn)"
-if [ -n "$over" ]; then
-  echo "$over"
-  status=1
-else
-  echo "  none"
-fi
-
-echo
-echo "==> declarations without a doc comment"
-undocumented="$(go run ./scripts/docaudit 2>/dev/null)"
-if [ -n "$undocumented" ]; then
-  echo "$undocumented"
-  status=1
-else
-  echo "  none"
-fi
 
 # Rust source files: tracked or untracked-not-ignored, generated prost code out.
 rust_files() {

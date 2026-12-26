@@ -6,7 +6,7 @@
 #
 # VERSION has no leading v. CHECKSUMS_FILE has "SHA256  buffers_VERSION_OS_ARCH.ext"
 # lines (sha256sum output). The cask is what GoReleaser's homebrew_casks wrote
-# for .github/release/goreleaser.yaml (same description, binaries and macOS
+# up to v0.2.4 from .github/release/goreleaser.yaml of that tag (same description, binaries and macOS
 # quarantine step), plus a dependency on the kiln cask of the tap, because
 # protoc-gen-buffers runs kiln. Linux and macOS archives only: Homebrew has no
 # Windows. Exit 0 on success, 1 when an archive has no checksum, 2 on a wrong call.

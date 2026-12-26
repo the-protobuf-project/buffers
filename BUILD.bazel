@@ -62,10 +62,10 @@ filegroup(
 )
 
 # The files that the Go plugin wrote and its tests compared with. The end-to-end
-# tests of protoc-gen-buffers read them where the Go tree left them.
+# tests of protoc-gen-buffers compare with them too.
 filegroup(
     name = "go_goldens",
     testonly = True,
-    srcs = glob(["plugin/factory/registry/testdata/golden/**"]),
+    srcs = glob(["testdata/golden/**"]),
     visibility = ["//visibility:public"],
 )

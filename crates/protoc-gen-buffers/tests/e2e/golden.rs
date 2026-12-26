@@ -9,16 +9,14 @@ use crate::harness::{render, repo_root};
 
 /// One target against its golden directory.
 ///
-/// Thrift has a copy of its own: the Go tests read the files under the registry,
-/// which hold the declarations in the order the Go generator wrote them, while
+/// Thrift has a copy of its own: the Go tests read the files under
+/// `testdata/golden`, which hold the declarations in the order the Go generator wrote them, while
 /// this generator writes a declaration before the structs and unions that hold it.
 fn golden(target: &str) {
     let dir = if target == "thrift" {
         repo_root().join("crates/protoc-gen-buffers/tests/e2e/golden_files/thrift")
     } else {
-        repo_root()
-            .join("plugin/factory/registry/testdata/golden")
-            .join(target)
+        repo_root().join("testdata/golden").join(target)
     };
     let problems = compare(&dir, &render(target));
     assert!(problems.is_empty(), "{target}:\n{}", problems.join("\n"));

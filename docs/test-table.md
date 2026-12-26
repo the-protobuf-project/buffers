@@ -6,7 +6,7 @@ Every Go test function of the repository (`grep "^func Test"` in `plugin/**/*_te
 
 Paths are relative to the repository root. A function name alone is in the file of the row; `golden.rs` has one module for each target, so `capnp::golden` is the test `golden` in module `capnp`.
 
-The Go tree is removed in a separate step. The rows name the Go tests as they were at v0.2.4 (and protokit v1.4.6); after the removal they are in git history.
+The Go tree is removed. The rows name the Go tests as they were at v0.2.4 (and protokit v1.4.6): `git show v0.2.4:PATH` prints one. The golden files moved, unchanged, from `plugin/factory/registry/testdata/golden` to `testdata/golden`.
 
 ## plugin/factory/config
 
