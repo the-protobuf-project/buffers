@@ -1,6 +1,5 @@
 # Run with Bazel 8.9.0 and 9.4.0: bazel test //... passes all 90 test targets in
-# this module, and bazel test //... in e2e/ passes its one, with both. The two
-# overrides of crate_universe below (kiln-abi, serde) are needed by those runs.
+# this module, and bazel test //... in e2e/ passes its one, with both.
 
 """tpp_buffers: protoc-gen-buffers, the kiln plugin that renders FlatBuffers,
 Cap'n Proto, Thrift, ROS and Wire schemas from AIP protos, and the buffers
@@ -29,17 +28,9 @@ module(
 
 # 0.75.0, not the newer 0.76.2: 0.76.2 does not analyse any Rust target under
 # Bazel 8.9 (DebugPackageInfo() got unexpected keyword argument 'dwo_files').
-# tpp_kiln.abi asks for 0.75.0 too.
 bazel_dep(name = "rules_rust", version = "0.75.0")
 bazel_dep(name = "protobuf", version = "37.0")
 bazel_dep(name = "platforms", version = "1.1.0")
-
-# kiln-abi, the contract between kiln and its plugins, from the registry: the
-# Rust library is @tpp_kiln.abi//rust:kiln_abi (crate name kiln_abi).
-# The version must equal kiln-abi "=0.4.4" in Cargo.toml (workspace
-# dependencies), which cargo takes from crates.io: the release of kiln that
-# publishes the crate also publishes this module. Change both together.
-bazel_dep(name = "tpp_kiln.abi", version = "0.4.4")
 
 # sh_test is not built into Bazel 9.
 bazel_dep(name = "rules_shell", version = "0.6.1")
@@ -59,23 +50,16 @@ register_toolchains("@rust_toolchains//:all")
 # @buffers_crates. Cargo.lock is the source of truth: Bazel reads it and does not change
 # it, so Cargo and Bazel build the same versions with the same checksums.
 #
-# kiln-abi is in Cargo.toml and Cargo.lock for cargo, but Bazel builds it from
-# the module tpp_kiln.abi above, not from crates.io: the annotation below makes
-# every dependency on @buffers_crates//:kiln-abi (all_crate_deps) resolve to
-# @tpp_kiln.abi//rust:kiln_abi, so no second kiln-abi is compiled. Its version
-# "=0.4.4" equals the bazel_dep above; change both together. The crate stays in
-# @buffers_crates only as an alias that nothing builds. The dependencies of kiln-abi
-# (prost, serde, serde_json) are built by tpp_kiln.abi from its own repository
-# @kiln_abi_crates, at the versions of its own lockfile, so they may differ from
-# those of Cargo.lock. prost is not built here at all, as nothing else needs it;
-# serde, serde_core and serde_json are not built twice: see the annotations below.
+# kiln-abi, the contract between kiln and its plugins, is an ordinary crate of
+# this repository: Bazel builds it from crates.io like every other crate, at the
+# version of Cargo.toml and Cargo.lock (one version for Cargo and Bazel).
 #
 # The root manifest is enough: crate_universe reads the workspace members from
 # it. The name is not "crates", which protobuf already uses. A module that
 # depends on this one needs the lockfile: rules_rust refuses a crate universe
 # of a non-root module without one. Cargo.Bazel.lock is made by
 #   CARGO_BAZEL_REPIN=1 bazel build //crates/buffers:buffers
-# and made again when Cargo.lock or the annotations below change.
+# and made again when Cargo.lock changes.
 crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
 crate.from_cargo(
     name = "buffers_crates",
@@ -92,36 +76,7 @@ crate.from_cargo(
         "x86_64-unknown-linux-gnu",
     ],
 )
-crate.annotation(
-    crate = "kiln-abi",
-    override_target_lib = "@tpp_kiln.abi//rust:kiln_abi",
-    repositories = ["buffers_crates"],
-)
-
-# serde and serde_json must be the ones kiln-abi is built with, else its types
-# do not implement the serde traits of this workspace (two copies of serde_core).
-# They come from the repository that tpp_kiln.abi declares.
-crate.annotation(
-    crate = "serde",
-    override_target_lib = "@kiln_abi_crates//:serde",
-    repositories = ["buffers_crates"],
-)
-crate.annotation(
-    crate = "serde_core",
-    override_target_lib = "@kiln_abi_crates__serde_core-1.0.230//:serde_core",
-    repositories = ["buffers_crates"],
-)
-crate.annotation(
-    crate = "serde_json",
-    override_target_lib = "@kiln_abi_crates//:serde_json",
-    repositories = ["buffers_crates"],
-)
-use_repo(
-    crate,
-    "buffers_crates",
-    "kiln_abi_crates",
-    "kiln_abi_crates__serde_core-1.0.230",
-)
+use_repo(crate, "buffers_crates")
 
 # kiln is not in the registry. The tests run the release binary, pinned by the
 # sha256 in the release's SHA256SUMS (see bazel/kiln.bzl). A dev dependency: a

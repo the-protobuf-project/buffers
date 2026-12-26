@@ -8,8 +8,7 @@ load("//bazel:tests.bzl", "MANIFEST_DATA", "integration_tests", "kiln_integratio
 exports_files(["Cargo.toml"])
 
 # The buffers graph, ordinal ledger and diagnostics. Its external crates are
-# those of Cargo.toml, from the @buffers_crates repository (kiln-abi comes from the
-# module tpp_kiln.abi, see MODULE.bazel).
+# those of Cargo.toml, from the @buffers_crates repository, kiln-abi included.
 rust_library(
     name = "buffers_core",
     srcs = glob(["src/**/*.rs"]),

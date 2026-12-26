@@ -1,5 +1,5 @@
 {
-  "checksum": "3bf42c8975c3f6df4aab2e277cba4b703a9fe52bdfe01e7c5b7af00397b786fd",
+  "checksum": "6cc950bdc30995591a31f03cff14e38cea3566c7de6b37e7020476b19e2dfbd7",
   "conditions": {
     "aarch64-apple-darwin": [
       "aarch64-apple-darwin"
@@ -1721,9 +1721,6 @@
         "Apache-2.0"
       ],
       "name": "kiln-abi",
-      "override_targets": {
-        "lib": "@@tpp_kiln.abi+//rust:kiln_abi"
-      },
       "package_url": "https://github.com/the-protobuf-project/kiln",
       "repository": {
         "Http": {
@@ -2465,9 +2462,6 @@
         "MIT"
       ],
       "name": "serde",
-      "override_targets": {
-        "lib": "@@rules_rust++crate+kiln_abi_crates//:serde"
-      },
       "package_url": "https://github.com/serde-rs/serde",
       "repository": {
         "Http": {
@@ -2581,9 +2575,6 @@
         "MIT"
       ],
       "name": "serde_core",
-      "override_targets": {
-        "lib": "@@rules_rust++crate+kiln_abi_crates__serde_core-1.0.230//:serde_core"
-      },
       "package_url": "https://github.com/serde-rs/serde",
       "repository": {
         "Http": {
@@ -2702,9 +2693,6 @@
         "MIT"
       ],
       "name": "serde_json",
-      "override_targets": {
-        "lib": "@@rules_rust++crate+kiln_abi_crates//:serde_json"
-      },
       "package_url": "https://github.com/serde-rs/json",
       "repository": {
         "Http": {
