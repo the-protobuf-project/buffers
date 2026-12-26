@@ -10,6 +10,11 @@ description = "The buffers command line."
 [dependencies]
 buffers-core = { workspace = true }
 buffers-langs = { workspace = true }
+serde = { workspace = true }
+serde-saphyr = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
 
 [lints]
 workspace = true
