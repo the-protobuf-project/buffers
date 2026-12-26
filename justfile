@@ -190,8 +190,8 @@ rust-lint: rust-fmt rust-clippy rust-deny
 
 # Compare the Rust binaries with the output v0.2.4 was recorded to produce. Needs
 # KILN (0.4.4), protoc 37.0 and buf 1.76.0; the md- runs also need the recorded flatc,
-# capnp and thrift. A difference is never allowed: it fails until the maintainer decides
-# (docs/differences.md).
+# capnp and thrift. Only the runs listed in testdata/accepted-differences.tsv may differ, and
+# only as their KIND says; a listed run that no longer differs fails too (docs/differences.md).
 [doc("Compare the Rust binaries with the recorded v0.2.4 baseline (needs KILN, protoc, buf).")]
 rust-baseline: rust-build
     sh scripts/diff-baseline.sh target/debug
@@ -201,7 +201,8 @@ rust-baseline: rust-build
 rust-build-old OUT="target/old-v0.2.4":
     sh scripts/release/build-old.sh v0.2.4 {{OUT}}
 
-# Old and new binaries on the same protos, live (needs KILN, protoc, buf).
+# Old and new binaries on the same protos, live (needs KILN, protoc, buf). A thrift file
+# with the same declarations in another order is REORDERED (H16), not a failure.
 [doc("scripts/same-output.sh with the v0.2.4 Go binaries and the Rust ones.")]
 rust-same-output: rust-build rust-build-old
     sh scripts/same-output.sh target/old-v0.2.4 target/debug

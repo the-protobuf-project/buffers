@@ -5,7 +5,9 @@
 
 # compare_pair ID OLD_RESULT NEW_RESULT LABEL: prints one line. 0 when the two
 # runs wrote the same files, the same buffers.lock, the same exit code, stdout
-# and stderr; 1 otherwise, naming the parts that differ and keeping both trees.
+# and stderr; 2 (REORDERED) when the only difference is the order of the top-level
+# declarations of .thrift files (row H16, scripts/baseline/accepted.sh); 1 otherwise,
+# naming the parts that differ and keeping both trees.
 compare_pair() {
   cp_id=$1; cp_old=$2; cp_new=$3
   cp_n=$TMP/n/$cp_id
@@ -24,6 +26,11 @@ compare_pair() {
   if [ -z "$cp_parts" ]; then
     echo "same       $4"
     return 0
+  fi
+  acc_classify "$cp_n/old" "$cp_n/new"
+  if acc_kind_ok thrift-order "$cp_n/old" "$cp_n/new"; then
+    echo "REORDERED (H16) $4"
+    return 2
   fi
   (cd "$cp_n" && diff -r old new) >"$TMP/diff/$cp_id.diff" 2>&1 || true
   echo "DIFFERENT  $4 (${cp_parts# }): old=$cp_old new=$cp_new diff=$TMP/diff/$cp_id.diff"

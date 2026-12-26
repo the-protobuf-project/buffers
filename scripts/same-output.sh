@@ -15,15 +15,17 @@
 # and of the buffers.lock state (a buffers.lock next to the root, else none),
 # and these are compared: the generated files byte for byte below their
 # header block, buffers.lock byte for byte, exit code, stdout, and stderr
-# with the temp paths replaced. There is no allow-list and no way to ignore a
-# difference. One line per comparison: same, or DIFFERENT with the paths of
-# both results kept for reading.
+# with the temp paths replaced. The only difference that is allowed is the order of
+# the top-level declarations of .thrift files, and nothing else differing (accepted,
+# row H16; the check is that of diff-baseline.sh's thrift-order): the line says
+# REORDERED (H16) and has its own count. One line per comparison: same, REORDERED,
+# or DIFFERENT with the paths of both results kept for reading.
 #
 # Environment: KILN is the kiln program (default: kiln on PATH); a kiln
 # older than 0.4.4 is refused. A host that is not installed is named in the
 # summary as not run.
 #
-# Exit codes: 0 all the same; 1 something differs; 2 usage or tool error.
+# Exit codes: 0 all the same or REORDERED; 1 something differs; 2 usage or tool error.
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd -P)
 # shellcheck disable=SC1091 # sourced helpers; shellcheck checks them as inputs of their own
@@ -36,6 +38,8 @@ HERE=$(cd "$(dirname "$0")" && pwd -P)
 . "$HERE/sameoutput/run.sh"
 # shellcheck disable=SC1091 # as above
 . "$HERE/sameoutput/diff.sh"
+# shellcheck disable=SC1091 # as above
+. "$HERE/baseline/accepted.sh"
 
 die() { echo "same-output: $*" >&2; exit 2; }
 
@@ -78,7 +82,7 @@ else
 fi
 [ -s "$TMP/roots" ] || die "no proto roots"
 
-total=0; same=0; differ=0; n=0
+total=0; same=0; differ=0; reordered=0; n=0
 while IFS="	" read -r abs label; do
   for target in flatbuffers capnp thrift ros wire; do
     for host in $HOSTS_RUN; do
@@ -86,16 +90,18 @@ while IFS="	" read -r abs label; do
       run_side "$OLD_BIN" "$abs" "$target" "$host" "$TMP/res/$id/old"
       run_side "$NEW_BIN" "$abs" "$target" "$host" "$TMP/res/$id/new"
       total=$((total + 1))
-      if compare_pair "$id" "$TMP/res/$id/old" "$TMP/res/$id/new" "$label $target $host"; then
-        same=$((same + 1))
-      else
-        differ=$((differ + 1)); KEEP=1
-      fi
+      rc=0
+      compare_pair "$id" "$TMP/res/$id/old" "$TMP/res/$id/new" "$label $target $host" || rc=$?
+      case $rc in
+        0) same=$((same + 1)) ;;
+        2) reordered=$((reordered + 1)) ;;
+        *) differ=$((differ + 1)); KEEP=1 ;;
+      esac
     done
   done
 done <"$TMP/roots"
 
-echo "summary: $total comparisons, $same same, $differ DIFFERENT"
+echo "summary: $total comparisons, $same same, $reordered REORDERED (H16), $differ DIFFERENT"
 echo "hosts run: $HOSTS_RUN"
 if [ -n "$NOT_RUN" ]; then echo "not run:"; printf '%s' "$NOT_RUN" | sed 's/^/  /'; else echo "not run: none"; fi
 if [ "$differ" -gt 0 ]; then echo "results kept in $TMP"; exit 1; fi

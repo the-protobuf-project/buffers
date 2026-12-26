@@ -2,17 +2,46 @@
 # Columns, separated by a tab: RUN (case/run, as the directory under expected/),
 # KIND, ROW (the row of docs/differences.md that explains it).
 #
-# thrift-order: a .thrift file holds the same declarations, each byte for byte,
-# in another order: a struct or union comes after what it holds, because Thrift's
-# C++ generator needs a type declared before a struct holds it by value. A run
-# listed here must really differ from the recording; one that is not listed must
-# not differ at all.
+# scripts/diff-baseline.sh checks the list both ways. A run that differs and is not
+# listed fails; a listed run that no longer differs fails; a listed run that differs
+# in more than its KIND allows fails. The set of files, the exit code, every file
+# below its header, the other stream and lock.after must equal the recording.
+# KIND is one of:
+#   stdout        only stdout differs (help and completion layout, ROW C1, C11).
+#   stderr        only stderr differs (the YAML reader's sentences, ROW C8, E12).
+#   thrift-order  only .thrift files differ, each with the same header lines and the
+#                 same top-level declarations, byte for byte, in another order: a
+#                 struct or union comes after what it holds, because Thrift's C++
+#                 generator needs a type declared before a struct holds it by value.
+#   added-lines   only stdout differs, by added lines: the recorded stdout is a
+#                 subsequence of the new one.
+cli/completion-bash	stdout	C11
+cli/completion-unknown	stdout	C11
+cli/help-cmd	stdout	C1
+cli/help-completion	stdout	C1
+cli/help-doctor	stdout	C1
+cli/help-flag	stdout	C1
+cli/help-generate	stdout	C1
+cli/help-generate-via-help	stdout	C1
+cli/help-help	stdout	C1
+cli/help-init	stdout	C1
+cli/help-none	stdout	C1
+cli/help-short	stdout	C1
+cli/help-targets	stdout	C1
+cli/help-verify	stdout	C1
+cli/v-badyaml	stderr	C8
+cli/v-unknownkey	stderr	C8
+cli/v-wrongtype	stderr	C8
+cli/verify-malformed	stderr	C8
 examples/buf-thrift-opts	thrift-order	H16
 examples/cli-generate	thrift-order	H16
 examples/cli-generate-paths	thrift-order	H16
 examples/kiln-thrift-opts	thrift-order	H16
 examples/protoc-thrift	thrift-order	H16
 examples/protoc-thrift-opts	thrift-order	H16
+lockerr/buf-lock-malformed	stderr	E12
+lockerr/kiln-lock-malformed	stderr	E12
+lockerr/lock-malformed	stderr	E12
 maps/buf-thrift	thrift-order	H16
 maps/kiln-thrift	thrift-order	H16
 maps/protoc-thrift	thrift-order	H16

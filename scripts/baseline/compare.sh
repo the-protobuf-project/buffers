@@ -19,15 +19,18 @@ normalize() {
   done || die "normalize $1"
 }
 
-# compare_case CASE ACTUALROOT: 0 when the case matches expected/, otherwise the diff and 1.
+# compare_case CASE ACTUALROOT: 0 when every run of the case matches expected/ or is an
+# accepted difference (accepted.sh), otherwise what is wrong, and 1.
 compare_case() {
   [ -d "$DATA/expected/$1" ] || { echo "no expected/$1 (run record-baseline.sh)"; return 1; }
   rm -rf "$TMP/n"; mkdir -p "$TMP/n/expected" "$TMP/n/actual"
   normalize "$DATA/expected/$1" "$TMP/n/expected/$1" || return 1
   normalize "$2/$1" "$TMP/n/actual/$1" || return 1
-  # Run inside TMP/n so the diff shows expected/CASE/... and actual/CASE/... paths.
-  (cd "$TMP/n" && diff -r "expected/$1" "actual/$1") >"$TMP/n.diff" && return 0
-  echo "== case $1 =="
-  cat "$TMP/n.diff"
-  return 1
+  ACC_STRIP="$TMP/n/"; export ACC_STRIP
+  { (cd "$TMP/n/expected/$1" && ls); (cd "$TMP/n/actual/$1" && ls); } | sort -u >"$TMP/n.runs"
+  cc_st=0
+  while read -r cc_run; do
+    judge_run "$1/$cc_run" "$TMP/n/expected/$1/$cc_run" "$TMP/n/actual/$1/$cc_run" || cc_st=1
+  done <"$TMP/n.runs"
+  return $cc_st
 }

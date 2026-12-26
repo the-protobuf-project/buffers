@@ -19,11 +19,11 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  # EXPECTED TO FAIL until the maintainer decides. A few recorded runs differ today
-  # for the reasons listed in docs/differences.md, and every one of them waits for
-  # the maintainer. There is no continue-on-error, no filter and no allow-list on
-  # purpose: the job stays red and visible until each difference is accepted or
-  # removed. The recording was made on macOS (runs whose id starts with md- read
+  # The recorded runs that differ on purpose are listed in testdata/accepted-differences.tsv
+  # (the reasons are in docs/differences.md). The comparison checks the list both ways: a
+  # difference that is not listed fails, a listed run that no longer differs fails, and a
+  # listed run that differs in more than its KIND allows fails. There is no
+  # continue-on-error. The recording was made on macOS (runs whose id starts with md- read
   # the compilers of the machine), so this runs on macOS with the recorded versions:
   # protoc 37.0, buf 1.76.0, flatc 26.12.11, capnp 1.6.1, thrift 0.25.0. The runner
   # image has other tools (Go, Node) that the recording machine may not have; whether
@@ -72,13 +72,14 @@ jobs:
       - name: Build both binaries
         run: cargo build --workspace --locked
 
-      # Every case, with the debug binaries; no allow-list.
+      # Every case, with the debug binaries; only the listed differences pass.
       - name: Compare with the recorded baseline
         run: sh scripts/diff-baseline.sh target/debug
 
   # Old and new binaries on the same protos, on every host that is installed. The
   # old ones are built here from the tag v0.2.4 with the Go of the recording. It
-  # has not been run yet: it may fail for the same listed differences.
+  # has not been run yet. A thrift file with the same declarations in another order
+  # (row H16) is printed as REORDERED and does not fail; any other difference does.
   same-output:
     name: Same output (v0.2.4 Go build and Rust build)
     # just rust-same-output
