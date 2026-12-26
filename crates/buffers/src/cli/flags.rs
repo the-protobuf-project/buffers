@@ -16,36 +16,18 @@ pub fn go_bool(text: &str) -> Result<bool, String> {
 
 /// Splits each value of a string-slice flag as one CSV record, as pflag does:
 /// commas separate, a double-quoted field may hold commas and `""` is a quote.
-/// An empty value adds nothing. Repeating the flag adds to the list.
-pub fn csv_values(values: &[String]) -> Vec<String> {
-    values.iter().flat_map(|v| csv_record(v)).collect()
-}
-
-/// One CSV record. A stray quote is kept as text rather than reported.
-fn csv_record(text: &str) -> Vec<String> {
-    if text.is_empty() {
-        return Vec::new();
+/// An empty value adds nothing. Repeating the flag adds to the list. A value that
+/// is not a well-formed record fails as pflag reports it, naming `flag`.
+pub fn csv_values(values: &[String], flag: &str) -> Result<Vec<String>, String> {
+    let mut out = Vec::new();
+    for v in values.iter().filter(|v| !v.is_empty()) {
+        let fields = super::csv::record(v).map_err(|why| {
+            format!(
+                "invalid argument {} for \"{flag}\" flag: {why}",
+                go_quote(v)
+            )
+        })?;
+        out.extend(fields);
     }
-    let (mut fields, mut field) = (Vec::new(), String::new());
-    let (mut quoted, mut at_start) = (false, true);
-    let mut chars = text.chars().peekable();
-    while let Some(c) = chars.next() {
-        match c {
-            '"' if quoted && chars.peek() == Some(&'"') => {
-                field.push('"');
-                chars.next();
-            }
-            '"' if quoted => quoted = false,
-            '"' if at_start => quoted = true,
-            ',' if !quoted => {
-                fields.push(std::mem::take(&mut field));
-                at_start = true;
-                continue;
-            }
-            other => field.push(other),
-        }
-        at_start = false;
-    }
-    fields.push(field);
-    fields
+    Ok(out)
 }

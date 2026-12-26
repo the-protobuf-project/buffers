@@ -4,7 +4,26 @@
 //! config, pick the entries, print, write the ledger, report diagnostics and
 //! drive the compilers. What they hand to a [`Pipeline`] is the part that needs
 //! the compiled protos: building the model and rendering a target from it.
-//! [`NotImplemented`] stands in until that part exists.
+//! [`KilnPipeline`] does it with kiln; [`NotImplemented`] answers that it cannot.
+
+/// Loads, compiles and builds the model: the steps the plugin's seam shares.
+pub mod build;
+/// The descriptor set input: reading it and picking the files to generate from.
+pub mod descset;
+/// Refuses the editions the old compiler refused.
+pub mod edition;
+/// The pipeline that runs kiln.
+pub mod engine;
+/// Turns kiln's problem report into the words of the compile error.
+pub mod errors;
+/// The proto files a run compiles: found under the paths, or named by a descriptor set.
+pub mod inputs;
+/// Finds kiln, checks its version and runs it once over the inputs.
+pub mod kiln;
+/// Rewrites kiln's plugin request into the one the Go tool's compiler produced.
+pub mod request;
+
+pub use engine::KilnPipeline;
 
 use crate::config::{Config, Entry};
 use buffers_core::diag::Diagnostic;

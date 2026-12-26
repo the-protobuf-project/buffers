@@ -13,7 +13,7 @@ fn main() -> ExitCode {
     let (mut out, mut err) = (stdout.lock(), stderr.lock());
     let code = buffers::cli::run(
         &args,
-        &buffers::pipeline::NotImplemented,
+        &buffers::pipeline::KilnPipeline::default(),
         &mut out,
         &mut err,
     );

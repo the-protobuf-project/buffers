@@ -104,6 +104,7 @@ dependencies = [
  "buffers-langs",
  "clap",
  "clap_complete",
+ "kiln-abi",
  "serde",
  "serde-saphyr",
  "tempfile",

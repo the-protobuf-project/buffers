@@ -10,13 +10,12 @@ description = "The buffers command line."
 [dependencies]
 buffers-core = { workspace = true }
 buffers-langs = { workspace = true }
+kiln-abi = { workspace = true }
+tempfile = { workspace = true }
 clap = { workspace = true }
 clap_complete = { workspace = true }
 serde = { workspace = true }
 serde-saphyr = { workspace = true }
-
-[dev-dependencies]
-tempfile = { workspace = true }
 
 [lints]
 workspace = true

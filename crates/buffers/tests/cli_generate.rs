@@ -4,6 +4,9 @@
 use std::path::Path;
 use std::process::{Command, Output};
 
+/// What a valid config reaches while no proto directory exists.
+const SCAN: &str = "Error: scan proto: lstat proto: no such file or directory\n";
+
 /// Runs the built binary in `dir` with an empty directory as PATH, so that no
 /// toolchain is found.
 fn run(dir: &Path, args: &[&str]) -> Output {
@@ -61,9 +64,9 @@ fn failure(extra: &[&str]) -> String {
 
 #[test]
 fn a_valid_config_reaches_the_pipeline() {
-    assert_eq!(failure(&[]), "Error: not implemented yet\n");
-    assert_eq!(failure(&["--dry-run"]), "Error: not implemented yet\n");
-    assert_eq!(failure(&["--lang", "go"]), "Error: not implemented yet\n");
+    assert_eq!(failure(&[]), SCAN);
+    assert_eq!(failure(&["--dry-run"]), SCAN);
+    assert_eq!(failure(&["--lang", "go"]), SCAN);
 }
 
 #[test]
@@ -79,11 +82,7 @@ fn the_config_flag_names_the_file_in_both_forms() {
         &["--config=other.yaml", "generate"],
     ] {
         let (_, err, code) = parts(&run(dir.path(), args));
-        assert_eq!(
-            (err.as_str(), code),
-            ("Error: not implemented yet\n", 1),
-            "{args:?}"
-        );
+        assert_eq!((err.as_str(), code), (SCAN, 1), "{args:?}");
     }
 }
 
@@ -108,7 +107,7 @@ fn the_last_config_flag_wins() {
     put(dir.path(), "other.yaml", CONFIG);
     let args = ["generate", "-c", "nosuch.yaml", "-c", "other.yaml"];
     let (_, err, _) = parts(&run(dir.path(), &args));
-    assert_eq!(err, "Error: not implemented yet\n");
+    assert_eq!(err, SCAN);
 }
 
 #[test]
@@ -147,7 +146,7 @@ fn known_targets_and_an_empty_list_reach_the_pipeline() {
         &["-t", ""],
         &["-t", "ros,ros"],
     ] {
-        assert_eq!(failure(args), "Error: not implemented yet\n", "{args:?}");
+        assert_eq!(failure(args), SCAN, "{args:?}");
     }
 }
 
@@ -165,14 +164,8 @@ fn the_flags_of_generate_belong_to_it_alone() {
 
 #[test]
 fn a_boolean_flag_takes_only_a_value_joined_by_an_equals_sign() {
-    assert_eq!(
-        failure(&["--dry-run=false"]),
-        "Error: not implemented yet\n"
-    );
-    assert_eq!(
-        failure(&["--dry-run", "false"]),
-        "Error: not implemented yet\n"
-    );
+    assert_eq!(failure(&["--dry-run=false"]), SCAN);
+    assert_eq!(failure(&["--dry-run", "false"]), SCAN);
     let err = failure(&["--dry-run="]);
     assert!(err.contains("strconv.ParseBool: parsing \"\": invalid syntax"));
 }

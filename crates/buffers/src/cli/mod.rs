@@ -1,5 +1,6 @@
 //! Parses the command line, dispatches it and maps failures to exit codes.
 
+mod csv;
 mod errors;
 mod flags;
 mod help;
@@ -15,7 +16,7 @@ use clap::ArgMatches;
 use std::io::Write;
 
 /// The build version; a release build sets `BUFFERS_VERSION`.
-const VERSION: &str = match option_env!("BUFFERS_VERSION") {
+pub const VERSION: &str = match option_env!("BUFFERS_VERSION") {
     Some(v) => v,
     None => "dev",
 };
@@ -89,6 +90,11 @@ fn dispatch<P: Pipeline>(
     let Some((name, sub)) = m.subcommand() else {
         return show(root, &[], out);
     };
+    // pflag reads every flag before a command looks at any of them.
+    let targets = match name {
+        "generate" => flags::csv_values(&many(sub, "target"), "-t, --target")?,
+        _ => Vec::new(),
+    };
     if name != "completion" && name != "help" && sub.get_flag("help") {
         return show(root, &[name], out);
     }
@@ -100,7 +106,7 @@ fn dispatch<P: Pipeline>(
         "generate" => {
             let args = cmd::generate::Args {
                 config: one(sub, "config", FILE_NAME),
-                targets: flags::csv_values(&many(sub, "target")),
+                targets,
                 lang: one(sub, "lang", ""),
                 dry_run: on(sub, "dry-run"),
             };

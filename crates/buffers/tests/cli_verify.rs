@@ -138,6 +138,10 @@ fn a_good_ledger_reaches_the_pipeline() {
     let (out, err, code) = verify(&[("buffers.yaml", CONFIG), ("buffers.lock", LOCK)], &[]);
     assert_eq!(
         (out.as_str(), err.as_str(), code),
-        ("", "Error: not implemented yet\n", 1)
+        (
+            "",
+            "Error: scan proto: lstat proto: no such file or directory\n",
+            1
+        )
     );
 }
