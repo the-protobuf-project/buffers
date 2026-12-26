@@ -30,14 +30,17 @@ Entries marked "kept" are not differences. They are listed so that the user can 
 
 | id | where | before (v0.2.4) | after (the port) | reason | found | status |
 |---|---|---|---|---|---|---|
-| H1 | file header | Compiler line reads v7.37.0 under protoc, (unknown) under buf and kiln. Version line reads "dev" for dev builds. | The compiler line and the version line may read differently. The header is the only part exempt from the byte comparison. | The header comes from kiln_abi::header. | ran for before; after expected | waiting for the user |
+| H1 | file header | Compiler line reads v7.37.0 under protoc, (unknown) under buf and kiln. Version line reads "dev" for dev builds. | The header is built with kiln_abi::header and rebuilds the header of all 1071 recorded files byte for byte when the compiler line is left as Go had it. The port adds an optional compiler value so that the line can name kiln. Which of the two the plugin prints is not decided. The compiler line and the version line may read differently. The header is the only part exempt from the byte comparison. | The header comes from kiln_abi::header. | ran | waiting for the user |
 | H2 | editions in the plugin | Refuses editions. | Still refuses (no_editions). Kept. | Plan D7. | read | waiting for the user |
 | H3 | oneof options and comment | Read from the descriptor. | Read from the request's descriptor, in one marked module. No output difference intended. | kiln's IR has no oneof options, comment or span. A kiln issue is drafted, not filed. | ran (IR probe); output expected | waiting for the user |
 | H4 | quoting in messages | Go %q. | Quoting of private-use and unassigned characters is approximated. | Rust has no %q. | read (review of the ledger port) | waiting for the user |
-| H5 | naming helpers | Own helpers (acronym list, snake case, Go file name, unique names). | Taken from kiln_abi::naming where the old test table agrees, otherwise ported by hand. A case could differ. | Plan R6. | expected, not yet measured | waiting for the user |
+| H5 | naming helpers | Own helpers (acronym list, snake case, Go file name, unique names). | kiln_abi::naming (go_name, snake, go_file, unique) gives protokit's results on protokit's own test tables; Pascal, Camel and ScreamingSnake are ported by hand. Known difference only for names with non-ASCII letters, which a .proto identifier cannot hold: Go cuts a byte there and makes invalid UTF-8, the port leaves the letter unchanged. | Plan R6. | ran (test tables) | waiting for the user |
 | H6 | map entry and group names | As protoc names them. | Entry names are derived because the IR does not list them. Odd field names could differ. | Plan R5. | expected, not yet measured | waiting for the user |
 | H7 | sort of enum aliases in the lock | Go sort.Slice, not stable. | The port carries a line-by-line port of Go's sort (pdqsort), which gives the same order. | Plan R4. | ran: 1600 random cases compared with the Go code, no mismatch | waiting for the user |
 | H8 | Go-file rules of protogen | protogen swallows paths=, module= and M... parameters. It rejects a file with no go_package at a one-segment path. strict="a:error,b:warn" breaks on the comma. | Reproduced as they are. Kept. The last two are candidate fixes, not made. | Rule: reproduce v0.2.4. | read | waiting for the user |
+| H9 | option bytes that do not decode | The Go plugin stops the whole request with "proto: cannot parse invalid wire-format data" or "string field contains invalid UTF-8". | The same two texts. Kept. | Rule: reproduce v0.2.4. | read | waiting for the user |
+| H10 | known option field with the wrong wire type | Go skips it silently. | The port reports an error. protoc, buf and kiln never produce such bytes. | The port decodes options itself. | read | waiting for the user |
+| H11 | capnp ids | Ids recorded in the baseline. | The port computes 31 file ids and 123 type ids, equal to the recorded ones. Kept. | Rule: reproduce v0.2.4. | ran | waiting for the user |
 
 ## Ledger (buffers.lock): reading, writing, verify
 
@@ -83,6 +86,9 @@ Entries marked "kept" are not differences. They are listed so that the user can 
 | C5 | kiln required | Not needed. | The CLI starts kiln once per run. It needs kiln 0.4.4 or newer and checks the version. | Plan section 3.7. | read | waiting for the user |
 | C6 | BSR modules | Not resolved. | Not resolved (kept). buf build to a descriptor set stays the way. | Neither tool resolves them. | read | waiting for the user |
 | C7 | version output | Dev builds print "dev". | No version stamping exists yet in the release build. | Not yet written. | read | waiting for the user |
+| C8 | buffers.yaml: YAML syntax and shape errors (unknown key, duplicate key, wrong type, tab, bad YAML, version written as a list or a mapping) | "parse buffers.yaml: yaml: ..." in yaml.v3's words. Exit 1. | "parse buffers.yaml: " followed by the new reader's words. Exit 1. Both refuse. | The YAML library differs. | ran (v0.2.4 binary, buffers verify) | waiting for the user |
+| C9 | buffers.yaml: version: !!int 1 | The file is read and refused with: version "1" is not supported. Exit 1. | Refused while parsing ("cannot deserialize tagged scalar into string"). Exit 1. | The YAML library differs. | ran (v0.2.4 binary, buffers verify) | waiting for the user |
+| C10 | buffers.yaml: forms checked and kept | Empty, blank or comment-only file ("parse buffers.yaml: EOF"); null document; every form of version (1, "1", 1.0, 2, V1, yes, true, 0x1 refused with the same sentence; v1 accepted; absent refused); a second invalid YAML document ignored; UTF-16 file accepted; invalid UTF-8 refused; a directory in place of the file; a path component that is a file. | No difference measured. Kept. | Listed so that the user can see they were checked. | ran (v0.2.4 binary, buffers verify) | waiting for the user |
 
 ## Scripts
 
