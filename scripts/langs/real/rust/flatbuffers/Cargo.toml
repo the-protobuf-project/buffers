@@ -1,0 +1,15 @@
+[package]
+name = "realcheck"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+flatbuffers = "=26.12.11"
+
+[[bin]]
+name = "roundtrip"
+path = "src/main.rs"

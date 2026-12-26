@@ -1,0 +1,18 @@
+// Builds one Sensor, serialises it and reads three fields back.
+import * as flatbuffers from 'flatbuffers';
+import { Sensor } from './gen/sensors/v1/sensor.js';
+import { SensorKind } from './gen/sensors/v1/sensor-kind.js';
+
+const b = new flatbuffers.Builder(0);
+const name = b.createString('robots/r1/sensors/s1');
+Sensor.startSensor(b);
+Sensor.addName(b, name);
+Sensor.addKind(b, SensorKind.SENSOR_KIND_IMU);
+Sensor.addRateHz(b, 12.5);
+b.finish(Sensor.endSensor(b));
+
+const s = Sensor.getRootAsSensor(new flatbuffers.ByteBuffer(b.asUint8Array()));
+if (s.name() !== 'robots/r1/sensors/s1' || s.kind() !== SensorKind.SENSOR_KIND_IMU || s.rateHz() !== 12.5) {
+  throw new Error('fields differ: ' + s.name() + ' ' + s.kind() + ' ' + s.rateHz());
+}
+console.log('round trip ok');

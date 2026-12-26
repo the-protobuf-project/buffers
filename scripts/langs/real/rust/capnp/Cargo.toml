@@ -1,0 +1,11 @@
+[package]
+name = "realcheck"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+capnp = "=0.27.0"
