@@ -82,16 +82,7 @@ pub(crate) fn go_quote(s: &str) -> String {
 
 /// Words an I/O error the way Go's syscall errors read: lowercase, no code.
 pub(crate) fn io_text(e: &io::Error) -> String {
-    let full = e.to_string();
-    let text = match full.rfind(" (os error ") {
-        Some(i) if e.raw_os_error().is_some() => &full[..i],
-        _ => full.as_str(),
-    };
-    let mut chars = text.chars();
-    match chars.next() {
-        Some(first) => first.to_lowercase().chain(chars).collect(),
-        None => String::new(),
-    }
+    buffers_core::goio::os_text(e)
 }
 
 /// Words a failed file operation as Go's `PathError` does: `op path: reason`.

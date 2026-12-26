@@ -2,44 +2,12 @@
 //! them: cleaning, joining, splitting, extensions, relative paths and the walk.
 
 use crate::error::{io_text, path_err};
+pub(crate) use buffers_core::gopath::{clean, dir};
 use std::fs;
-
-/// Cleans a path lexically, as `path.Clean` does.
-pub(crate) fn clean(path: &str) -> String {
-    if path.is_empty() {
-        return ".".to_string();
-    }
-    let rooted = path.starts_with('/');
-    let mut parts: Vec<&str> = Vec::new();
-    for part in path.split('/') {
-        match part {
-            "" | "." => {}
-            ".." => match parts.last() {
-                Some(&last) if last != ".." => {
-                    parts.pop();
-                }
-                _ if rooted => {}
-                _ => parts.push(".."),
-            },
-            p => parts.push(p),
-        }
-    }
-    let body = parts.join("/");
-    match (rooted, body.is_empty()) {
-        (true, _) => format!("/{body}"),
-        (false, true) => ".".to_string(),
-        (false, false) => body,
-    }
-}
 
 /// Joins two path elements and cleans the result, as `path.Join` does.
 pub(crate) fn join(a: &str, b: &str) -> String {
-    match (a.is_empty(), b.is_empty()) {
-        (true, true) => String::new(),
-        (true, false) => clean(b),
-        (false, true) => clean(a),
-        (false, false) => clean(&format!("{a}/{b}")),
-    }
+    buffers_core::gopath::join(&[a, b])
 }
 
 /// Splits a path after its last slash into directory (with the slash) and file.
@@ -48,11 +16,6 @@ pub(crate) fn split(path: &str) -> (&str, &str) {
         Some(i) => (&path[..=i], &path[i + 1..]),
         None => ("", path),
     }
-}
-
-/// Returns all but the last element, cleaned, as `path.Dir` does.
-pub(crate) fn dir(path: &str) -> String {
-    clean(split(path).0)
 }
 
 /// Returns the file name extension including the dot, as `filepath.Ext` does.

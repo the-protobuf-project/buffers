@@ -10,6 +10,10 @@ pub mod capnpid;
 pub mod diag;
 /// The line writer.
 pub mod emit;
+/// Go's wording of I/O errors.
+pub mod goio;
+/// Go's path rules: clean, join and dir.
+pub mod gopath;
 /// The message graph built from kiln IR.
 pub mod graph;
 /// The ordinal ledger: slot derivation, precedence and `buffers.lock`.

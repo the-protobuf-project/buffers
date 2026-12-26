@@ -1,40 +1,7 @@
 //! The parts of Go's `path` package and of protobuf-go's name sanitising that
 //! the Go import path rules use, so that the same paths give the same names.
 
-/// Go's `path.Clean`: the shortest path that names the same place.
-fn clean(p: &str) -> String {
-    if p.is_empty() {
-        return ".".into();
-    }
-    let rooted = p.starts_with('/');
-    let mut out: Vec<&str> = Vec::new();
-    for seg in p.split('/') {
-        match seg {
-            "" | "." => {}
-            ".." => match out.last() {
-                Some(&last) if last != ".." => {
-                    out.pop();
-                }
-                _ if !rooted => out.push(".."),
-                _ => {}
-            },
-            s => out.push(s),
-        }
-    }
-    let body = out.join("/");
-    match (rooted, body.is_empty()) {
-        (true, true) => "/".into(),
-        (true, false) => format!("/{body}"),
-        (false, true) => ".".into(),
-        (false, false) => body,
-    }
-}
-
-/// Go's `path.Dir`: everything before the last element, cleaned.
-pub(crate) fn dir(p: &str) -> String {
-    let end = p.rfind('/').map_or(0, |i| i + 1);
-    clean(&p[..end])
-}
+pub(crate) use buffers_core::gopath::dir;
 
 /// Go's `path.Base`: the last element, after trailing slashes are cut.
 pub(crate) fn base(p: &str) -> String {
