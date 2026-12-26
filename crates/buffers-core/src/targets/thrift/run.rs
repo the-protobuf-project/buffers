@@ -1,12 +1,18 @@
 //! One render's mutable state, and the rendering of one file.
 
+use super::names::type_name;
 use super::prelude::Prelude;
 use super::select::{emittable_services, flatten_enums, flatten_messages, live_oneofs};
+use super::union::union_type_name;
 use crate::diag::Diagnostic;
 use crate::emit::Buf;
 use crate::graph::{File, Schema};
 use crate::provenance::Info;
+use order::{Chunk, arrange};
 use std::collections::{BTreeMap, BTreeSet};
+
+/// What each declaration holds, and the order that follows.
+mod order;
 
 /// One render's state: nothing in it survives the call.
 pub(super) struct Run<'a> {
@@ -41,7 +47,8 @@ impl<'a> Run<'a> {
     }
 
     /// Renders one .thrift, or nothing when the file has nothing this target
-    /// emits. Declarations come out in the order the proto declares them.
+    /// emits. Declarations come out in the order the proto declares them,
+    /// except that one a struct or union holds comes before it.
     pub(super) fn file(&mut self, f: &File) -> Option<String> {
         let s = self.schema;
         let (msgs, enums, svcs) = (
@@ -56,19 +63,45 @@ impl<'a> Run<'a> {
         self.includes = self.assign_includes(f);
         self.report_collisions(f);
 
-        let mut b = Buf::new();
+        // Each declaration is rendered where proto declares it, so what the
+        // render reports and reaches for does not depend on the order it is
+        // written in.
+        let mut chunks = Vec::new();
         for e in enums {
-            b.line("");
-            self.enum_(&mut b, e);
+            let mut c = Buf::new();
+            c.line("");
+            self.enum_(&mut c, e);
+            let name = type_name(&e.node, &e.package);
+            chunks.push(Chunk {
+                name,
+                deps: Vec::new(),
+                text: c.as_str().to_string(),
+            });
         }
         for m in msgs {
             for one in live_oneofs(m) {
-                b.line("");
-                self.union(&mut b, f, m, one);
+                let mut c = Buf::new();
+                c.line("");
+                self.union(&mut c, f, m, one);
+                let (name, deps) = (union_type_name(m, one), self.union_deps(m, f, one));
+                chunks.push(Chunk {
+                    name,
+                    deps,
+                    text: c.as_str().to_string(),
+                });
             }
-            b.line("");
-            self.struct_of(&mut b, f, m);
+            let mut c = Buf::new();
+            c.line("");
+            self.struct_of(&mut c, f, m);
+            let (name, deps) = (type_name(&m.node, &m.package), self.struct_deps(m, f));
+            chunks.push(Chunk {
+                name,
+                deps,
+                text: c.as_str().to_string(),
+            });
         }
+        let mut b = Buf::new();
+        b.raw(&arrange(&chunks));
         for svc in svcs {
             b.line("");
             self.service(&mut b, f, svc);
