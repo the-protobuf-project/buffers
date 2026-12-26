@@ -1,4 +1,4 @@
-//! The install recipes of the three compilers, one per package manager.
+//! The install recipes of the four compilers, one per package manager.
 
 use crate::install::Install;
 
@@ -27,6 +27,16 @@ pub(crate) fn flatc() -> Install {
         ],
         "https://flatbuffers.dev/flatbuffers_guide_building.html",
         &["Go output additionally wants flatbuffers 23.1.4 or newer; see capability.go."],
+    )
+}
+
+/// How to install flatcc. Only Homebrew packages it among the managers this crate
+/// detects; every other machine builds it from source, which the notes say.
+pub(crate) fn flatcc() -> Install {
+    install(
+        &[("brew", "brew install flatcc")],
+        "https://github.com/dvidelabs/flatcc",
+        &["Without Homebrew, build it from source with CMake."],
     )
 }
 

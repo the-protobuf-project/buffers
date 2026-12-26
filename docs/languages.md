@@ -69,6 +69,61 @@ The checks are in `scripts/langs/`.
 | `swift` | syntax-checked (swiftc -parse) | yes |
 | `ts` | syntax-checked (tsc --noEmit --strict, flatbuffers runtime stubbed) | yes |
 
+### flatbuffers C, new since v0.2.4
+
+v0.2.4 has no C for FlatBuffers (`flatc` has no C generator), so these cells have
+no v0.2.4 value to equal. C is compiled by `flatcc` 0.6.4, run as
+`flatcc -a -I SCHEMA_DIR -o OUT FILE...`, once per source directory. Install it with
+`brew install flatcc`; elsewhere build it from source with CMake
+(<https://github.com/dvidelabs/flatcc>). They are not part of the counts below.
+
+The emitted `.fbs` files are not changed. flatcc 0.6.4 does not know the attribute
+`shared`, which the schema uses; so `buffers` copies the schema tree to a temporary
+directory, adds `attribute "shared";` on the `namespace` line of the copied files that
+use it (only declarations are added, no line moves), runs flatcc there, and removes
+the copy, also after a failure. flatcc's messages show your real paths.
+
+| File | Value |
+|---|---|
+| `sensors/v1/enums.fbs`, `geometry.fbs`, `sensors.fbs`, `sensors_service.fbs`, `buffers/wellknown.fbs` | compiled: reader, builder and verifier headers, each accepted by `cc -std=c11 -fsyntax-only` |
+
+`buffers generate -t flatbuffers --lang c` over the examples exits 0 and writes headers
+for all five schemas. The checks are `crates/buffers-langs/src/tests/flatcc_real.rs`,
+run with flatcc on `PATH` and `FLATCC_INCLUDE` naming flatcc's `include` directory.
+
+What flatcc still refuses has no workaround. The run exits 1 with
+`Error: flatcc cannot compile FILE: it has CONSTRUCT, which flatcc does not support and
+buffers does not work around; flatcc says: <flatcc's line>`:
+
+| Construct | flatcc says (after `error:`) |
+|---|---|
+| an enum with no zero value | `enum type requires an explicit initializer because it has no 0 value` |
+| two types of one name | `symbol already defined` |
+| a dotted type name | `'.': Declaration expected` |
+| a vector of vectors | `vector type can only be one-dimensional` |
+| a reference to a type no schema declares | `unknown type reference` |
+
+A message that is not one of these ends as any compiler's failure does: flatcc's
+text, then `Error: flatcc -a ...: exit status N`.
+
+Of the 133 emitted `.fbs` files checked by hand (the examples and every flatbuffers
+output of the recorded baseline), 108 are accepted and 25 refused:
+
+| Case (file) | Refused files | Construct |
+|---|---|---|
+| enums (legacy.fbs) | 3 | an enum with no zero value |
+| options (svc.fbs) | 3 | an enum with no zero value |
+| proto2 (legacy.fbs) | 3 | an enum with no zero value |
+| editions-2023 (ed.fbs) | 1 | an enum with no zero value |
+| nested (nested.fbs) | 3 | two types of one name |
+| oneofs (oneofs.fbs) | 3 | a dotted type name |
+| proto3 (scalars.fbs, other.fbs) | 6 | a vector of vectors |
+| wkt (wkt.fbs) | 3 | a reference to a type no schema declares |
+
+`buffers doctor` and `buffers targets` show flatcc and say it is optional.
+`buffers doctor --strict` counts it as missing only when the `buffers.yaml` in the
+working directory asks for language `c` on the `flatbuffers` target.
+
 ### capnp
 
 | Language | Value | Same as v0.2.4 |
@@ -204,6 +259,7 @@ Cell thrift/swift (exit 1):
 | Tool | Version |
 |---|---|
 | flatc | 26.12.11 |
+| flatcc | 0.6.4 |
 | capnp | 1.6.1 |
 | thrift | 0.25.0 |
 | go | go1.27.5 |

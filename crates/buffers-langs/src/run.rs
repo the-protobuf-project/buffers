@@ -10,8 +10,8 @@ use crate::fsx::{look_path, mkdir_all};
 use crate::generators::check_generator;
 use crate::gopath::abs;
 use crate::request::{Request, Tool};
-use crate::tools::tools;
-use std::path::Path;
+use crate::tools::{FLATCC, tool_key, tools};
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 /// Compiles one request.
@@ -22,15 +22,25 @@ use std::process::Command;
 /// to the compiler is made absolute first: a relative -I or -o would otherwise be
 /// resolved against that new working directory.
 pub fn run(request: &Request) -> Result<(), Error> {
+    run_with(request, &look_path)
+}
+
+/// Compiles one request, finding the compiler with `find`. Tests give it a lookup
+/// that answers with a stand-in compiler, because swapping PATH under a running
+/// test process would race the other tests.
+pub(crate) fn run_with(
+    request: &Request,
+    find: &dyn Fn(&str) -> Option<PathBuf>,
+) -> Result<(), Error> {
     let mut r = request.clone();
-    let Some(tool) = tools().get(r.target.as_str()) else {
+    let Some(tool) = tools().get(tool_key(&r.target, &r.language)) else {
         return Err(Error::no_toolchain(format!(
             "{NO_TOOLCHAIN} for target {}: its code generation is driven by the consuming build \
 (colcon for ros, Gradle for wire), not by a standalone compiler",
             go_quote(&r.target)
         )));
     };
-    let Some(path) = look_path(tool.binary) else {
+    let Some(path) = find(tool.binary) else {
         return Err(Error::new(format!(
             "{} is not on PATH, and the {} target needs it to produce {}.\n{}",
             tool.binary,
@@ -47,7 +57,11 @@ pub fn run(request: &Request) -> Result<(), Error> {
     for batch in batches(tool, &r.files) {
         let mut one = r.clone();
         one.files = batch;
-        invoke(&path, tool, &one)?;
+        if tool_key(&one.target, &one.language) == FLATCC {
+            crate::flatcc::invoke(&path, tool, &one)?;
+        } else {
+            invoke(&path, tool, &one)?;
+        }
     }
     Ok(())
 }

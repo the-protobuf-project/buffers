@@ -53,31 +53,56 @@ fn after_platform(text: &str) -> &str {
     text.split_once('\n').map_or("", |(_, rest)| rest)
 }
 
-#[test]
-fn targets_with_no_toolchain_matches_the_go_tool() {
-    let dir = empty_path();
-    let (out, err, code) = run(dir.path(), &["targets"]);
-    assert_eq!((err.as_str(), code), ("", 0));
-    assert_eq!(out, recorded("targets"));
+/// The line `buffers targets` adds about C when flatcc is missing.
+const C_LINE: &str = "flatbuffers C is compiled by flatcc, because flatc has no C generator: flatcc (NOT on PATH — run: buffers doctor)";
+
+/// What `buffers doctor` appends to the recording when flatcc is missing and no
+/// package manager is recognized.
+const C_BLOCK: &str = "
+FLATBUFFERS LANGUAGE  COMPILER  STATUS
+c                     flatcc    NOT INSTALLED (optional)
+
+flatbuffers/c (flatcc):
+  install: see https://github.com/dvidelabs/flatcc
+           Without Homebrew, build it from source with CMake.
+           no package manager recognized here; the recipes this build knows:
+             brew  brew install flatcc
+
+flatcc is optional: only flatbuffers C needs it, and buffers.yaml asks for none.
+";
+
+/// Takes the platform line off, and returns what the recording said after it.
+fn recorded_after_platform(run_id: &str) -> String {
+    after_platform(&recorded(run_id)).to_string()
 }
 
 #[test]
-fn doctor_with_no_toolchain_matches_the_go_tool() {
+fn targets_with_no_toolchain_is_the_go_tool_plus_c_and_its_line() {
+    let dir = empty_path();
+    let (out, err, code) = run(dir.path(), &["targets"]);
+    assert_eq!((err.as_str(), code), ("", 0));
+    let want =
+        recorded("targets").replacen("\nros and wire", &format!("\n{C_LINE}\n\nros and wire"), 1);
+    assert_eq!(out, want);
+}
+
+#[test]
+fn doctor_with_no_toolchain_is_the_go_tool_plus_the_flatcc_block() {
     let dir = empty_path();
     let (out, err, code) = run(dir.path(), &["doctor"]);
     assert_eq!((err.as_str(), code), ("", 0));
     assert!(out.starts_with("platform: "));
-    assert_eq!(after_platform(&out), after_platform(&recorded("doctor")));
+    let want = recorded_after_platform("doctor") + C_BLOCK;
+    assert_eq!(after_platform(&out), want);
 }
 
 #[test]
 fn doctor_strict_fails_when_something_is_missing() {
     let dir = empty_path();
     let (out, err, code) = run(dir.path(), &["doctor", "--strict"]);
-    assert_eq!(
-        after_platform(&out),
-        after_platform(&recorded("doctor-strict"))
-    );
+    let want = recorded_after_platform("doctor-strict") + C_BLOCK;
+    assert_eq!(after_platform(&out), want);
+    // The recording says 3, and so does this: no config asks for C, so flatcc is not counted.
     assert_eq!((err.as_str(), code), ("Error: 3 compiler(s) missing\n", 1));
     let (_, err, code) = run(dir.path(), &["doctor", "--strict=false"]);
     assert_eq!((err.as_str(), code), ("", 0));
@@ -111,9 +136,32 @@ fn installed_compilers_show_their_versions_and_the_capnp_generators() {
 }
 
 #[test]
+fn an_installed_flatcc_shows_its_version_line_and_is_not_counted_missing() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = empty_path();
+    let path = dir.path().join("flatcc");
+    let banner = "#!/bin/sh\nprintf 'flatcc FlatBuffers schema compiler for C by dvide.com\\nversion: 0.6.4\\n'\n";
+    std::fs::write(&path, banner).unwrap_or_else(|e| panic!("write flatcc: {e}"));
+    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap_or_default();
+    let (out, _, _) = run(dir.path(), &["doctor"]);
+    assert!(
+        out.contains("c                     flatcc    ok — version: 0.6.4\n"),
+        "{out}"
+    );
+    assert!(!out.contains("flatbuffers/c (flatcc)"));
+    let (_, err, _) = run(dir.path(), &["doctor", "--strict"]);
+    assert_eq!(err, "Error: 3 compiler(s) missing\n");
+    let (out, _, _) = run(dir.path(), &["targets"]);
+    assert!(
+        out.contains("flatc has no C generator: flatcc (installed)"),
+        "{out}"
+    );
+}
+
+#[test]
 fn doctor_says_so_when_everything_is_there() {
     let dir = empty_path();
-    for name in ["flatc", "capnp", "thrift"] {
+    for name in ["flatc", "capnp", "thrift", "flatcc"] {
         tool(dir.path(), name, "v 1");
     }
     for lang in ["csharp", "go", "java", "rust", "ts"] {

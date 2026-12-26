@@ -53,12 +53,18 @@ pub const LANGUAGES: [&str; 16] = [
     "ts",
 ];
 
+/// The languages that another tool makes from the emitted schema: flatc has no C
+/// generator, so `c` is compiled by flatcc. The schema is the same bytes as for
+/// no language; the plugin itself starts no tool. They are not in [`LANGUAGES`],
+/// whose list is what the refusal below says flatc supports.
+pub const OTHER_TOOL_LANGUAGES: [&str; 1] = ["c"];
+
 /// Renders one `.fbs` per generate-flagged proto file that has something to
 /// emit, then the prelude when anything reached for a substituted type. The
 /// diagnostics of the answer are those the projection found.
 pub fn render(req: &Request<'_>) -> Rendered {
     let lang = req.lang;
-    if !lang.is_empty() && !LANGUAGES.contains(&lang) {
+    if !lang.is_empty() && !LANGUAGES.contains(&lang) && !OTHER_TOOL_LANGUAGES.contains(&lang) {
         return Err(format!(
             "flatbuffers cannot emit {}; flatc supports: {}",
             go_quote(lang),

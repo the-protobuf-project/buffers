@@ -7,7 +7,7 @@
 //! given, not parsed. Nothing here compares versions; see `capability` for why
 //! asking a binary what it accepts is the check worth making.
 
-use crate::tools::tools;
+use crate::tools::{FLATCC, tools};
 use std::collections::HashMap;
 use std::process::Command;
 use std::sync::{Mutex, OnceLock};
@@ -27,10 +27,15 @@ pub fn version(target: &str) -> String {
         return got.clone();
     }
     let got = match Command::new(tool.binary).arg("--version").output() {
-        // The first line only: some builds print a banner underneath.
+        // One line only: some builds print a banner underneath, and flatcc prints
+        // its banner above the version.
         Ok(out) if out.status.success() => {
             let text = String::from_utf8_lossy(&out.stdout).into_owned();
-            text.split('\n').next().unwrap_or("").trim().to_string()
+            text.split('\n')
+                .nth(tool.version_line)
+                .unwrap_or("")
+                .trim()
+                .to_string()
         }
         _ => String::new(),
     };
@@ -41,7 +46,11 @@ pub fn version(target: &str) -> String {
 /// Lists the targets that have a compiler this crate can drive, in the order they
 /// are presented everywhere else rather than alphabetically.
 pub fn targets() -> Vec<String> {
-    let mut out: Vec<String> = tools().keys().map(|k| (*k).to_string()).collect();
+    let mut out: Vec<String> = tools()
+        .keys()
+        .filter(|k| **k != FLATCC)
+        .map(|k| (*k).to_string())
+        .collect();
     let rank = |name: &str| match name {
         "flatbuffers" => 0,
         "capnp" => 1,

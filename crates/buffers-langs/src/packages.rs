@@ -61,7 +61,9 @@ pub(crate) fn package_flags(target: &str, lang: &str, g: &Group) -> Vec<String> 
 /// through. It applies only where output was spread out: a generator that nests by
 /// namespace resolves its own imports.
 pub(crate) fn include_flags(target: &str, lang: &str) -> Vec<String> {
-    if target != "flatbuffers" || nesting_of(target, lang) != Nesting::NestFlat {
+    // flatcc has no --keep-prefix: it names an include by the base name of the
+    // schema, and writes the included schema's headers beside the includer's.
+    if target != "flatbuffers" || lang == "c" || nesting_of(target, lang) != Nesting::NestFlat {
         return Vec::new();
     }
     vec!["--keep-prefix".to_string()]

@@ -161,7 +161,7 @@ imports: `github.com/the-protobuf-project/buffers/plugin/pb/bufferspbv1`. Its
 import path has not changed, and it is the one Go package left here.
 
 Emitting schema needs nothing else than kiln. Compiling that schema *into a
-language* additionally needs the format's own toolchain — flatc, capnp or thrift —
+language* additionally needs the format's own toolchain — flatc (flatcc for C), capnp or thrift —
 and `buffers doctor` reports which of them you have and gives one install line for
 the package manager you actually use.
 
@@ -229,7 +229,7 @@ buf build proto -o descriptors.binpb --as-file-descriptor-set
 
 | Target | Emits | Toolchain | Languages |
 |---|---|---|---|
-| `flatbuffers` | `.fbs` | `flatc` | **cpp, csharp, dart, go, java, kotlin, kotlin-kmp, lobster, lua, nim, php, python, rust, swift, ts** |
+| `flatbuffers` | `.fbs` | `flatc`, and `flatcc` for `c` | **c, cpp, csharp, dart, go, java, kotlin, kotlin-kmp, lobster, lua, nim, php, python, rust, swift, ts** — `c` only for the files flatcc accepts, see below |
 | `capnp` | `.capnp` + RPC interfaces | `capnp` + a `capnpc-<lang>` plugin | c++, go, rust, java, kotlin, python, ts, csharp |
 | `thrift` | `.thrift` + services | `thrift` | **c_glib, cl, cpp, d, dart, delphi, erl, go, gv, haxe, html, java, javame, js, json, kotlin, lua, markdown, mmd, netstd, ocaml, perl, php, py, rb, rs, st, swift, xml, xsd** — see the version note below |
 | `ros` | `.msg`, `.srv`, `topics.yaml` | rosidl, via colcon | c, cpp, python |
@@ -295,6 +295,7 @@ than read off a feature list, though not all of it the same way:
 
 | Language | `flatbuffers` | `capnp` | `thrift` | `ros` | `wire` |
 |---|---|---|---|---|---|
+| **C** | through `flatcc`, for the files it accepts | – | yes, `c_glib` | yes | – |
 | **C++** | yes | yes, built in | yes | yes | – |
 | **Go** | yes | yes, `capnpc-go` | yes | – | – |
 | **Rust** | yes | yes, `capnpc-rust` | yes, `rs` | – | – |
@@ -305,13 +306,31 @@ than read off a feature list, though not all of it the same way:
 | **Swift** | yes | no generator exists | varies by version | – | yes |
 | **TypeScript** | yes | one-directory schemas only | by hand only, `buffers` refuses `js:ts` | – | – |
 
-Five cells carry a caveat — four situations, since Java and Kotlin hit the same
+Six cells carry a caveat — five situations, since Java and Kotlin hit the same
 one — and `buffers` reports each rather than letting you meet it as a crash:
 
 - **Python needs no Cap'n Proto generator, and none exists.** pycapnp loads the
   schema when your program starts — `capnp.load("sensors/v1/sensors.capnp")` — so
   the emitted `.capnp` *is* the deliverable. `--lang python` says so and compiles
   nothing.
+- **C comes from flatcc, and flatcc refuses part of what flatc takes.** flatc has
+  no C generator, so `--lang c` (or `languages: [c]`) on the `flatbuffers` target
+  runs [flatcc](https://github.com/dvidelabs/flatcc) as
+  `flatcc -a -I SCHEMA_DIR -o OUT FILE...`, once per source directory, and writes the
+  reader, builder and verifier headers (and flatcc's common headers) into the
+  language's output directory, in a subdirectory per source directory. Install it
+  with `brew install flatcc`; elsewhere build it from source with CMake. The emitted
+  `.fbs` files are not changed for it: flatcc runs in a temporary copy that adds the
+  one declaration it lacks (`attribute "shared";`), and the copy is removed
+  afterwards. The five examples all compile this way, and their headers pass
+  `cc -std=c11 -fsyntax-only`. Five constructs flatcc 0.6.4 still refuses, and
+  `buffers` does not work around them: an enum with no zero value, two types of one
+  name, a dotted type name, a vector of vectors, and a reference to a type no schema
+  declares (`google.protobuf.SourceContext`). Then `buffers` exits 1 with the file,
+  the construct, flatcc's own line and the word flatcc. Of 133 emitted `.fbs` files
+  checked by hand, 108 are accepted. flatcc is optional in `buffers doctor`, which
+  counts it for `--strict` only when `buffers.yaml` asks for `c`. The plugin never
+  starts it. See [docs/languages.md](docs/languages.md).
 - **Thrift's generator set moves between releases.** Thrift 0.24 dropped the
   Swift generator and added Mermaid; the thrift Ubuntu currently packages is the
   other way round. Both are ordinary supported versions, so the language column
@@ -417,10 +436,20 @@ wire         —         driven by Gradle in the consuming build
 
 thrift (thrift):
   install: sudo apt-get install -y thrift-compiler
+
+FLATBUFFERS LANGUAGE  COMPILER  STATUS
+c                     flatcc    NOT INSTALLED (optional)
+
+flatbuffers/c (flatcc):
+  install: see https://github.com/dvidelabs/flatcc
+           Without Homebrew, build it from source with CMake.
+
+flatcc is optional: only flatbuffers C needs it, and buffers.yaml asks for none.
 ```
 
 `buffers doctor --strict` exits non-zero when anything is missing, for a CI
-preflight.
+preflight. flatcc counts as missing only when the `buffers.yaml` in the working
+directory asks for language `c` on the `flatbuffers` target.
 
 > **Why the compilers are not bundled into the binary.** flatc, capnp and thrift
 > are all C++ programs — thrift's is a bison grammar over some fifty thousand

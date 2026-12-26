@@ -27,6 +27,7 @@ pub(crate) fn tools() -> &'static BTreeMap<&'static str, Tool> {
                 install: tool_installs::flatc(),
                 args: flatc_args,
                 per_file: false,
+                version_line: 0,
             },
         );
         m.insert(
@@ -36,6 +37,7 @@ pub(crate) fn tools() -> &'static BTreeMap<&'static str, Tool> {
                 install: tool_installs::capnp(),
                 args: capnp_args,
                 per_file: false,
+                version_line: 0,
             },
         );
         m.insert(
@@ -45,10 +47,50 @@ pub(crate) fn tools() -> &'static BTreeMap<&'static str, Tool> {
                 install: tool_installs::thrift(),
                 args: thrift_args,
                 per_file: true,
+                version_line: 0,
+            },
+        );
+        // flatc has no C generator, so C goes through flatcc, a separate compiler
+        // that only the flatbuffers target uses and only for that one language.
+        m.insert(
+            FLATCC,
+            Tool {
+                binary: "flatcc",
+                install: tool_installs::flatcc(),
+                args: flatcc_args,
+                per_file: false,
+                version_line: 1,
             },
         );
         m
     })
+}
+
+/// The key of flatcc in the tool table. It is not a target: a run that asks the
+/// flatbuffers target for C is routed to it by `tool_key`.
+pub const FLATCC: &str = "flatbuffers-c";
+
+/// Names the tool that serves a target in a language.
+pub(crate) fn tool_key<'a>(target: &'a str, language: &str) -> &'a str {
+    if target == "flatbuffers" && language == "c" {
+        FLATCC
+    } else {
+        target
+    }
+}
+
+/// Builds a flatcc command line: every output kind (`-a`: reader, builder,
+/// verifier, the common headers, and the schemas the files include), the schema
+/// directory as the include path, and the files as given. flatcc writes every
+/// header flat into the output directory and names an include by its base name,
+/// so a directory's headers must sit together, which the per-directory plan does.
+fn flatcc_args(r: &Request) -> Result<Vec<String>, Error> {
+    let mut args: Vec<String> = ["-a", "-I", &r.schema_dir, "-o", &r.out_dir]
+        .map(String::from)
+        .to_vec();
+    args.extend(r.flags.iter().cloned());
+    args.extend(r.files.iter().cloned());
+    Ok(args)
 }
 
 /// Builds a flatc command line.

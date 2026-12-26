@@ -34,6 +34,20 @@ fn toolchain(target: &str) -> String {
     }
 }
 
+/// The line about C, which flatc cannot produce: flatcc does, for the flatbuffers
+/// target only.
+fn c_note() -> String {
+    let (tool, _, installed) = langs::available(langs::FLATCC);
+    let state = if installed {
+        "installed".to_string()
+    } else {
+        "NOT on PATH — run: buffers doctor".to_string()
+    };
+    format!(
+        "flatbuffers C is compiled by {tool}, because flatc has no C generator: {tool} ({state})"
+    )
+}
+
 /// Prints the target table and the Cap'n Proto generator table.
 pub fn run(out: &mut dyn Write) -> Result<(), String> {
     let mut rows = vec![row(&["TARGET", "SCHEMA", "TOOLCHAIN", "LANGUAGES"])];
@@ -52,6 +66,7 @@ pub fn run(out: &mut dyn Write) -> Result<(), String> {
         ]);
     }
     let _ = write!(out, "{}", render(&rows));
+    let _ = writeln!(out, "\n{}", c_note());
     let _ = writeln!(out, "{NOTE}");
 
     let mut rows = vec![row(&["CAPNP GENERATOR", "STATUS", "INSTALL"])];

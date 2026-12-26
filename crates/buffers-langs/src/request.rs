@@ -45,4 +45,7 @@ pub struct Tool {
     /// Makes `run` invoke the compiler once per schema file rather than once for
     /// the whole list. It exists for Apache Thrift, which takes one input file.
     pub per_file: bool,
+    /// Which line of `--version` output to report, counting from 0. flatcc prints
+    /// its banner first and the version on the second line.
+    pub version_line: usize,
 }

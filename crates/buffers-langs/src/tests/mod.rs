@@ -1,5 +1,9 @@
 //! The tests of this crate, ported from the Go tests of the same package.
 
+mod flatcc_copy;
+mod flatcc_fake;
+mod flatcc_real;
+mod flatcc_refused;
 mod gofiles;
 mod gostage;
 mod install;

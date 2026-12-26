@@ -38,6 +38,8 @@ const NESTING: &[(&str, Nesting)] = &[
     ("php", NestByNamespace),
     ("ts", NestByNamespace),
     ("typescript", NestByNamespace),
+    // flatcc writes flat headers named after each schema, like flatc's C++.
+    ("c", NestFlat),
     ("cpp", NestFlat),
     ("c++", NestFlat),
     ("rust", NestFlat),
