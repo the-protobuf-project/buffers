@@ -13,6 +13,11 @@
 # Environment:
 #   KILN           the kiln binary, version 0.4.4 or newer (required).
 #   HOSTS          hosts to time, default "kiln buf protoc".
+#   TARGETS        targets to time, default "flatbuffers capnp thrift ros wire".
+#   STATES         cache states of the buf and protoc cells: "cold warm"
+#                  (default), "cold" or "warm". Cells that have one state
+#                  ("no cache", "not used") are timed whatever STATES says.
+#                  HOSTS, TARGETS and STATES together pick one cell.
 #   PLUGIN_CACHE   auto (default), yes or no: whether the plugin keeps a kiln
 #                  Context cache. auto looks for KILN_PLUGIN_CACHE in the
 #                  plugin binary. With yes, buf and protoc are timed cold and
@@ -49,6 +54,14 @@ ver=$("$KILN" --version | sed -n 's/^kiln \([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]
 [ -n "$ver" ] || die "cannot read the version of $KILN"
 old=$(printf '%s\n%s\n' "$ver" 0.4.4 | sort -t. -k1,1n -k2,2n -k3,3n | head -n 1)
 [ "$old" = 0.4.4 ] || die "kiln $ver is older than 0.4.4"
+targets=${TARGETS:-flatbuffers capnp thrift ros wire}
+for t in $targets; do
+  case $t in flatbuffers|capnp|thrift|ros|wire) ;; *) die "unknown target $t" ;; esac
+done
+states=${STATES:-cold warm}
+for s in $states; do
+  case $s in cold|warm) ;; *) die "STATES is cold, warm or both" ;; esac
+done
 cache=${PLUGIN_CACHE:-auto}
 case $cache in
   yes|no) ;;
@@ -127,11 +140,11 @@ cell() {
   echo "time.sh: $host $target $state done" >&2
 }
 
-for target in flatbuffers capnp thrift ros wire; do
+for target in $targets; do
   for host in $hosts; do
     if [ "$cache" = no ]; then cell "$host" "$target" "no cache"
     elif [ "$host" = kiln ]; then cell "$host" "$target" "not used"
-    else cell "$host" "$target" cold; cell "$host" "$target" warm
+    else for state in $states; do cell "$host" "$target" "$state"; done
     fi
   done
 done

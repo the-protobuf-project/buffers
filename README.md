@@ -32,6 +32,7 @@
 - [The ordinal ledger](#the-ordinal-ledger)
 - [Architecture](#architecture)
 - [What it does not do](#what-it-does-not-do)
+- [Performance](#performance)
 - [Bazel](#bazel)
 - [Development](#development)
 
@@ -900,6 +901,34 @@ between what a producer writes and what a consumer reads.
 topic-to-message binding that exists nowhere in any IDL — which is what eCAL
 publisher and subscriber generation will read. An eCAL channel and a ROS topic are
 the same idea under two names.
+
+## Performance
+
+How long the plugin takes was measured against the Go plugin it replaces
+(v0.2.4), on two cases: the repository's `examples/proto` (4 files, 16 messages,
+451 lines) and a generated tree (24 files, 960 top-level messages, 30639 lines).
+Both plugins were run under `kiln`, `buf` and `protoc`, for all five targets, on
+2026-12-26 on an Apple silicon laptop with 14 cores and 36 GB of memory, that was
+not idle. Each cell is the median of 11 runs in milliseconds, old and new
+alternating cell by cell, with the minimum and maximum of every cell in the raw
+numbers. "Cold" means the plugin's cache of kiln's answer was empty; "warm"
+means an earlier run had filled it. The table shows the flatbuffers target.
+
+| Case | Host | Old (Go) | New cold | New warm |
+| --- | --- | --- | --- | --- |
+| examples | kiln | 48.0 (38.1-176.6) | 34.9 (34.3-373.8) |  |
+| examples | buf | 41.5 (40.6-225.3) | 63.4 (62.0-68.8) | 46.5 (37.8-77.7) |
+| examples | protoc | 91.2 (89.6-112.0) | 112.3 (111.1-126.8) | 89.0 (87.9-92.9) |
+| large | kiln | 758.0 (716.8-9708.5) | 793.9 (732.6-932.6) |  |
+| large | buf | 307.4 (296.1-409.4) | 780.9 (726.0-6228.2) | 408.2 (337.0-655.7) |
+| large | protoc | 473.7 (451.9-767.5) | 800.3 (777.7-1854.3) | 465.0 (454.4-494.7) |
+
+Under `kiln` the new plugin is level with the old one (large: 793.9 against
+758.0 ms, within the spread), under `protoc` it is level when warm (large: 465.0
+against 473.7 ms) and slower when cold (800.3), and under `buf` it is slower both
+ways (large: 780.9 cold and 408.2 warm against 307.4); in these runs it was not
+clearly faster in any cell. All cells, the spread, the load readings and the
+method are in [docs/timing.md](docs/timing.md).
 
 ## Bazel
 
