@@ -25,9 +25,8 @@ jobs:
   # listed run that differs in more than its KIND allows fails. There is no
   # continue-on-error. The recording was made on macOS (runs whose id starts with md- read
   # the compilers of the machine), so this runs on macOS with the recorded versions:
-  # protoc 37.0, buf 1.76.0, flatc 26.12.11, capnp 1.6.1, thrift 0.25.0. The runner
-  # image has other tools (Go, Node) that the recording machine may not have; whether
-  # that changes an md- run is not known until the job has run.
+  # protoc 37.0, buf 1.76.0, flatc 26.12.11, capnp 1.6.1, thrift 0.25.0. The md- runs
+  # also print whether capnpc-go, capnpc-rust and flatcc are installed.
   baseline:
     name: Baseline (v0.2.4, recorded on macOS)
     # just rust-baseline
@@ -60,10 +59,20 @@ jobs:
       - name: Install protoc and buf
         run: sh scripts/release/ci-hosts.sh
 
-      # Only the compilers the recording had: no capnpc-go and no capnpc-rust.
+      # capnpc-go is built with Go.
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      # The compilers the recording had, capnpc-go and capnpc-rust included and flatcc
+      # not: the md- runs of doctor and targets print which ones are installed.
       # Homebrew must give capnp 1.6.1 and thrift 0.25.0, or the script stops.
-      - name: Install flatc, capnp and thrift
-        run: sh scripts/release/ci-toolchains.sh compilers
+      - name: Install flatc, capnp, thrift, capnpc-go and capnpc-rust
+        run: |
+          sh scripts/release/ci-toolchains.sh compilers
+          sh scripts/release/ci-toolchains.sh plugins
 
       # The one place that names the kiln version and its checksums.
       - name: Set up kiln
