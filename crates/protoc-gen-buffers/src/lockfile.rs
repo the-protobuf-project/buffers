@@ -4,10 +4,11 @@
 //! there too, directly, and not through the response of the plugin, which lands
 //! in an output directory the plugin is never told. Both ends then name one
 //! file, and runs of several targets share it. A run writes it whether or not
-//! the schema's problems fail the build afterwards, and not atomically.
+//! the schema's problems fail the build afterwards. Runs take turns, and the file
+//! is replaced in one step (see `buffers_core::ledger::guard` and `replace`).
 
 use buffers_core::goio::go_text;
-use buffers_core::ledger::Lock;
+use buffers_core::ledger::{Lock, WriteError, replace};
 use std::io;
 use std::path::Path;
 
@@ -38,16 +39,6 @@ fn mkdir_failure<'a>(dir: &'a Path, e: &io::Error) -> (&'a Path, String) {
     (missing.copied().unwrap_or(dir), go_text(e))
 }
 
-/// Writes a file, created with mode 0644 where the system has modes.
-fn write_file(path: &str, body: &str) -> io::Result<()> {
-    use std::io::Write;
-    let mut o = std::fs::OpenOptions::new();
-    o.write(true).create(true).truncate(true);
-    #[cfg(unix)]
-    std::os::unix::fs::OpenOptionsExt::mode(&mut o, 0o644);
-    o.open(path)?.write_all(body.as_bytes())
-}
-
 /// Persists the ledger at path. An empty path, or no ledger, writes nothing.
 /// The directory of path is made when it is not the working directory.
 pub fn write_lock(lock: Option<&Lock>, path: &str) -> Result<(), String> {
@@ -64,5 +55,8 @@ pub fn write_lock(lock: Option<&Lock>, path: &str) -> Result<(), String> {
             format!("create {}: mkdir {}: {why}", dir.display(), at.display())
         })?;
     }
-    write_file(path, &body).map_err(|e| format!("write {path}: open {path}: {}", go_text(&e)))
+    replace(Path::new(path), body.as_bytes()).map_err(|e| {
+        let (WriteError::Open(e) | WriteError::Write(e)) = e;
+        format!("write {path}: open {path}: {}", go_text(&e))
+    })
 }

@@ -2,9 +2,12 @@
 
 use super::fsio::{mkdir_all, write_file};
 use super::gopath::{dir, join};
+use crate::goio;
 use crate::pipeline::Sink;
 use buffers_core::diag::{Diagnostic, parse_strict};
+use buffers_core::ledger::{WriteError, replace};
 use std::io::Write;
+use std::path::Path;
 
 /// Writes rendered files beneath a directory, or only reports them.
 pub struct DiskSink<'a> {
@@ -68,7 +71,10 @@ pub fn write_lock(
         return Ok(());
     }
     mkdir_all(&dir(path))?;
-    write_file(path, body.as_bytes())
+    replace(Path::new(path), body.as_bytes()).map_err(|e| match e {
+        WriteError::Open(e) => goio::open_error(path, &e),
+        WriteError::Write(e) => format!("write {path}: {}", goio::reason(&e)),
+    })
 }
 
 /// Prints the diagnostics and fails on the ones the strictness spec makes errors.

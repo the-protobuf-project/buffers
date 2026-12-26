@@ -6,6 +6,7 @@ use super::output::{DiskSink, report, write_lock};
 use super::select::select_entries;
 use crate::config::{self, Config, Entry};
 use crate::pipeline::{Pipeline, RenderRequest};
+use buffers_core::ledger::guard;
 use std::io::Write;
 
 /// The flags of `generate`.
@@ -61,6 +62,9 @@ fn generate<P: Pipeline>(
     err: &mut dyn Write,
 ) -> Result<(), String> {
     let entries = select_entries(cfg, &args.targets)?;
+    // This run's turn on the ledger, from reading it to writing it. A dry run
+    // writes nothing and waits for nobody.
+    let turn = (!args.dry_run).then(|| guard(&cfg.lock));
     let model = pipeline.build(cfg)?;
     let mut written = 0;
     for e in &entries {
@@ -86,6 +90,7 @@ fn generate<P: Pipeline>(
     }
     let body = pipeline.lock(&model).map(|l| l.marshal());
     write_lock(out, body, &cfg.lock, args.dry_run)?;
+    drop(turn);
     report(err, pipeline.diagnostics(&model), &cfg.strict)?;
     if args.dry_run {
         let _ = writeln!(out, "\ndry run: {written} files would be written");

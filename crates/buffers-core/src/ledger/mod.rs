@@ -15,12 +15,14 @@ mod gosort;
 mod header;
 mod lock;
 mod lock_index;
+mod merge;
 mod methods;
 mod read;
 mod read_err;
 mod read_num;
 mod read_raw;
 mod record;
+mod store;
 mod types;
 
 pub use assign::{assign_field_ordinals, or_default, report_unreserved_gaps};
@@ -33,9 +35,11 @@ pub use lock::{
     EnumSlots, LOCK_FILE_NAME, LOCK_VERSION, Lock, MessageSlots, MethodEntry, ServiceSlots,
     SlotEntry,
 };
+pub use merge::keep_unseen;
 pub use methods::assign_method_ordinals;
 pub use read::{load_lock, parse_lock};
 pub use record::Recorder;
+pub use store::{Guard, WriteError, guard, replace};
 pub use types::{
     Assignment, EnumInput, MessageInput, MethodInput, OrdinalSource, ReservedRange, ServiceInput,
     Slot, SlotInput,

@@ -9,6 +9,7 @@ mod params;
 mod process;
 mod protogen;
 mod report;
+mod sharedlock;
 
 use crate::run::{Outcome, execute};
 use kiln_abi::google::protobuf::compiler::{CodeGeneratorRequest, CodeGeneratorResponse};

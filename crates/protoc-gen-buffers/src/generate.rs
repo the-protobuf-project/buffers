@@ -6,7 +6,7 @@ use crate::params::{self, Params};
 use crate::seam::{self, TARGET_NAMES};
 use buffers_core::diag::{go_quote, parse_strict};
 use buffers_core::gopkg::Scope;
-use buffers_core::ledger::load_lock;
+use buffers_core::ledger::{guard, load_lock};
 use buffers_core::openenum;
 use kiln_abi::plugin::Gen;
 use std::io::Write;
@@ -54,6 +54,11 @@ pub fn generate(g: &Gen, stderr: &mut dyn Write) -> Result<(), Failure> {
     openenum::check(g, Scope::Imports).map_err(Failure::Fatal)?;
     check_target(&params)?;
     let strict = parse_strict(&params.strict).map_err(Failure::Generation)?;
+    // The slow part, a run of kiln under protoc and buf, comes before the turn.
+    // It is kept for the build, which reports its error.
+    let _ = g.ir();
+    // Held until the ledger is written: another run must not read it in between.
+    let _turn = guard(&params.lock);
     let prior = load_lock(&params.lock).map_err(Failure::Generation)?;
     let rendered =
         seam::build_and_render(g, &params, &strict, prior).map_err(Failure::Generation)?;

@@ -8,10 +8,11 @@ use crate::params::Params;
 use crate::run::VERSION;
 use buffers_core::diag::{Diagnostic, Strictness};
 use buffers_core::graph::{Options, build};
-use buffers_core::ledger::Lock;
+use buffers_core::ledger::{Lock, keep_unseen};
 use buffers_core::provenance::Info;
 use buffers_core::targets::{Request, Target};
 use kiln_abi::plugin::Gen;
+use std::collections::BTreeSet;
 
 /// The target names, in the order the plugin lists them.
 pub const TARGET_NAMES: [&str; 5] = ["capnp", "flatbuffers", "ros", "thrift", "wire"];
@@ -30,7 +31,8 @@ pub struct OutFile {
 pub struct Rendered {
     /// The files, in the order the target wrote them.
     pub files: Vec<OutFile>,
-    /// The ledger to write: the old one with the slots of this run. None writes nothing.
+    /// The ledger to write: the slots of this run, and those the old one holds
+    /// of packages this run does not generate. None writes nothing.
     pub lock: Option<Lock>,
     /// The diagnostics of the graph in their sorted order, then those of the
     /// target in the order it found them.
@@ -72,7 +74,7 @@ pub fn build_and_render(
     g: &Gen,
     params: &Params,
     _strict: &Strictness,
-    _prior: Lock,
+    prior: Lock,
 ) -> Result<Rendered, String> {
     let schema = build(
         g,
@@ -100,6 +102,9 @@ pub fn build_and_render(
     let answer = target.render(&req)?;
     let mut diags = schema.diags.clone();
     diags.extend(answer.diags);
+    let packages: BTreeSet<String> = schema.files.iter().map(|f| f.package.clone()).collect();
+    let known = schema.messages.keys().map(String::as_str);
+    let lock = keep_unseen(schema.lock.clone(), &prior, &packages, known);
     Ok(Rendered {
         files: answer
             .files
@@ -109,7 +114,7 @@ pub fn build_and_render(
                 content: o.content,
             })
             .collect(),
-        lock: Some(schema.lock),
+        lock: Some(lock),
         diags,
     })
 }
