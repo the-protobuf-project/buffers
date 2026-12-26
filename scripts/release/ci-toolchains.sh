@@ -1,16 +1,24 @@
 #!/bin/sh
 # Installs the schema compilers the toolchain tests run (BUFFERS_REQUIRE_TOOLCHAINS=1
-# makes a missing one a failure): flatc, capnp, thrift, capnpc-go and capnpc-rust.
+# makes a missing one a failure): flatc, flatcc, capnp, thrift, capnpc-go and capnpc-rust.
 # Into BUFFERS_TOOLS/bin (default ~/.buffers-tools/bin) except capnp and thrift.
 #
-#   sh scripts/release/ci-toolchains.sh [compilers | plugins]
+#   sh scripts/release/ci-toolchains.sh [compilers | flatcc | plugins]
 #
-# compilers: flatc, capnp, thrift.   plugins: capnpc-go and capnpc-rust (need go and cargo).
-# Without an argument it does both. Linux x86_64 and macOS arm64.
+# compilers: flatc, capnp, thrift.   flatcc: flatcc, built from source (needs cmake and make).
+# plugins: capnpc-go and capnpc-rust (need go and cargo).
+# Without an argument it does all three. Linux x86_64 and macOS arm64.
 #
 # Where each comes from:
 #   flatc       the flatbuffers release asset, pinned below with its sha256. Linux
 #               takes the g++-13 build; apt's flatc is too old for --go-module-name.
+#   flatcc      0.6.4, built from the source archive of the release tag, pinned below with
+#               its sha256. The project publishes no checksum and no binary: the sha256 was
+#               measured on a download of that archive, so it pins the archive, it does not
+#               vouch for it. It needs cmake and make, which the runner images have. The
+#               compiler goes to BUFFERS_TOOLS/bin/flatcc and its headers to
+#               BUFFERS_TOOLS/include; the tests that compile the generated C headers read
+#               that directory from FLATCC_INCLUDE, which this script adds to GITHUB_ENV.
 #   capnp       Linux: apt capnproto and libcapnp-dev (the latter holds
 #               /usr/include/capnp/c++.capnp); the version is the runner image's.
 #               macOS: Homebrew, which must give the recorded version or this stops.
@@ -24,6 +32,8 @@ HERE=$(cd "$(dirname "$0")" && pwd -P)
 . "$HERE/lib-fetch.sh"
 
 FLATC=26.12.11
+FLATCC=0.6.4
+FLATCC_SHA=463c1cbc95777a01e103a6c961325f28e8876cb44a195b5c0f8d1117ae019580
 CAPNPC_GO=v3.1.0-alpha.2
 CAPNPC_RUST=0.28.5
 CAPNP_RECORDED=1.6.1
@@ -66,6 +76,24 @@ compilers() {
   thrift --version
 }
 
+# flatcc: builds flatcc from its release source archive unless it is installed.
+flatcc() {
+  if [ ! -x "$BIN/flatcc" ] || [ ! -d "$TOOLS/include/flatcc" ]; then
+    tmp=$(mktemp -d)
+    fetch "https://github.com/dvidelabs/flatcc/archive/refs/tags/v$FLATCC.tar.gz" "$FLATCC_SHA" "$tmp/flatcc.tar.gz"
+    tar -xzf "$tmp/flatcc.tar.gz" -C "$tmp"
+    src="$tmp/flatcc-$FLATCC"
+    mkdir "$tmp/build"
+    (cd "$tmp/build" && cmake -DFLATCC_TEST=OFF -DFLATCC_INSTALL=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5 "$src" && make)
+    [ -x "$src/bin/flatcc" ] || die "the build of flatcc made no bin/flatcc"
+    install -m 0755 "$src/bin/flatcc" "$BIN/flatcc"
+    mkdir -p "$TOOLS/include"
+    cp -R "$src/include/." "$TOOLS/include/"
+    rm -rf "$tmp"
+  fi
+  expect_version "$BIN/flatcc" "$FLATCC"
+}
+
 plugins() {
   [ -x "$BIN/capnpc-go" ] || GOBIN=$BIN go install "capnproto.org/go/capnp/v3/capnpc-go@$CAPNPC_GO"
   [ -x "$BIN/capnpc-rust" ] || cargo install capnpc --locked --version "$CAPNPC_RUST" --root "$TOOLS"
@@ -74,8 +102,11 @@ plugins() {
 
 case $what in
   compilers) compilers ;;
+  flatcc) flatcc ;;
   plugins) plugins ;;
-  all) compilers; plugins ;;
-  *) echo "usage: ci-toolchains.sh [compilers | plugins]" >&2; exit 2 ;;
+  all) compilers; flatcc; plugins ;;
+  *) echo "usage: ci-toolchains.sh [compilers | flatcc | plugins]" >&2; exit 2 ;;
 esac
 add_to_path
+# The include directory of flatcc, for the later steps of a GitHub job.
+if [ -n "${GITHUB_ENV:-}" ] && [ -d "$TOOLS/include/flatcc" ]; then echo "FLATCC_INCLUDE=$TOOLS/include" >> "$GITHUB_ENV"; fi

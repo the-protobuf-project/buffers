@@ -168,6 +168,12 @@ rust-audit:
     bash scripts/audit.sh
     bash scripts/check-lines.sh
 
+# Every tests/*.rs of a crate is a Bazel test target, and the accepted-differences check holds.
+[doc("Bazel targets name every test file; self-test of scripts/baseline/accepted.sh.")]
+rust-script-tests:
+    sh scripts/check-bazel-tests.sh
+    sh scripts/baseline/accepted-selftest.sh
+
 # The Go option stubs equal those of v0.2.4 (needs go and the tag v0.2.4).
 [doc("The Go option stubs are as in v0.2.4.")]
 rust-go-stubs:

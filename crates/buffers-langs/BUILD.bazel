@@ -1,5 +1,6 @@
 load("@buffers_crates//:defs.bzl", "all_crate_deps")
 load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+load("//bazel:tests.bzl", "MANIFEST_DATA", "manifest_env")
 
 # The lints of Cargo.toml ([workspace.lints]: unsafe_code, missing_docs, clippy)
 # are enforced by cargo build and cargo clippy, not repeated as rustc flags here.
@@ -18,15 +19,19 @@ rust_library(
     deps = ["//crates/buffers-core:buffers_core"] + all_crate_deps(normal = True),
 )
 
-# The tests inside the crate (src/tests). They read no repository file. The ones
-# that need go, flatc, capnp or thrift look for them on PATH and print one line
-# and pass when the tool is not there, which is the case in the sandbox of a
-# test (BUFFERS_REQUIRE_TOOLCHAINS is not set). To run them with the tools of
-# the machine: bazel test --test_env=PATH --test_env=BUFFERS_REQUIRE_TOOLCHAINS=1
-# --strategy=TestRunner=local //crates/buffers-langs:unit_test.
+# The tests inside the crate (src/tests). Only the flatcc ones read the repository:
+# src/tests/flatcc_real.rs compiles the schemas of examples/generated/flatbuffers,
+# found through CARGO_MANIFEST_DIR/../.. (bazel/tests.bzl). The ones that need go,
+# flatc, capnp, thrift or flatcc look for them on PATH and print one line and pass
+# when the tool is not there, which is the case in the sandbox of a test
+# (BUFFERS_REQUIRE_TOOLCHAINS is not set). To run them with the tools of the
+# machine, flatcc on PATH and FLATCC_INCLUDE set (see .bazelrc):
+#   bazel test --config=toolchains --strategy=TestRunner=local //crates/buffers-langs:unit_test
 rust_test(
     name = "unit_test",
     crate = ":buffers_langs",
+    data = MANIFEST_DATA + ["//:examples_data"],
     proc_macro_deps = all_crate_deps(proc_macro_dev = True),
+    rustc_env = manifest_env("crates/buffers-langs"),
     deps = all_crate_deps(normal_dev = True),
 )

@@ -50,12 +50,12 @@ rust_test(
 )
 
 # The end-to-end tests (tests/e2e): the built plugin under kiln on the examples,
-# against the goldens of the Go tree, and the real flatc, capnp, thrift, go and
+# against the goldens of the Go tree (the thrift ones are the crate's own, in
+# tests/e2e/golden_files), and the real flatc, capnp, thrift, go and
 # npm on what it wrote. Local and requires-network: the compilers are the
 # machine's (a sandbox hides them, and then each test skips itself), and go and
 # npm fetch modules. To make a missing compiler an error, run it with
-#   bazel test --test_env=PATH --test_env=HOME --test_env=BUFFERS_REQUIRE_TOOLCHAINS=1 \
-#     //crates/protoc-gen-buffers:e2e_test
+#   bazel test --config=toolchains //crates/protoc-gen-buffers:e2e_test
 rust_test(
     name = "e2e_test",
     srcs = glob(["tests/e2e/*.rs"]),
@@ -64,7 +64,7 @@ rust_test(
         ":protoc-gen-buffers",
         "//:examples_data",
         "//:go_goldens",
-    ],
+    ] + glob(["tests/e2e/golden_files/**"]),
     edition = "2024",
     env = KILN_ENV,
     proc_macro_deps = all_crate_deps(

@@ -68,7 +68,7 @@ def integration_tests(names, deps, proc_macro_deps, srcs = [], **kwargs):
             **kwargs,
         )
 
-def kiln_integration_tests(names, package, deps, proc_macro_deps, srcs = []):
+def kiln_integration_tests(names, package, deps, proc_macro_deps, srcs = [], data = []):
     """integration_tests for tests that have kiln compile protos and read the baseline.
 
     The data is the kiln binary and //:baseline_testdata, the environment is
@@ -80,10 +80,11 @@ def kiln_integration_tests(names, package, deps, proc_macro_deps, srcs = []):
       deps: the dependencies of every test.
       proc_macro_deps: the proc-macro dependencies of every test.
       srcs: files that the tests include with #[path] or include!.
+      data: more files the tests read, besides the kiln binary and the baseline.
     """
     integration_tests(
         names = names,
-        data = KILN_DATA + MANIFEST_DATA + ["//:baseline_testdata"],
+        data = KILN_DATA + MANIFEST_DATA + ["//:baseline_testdata"] + data,
         deps = deps,
         env = KILN_ENV,
         proc_macro_deps = proc_macro_deps,

@@ -96,6 +96,7 @@ _MODEL = glob(["tests/model/*.rs"])
 kiln_integration_tests(
     srcs = _MODEL,
     names = [
+        "flatbuffers_langs",
         "graph_diag",
         "graph_imported",
         "gopkg_rules",
@@ -150,18 +151,32 @@ kiln_integration_tests(
 
 # The target kit (tests/targetkit) runs the plugin's own shell on the request of
 # every recorded run: tests/targetkit/root.rs includes the sources of
-# crates/protoc-gen-buffers/src, which that package exports as :shell_srcs.
+# crates/protoc-gen-buffers/src (dupes.rs among them), which that package exports
+# as :shell_srcs.
+_KIT = _MODEL + glob(["tests/targetkit/*.rs"]) + ["//crates/protoc-gen-buffers:shell_srcs"]
+
 kiln_integration_tests(
-    srcs = _MODEL + glob(["tests/targetkit/*.rs"]) + ["//crates/protoc-gen-buffers:shell_srcs"],
+    srcs = _KIT,
     names = [
         "capnp_api",
         "capnp_baseline",
         "flatbuffers_baseline",
         "ros_baseline",
         "target_kit",
-        "thrift_baseline",
         "wire_baseline",
     ],
+    package = "crates/buffers-core",
+    proc_macro_deps = _PROC_MACROS,
+    deps = _DEPS,
+)
+
+# thrift_baseline has modules of its own (tests/thrift_baseline/*.rs) and reads the
+# list of accepted differences, testdata/accepted-differences.tsv, which is not in
+# //:baseline_testdata.
+kiln_integration_tests(
+    srcs = _KIT + glob(["tests/thrift_baseline/*.rs"]),
+    data = ["//:testdata/accepted-differences.tsv"],
+    names = ["thrift_baseline"],
     package = "crates/buffers-core",
     proc_macro_deps = _PROC_MACROS,
     deps = _DEPS,

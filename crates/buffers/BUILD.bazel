@@ -1,6 +1,6 @@
 load("@buffers_crates//:defs.bzl", "all_crate_deps")
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
-load("//bazel:tests.bzl", "MANIFEST_DATA", "integration_tests", "kiln_integration_tests", "manifest_env")
+load("//bazel:tests.bzl", "KILN_DATA", "KILN_ENV", "MANIFEST_DATA", "integration_tests", "kiln_integration_tests", "manifest_env")
 
 # The lints of Cargo.toml ([workspace.lints]: unsafe_code, missing_docs, clippy)
 # are enforced by cargo build and cargo clippy, not repeated as rustc flags here.
@@ -104,6 +104,7 @@ kiln_integration_tests(
         "pipeline_errors",
         "pipeline_fileroot",
         "pipeline_gopkg",
+        "pipeline_openenum",
         "pipeline_sets",
         "pipeline_setorder",
         "pipeline_source",
@@ -129,16 +130,31 @@ integration_tests(
 )
 
 # These run the binary with Command::current_dir in a temporary directory.
+# cli_doctor_c has the binary look for flatcc on a PATH of its own, and starts no kiln.
 integration_tests(
     data = [":buffers"],
     names = [
         "cli_basic",
         "cli_completion",
+        "cli_doctor_c",
         "cli_errors",
         "cli_generate",
         "cli_init",
         "cli_verify",
     ],
+    proc_macro_deps = _PROC_MACROS,
+    deps = _DEPS,
+)
+
+# cli_flatcc runs the binary on protos in a temporary directory, with a fake flatcc
+# as the whole PATH, so the binary finds kiln only through KILN. KILN_ENV holds a
+# path relative to the runfiles root, and the test's working directory for the
+# binary is the temporary one: if kiln is not found there, the test has to make
+# KILN absolute (std::path::absolute) before it starts the binary.
+integration_tests(
+    data = KILN_DATA + [":buffers"],
+    env = KILN_ENV,
+    names = ["cli_flatcc"],
     proc_macro_deps = _PROC_MACROS,
     deps = _DEPS,
 )
