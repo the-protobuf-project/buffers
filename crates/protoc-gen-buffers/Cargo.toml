@@ -11,5 +11,9 @@ description = "The buffers protoc plugin: protobuf to FlatBuffers, Cap'n Proto, 
 buffers-core = { workspace = true }
 kiln-abi = { workspace = true }
 
+[dev-dependencies]
+buffers-langs = { workspace = true }
+tempfile = { workspace = true }
+
 [lints]
 workspace = true

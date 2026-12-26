@@ -430,7 +430,9 @@ name = "protoc-gen-buffers"
 version = "0.1.0"
 dependencies = [
  "buffers-core",
+ "buffers-langs",
  "kiln-abi",
+ "tempfile",
 ]
 
 [[package]]
