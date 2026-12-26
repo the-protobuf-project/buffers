@@ -21,6 +21,10 @@
 > release tag in CI, commit `buffers.lock`, and review the diff before shipping a
 > regenerated schema.
 
+<p align="center">
+  <img src="docs/assets/hero.svg" alt="One .proto goes into buffers, which pins every field to a slot that does not move, and five targets come out." width="900">
+</p>
+
 ## Contents
 
 - [Why](#why)
