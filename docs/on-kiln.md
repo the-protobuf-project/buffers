@@ -1,6 +1,6 @@
 # Buffers on kiln
 
-For maintainers. buffers is written in Rust, on [kiln](https://github.com/the-protobuf-project/kiln) 0.4.4 (kiln-abi =0.4.4). It was Go, on protokit, up to v0.2.4. The output did not change; [differences.md](differences.md) lists every place where something did.
+For maintainers. buffers is written in Rust, on [kiln](https://github.com/the-protobuf-project/kiln) 0.4.4 (kiln-abi =0.4.4). It was Go, on protokit, up to v0.2.4. The output did not change; [differences.md](differences.md) lists every place where something did. The other documents: [languages.md](languages.md) (every language cell), [test-table.md](test-table.md), [timing.md](timing.md) and [out-of-scope.md](out-of-scope.md).
 
 ## Crate layout
 
@@ -67,7 +67,7 @@ One list. Nothing in it is done.
    - `testdata/_baseline/dumper` imports `plugin/factory/source`: it needs the sources of v0.2.4 (as `build-old.sh` takes them from the tag) or a module of its own; `scripts/baseline/record-model.sh` builds it.
    - `examples/buffers.yaml` and `.gitignore` name `just langs`, and `just examples` and `just ci` have no Rust recipe yet: the README says how to render the examples with the Rust build, and what replaces these recipes is open.
    - [out-of-scope.md](out-of-scope.md) cites files of the Go tree and lines of the README by number, and the README has changed.
-2. **First Bazel run, on Bazel 8.x and 9.x.** None of `MODULE.bazel`, the `BUILD.bazel` files, `bazel/` and `e2e/` has been built. Run `bazel test //...` in the root and in `e2e/` with `USE_BAZEL_VERSION` set to each (`.bazelversion` says 9.4.0). The assumptions are listed at the top of `MODULE.bazel` and in [differences.md](differences.md) (R5). The CLI tests, the unit tests of the plugin and its end-to-end tests are tagged `manual` or `local`, so `//...` does not run them; decide how they run. Then remove the "NOT RUN" notes of `MODULE.bazel` and `e2e/MODULE.bazel` and the note of the Bazel section of the README. The BCR module `tpp_kiln.abi` 0.4.4 is the Bazel source of kiln-abi, and crates.io is Cargo's: both must stay at one version.
+2. **What is left for Bazel.** Bazel has run (9.4.0 and 8.9.0; see R5 in [differences.md](differences.md)). Decide the serde point: under Bazel serde, serde_core and serde_json come from the repository of the module `tpp_kiln.abi`, not from `Cargo.lock` (R8). Regenerate `Cargo.Bazel.lock` with `CARGO_BAZEL_REPIN=1` whenever `Cargo.lock` changes. CI has no Bazel job that has run. The BCR module `tpp_kiln.abi` 0.4.4 is the Bazel source of kiln-abi, and crates.io is Cargo's: both must stay at one version.
 3. **The timing table.** [timing.md](timing.md) has the scripts and an empty table: old and new plugin, five targets, kiln, buf and protoc, cold and warm cache, eleven runs or more. The old plugin has not been timed.
 4. **The decisions in [differences.md](differences.md).** Every row is waiting for the maintainer: accept, change or confirm gone. The one that can turn a passing run into a failing one is E13 (two outputs with one file name: under buf the old plugin ran with a warning, kiln-abi now refuses). `Rust baseline` is red until the rows that show in the recording are settled.
 5. **kiln issues to file.** Five drafts; none is filed. Each has a repro against kiln 0.4.4; read the open issues first.

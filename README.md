@@ -906,8 +906,10 @@ the pinned release binaries and `kiln_binary` picks the one of the platform
 (there is none for Windows). `e2e/` is a module that uses all of this as you would.
 
 > [!NOTE]
-> The Bazel files are written and have not been run yet; the first run on Bazel 8.x
-> and 9.x is a step before the release (see [docs/on-kiln.md](docs/on-kiln.md#before-releasing)).
+> `bazel test //...` passes with Bazel 9.4.0 and 8.9.0, in the root and in `e2e/`. Tests that
+> drive the machine's compilers skip those parts in the sandbox; `bazel test --config=toolchains //...`
+> gives them the machine's `PATH` and makes a missing compiler an error. What is left for
+> Bazel is in [docs/on-kiln.md](docs/on-kiln.md#before-releasing).
 
 ## Development
 
