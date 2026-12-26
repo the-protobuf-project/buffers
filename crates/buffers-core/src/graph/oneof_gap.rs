@@ -46,12 +46,8 @@ type Comments = HashMap<Vec<i32>, String>;
 
 /// The leading comments of a file to generate, by path.
 fn comments_of(g: &Gen, name: &str) -> Comments {
-    let wanted = g.request().file_to_generate.iter().any(|f| f == name);
     let info = g.file(name).and_then(|f| f.source_code_info.as_ref());
-    let locations = info
-        .filter(|_| wanted)
-        .map(|i| i.location.as_slice())
-        .unwrap_or_default();
+    let locations = info.map(|i| i.location.as_slice()).unwrap_or_default();
     locations
         .iter()
         .filter_map(|l| {

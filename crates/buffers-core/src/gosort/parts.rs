@@ -4,7 +4,7 @@ use super::{Hint, Sorter};
 
 impl<T, F: Fn(&T, &T) -> bool> Sorter<'_, T, F> {
     /// partition_func: one quicksort partition around data[pivot].
-    pub(in crate::ledger) fn partition(
+    pub(in crate::gosort) fn partition(
         &mut self,
         a: isize,
         b: isize,
@@ -44,7 +44,7 @@ impl<T, F: Fn(&T, &T) -> bool> Sorter<'_, T, F> {
     }
 
     /// partitionEqual_func: elements equal to the pivot, then the greater ones.
-    pub(in crate::ledger) fn partition_equal(&mut self, a: isize, b: isize, pivot: isize) -> isize {
+    pub(in crate::gosort) fn partition_equal(&mut self, a: isize, b: isize, pivot: isize) -> isize {
         self.swap(a, pivot);
         let (mut i, mut j) = (a + 1, b - 1);
         loop {
@@ -65,7 +65,7 @@ impl<T, F: Fn(&T, &T) -> bool> Sorter<'_, T, F> {
     }
 
     /// partialInsertionSort_func: true when the data ended up sorted.
-    pub(in crate::ledger) fn partial_insertion_sort(&mut self, a: isize, b: isize) -> bool {
+    pub(in crate::gosort) fn partial_insertion_sort(&mut self, a: isize, b: isize) -> bool {
         let mut i = a + 1;
         for _ in 0..5 {
             while i < b && !self.lt(i, i - 1) {
@@ -103,7 +103,7 @@ impl<T, F: Fn(&T, &T) -> bool> Sorter<'_, T, F> {
     }
 
     /// breakPatterns_func: scatters a few elements with a xorshift seeded by the length.
-    pub(in crate::ledger) fn break_patterns(&mut self, a: isize, b: isize) {
+    pub(in crate::gosort) fn break_patterns(&mut self, a: isize, b: isize) {
         let length = b - a;
         if length < 8 {
             return;
@@ -125,7 +125,7 @@ impl<T, F: Fn(&T, &T) -> bool> Sorter<'_, T, F> {
     }
 
     /// choosePivot_func: the pivot index and what the sample says about the order.
-    pub(in crate::ledger) fn choose_pivot(&mut self, a: isize, b: isize) -> (isize, Hint) {
+    pub(in crate::gosort) fn choose_pivot(&mut self, a: isize, b: isize) -> (isize, Hint) {
         let l = b - a;
         let mut swaps = 0;
         let mut i = a + l / 4;

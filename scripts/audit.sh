@@ -108,6 +108,7 @@ else
   rs_all=(); rs_code=()
   while IFS= read -r file; do
     [ -n "$file" ] || continue
+    [ -f "$file" ] || continue
     rs_all+=("$file")
     case "$file" in */tests/* | */tests.rs | *_test.rs) ;; *) rs_code+=("$file") ;; esac
   done <<EOF

@@ -20,13 +20,7 @@ impl Builder<'_> {
     pub(super) fn enum_(&mut self, e: &irv1::Enum, cx: &Cx) -> Res<String> {
         let full = e.node.name.clone();
         let opts = opt(self.anno.read_enum(&e.node.options))?;
-        let doc = |c: &str| {
-            if cx.generate {
-                doc_of(c)
-            } else {
-                String::new()
-            }
-        };
+        let doc = |c: &str| doc_of(c);
         let mut values = Vec::with_capacity(e.values.len());
         for v in &e.values {
             let vopts = opt(self.anno.read_enum_value(&v.node.options))?;

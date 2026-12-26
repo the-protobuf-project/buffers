@@ -28,13 +28,7 @@ impl Builder<'_> {
         let full = m.node.name.clone();
         let opts = opt(self.anno.read_message(&m.node.options))?;
         let name = last_segment(&full).to_string();
-        let doc = |c: &str| {
-            if cx.generate {
-                doc_of(c)
-            } else {
-                String::new()
-            }
-        };
+        let doc = |c: &str| doc_of(c);
         let resource = m.resource.as_ref().map(|r| Resource {
             type_: r.node.name.clone(),
             patterns: r.patterns.clone(),

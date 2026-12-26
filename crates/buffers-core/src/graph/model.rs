@@ -14,6 +14,11 @@ pub struct Schema {
     /// not listed: emitting a schema for a dependency would put someone else's
     /// types in this module's output directory.
     pub files: Vec<File>,
+    /// The files the request only imports, by path. Go keeps each one as the
+    /// `File` of its messages, built the same way as a generated one but with
+    /// no services and no imports of its own, so a target can ask an imported
+    /// type's file for its ROS package, namespace, JVM package or Go import path.
+    pub imported: BTreeMap<String, File>,
     /// Every message the build has seen, generated or imported, by full proto name.
     pub messages: BTreeMap<String, Message>,
     /// Every enum, indexed the same way.
@@ -26,6 +31,24 @@ pub struct Schema {
 }
 
 impl Schema {
+    /// The file of the given path, generated or only imported.
+    pub fn file(&self, path: &str) -> Option<&File> {
+        self.files
+            .iter()
+            .find(|f| f.path == path)
+            .or_else(|| self.imported.get(path))
+    }
+
+    /// The file declaring the message: Go's `Message.File`.
+    pub fn file_of_message(&self, m: &Message) -> Option<&File> {
+        self.file(&m.file)
+    }
+
+    /// The file declaring the enum: Go's `Enum.File`.
+    pub fn file_of_enum(&self, e: &Enum) -> Option<&File> {
+        self.file(&e.file)
+    }
+
     /// The message with the given full proto name.
     pub fn message(&self, name: &str) -> Option<&Message> {
         self.messages.get(name)

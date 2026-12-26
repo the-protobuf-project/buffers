@@ -14,6 +14,8 @@ pub mod emit;
 pub mod goio;
 /// Go's path rules: clean, join and dir.
 pub mod gopath;
+/// Go's `sort.Slice`, which is not stable: the order of equal keys is the one Go gives.
+pub mod gosort;
 /// The message graph built from kiln IR.
 pub mod graph;
 /// The ordinal ledger: slot derivation, precedence and `buffers.lock`.

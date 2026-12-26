@@ -68,11 +68,7 @@ impl Builder<'_> {
             f.number,
             Kind::from_ir(&f.type_),
         );
-        field.doc = if cx.generate {
-            doc_of(&f.node.comment)
-        } else {
-            String::new()
-        };
+        field.doc = doc_of(&f.node.comment);
         field.repeated = f.cardinality == "repeated";
         field.optional = optional_keyword(cx.syntax, f, in_real, in_synthetic);
         field.behavior = f.behavior.iter().filter_map(|b| behavior_of(b)).collect();

@@ -52,6 +52,7 @@ use builder::{Builder, Cx};
 use input::Input;
 use kiln_abi::plugin::Gen;
 use oneof_gap::OneofGap;
+use std::collections::BTreeMap;
 
 /// Configures a build.
 #[derive(Clone, Debug, Default)]
@@ -122,6 +123,7 @@ fn build_from(input: &Input<'_>, opts: &Options) -> Result<Schema, String> {
     // Pass 4: the services of the generated files, and the imports every
     // generated file turns out to need.
     let mut out: Vec<File> = Vec::new();
+    let mut imported: BTreeMap<String, File> = BTreeMap::new();
     for (mut file, f) in files {
         if file.generate {
             let cx = Cx {
@@ -132,6 +134,8 @@ fn build_from(input: &Input<'_>, opts: &Options) -> Result<Schema, String> {
             };
             file.services = b.services(f, &cx)?;
             out.push(file);
+        } else {
+            imported.insert(file.path.clone(), file);
         }
     }
     let svc_lock = b.assign_method_slots(&mut out);
@@ -155,6 +159,7 @@ fn build_from(input: &Input<'_>, opts: &Options) -> Result<Schema, String> {
     }
     Ok(Schema {
         files: out,
+        imported,
         messages: b.messages,
         enums: b.enums,
         lock,

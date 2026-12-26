@@ -41,13 +41,27 @@ pub fn build_of(
     imports: &[(&str, &str)],
     opts: &Options,
 ) -> Result<Schema, String> {
+    build_via(protos, imports, opts, false)
+}
+
+/// Does what [`build_of`] does; with `detached` the request has no Context, as
+/// protoc and buf send it, so the plugin has kiln compile its descriptors.
+pub fn build_via(
+    protos: &[(&str, &str)],
+    imports: &[(&str, &str)],
+    opts: &Options,
+    detached: bool,
+) -> Result<Schema, String> {
     let n = COUNTER.fetch_add(1, Ordering::SeqCst);
     let root: PathBuf =
         Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("inline-{}-{n}", std::process::id()));
     put(&root.join("proto"), protos);
     put(&root.join("imports"), imports);
     let include = baseline().join("include");
-    let req = plugintest::request_with(root.join("proto"), "", [include, root.join("imports")]);
+    let mut req = plugintest::request_with(root.join("proto"), "", [include, root.join("imports")]);
+    if detached {
+        req = plugintest::detach(&req);
+    }
     let mut out = None;
     plugintest::generate(&PluginOptions::default(), &req, |g| {
         out = Some(build(g, opts));
