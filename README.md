@@ -948,6 +948,8 @@ the pinned release binaries and `kiln_binary` picks the one of the platform
 (there is none for Windows). `e2e/` is a module that uses all of this as you would.
 
 > [!NOTE]
+> Bazel builds every crate, kiln-abi included, from crates.io at the versions in `Cargo.lock`. rules_rust is 0.75.0, so Bazel 8.x and 9.x both work.
+>
 > `bazel test //...` passes with Bazel 9.4.0 and 8.9.0, in the root and in `e2e/`. Tests that
 > drive the machine's compilers skip those parts in the sandbox; `bazel test --config=toolchains //...`
 > gives them the machine's `PATH` and makes a missing compiler an error. What is left for

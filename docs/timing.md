@@ -121,7 +121,7 @@ first and `parse buffers.lock: EOF` in the second. `time.sh` records nothing for
 failed run, so these two cells were timed again, old then new, with the load at
 4.37, and the second pass passed at the first attempt. The first-pass rows of the
 old plugin for these two cells are replaced by the second-pass rows, so that the
-pair comes from one moment. This is the lock race of `buf` with several proto
+pair comes from one moment. For these two cells the warm numbers (376.4 and 577.2) are from the first pass, when the old plugin measured 325.1 (capnp) and 562.7 (ros); the raw file keeps both passes. This is the lock race of `buf` with several proto
 directories described at the end of this file. The old plugin did not fail in
 any of its runs here.
 

@@ -6,7 +6,7 @@ pieces of work are NOT part of it. This file writes down what each would need.
 Every statement about current code names its file. "Not checked" means nobody ran
 or read it. The proposals are in the private repository the-protobuf-project/proposals
 (commit dff3e76): `embedded/0027-bounded-schemas.md` and
-`embedded/0029-embedded-codegen.md`, both Draft. A draft is a plan, not a promise.
+`embedded/0029-embedded-codegen.md`, both Draft. A draft is a plan, not a promise. A last section is not a piece of work but a limit of the thrift output, written down so that nobody expects more of it.
 No other proposal text was found in kiln's docs or in protokit. DDS has no proposal
 of its own: it is work package WP5 of 0029.
 
@@ -144,3 +144,16 @@ What it would need:
 Unknown: the DDS IDL version and vendor tools; how micro-ROS fits; whether it
 replaces or sits beside the ROS `.msg` output; any design beyond the lines quoted
 above, because the proposal has none.
+
+## A limit of the thrift output: cycles
+
+Since H16 (see [differences.md](differences.md)) a thrift declaration moves up when an earlier declaration holds it, so the generated C++ no longer needs a type that comes later. A cycle has no such order, and the port keeps proto order there. Nothing is emitted for it. Measured with thrift 0.25.0 and clang++:
+
+- A type that holds itself through list, set or map compiles.
+- A type that holds itself as optional or required by value, or a union that holds itself, fails with "incomplete type".
+- The annotations cpp.ref and cpp.ref_type do not help.
+- A forward declaration such as "struct B;" is a Thrift syntax error.
+- "optional B& b" compiles (it becomes a shared_ptr), but only on the field of the struct declared first in the cycle.
+- "list<A&>" is a syntax error.
+
+Of the recorded cases, oneofs, proto3 and recursion still do not compile as C++ for this reason. A fix would change the output, so it is decided separately and is not part of this port.
