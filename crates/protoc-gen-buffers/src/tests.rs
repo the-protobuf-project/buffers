@@ -1,21 +1,98 @@
-//! Runs the generator on each case in testdata, on the request that kiln
-//! makes, and compares what it writes with the case's golden files. Run
-//! "KILN_UPDATE=1 cargo test" or "kiln plugin test --update" to rewrite them.
-//! kiln must be installed, or KILN must name it.
+//! Tests of the plugin shell. What the tests share is here.
 
-use kiln_abi::{golden, plugintest};
+mod gopath;
+mod gopkg;
+mod lock;
+mod params;
+mod process;
+mod protogen;
+mod report;
 
-#[test]
-fn cases() {
-    crate::setup();
-    for c in plugintest::cases("testdata") {
-        let req = plugintest::request_with(&c.protos, &c.param, &c.imports);
-        let got = plugintest::generate(&crate::options(), &req, crate::generate::generate);
-        golden::check(&c.golden, &got);
-        // A second run must write the same.
-        golden::same(
-            &got,
-            &plugintest::generate(&crate::options(), &req, crate::generate::generate),
-        );
+use crate::run::{Outcome, execute};
+use kiln_abi::google::protobuf::compiler::{CodeGeneratorRequest, CodeGeneratorResponse};
+use kiln_abi::plugintest;
+use kiln_abi::prost::Message;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+/// Returns the request of a plugin run with no file to generate.
+pub fn bare(param: &str) -> Vec<u8> {
+    CodeGeneratorRequest {
+        parameter: Some(param.into()),
+        ..Default::default()
+    }
+    .encode_to_vec()
+}
+
+/// Returns the request that kiln makes for the protos of a case of testdata,
+/// every one a file to generate.
+pub fn case(name: &str, param: &str) -> Vec<u8> {
+    let dir = Path::new("testdata").join(name);
+    let imports = Some(dir.join("imports")).filter(|d| d.is_dir());
+    plugintest::request_with(dir.join("proto"), param, imports)
+}
+
+/// The error of a run that gets as far as the seam.
+pub fn at_seam(target: &str) -> String {
+    format!("target {target} is not implemented yet")
+}
+
+/// Runs the plugin on a request, without arguments.
+pub fn run(req: &[u8]) -> Outcome {
+    execute(&[], req)
+}
+
+/// Decodes the response of a run that exited with 0.
+pub fn response(out: &Outcome) -> CodeGeneratorResponse {
+    assert_eq!(
+        out.code,
+        0,
+        "stderr: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    CodeGeneratorResponse::decode(out.stdout.as_slice()).unwrap_or_default()
+}
+
+/// Returns the error of the response of a run that exited with 0.
+pub fn error(out: &Outcome) -> String {
+    response(out).error.unwrap_or_default()
+}
+
+/// What stderr holds.
+pub fn stderr(out: &Outcome) -> String {
+    String::from_utf8_lossy(&out.stderr).into_owned()
+}
+
+/// Asserts that a run stopped before an answer, as protoc-gen-go does: exit
+/// status 1, nothing on stdout, and this line on stderr.
+#[track_caller]
+pub fn assert_fatal(out: &Outcome, text: &str) {
+    assert_eq!(out.code, 1, "stderr: {}", stderr(out));
+    assert!(out.stdout.is_empty());
+    assert_eq!(stderr(out), format!("protoc-gen-buffers: {text}\n"));
+}
+
+/// A directory that is removed when it goes out of use.
+pub struct Tmp(PathBuf);
+
+impl Tmp {
+    /// Makes a new empty directory.
+    pub fn new() -> Tmp {
+        static COUNT: AtomicUsize = AtomicUsize::new(0);
+        let n = COUNT.fetch_add(1, Ordering::SeqCst);
+        let dir = std::env::temp_dir().join(format!("pgb-test-{}-{n}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap_or_default();
+        Tmp(dir)
+    }
+
+    /// Returns the path of a name inside it, as text.
+    pub fn at(&self, name: &str) -> String {
+        self.0.join(name).display().to_string()
+    }
+}
+
+impl Drop for Tmp {
+    fn drop(&mut self) {
+        std::fs::remove_dir_all(&self.0).unwrap_or_default();
     }
 }

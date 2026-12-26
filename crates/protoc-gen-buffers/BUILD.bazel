@@ -16,13 +16,15 @@ rust_binary(
     edition = "2024",
     proc_macro_deps = all_crate_deps(proc_macro = True),
     visibility = ["//visibility:public"],
-    deps = all_crate_deps(normal = True),
+    deps = [
+        "//crates/buffers-core:buffers_core",
+    ] + all_crate_deps(normal = True),
 )
 
-# The golden tests inside the binary (src/tests.rs). plugintest::cases reads
-# "testdata" relative to the working directory, which under Bazel is the
-# runfiles root, not this package, so this test is manual until it has been run
-# and its path settled. kiln must be named by KILN.
+# The tests inside the binary (src/tests). They read "testdata" relative to the
+# working directory, which under Bazel is the runfiles root, not this package,
+# so this test is manual until it has been run and its path settled. kiln must
+# be named by KILN.
 rust_test(
     name = "unit_test",
     crate = ":protoc-gen-buffers",

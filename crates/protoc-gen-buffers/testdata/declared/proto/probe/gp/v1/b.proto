@@ -1,0 +1,4 @@
+syntax = "proto3";
+package probe.gp.v1;
+option go_package = "example.com/probe/gp/v1;gpv1";
+message B { string y = 1; }

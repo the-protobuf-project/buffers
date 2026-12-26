@@ -1,37 +1,34 @@
-//! protoc-gen-buffers is a kiln plugin. It is an ordinary protoc plugin, so
-//! kiln, protoc and buf all run it:
+//! protoc-gen-buffers is a protoc plugin that reads proto descriptors annotated
+//! with google.api.* and buffers.v1.* options and writes a serialization schema
+//! for one target: FlatBuffers, Cap'n Proto, ROS IDL, Thrift or Square Wire.
+//!
+//! It is a kiln plugin, and an ordinary protoc plugin, so kiln, protoc and buf
+//! all run it:
 //!
 //! ```text
-//! kiln --emit=buffers=gen
-//! protoc --buffers_out=gen api.proto
+//! kiln --emit=buffers=gen -C buffers.target=capnp
+//! protoc --buffers_out=gen --buffers_opt=target=capnp api.proto
 //! ```
 //!
-//! Under kiln the API graph and the facts come with the request. Under protoc
-//! and buf the plugin runs kiln to get them, so kiln must be installed.
+//! Under kiln the API graph comes with the request. Under protoc and buf the
+//! plugin runs kiln to get it, so kiln must be installed.
+//!
+//! This is the shell of the plugin: the parameters, the Go import path rules of
+//! protoc-gen-go's library, the ordinal ledger file and the way warnings and
+//! errors leave the process. The message graph and the targets plug in at
+//! [`seam::build_and_render`].
 
 mod generate;
+mod gopath;
+mod gopkg;
+mod lockfile;
+mod output;
+mod params;
+mod run;
+mod seam;
 #[cfg(test)]
 mod tests;
 
-use kiln_abi::header;
-use kiln_abi::plugin::Options;
-
-/// The plugin's version, written in the header of each file.
-const VERSION: &str = "v0.1.0";
-
-/// The editions the plugin supports. The default is proto2 to edition 2024.
-fn options() -> Options {
-    Options::default()
-}
-
-/// Sets up the header of the generated files. The tests call it too, where
-/// the program is the test binary, so the header names the plugin.
-fn setup() {
-    header::set_tool("protoc-gen-buffers");
-    header::set_project("github.com/the-protobuf-project/buffers");
-}
-
 fn main() {
-    setup();
-    options().run(generate::generate);
+    std::process::exit(run::main_code());
 }

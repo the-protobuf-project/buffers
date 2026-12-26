@@ -5,8 +5,10 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
+description = "The buffers protoc plugin: protobuf to FlatBuffers, Cap'n Proto, ROS, Thrift and Wire schemas."
 
 [dependencies]
+buffers-core = { workspace = true }
 kiln-abi = { workspace = true }
 
 [lints]

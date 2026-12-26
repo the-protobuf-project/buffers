@@ -1,0 +1,4 @@
+syntax = "proto3";
+package probe.inc;
+option go_package = "example.com/x;aa";
+message A { string x = 1; }
