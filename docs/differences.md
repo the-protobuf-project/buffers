@@ -32,15 +32,16 @@ Entries marked "kept" are not differences. They are listed so that the user can 
 |---|---|---|---|---|---|---|
 | H1 | file header | Compiler line reads v7.37.0 under protoc, (unknown) under buf and kiln. Version line reads "dev" for dev builds. | The header is built with kiln_abi::header and rebuilds the header of all 1071 recorded files byte for byte when the compiler line is left as Go had it. The port adds an optional compiler value so that the line can name kiln. Which of the two the plugin prints is not decided. The compiler line and the version line may read differently. The header is the only part exempt from the byte comparison. | The header comes from kiln_abi::header. | ran | waiting for the user |
 | H2 | editions in the plugin | Refuses editions. | Still refuses (no_editions). Kept. | Plan D7. | read | waiting for the user |
-| H3 | oneof options and comment | Read from the descriptor. | Read from the request's descriptor, in one marked module. No output difference intended. | kiln's IR has no oneof options, comment or span. A kiln issue is drafted, not filed. | ran (IR probe); output expected | waiting for the user |
+| H3 | oneof options and comment | Read from the descriptor. | Read from the request's descriptor, in one marked module. No output difference intended. kiln 0.4.4's IR also has no comment on a file (the comment above the syntax statement), so the same single module reads that too from the request. | kiln's IR has no oneof options, comment or span, and no file comment. Two kiln issues are drafted, not filed. | ran (IR probe); the recorded Go model of all 26 cases is reproduced line for line | waiting for the user |
 | H4 | quoting in messages | Go %q. | Quoting of private-use and unassigned characters is approximated. | Rust has no %q. | read (review of the ledger port) | waiting for the user |
 | H5 | naming helpers | Own helpers (acronym list, snake case, Go file name, unique names). | kiln_abi::naming (go_name, snake, go_file, unique) gives protokit's results on protokit's own test tables; Pascal, Camel and ScreamingSnake are ported by hand. Known difference only for names with non-ASCII letters, which a .proto identifier cannot hold: Go cuts a byte there and makes invalid UTF-8, the port leaves the letter unchanged. | Plan R6. | ran (test tables) | waiting for the user |
-| H6 | map entry and group names | As protoc names them. | Entry names are derived because the IR does not list them. Odd field names could differ. | Plan R5. | expected, not yet measured | waiting for the user |
+| H6 | map entry and group names | As protoc names them. | Reproduced on all recorded cases. Open: the order of map entries among nested messages uses source positions; whether they are present when protoc or buf runs the plugin is checked when the targets exist. | Plan R5. | ran (kiln); expected (protoc, buf) | waiting for the user |
 | H7 | sort of enum aliases in the lock | Go sort.Slice, not stable. | The port carries a line-by-line port of Go's sort (pdqsort), which gives the same order. | Plan R4. | ran: 1600 random cases compared with the Go code, no mismatch | waiting for the user |
 | H8 | Go-file rules of protogen | protogen swallows paths=, module= and M... parameters. It rejects a file with no go_package at a one-segment path. strict="a:error,b:warn" breaks on the comma. | Reproduced as they are. Kept. The last two are candidate fixes, not made. | Rule: reproduce v0.2.4. | read | waiting for the user |
 | H9 | option bytes that do not decode | The Go plugin stops the whole request with "proto: cannot parse invalid wire-format data" or "string field contains invalid UTF-8". | The same two texts. Kept. | Rule: reproduce v0.2.4. | read | waiting for the user |
 | H10 | known option field with the wrong wire type | Go skips it silently. | The port reports an error. protoc, buf and kiln never produce such bytes. | The port decodes options itself. | read | waiting for the user |
 | H11 | capnp ids | Ids recorded in the baseline. | The port computes 31 file ids and 123 type ids, equal to the recorded ones. Kept. | Rule: reproduce v0.2.4. | ran | waiting for the user |
+| H12 | editions file | Under protoc, buf and kiln the old plugin runs on an editions file, writes buffers.lock, and the host refuses afterwards because the plugin does not declare editions support. | The port does the same. Kept. | Rule: reproduce v0.2.4. | ran for before | waiting for the user |
 
 ## Ledger (buffers.lock): reading, writing, verify
 
@@ -66,29 +67,35 @@ Entries marked "kept" are not differences. They are listed so that the user can 
 
 | id | where | before (v0.2.4) | after (the port) | reason | found | status |
 |---|---|---|---|---|---|---|
-| E1 | schema problem list | Wrapper "N schema problem(s):" and the checkROSPackages lint exist. | Not ported yet. | Belongs to later packages. | read | waiting for the user |
-| E2 | warning prefix | "protoc-gen-buffers: warning: " prefix. | Not ported yet. | As E1. | read | waiting for the user |
+| E1 | schema problem list | Wrapper "N schema problem(s):" and the checkROSPackages lint exist. | Ported: same wrapper, same lint, same prefix. | Belongs to later packages. | ran (137 recorded protoc runs agree on errors, warnings and the ledger) | waiting for the user |
+| E2 | warning prefix | "protoc-gen-buffers: warning: " prefix. | Ported: same wrapper, same lint, same prefix. | As E1. | ran (137 recorded protoc runs agree on errors, warnings and the ledger) | waiting for the user |
 | E3 | proto compile errors | Wording from protocompile. | Wording comes from kiln. | The compiler is kiln. | ran | waiting for the user |
 | E4 | CLI compile errors | "Error: compile: FILE:1:11: edition value ..." and similar. | Rebuilt from kiln's JSON error format. Most cases should match. Some inner sentences will not. | Plan D8. | expected, not yet measured | waiting for the user |
 | E5 | errors written by Go libraries | Texts from yaml.v3, protocompile, protogen and cobra. | Not part of the contract. Each difference is listed here. | Plan D8. | ran by scout | waiting for the user |
-| E6 | generation error path | A generation error is response.error with exit 0. An early failure is stderr with exit 1. | To be kept. kiln_abi::plugin::run on error is not yet checked. | Plan R8. | read; after expected | waiting for the user |
+| E6 | generation error path | A generation error is response.error with exit 0. An early failure is stderr with exit 1. | Kept: a generation error is response.error with exit 0, an early failure is stderr with exit 1. | Plan R8. | ran (tests) | waiting for the user |
 | E7 | kiln failures | Not applicable. | 23 baseline runs under kiln fail with kiln::generator-failed because the old plugin refuses. | Old plugin behaviour, listed so that the same runs are compared. | ran | waiting for the user |
 | E8 | kiln stricter than protoc | Not applicable. | Inputs that protoc accepts could fail under kiln. | Plan R10. | expected, not yet measured | waiting for the user |
+| E9 | request on stdin that does not decode | protoc-gen-buffers: parse CodeGeneratorRequest: ... | protoc-gen-buffers: stdin holds no CodeGeneratorRequest: ... | The text comes from kiln-abi. | ran | waiting for the user |
+| E10 | Go package names that disagree inside one directory | Go names one pair; which one depends on map order and changes between runs. | The port names the first pair in sorted order. | Go map order is random. | read | waiting for the user |
+| E11 | letters and digits in a synthesized Go package name | Judged by Go's Unicode tables. | Judged by Rust's Unicode tables. ASCII names are equal. | Different standard libraries. | read | waiting for the user |
+| E12 | malformed lock (case lockerr) | yaml.v3 words. | The new YAML reader's words: see L1, L2. These recorded runs stay different. | The YAML library differs. | ran | waiting for the user |
 
 ## Command line (buffers)
 
 | id | where | before (v0.2.4) | after (the port) | reason | found | status |
 |---|---|---|---|---|---|---|
-| C1 | help and completion | cobra layout. | clap layout. Words and ordering differ. | Different library. | expected, not yet measured | waiting for the user |
-| C2 | bad flag | cobra exits 1. | clap exits 2. The port maps it to 1, so no difference is intended. | Plan R11. | expected, not yet measured | waiting for the user |
+| C1 | help and completion | cobra layout. | clap layout: 12 help runs and 2 completion runs of the recorded case differ in layout only; every command, flag and description sentence is kept. Help shows <string> and --force[=<bool>] where cobra showed string and --force. | Different library. | ran | waiting for the user |
+| C2 | bad flag | cobra exits 1. | clap exits 2. The port maps it to 1, so no difference is intended. | Plan R11. | ran (tests) | waiting for the user |
 | C3 | editions | Accepts 2023, refuses 2024 with "edition value \"2024\" not recognized; should be one of [\"2023\"]". | Same (kept). | Plan D7. | ran for before | waiting for the user |
 | C4 | google/api imports | Need proto.imports. | Resolve from kiln's built-in copy, even without proto.imports. A widening. | kiln ships google/api. | read | waiting for the user |
 | C5 | kiln required | Not needed. | The CLI starts kiln once per run. It needs kiln 0.4.4 or newer and checks the version. | Plan section 3.7. | read | waiting for the user |
 | C6 | BSR modules | Not resolved. | Not resolved (kept). buf build to a descriptor set stays the way. | Neither tool resolves them. | read | waiting for the user |
-| C7 | version output | Dev builds print "dev". | No version stamping exists yet in the release build. | Not yet written. | read | waiting for the user |
+| C7 | version output | Dev builds print "dev". | Both binaries print dev unless BUFFERS_VERSION is set when they are built; the release workflow does not set it yet. | Not yet written. | read | waiting for the user |
 | C8 | buffers.yaml: YAML syntax and shape errors (unknown key, duplicate key, wrong type, tab, bad YAML, version written as a list or a mapping) | "parse buffers.yaml: yaml: ..." in yaml.v3's words. Exit 1. | "parse buffers.yaml: " followed by the new reader's words. Exit 1. Both refuse. | The YAML library differs. | ran (v0.2.4 binary, buffers verify) | waiting for the user |
 | C9 | buffers.yaml: version: !!int 1 | The file is read and refused with: version "1" is not supported. Exit 1. | Refused while parsing ("cannot deserialize tagged scalar into string"). Exit 1. | The YAML library differs. | ran (v0.2.4 binary, buffers verify) | waiting for the user |
 | C10 | buffers.yaml: forms checked and kept | Empty, blank or comment-only file ("parse buffers.yaml: EOF"); null document; every form of version (1, "1", 1.0, 2, V1, yes, true, 0x1 refused with the same sentence; v1 accepted; absent refused); a second invalid YAML document ignored; UTF-16 file accepted; invalid UTF-8 refused; a directory in place of the file; a path component that is a file. | No difference measured. Kept. | Listed so that the user can see they were checked. | ran (v0.2.4 binary, buffers verify) | waiting for the user |
+| C11 | completion scripts | Generated by cobra. | Generated by clap_complete; --no-descriptions is accepted and ignored. | Different library. | ran | waiting for the user |
+| C12 | -t with malformed comma-separated text | cobra reports an error. | The port takes it as literal text for now; to be made equal. | Not yet ported. | ran | waiting for the user |
 
 ## Scripts
 
@@ -98,6 +105,8 @@ Entries marked "kept" are not differences. They are listed so that the user can 
 | S3 | audit.sh Go part | Discards errors. | Same (kept). audit.sh gained Rust checks (line limit, no unsafe, no unwrap or expect outside tests, doc comment on every pub item) next to the unchanged Go checks. scripts/docaudit is unchanged and still used for the Go code. | Old behaviour. | read | waiting for the user |
 | S5 | baseline record | Not applicable. | The flaky run gopkg-none/buf-capnp is not recorded, because buf runs plugins per directory in parallel and the run fails at random on v0.2.4. | Flaky on the old tool. | ran | waiting for the user |
 | S6 | baseline tamper test | Not applicable. | Detection was tested only by hand: exit 1, 4 of 4 named, a header-only change ignored. | The worker could not test it. | ran (by hand) | waiting for the user |
+| S7 | scripts/same-output.sh | Not applicable. | Compares an old and a new build live. For buf it sets strategy: all, because with buf's default a failing plugin run is not deterministic (the lock is written or not). This is also why the run gopkg-none/buf-capnp is not in the baseline (S5). | Flaky on the old tool. | ran | waiting for the user |
+| S8 | timing (docs/timing.md) | Not applicable. | The harness exists; nothing is measured yet. The permission system of the build session refused the old plugin's timing runs; it waits for the user. | Not measured. | not run | waiting for the user |
 
 ## CI, release and Bazel
 
