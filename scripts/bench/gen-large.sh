@@ -9,6 +9,11 @@
 # The tree is the same on every call: names and numbers come from the loop
 # counters, nothing from random numbers or the date.
 #
+# Names: a message is M<file>x<n> and a method is Get<file>, Update<file> and so
+# on, so that no two methods of a package share a name, and no two messages of a
+# package share a name after the ROS target removes underscores and joins the
+# words (M1_12 and M11_2 would both become M112; M1x12 and M11x2 stay apart).
+#
 # Layout: FILES files (default 24) spread over 4 packages that import each other
 # (file I imports file I-1 and file I-4), each with MESSAGES_PER_FILE messages
 # (default 40). A message has scalar, repeated, map, oneof, nested message,
@@ -39,8 +44,8 @@ function path(i) { return dir(i) "/f" i ".proto" }
 function w(s) { print s > f }
 function body(i, j,    kind, k, prev) {
   kind = j % 5
-  w("// M" i "_" j " is message " j " of file " i ".")
-  w("message M" i "_" j " {")
+  w("// M" i "x" j " is message " j " of file " i ".")
+  w("message M" i "x" j " {")
   if (kind == 0) {
     # A fixed-size struct: scalars only, as the sensors example does.
     w("  option (buffers.v1.message) = {layout: LAYOUT_STRUCT};")
@@ -88,15 +93,15 @@ function body(i, j,    kind, k, prev) {
     k = (j * 7 + i) % msgs
     if (k % 5 == 0) k = k + 1
     if (k >= msgs) k = k - 2
-    w("  bench.p" ((i - 1) % pkgs) ".v1.M" (i - 1) "_" k " link = 19;")
+    w("  bench.p" ((i - 1) % pkgs) ".v1.M" (i - 1) "x" k " link = 19;")
   }
   if (i >= pkgs) {
     k = (j * 3 + i) % msgs
     if (k % 5 == 0) k = k + 1
     if (k >= msgs) k = k - 2
-    w("  M" (i - pkgs) "_" k " peer = 21;")
+    w("  M" (i - pkgs) "x" k " peer = 21;")
   }
-  if (j > 1 && (j - 1) % 5 != 0) w("  M" i "_" (j - 1) " prev = 20;")
+  if (j > 1 && (j - 1) % 5 != 0) w("  M" i "x" (j - 1) " prev = 20;")
   w("}")
   w("")
 }
@@ -131,11 +136,11 @@ BEGIN {
     if (i % 2 == 0) {
       w("// S" i " is the service of file " i ".")
       w("service S" i " {")
-      w("  rpc Get(M" i "_1) returns (M" i "_2);")
-      w("  rpc Update(M" i "_2) returns (M" i "_1);")
-      w("  rpc Watch(M" i "_1) returns (stream M" i "_2);")
-      w("  rpc Upload(stream M" i "_2) returns (M" i "_1);")
-      w("  rpc Chat(stream M" i "_1) returns (stream M" i "_2) {")
+      w("  rpc Get" i "(M" i "x1) returns (M" i "x2);")
+      w("  rpc Update" i "(M" i "x2) returns (M" i "x1);")
+      w("  rpc Watch" i "(M" i "x1) returns (stream M" i "x2);")
+      w("  rpc Upload" i "(stream M" i "x2) returns (M" i "x1);")
+      w("  rpc Chat" i "(stream M" i "x1) returns (stream M" i "x2) {")
       w("    option (buffers.v1.method) = {transport: TRANSPORT_TOPIC, topic: \"chat" i "\"};")
       w("  }")
       w("}")
