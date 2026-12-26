@@ -62,3 +62,12 @@ fn the_ledger_wording_keeps_the_code() {
         "open p: No space left on device (os error 28)"
     );
 }
+
+/// Go: `open afile/buffers.lock: not a directory`, measured on the old tool.
+#[test]
+fn the_ledger_wording_spells_not_a_directory_as_go_does() {
+    assert_eq!(
+        lock_open_reason("afile/buffers.lock", &os(20)),
+        "open afile/buffers.lock: not a directory"
+    );
+}

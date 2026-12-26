@@ -1,6 +1,7 @@
 //! The proto files a run compiles: the ones found under the paths, or the ones
 //! a descriptor set names.
 
+use super::builtin::is_standard;
 use crate::config::Config;
 use crate::goio;
 use buffers_core::gopath;
@@ -39,7 +40,8 @@ impl Input {
 pub struct SourcePlan {
     /// The paths followed by the imports, in the order a name is looked up.
     pub roots: Vec<String>,
-    /// Each file to generate: its proto path, then where it is on disk.
+    /// Each file to generate: its proto path, then where it is on disk, which
+    /// is empty for a file that only the compiler has.
     pub files: Vec<(String, String)>,
     /// The failure of the first file that could not be found or opened. The old
     /// compiler reported it only when the files that could be opened compiled
@@ -95,6 +97,10 @@ pub fn plan_source(input: &Input) -> Result<SourcePlan, String> {
         let failed = match resolve(&roots, &name) {
             Ok(Some(disk)) => {
                 files.push((name, disk));
+                continue;
+            }
+            Ok(None) if is_standard(&name) => {
+                files.push((name, String::new()));
                 continue;
             }
             Ok(None) => {

@@ -94,7 +94,8 @@ fn a_compile_error_has_the_shape_of_the_old_one() {
 
 #[test]
 fn edition_2023_is_read_and_2024_is_refused_with_its_position() {
-    let body = "package a.v1;\nmessage A { string x = 1; }\n";
+    let body =
+        "package a.v1;\noption go_package = \"example.com/a\";\nmessage A { string x = 1; }\n";
     let t = tree(&[("a.proto", &format!("edition = \"2023\";\n{body}"))]);
     assert!(compile(t.path(), &[]).is_ok());
     let t = tree(&[("a.proto", &format!("// c\n\tedition = \"2024\";\n{body}"))]);
@@ -120,8 +121,8 @@ fn every_edition_but_2023_is_refused_in_the_words_of_2024() {
 
 #[test]
 fn generate_narrows_the_files_and_imports_come_first() {
-    let a = "syntax = \"proto3\";\npackage p;\nimport \"z.proto\";\nmessage A { Z z = 1; }\n";
-    let z = "syntax = \"proto3\";\npackage p;\nmessage Z { string s = 1; }\n";
+    let a = "syntax = \"proto3\";\npackage p;\noption go_package = \"example.com/p\";\nimport \"z.proto\";\nmessage A { Z z = 1; }\n";
+    let z = "syntax = \"proto3\";\npackage p;\noption go_package = \"example.com/p\";\nmessage Z { string s = 1; }\n";
     let t = tree(&[("a.proto", a), ("z.proto", z)]);
     let all = compile(t.path(), &[]).unwrap_or_else(|e| panic!("{e}"));
     let paths: Vec<&str> = all.files.iter().map(|f| f.path.as_str()).collect();

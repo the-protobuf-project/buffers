@@ -4,10 +4,12 @@
 //! config, pick the entries, print, write the ledger, report diagnostics and
 //! drive the compilers. What they hand to a [`Pipeline`] is the part that needs
 //! the compiled protos: building the model and rendering a target from it.
-//! [`KilnPipeline`] does it with kiln; [`NotImplemented`] answers that it cannot.
+//! [`KilnPipeline`] does it with kiln.
 
 /// Loads, compiles and builds the model: the steps the plugin's seam shares.
 pub mod build;
+/// The files that are built into the compiler, and how kiln is made to read them.
+pub mod builtin;
 /// The descriptor set input: reading it and picking the files to generate from.
 pub mod descset;
 /// Refuses the editions the old compiler refused.
@@ -22,6 +24,10 @@ pub mod inputs;
 pub mod kiln;
 /// Rewrites kiln's plugin request into the one the Go tool's compiler produced.
 pub mod request;
+/// Gives the files of a request the names the config spelled.
+pub mod respell;
+mod sourcejob;
+mod twin;
 
 pub use engine::KilnPipeline;
 
@@ -88,38 +94,4 @@ pub trait Pipeline {
 
     /// The proto files of the model, for the package names a compile passes on.
     fn files(&self, model: &Self::Model) -> Vec<FileMeta>;
-}
-
-/// The pipeline that does not exist yet: every build fails.
-#[derive(Debug, Clone, Copy, Default)]
-pub struct NotImplemented;
-
-impl Pipeline for NotImplemented {
-    type Model = ();
-
-    fn build(&self, _cfg: &Config) -> Result<(), String> {
-        Err("not implemented yet".to_string())
-    }
-
-    fn render(
-        &self,
-        _cfg: &Config,
-        _model: &(),
-        _req: &RenderRequest<'_>,
-        _sink: &mut dyn Sink,
-    ) -> Result<(), String> {
-        Err("not implemented yet".to_string())
-    }
-
-    fn lock(&self, _model: &()) -> Option<Lock> {
-        None
-    }
-
-    fn diagnostics(&self, _model: &()) -> Vec<Diagnostic> {
-        Vec::new()
-    }
-
-    fn files(&self, _model: &()) -> Vec<FileMeta> {
-        Vec::new()
-    }
 }

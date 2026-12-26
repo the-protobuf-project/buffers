@@ -2,7 +2,43 @@
 //! cobra reports it, and a well-formed list is split as CSV.
 
 use buffers::cli::run;
-use buffers::pipeline::NotImplemented;
+use buffers::config::Config;
+use buffers::pipeline::{FileMeta, Pipeline, RenderRequest, Sink};
+use buffers_core::diag::Diagnostic;
+use buffers_core::ledger::Lock;
+
+/// A pipeline that has nothing to build: every build fails.
+struct NotImplemented;
+
+impl Pipeline for NotImplemented {
+    type Model = ();
+
+    fn build(&self, _cfg: &Config) -> Result<(), String> {
+        Err("not implemented yet".to_string())
+    }
+
+    fn render(
+        &self,
+        _cfg: &Config,
+        _model: &(),
+        _req: &RenderRequest<'_>,
+        _sink: &mut dyn Sink,
+    ) -> Result<(), String> {
+        Err("not implemented yet".to_string())
+    }
+
+    fn lock(&self, _model: &()) -> Option<Lock> {
+        None
+    }
+
+    fn diagnostics(&self, _model: &()) -> Vec<Diagnostic> {
+        Vec::new()
+    }
+
+    fn files(&self, _model: &()) -> Vec<FileMeta> {
+        Vec::new()
+    }
+}
 
 /// Runs `generate -t VALUE -c nosuch.yaml` and returns what it printed on stderr.
 fn target(value: &str) -> String {

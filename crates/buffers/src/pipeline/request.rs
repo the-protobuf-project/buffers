@@ -27,10 +27,13 @@ pub enum Order<'a> {
 
 /// One top-level field of an encoded message: its number, its whole bytes and
 /// the bytes of its value when it is length-delimited.
-struct Field<'a> {
-    number: u64,
-    raw: &'a [u8],
-    payload: &'a [u8],
+pub(super) struct Field<'a> {
+    /// The field number.
+    pub(super) number: u64,
+    /// The bytes of the whole field, key included.
+    pub(super) raw: &'a [u8],
+    /// The bytes of the value, empty unless the field is length-delimited.
+    pub(super) payload: &'a [u8],
 }
 
 /// Reads a base-128 varint at `pos`.
@@ -50,7 +53,7 @@ fn varint(data: &[u8], pos: &mut usize) -> Result<u64, String> {
 }
 
 /// The fields of an encoded message, in order.
-fn fields(data: &[u8]) -> Result<Vec<Field<'_>>, String> {
+pub(super) fn fields(data: &[u8]) -> Result<Vec<Field<'_>>, String> {
     let (mut out, mut pos) = (Vec::new(), 0);
     while pos < data.len() {
         let start = pos;
@@ -85,7 +88,7 @@ fn fields(data: &[u8]) -> Result<Vec<Field<'_>>, String> {
 }
 
 /// Appends a length-delimited field.
-fn put_bytes(out: &mut Vec<u8>, number: u64, data: &[u8]) {
+pub(super) fn put_bytes(out: &mut Vec<u8>, number: u64, data: &[u8]) {
     let mut put = |mut v: u64| loop {
         let b = (v & 0x7f) as u8;
         v >>= 7;

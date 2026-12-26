@@ -12,13 +12,29 @@ pub struct SetPlan {
     pub bytes: Vec<u8>,
     /// The files the set holds, in its order.
     pub names: Vec<String>,
-    /// The files to generate from.
+    /// The files to generate from; the ones the set holds.
     pub targets: Vec<String>,
+    /// The first file to generate that the set does not hold. Go reports it
+    /// only after it has looked at the import paths of the files it has.
+    pub missing: Option<String>,
+}
+
+/// Reads the set at `path` as [`read_plan`] does, and refuses a file to
+/// generate that the set does not hold.
+pub fn read_set(path: &str, generate: &[String]) -> Result<SetPlan, String> {
+    let plan = read_plan(path, generate)?;
+    match plan.missing {
+        Some(t) => Err(format!(
+            "build plugin request: no descriptor for generated file: {t}"
+        )),
+        None => Ok(plan),
+    }
 }
 
 /// Reads the set at `path` and picks what to generate: the files named by
-/// `generate`, or else every file that is not somebody else's schema.
-pub fn read_set(path: &str, generate: &[String]) -> Result<SetPlan, String> {
+/// `generate`, or else every file that is not somebody else's schema. A file
+/// named by `generate` that the set lacks is noted, not refused.
+pub fn read_plan(path: &str, generate: &[String]) -> Result<SetPlan, String> {
     let bytes = std::fs::read(path)
         .map_err(|e| format!("read descriptor set: {}", goio::read_error(path, &e)))?;
     let set = FileDescriptorSet::decode(bytes.as_slice()).map_err(|_| {
@@ -38,14 +54,12 @@ pub fn read_set(path: &str, generate: &[String]) -> Result<SetPlan, String> {
             "descriptor set {path} contains no files to generate from"
         ));
     }
-    if let Some(t) = targets.iter().find(|t| !names.contains(t)) {
-        return Err(format!(
-            "build plugin request: no descriptor for generated file: {t}"
-        ));
-    }
+    let missing = targets.iter().find(|t| !names.contains(t)).cloned();
+    targets.retain(|t| names.contains(t));
     Ok(SetPlan {
         bytes,
         names,
         targets,
+        missing,
     })
 }

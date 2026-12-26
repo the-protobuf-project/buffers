@@ -82,7 +82,7 @@ fn files_of_one_path_must_agree_on_the_name() {
     let out = run(&case("inconsistent", "target=capnp"));
     assert_fatal(
         &out,
-        "Go package example.com/x has inconsistent names aa (a.proto) and bb (b.proto)",
+        "Go package \"example.com/x\" has inconsistent names aa (a.proto) and bb (b.proto)",
     );
 }
 

@@ -1,6 +1,7 @@
 //! buffers-core: the parts of buffers that do not depend on a target.
 //!
-//! This package holds the ordinal ledger (`buffers.lock`) and the diagnostics, plus the generated types, option decoding, naming, line writer, provenance header, well-known types, Cap'n Proto ids, message graph and targets.
+//! This package holds the ordinal ledger (`buffers.lock`) and the diagnostics, plus the protobuf types of `src/pb`,
+//! which are written by hand and checked by `scripts/check-pb.sh`, option decoding, naming, line writer, provenance header, well-known types, Cap'n Proto ids, message graph and targets.
 //! The ledger is a wire-format promise: a slot, once assigned, must never come
 //! out different from what the Go tool gave.
 
@@ -14,6 +15,8 @@ pub mod emit;
 pub mod goio;
 /// Go's path rules: clean, join and dir.
 pub mod gopath;
+/// The Go import path rules of protogen.
+pub mod gopkg;
 /// Go's `sort.Slice`, which is not stable: the order of equal keys is the one Go gives.
 pub mod gosort;
 /// The message graph built from kiln IR.

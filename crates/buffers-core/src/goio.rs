@@ -81,12 +81,13 @@ pub fn config_open_reason(path: &str, err: &Error) -> String {
 }
 
 /// The ledger reader's wording of a failed read of `path`: errors with OS code
-/// 21 are a directory, and any other kind but a denial keeps Rust's full text,
-/// code included.
+/// 21 are a directory, those with code 20 are "not a directory" as Go says it,
+/// and any other kind but a denial keeps Rust's full text, code included.
 pub fn lock_open_reason(path: &str, err: &Error) -> String {
     match err.kind() {
         ErrorKind::PermissionDenied => format!("open {path}: permission denied"),
         _ if err.raw_os_error() == Some(21) => format!("read {path}: is a directory"),
+        _ if err.raw_os_error() == Some(20) => format!("open {path}: not a directory"),
         _ => format!("open {path}: {err}"),
     }
 }

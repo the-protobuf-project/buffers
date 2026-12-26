@@ -1,6 +1,7 @@
 //! The helpers that follow Go's path package and protobuf-go's name rules.
 
-use crate::gopath::{base, dir, go_sanitized};
+use buffers_core::gopath::dir;
+use buffers_core::gopkg::names::{base, go_sanitized};
 
 #[test]
 fn dir_follows_go() {
