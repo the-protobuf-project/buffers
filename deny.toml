@@ -24,6 +24,8 @@ confidence-threshold = 0.9
 [bans]
 multiple-versions = "warn"
 wildcards = "deny"
+# The workspace crates are publish = false, so path dependencies need no version.
+allow-wildcard-paths = true
 
 [sources]
 unknown-registry = "deny"
