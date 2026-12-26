@@ -22,11 +22,18 @@ KILN_ENV = {
     "KILN_PLUGIN_CACHE": "off",
 }
 
+# A file of the crate, so that its directory is in the runfiles: CARGO_MANIFEST_DIR/../..
+# is not found through a directory that is not there.
+MANIFEST_DATA = ["Cargo.toml"]
+
 def manifest_env(package):
     """The rustc_env of a test that reads the repository through CARGO_MANIFEST_DIR.
 
     CARGO_TARGET_TMPDIR is where some tests make their work directories; it is
     the working directory of the test, a tree that each test has to itself.
+    BUFFERS_CRATE_DIR is the crate's directory for the tests that open files of
+    their crate by a path relative to the working directory (see here() in
+    crates/protoc-gen-buffers/src/tests.rs). Use it with MANIFEST_DATA in data.
 
     Args:
       package: the path of the crate from the repository root, as in crates/buffers-core.
@@ -36,6 +43,7 @@ def manifest_env(package):
     """
     return {
         "CARGO_MANIFEST_DIR": package,
+        "BUFFERS_CRATE_DIR": package,
         "CARGO_TARGET_TMPDIR": ".",
     }
 
@@ -75,7 +83,7 @@ def kiln_integration_tests(names, package, deps, proc_macro_deps, srcs = []):
     """
     integration_tests(
         names = names,
-        data = KILN_DATA + ["//:baseline_testdata"],
+        data = KILN_DATA + MANIFEST_DATA + ["//:baseline_testdata"],
         deps = deps,
         env = KILN_ENV,
         proc_macro_deps = proc_macro_deps,

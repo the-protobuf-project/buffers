@@ -3,9 +3,11 @@
 use buffers::config::{self, STARTER};
 use std::error::Error;
 
-/// The repository root, from this crate's manifest directory.
+/// The repository root, from this crate's manifest directory, as an absolute path
+/// (Bazel gives the directory relative to the runfiles root).
 fn root() -> std::path::PathBuf {
-    std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
+    let dir = std::path::absolute(env!("CARGO_MANIFEST_DIR")).unwrap_or_else(|e| panic!("{e}"));
+    dir.join("../..")
 }
 
 #[test]

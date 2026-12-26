@@ -1,6 +1,6 @@
-load("@crates//:defs.bzl", "all_crate_deps")
+load("@buffers_crates//:defs.bzl", "all_crate_deps")
 load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
-load("//bazel:tests.bzl", "integration_tests", "kiln_integration_tests", "manifest_env")
+load("//bazel:tests.bzl", "MANIFEST_DATA", "integration_tests", "kiln_integration_tests", "manifest_env")
 
 # The lints of Cargo.toml ([workspace.lints]: unsafe_code, missing_docs, clippy)
 # are enforced by cargo build and cargo clippy, not repeated as rustc flags here.
@@ -8,7 +8,7 @@ load("//bazel:tests.bzl", "integration_tests", "kiln_integration_tests", "manife
 exports_files(["Cargo.toml"])
 
 # The buffers graph, ordinal ledger and diagnostics. Its external crates are
-# those of Cargo.toml, from the @crates repository (kiln-abi comes from the
+# those of Cargo.toml, from the @buffers_crates repository (kiln-abi comes from the
 # module tpp_kiln.abi, see MODULE.bazel).
 rust_library(
     name = "buffers_core",
@@ -75,7 +75,7 @@ integration_tests(
 # Tests that read the recorded baseline of the Go tool, the examples and the
 # buffers.v1 protos through CARGO_MANIFEST_DIR/../.. (see bazel/tests.bzl).
 integration_tests(
-    data = ["//:baseline_testdata"],
+    data = MANIFEST_DATA + ["//:baseline_testdata"],
     names = [
         "capnpid_baseline",
         "ledger_baseline",

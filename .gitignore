@@ -14,6 +14,15 @@ dist/*
 # `go build ./...`. See examples/buffers.yaml.
 /examples/generated/_lang/
 
+# Symlinks that Bazel makes to its output, in the root and in e2e.
+/bazel-*
+/e2e/bazel-*
+
+# Written differently by the two supported Bazel versions; Cargo.Bazel.lock is the
+# committed lock.
+MODULE.bazel.lock
+e2e/MODULE.bazel.lock
+
 # Rust build output.
 /target/
 **/*.rs.bk

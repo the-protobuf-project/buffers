@@ -1,4 +1,4 @@
-# NOT RUN: DISK. See the note at the top of ../MODULE.bazel.
+# Run with Bazel 8.9.0 and 9.4.0 (bazel test //...). See ../MODULE.bazel.
 
 """A module that depends on tpp_buffers as any other would: its own proto goes
 through protoc-gen-buffers under kiln, once for each of the five targets, and a

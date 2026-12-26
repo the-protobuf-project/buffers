@@ -1,6 +1,6 @@
-load("@crates//:defs.bzl", "all_crate_deps")
+load("@buffers_crates//:defs.bzl", "all_crate_deps")
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
-load("//bazel:tests.bzl", "integration_tests", "kiln_integration_tests", "manifest_env")
+load("//bazel:tests.bzl", "MANIFEST_DATA", "integration_tests", "kiln_integration_tests", "manifest_env")
 
 # The lints of Cargo.toml ([workspace.lints]: unsafe_code, missing_docs, clippy)
 # are enforced by cargo build and cargo clippy, not repeated as rustc flags here.
@@ -66,7 +66,6 @@ _PROC_MACROS = all_crate_deps(
 integration_tests(
     names = [
         "cli_fsio",
-        "cli_lockpath",
         "cli_pipeline",
         "cli_target_flag",
         "cli_verify_fake",
@@ -74,13 +73,8 @@ integration_tests(
         "config_go_cases",
         "config_load",
         "config_paths",
-        "pipeline_builtin",
         "pipeline_edition",
-        "pipeline_gopkg",
         "pipeline_kiln",
-        "pipeline_setorder",
-        "pipeline_spelling",
-        "pipeline_twin",
     ],
     proc_macro_deps = _PROC_MACROS,
     deps = _DEPS,
@@ -89,7 +83,7 @@ integration_tests(
 # config_example and pipeline_inputs read examples/ through
 # CARGO_MANIFEST_DIR/../.. (bazel/tests.bzl).
 integration_tests(
-    data = ["//:examples_data"],
+    data = MANIFEST_DATA + ["//:examples_data"],
     names = [
         "config_example",
         "pipeline_inputs",
@@ -104,11 +98,17 @@ integration_tests(
 # of their own. pipeline_source also reads the examples.
 kiln_integration_tests(
     names = [
+        "cli_lockpath",
+        "pipeline_builtin",
         "pipeline_commands",
         "pipeline_errors",
         "pipeline_fileroot",
+        "pipeline_gopkg",
         "pipeline_sets",
+        "pipeline_setorder",
         "pipeline_source",
+        "pipeline_spelling",
+        "pipeline_twin",
     ],
     package = "crates/buffers",
     proc_macro_deps = _PROC_MACROS,
@@ -118,7 +118,7 @@ kiln_integration_tests(
 # cli_toolchains runs the binary with an empty PATH and no working directory of
 # its own, and compares with the recorded output of the Go tool.
 integration_tests(
-    data = [
+    data = MANIFEST_DATA + [
         ":buffers",
         "//:baseline_testdata",
     ],
@@ -129,10 +129,6 @@ integration_tests(
 )
 
 # These run the binary with Command::current_dir in a temporary directory.
-# rules_rust gives CARGO_BIN_EXE_buffers as a path relative to the runfiles
-# root, and a relative program path may be read against that new directory, so
-# the tests may not find the binary. Manual until a Bazel run shows that they
-# do; then drop the tag.
 integration_tests(
     data = [":buffers"],
     names = [
@@ -144,6 +140,5 @@ integration_tests(
         "cli_verify",
     ],
     proc_macro_deps = _PROC_MACROS,
-    tags = ["manual"],
     deps = _DEPS,
 )

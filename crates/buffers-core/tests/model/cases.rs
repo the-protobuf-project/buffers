@@ -49,7 +49,11 @@ fn copy(from: &Path, to: &Path) {
 /// Lays the protos of a case out in a fresh directory: its own, then what its
 /// link file maps in from the repository, as the recording did.
 fn layout(case: &str) -> PathBuf {
-    let work = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("model-{case}"));
+    // One directory for each call: tests of one binary run in parallel, and one that
+    // clears a shared directory would take the files from another that fills it.
+    static CALLS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let n = CALLS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let work = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("model-{case}-{n}"));
     let _ = std::fs::remove_dir_all(&work);
     let dir = baseline().join("cases").join(case);
     if dir.join("proto").is_dir() {

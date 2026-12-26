@@ -1,6 +1,6 @@
-load("@crates//:defs.bzl", "all_crate_deps")
+load("@buffers_crates//:defs.bzl", "all_crate_deps")
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
-load("//bazel:tests.bzl", "KILN_DATA", "KILN_ENV", "manifest_env")
+load("//bazel:tests.bzl", "KILN_DATA", "KILN_ENV", "MANIFEST_DATA", "manifest_env")
 
 # The lints of Cargo.toml ([workspace.lints]: unsafe_code, missing_docs, clippy)
 # are enforced by cargo build and cargo clippy, not repeated as rustc flags here.
@@ -32,14 +32,12 @@ filegroup(
 
 # The tests inside the binary (src/tests). They open "testdata" and "fixtures"
 # relative to the working directory, which is the crate under Cargo and the root
-# of the runfiles under Bazel, and the plugin test helpers need kiln (KILN). The
-# data is in place; the working directory is not, and the sources may not be
-# changed. Manual until a run settles it (for example with a wrapper that changes
-# to crates/protoc-gen-buffers first).
+# of the runfiles under Bazel: here() in src/tests.rs prefixes BUFFERS_CRATE_DIR
+# (manifest_env) to them. The plugin test helpers need kiln (KILN).
 rust_test(
     name = "unit_test",
     crate = ":protoc-gen-buffers",
-    data = KILN_DATA + [
+    data = KILN_DATA + MANIFEST_DATA + [
         "//:baseline_testdata",
     ] + glob([
         "testdata/**",
@@ -48,16 +46,14 @@ rust_test(
     env = KILN_ENV,
     proc_macro_deps = all_crate_deps(proc_macro_dev = True),
     rustc_env = manifest_env("crates/protoc-gen-buffers"),
-    tags = ["manual"],
     deps = ["//crates/buffers-langs:buffers_langs"] + all_crate_deps(normal_dev = True),
 )
 
 # The end-to-end tests (tests/e2e): the built plugin under kiln on the examples,
 # against the goldens of the Go tree, and the real flatc, capnp, thrift, go and
-# npm on what it wrote. Manual, local and requires-network: the compilers are
-# the machine's (a sandbox hides them, and then each test skips itself), go and
-# npm fetch modules, and the plugin is put on PATH by its relative runfiles
-# path, which kiln then reads from another working directory. Run it with
+# npm on what it wrote. Local and requires-network: the compilers are the
+# machine's (a sandbox hides them, and then each test skips itself), and go and
+# npm fetch modules. To make a missing compiler an error, run it with
 #   bazel test --test_env=PATH --test_env=HOME --test_env=BUFFERS_REQUIRE_TOOLCHAINS=1 \
 #     //crates/protoc-gen-buffers:e2e_test
 rust_test(
@@ -78,7 +74,6 @@ rust_test(
     rustc_env = manifest_env("crates/protoc-gen-buffers"),
     tags = [
         "local",
-        "manual",
         "requires-network",
     ],
     deps = [

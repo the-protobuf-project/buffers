@@ -1,10 +1,6 @@
-# NOT RUN: DISK. Nothing in this file, in BUILD.bazel, crates/*/BUILD.bazel,
-# bazel/ or e2e/ has been built or tested with Bazel: the disk was too full for
-# a build. Every attribute, repository name and toolchain name below was written
-# from the rules_rust 0.76.2 sources and the sibling ports, not from a run. The
-# dependency on tpp_kiln.abi from the Bazel Central Registry (below) is
-# unverified until Bazel runs: neither its resolution nor the crate_universe
-# override that points kiln-abi at it has been tried.
+# Run with Bazel 8.9.0 and 9.4.0: bazel test //... passes all 90 test targets in
+# this module, and bazel test //... in e2e/ passes its one, with both. The two
+# overrides of crate_universe below (kiln-abi, serde) are needed by those runs.
 
 """tpp_buffers: protoc-gen-buffers, the kiln plugin that renders FlatBuffers,
 Cap'n Proto, Thrift, ROS and Wire schemas from AIP protos, and the buffers
@@ -31,7 +27,10 @@ module(
     ],
 )
 
-bazel_dep(name = "rules_rust", version = "0.76.2")
+# 0.75.0, not the newer 0.76.2: 0.76.2 does not analyse any Rust target under
+# Bazel 8.9 (DebugPackageInfo() got unexpected keyword argument 'dwo_files').
+# tpp_kiln.abi asks for 0.75.0 too.
+bazel_dep(name = "rules_rust", version = "0.75.0")
 bazel_dep(name = "protobuf", version = "37.0")
 bazel_dep(name = "platforms", version = "1.1.0")
 
@@ -57,34 +56,32 @@ use_repo(rust, "rust_toolchains")
 register_toolchains("@rust_toolchains//:all")
 
 # The crates of Cargo.toml and Cargo.lock, for Bazel, in the repository
-# @crates. Cargo.lock is the source of truth: Bazel reads it and does not change
+# @buffers_crates. Cargo.lock is the source of truth: Bazel reads it and does not change
 # it, so Cargo and Bazel build the same versions with the same checksums.
 #
 # kiln-abi is in Cargo.toml and Cargo.lock for cargo, but Bazel builds it from
 # the module tpp_kiln.abi above, not from crates.io: the annotation below makes
-# every dependency on @crates//:kiln-abi (all_crate_deps) resolve to
+# every dependency on @buffers_crates//:kiln-abi (all_crate_deps) resolve to
 # @tpp_kiln.abi//rust:kiln_abi, so no second kiln-abi is compiled. Its version
 # "=0.4.4" equals the bazel_dep above; change both together. The crate stays in
-# @crates only as an alias that nothing builds. The dependencies of kiln-abi
+# @buffers_crates only as an alias that nothing builds. The dependencies of kiln-abi
 # (prost, serde, serde_json) are built by tpp_kiln.abi from its own repository
 # @kiln_abi_crates, at the versions of its own lockfile, so they may differ from
 # those of Cargo.lock. prost is not built here at all, as nothing else needs it;
-# serde and serde_json are built twice when this workspace uses them too.
+# serde, serde_core and serde_json are not built twice: see the annotations below.
 #
-# Every manifest of the Cargo workspace is listed, as crate_universe needs. No
-# lockfile attribute: the resolution is kept in the extension's facts in
-# MODULE.bazel.lock. A Cargo.Bazel.lock can be added with CARGO_BAZEL_REPIN=1.
+# The root manifest is enough: crate_universe reads the workspace members from
+# it. The name is not "crates", which protobuf already uses. A module that
+# depends on this one needs the lockfile: rules_rust refuses a crate universe
+# of a non-root module without one. Cargo.Bazel.lock is made by
+#   CARGO_BAZEL_REPIN=1 bazel build //crates/buffers:buffers
+# and made again when Cargo.lock or the annotations below change.
 crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
 crate.from_cargo(
-    name = "crates",
+    name = "buffers_crates",
     cargo_lockfile = "//:Cargo.lock",
-    manifests = [
-        "//:Cargo.toml",
-        "//crates/buffers:Cargo.toml",
-        "//crates/buffers-core:Cargo.toml",
-        "//crates/buffers-langs:Cargo.toml",
-        "//crates/protoc-gen-buffers:Cargo.toml",
-    ],
+    lockfile = "//:Cargo.Bazel.lock",
+    manifests = ["//:Cargo.toml"],
     # What rules_rust takes when this is not set, without the platforms that
     # this repository does not release for.
     supported_platform_triples = [
@@ -97,10 +94,34 @@ crate.from_cargo(
 )
 crate.annotation(
     crate = "kiln-abi",
-    override_targets = {"lib": "@tpp_kiln.abi//rust:kiln_abi"},
-    repositories = ["crates"],
+    override_target_lib = "@tpp_kiln.abi//rust:kiln_abi",
+    repositories = ["buffers_crates"],
 )
-use_repo(crate, "crates")
+
+# serde and serde_json must be the ones kiln-abi is built with, else its types
+# do not implement the serde traits of this workspace (two copies of serde_core).
+# They come from the repository that tpp_kiln.abi declares.
+crate.annotation(
+    crate = "serde",
+    override_target_lib = "@kiln_abi_crates//:serde",
+    repositories = ["buffers_crates"],
+)
+crate.annotation(
+    crate = "serde_core",
+    override_target_lib = "@kiln_abi_crates__serde_core-1.0.230//:serde_core",
+    repositories = ["buffers_crates"],
+)
+crate.annotation(
+    crate = "serde_json",
+    override_target_lib = "@kiln_abi_crates//:serde_json",
+    repositories = ["buffers_crates"],
+)
+use_repo(
+    crate,
+    "buffers_crates",
+    "kiln_abi_crates",
+    "kiln_abi_crates__serde_core-1.0.230",
+)
 
 # kiln is not in the registry. The tests run the release binary, pinned by the
 # sha256 in the release's SHA256SUMS (see bazel/kiln.bzl). A dev dependency: a

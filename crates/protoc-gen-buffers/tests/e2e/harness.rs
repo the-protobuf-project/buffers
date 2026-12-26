@@ -28,7 +28,10 @@ pub fn descriptor_set() -> PathBuf {
 /// plugin's options. The plugin binary is put first on PATH, which is where kiln
 /// looks for protoc-gen-buffers. The working directory is the parent of `out`.
 pub fn run_kiln(input: &Path, out: &Path, params: &[(&str, &str)]) -> Result<(), String> {
-    let plugin = Path::new(env!("CARGO_BIN_EXE_protoc-gen-buffers"));
+    // Absolute, as kiln runs in another directory (Bazel gives relative paths).
+    let plugin =
+        std::path::absolute(env!("CARGO_BIN_EXE_protoc-gen-buffers")).map_err(|e| e.to_string())?;
+    let input = std::path::absolute(input).map_err(|e| e.to_string())?;
     let mut dirs: Vec<PathBuf> = plugin.parent().map(Path::to_path_buf).into_iter().collect();
     dirs.extend(
         std::env::var_os("PATH")
@@ -37,6 +40,13 @@ pub fn run_kiln(input: &Path, out: &Path, params: &[(&str, &str)]) -> Result<(),
     );
     let path = std::env::join_paths(dirs).map_err(|e| e.to_string())?;
     let kiln = std::env::var_os("KILN").unwrap_or_else(|| "kiln".into());
+    let kiln = if Path::new(&kiln).components().count() > 1 {
+        std::path::absolute(&kiln)
+            .map_err(|e| e.to_string())?
+            .into_os_string()
+    } else {
+        kiln
+    };
     let mut cmd = Command::new(kiln);
     cmd.env("PATH", path)
         .current_dir(out.parent().unwrap_or(Path::new(".")))

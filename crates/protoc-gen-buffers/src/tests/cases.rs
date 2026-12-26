@@ -26,7 +26,7 @@ fn written(req: &[u8]) -> std::collections::BTreeMap<String, String> {
 #[test]
 fn cases() {
     setup();
-    for c in plugintest::cases("testdata") {
+    for c in plugintest::cases(super::here("testdata")) {
         let req = plugintest::request_with(&c.protos, &c.param, &c.imports);
         let got = written(&req);
         golden::check(&c.golden, &got);
@@ -91,7 +91,7 @@ fn strip_header(data: &[u8]) -> Vec<u8> {
 fn goldens_are_what_v0_2_4_wrote() {
     let recorded = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../testdata/_baseline/expected");
     for (case, baseline, run) in RECORDED {
-        let golden = tree(&Path::new("testdata").join(case).join("golden"));
+        let golden = tree(&super::here("testdata").join(case).join("golden"));
         let files = tree(&recorded.join(baseline).join(run).join("files"));
         assert!(
             !files.is_empty(),
@@ -113,7 +113,7 @@ fn goldens_are_what_v0_2_4_wrote() {
 
 #[test]
 fn every_case_has_a_target_and_the_protos_of_a_baseline_case() {
-    let cases = plugintest::cases("testdata");
+    let cases = plugintest::cases(super::here("testdata"));
     assert_eq!(cases.len(), 5);
     let mut targets: Vec<&str> = cases
         .iter()

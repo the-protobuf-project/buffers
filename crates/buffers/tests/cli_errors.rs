@@ -4,6 +4,12 @@
 use std::path::Path;
 use std::process::{Command, Output};
 
+/// The built binary, as an absolute path: Bazel gives it relative to the runfiles
+/// root, and the command runs in another directory.
+fn binary() -> std::path::PathBuf {
+    std::path::absolute(env!("CARGO_BIN_EXE_buffers")).unwrap_or_else(|e| panic!("binary: {e}"))
+}
+
 /// Runs the built binary in `dir` with an empty directory as PATH, so that no
 /// toolchain is found.
 fn run(dir: &Path, args: &[&str]) -> Output {
@@ -11,7 +17,7 @@ fn run(dir: &Path, args: &[&str]) -> Output {
     if let Err(e) = std::fs::create_dir_all(&nopath) {
         panic!("create nopath: {e}");
     }
-    Command::new(env!("CARGO_BIN_EXE_buffers"))
+    Command::new(binary())
         .args(args)
         .current_dir(dir)
         .env("PATH", &nopath)

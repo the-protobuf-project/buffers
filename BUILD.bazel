@@ -4,6 +4,7 @@ load("@protobuf//bazel:proto_library.bzl", "proto_library")
 exports_files([
     "Cargo.toml",
     "Cargo.lock",
+    "Cargo.Bazel.lock",
     "rust-toolchain.toml",
 ])
 

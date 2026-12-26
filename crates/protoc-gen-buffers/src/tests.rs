@@ -24,10 +24,20 @@ pub fn bare(param: &str) -> Vec<u8> {
     .encode_to_vec()
 }
 
+/// The path of a file or directory of this crate. Cargo runs a test in the crate,
+/// where it is the path itself; Bazel runs it in the root of the runfiles, and
+/// sets BUFFERS_CRATE_DIR to the crate's directory below that root.
+pub fn here(rel: &str) -> PathBuf {
+    match option_env!("BUFFERS_CRATE_DIR") {
+        Some(dir) => Path::new(dir).join(rel),
+        None => PathBuf::from(rel),
+    }
+}
+
 /// Returns the request that kiln makes for the protos of a fixture,
 /// every one a file to generate.
 pub fn case(name: &str, param: &str) -> Vec<u8> {
-    let dir = Path::new("fixtures").join(name);
+    let dir = here("fixtures").join(name);
     let imports = Some(dir.join("imports")).filter(|d| d.is_dir());
     plugintest::request_with(dir.join("proto"), param, imports)
 }
