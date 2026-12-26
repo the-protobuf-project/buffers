@@ -7,6 +7,7 @@
 //! disk. kiln carries the same files but takes its inputs from disk, so a
 //! small proto that imports them is compiled instead; its import brings the
 //! built-in copy into the request, and the proto itself is dropped from it.
+//! This is a way round kiln issue #122 (a built-in file cannot be an input).
 
 use std::path::Path;
 

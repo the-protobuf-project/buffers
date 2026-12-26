@@ -180,6 +180,19 @@ plugins:
       - strict=ordinal:error  # fail the build when a slot moves
 ```
 
+With buf and more than one proto directory, the plugin needs `strategy: all` for a
+complete `buffers.lock`. buf's default runs one plugin process per directory; each
+process rewrites the lock with the files it was given, and the last one wins, so the
+lock holds one directory's entries only. Three lines of `buf.gen.yaml`:
+
+```yaml
+  - local: protoc-gen-buffers
+    out: schema/capnp
+    strategy: all
+```
+
+(the `opt:` list stays as above). The generated files are the same either way.
+
 ### With kiln
 
 kiln runs the same plugin without buf or protoc: one `-C buffers.KEY=VALUE` for

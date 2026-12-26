@@ -1,7 +1,8 @@
 //! Gaps in kiln 0.4.4: its IR carries neither the options nor the comment of a
 //! oneof, and not the comment of a file (the one before its `syntax`
 //! statement). This is the one place the graph reads the request's descriptors.
-//! It goes away when kiln's IR carries them.
+//! It goes away when kiln's IR carries them (kiln issue #118 for the oneof,
+//! kiln issue #119 for the file comment).
 //!
 //! What is read: `(buffers.v1.oneof)` (extension 53005 of `OneofOptions`), from
 //! the bytes of the request as they came, since the decoded descriptors lose

@@ -9,6 +9,12 @@ version: v2
 #   cargo build --workspace --locked
 #   PATH="$PWD/target/debug:$PATH" buf generate --template buf.gen.example.yaml
 #
+# Every entry below sets "strategy: all". buf's default runs one plugin process per
+# proto directory; each process rewrites buffers.lock with the files it was given and
+# the last one wins, so with more than one directory the lock would be incomplete.
+# The three lines of an entry that matter: "- local: protoc-gen-buffers", "out: ...",
+# "strategy: all".
+#
 # kiln 0.4.4 or newer must be on PATH or named by KILN: the plugin starts it to
 # read the API graph.
 inputs:
@@ -17,6 +23,7 @@ inputs:
 plugins:
   - local: protoc-gen-buffers
     out: examples/generated/flatbuffers
+    strategy: all
     opt:
       - target=flatbuffers
       - lock=examples/generated/buffers.lock
@@ -32,6 +39,7 @@ plugins:
 
   - local: protoc-gen-buffers
     out: examples/generated/capnp
+    strategy: all
     opt:
       - target=capnp
       - lock=examples/generated/buffers.lock
@@ -47,6 +55,7 @@ plugins:
 
   - local: protoc-gen-buffers
     out: examples/generated/thrift
+    strategy: all
     opt:
       - target=thrift
       - lock=examples/generated/buffers.lock
@@ -60,12 +69,14 @@ plugins:
 
   - local: protoc-gen-buffers
     out: examples/generated/ros
+    strategy: all
     opt:
       - target=ros
       - lock=examples/generated/buffers.lock
 
   - local: protoc-gen-buffers
     out: examples/generated/wire
+    strategy: all
     opt:
       - target=wire
       - lock=examples/generated/buffers.lock

@@ -44,7 +44,7 @@ kiln's IR answers everything the graph needs but three things. They are read fro
 
 Everything else is the IR. The request is read for two more things that are not gaps: which files to generate, and in what order the request lists them (the IR's order is not the request's, and protogen walked the request's). To see that nothing else reads a descriptor: `grep -rn "raw()\|source_code_info" crates/*/src`.
 
-The module goes away when kiln's IR carries these; the drafts of the issues are under [Before releasing](#before-releasing).
+The module goes away when kiln's IR carries these; the issues are filed as the-protobuf-project/kiln#118 (oneof) and #119 (file comment), listed under [Before releasing](#before-releasing).
 
 ## How it is checked
 
@@ -70,13 +70,19 @@ One list. Nothing in it is done.
 2. **What is left for Bazel.** Bazel has run (9.4.0 and 8.9.0; see R5 in [differences.md](differences.md)). Decide the serde point: under Bazel serde, serde_core and serde_json come from the repository of the module `tpp_kiln.abi`, not from `Cargo.lock` (R8). Regenerate `Cargo.Bazel.lock` with `CARGO_BAZEL_REPIN=1` whenever `Cargo.lock` changes. CI has no Bazel job that has run. The BCR module `tpp_kiln.abi` 0.4.4 is the Bazel source of kiln-abi, and crates.io is Cargo's: both must stay at one version.
 3. **The timing table.** [timing.md](timing.md) has the scripts and an empty table: old and new plugin, five targets, kiln, buf and protoc, cold and warm cache, eleven runs or more. The old plugin has not been timed.
 4. **The decisions in [differences.md](differences.md).** Every row is waiting for the maintainer: accept, change or confirm gone. The one that can turn a passing run into a failing one is E13 (two outputs with one file name: under buf the old plugin ran with a warning, kiln-abi now refuses). `Rust baseline` is red until the rows that show in the recording are settled.
-5. **kiln issues to file.** Five drafts; none is filed. Each has a repro against kiln 0.4.4; read the open issues first.
-   - *ir: Oneof has no options, comment or span.* `oneof shape { option (buffers.v1.oneof) = {union_type: "ShapeU"}; string circle = 6; }` under a comment, then `kiln --emit=ir-json -I . -I PROTO_ROOT .` gives `"oneofs":[{"name":"shape"}]`; the options of file, message, field, enum, enum value, service and method of the same file are there. Expected: a oneof is a node like the others.
-   - *ir: File has no comment.* A file whose first lines are `// Doc on syntax.` and `syntax = "proto3";` gives `{"name","span","package","syntax","json_format"}` and no comment; the comment is path 12 of protoc's source info.
-   - *abi/rust: Gen::write refuses a second file of one name.* Under protoc the response carries only an error, where the Go plugin handed both files back and the host decided (protoc: refused; buf: a warning, the first kept). Either document it as intended or give the plugin a way to hand both back.
-   - *ir: a proto3 field of a proto2 (closed) enum is accepted.* Probe `testdata/sameoutput/open-enum-refusal`: kiln 0.4.4 compiles it and Go's descriptor check refused it (`proto3 semantics may only depend on open enums`); see E14 in [differences.md](differences.md).
-   - *input: a built-in file cannot be named as an input.* naming `google/protobuf/timestamp.proto` as an input gives `error[proto::input]: cannot read input: no such file or directory`; protoc accepts it. The CLI works round it in `crates/buffers/src/pipeline/builtin.rs` (C18 in [differences.md](differences.md)).
-   - Already open, not ours to file: kiln issue 113, no windows-arm64 release. The Windows arm64 archive is built but the plugin cannot run there until kiln has one; whether the amd64 kiln runs under emulation is not tested.
+5. **kiln issues.** Five are filed (the-protobuf-project/kiln#118 to #122). Each has a repro against kiln 0.4.4.
+   - *ir: Oneof has no options, comment or span* (the-protobuf-project/kiln#118). `oneof shape { option (buffers.v1.oneof) = {union_type: "ShapeU"}; string circle = 6; }` under a comment, then `kiln --emit=ir-json -I . -I PROTO_ROOT .` gives `"oneofs":[{"name":"shape"}]`; the options of file, message, field, enum, enum value, service and method of the same file are there. Expected: a oneof is a node like the others.
+   - *ir: File has no comment* (the-protobuf-project/kiln#119). A file whose first lines are `// Doc on syntax.` and `syntax = "proto3";` gives `{"name","span","package","syntax","json_format"}` and no comment; the comment is path 12 of protoc's source info.
+   - *abi/rust: Gen::write refuses a second file of one name* (the-protobuf-project/kiln#120). Under protoc the response carries only an error, where the Go plugin handed both files back and the host decided (protoc: refused; buf: a warning, the first kept). Either document it as intended or give the plugin a way to hand both back.
+   - *ir: a proto3 field of a proto2 (closed) enum is accepted* (the-protobuf-project/kiln#121). Probe `testdata/sameoutput/open-enum-refusal`: kiln 0.4.4 compiles it and Go's descriptor check refused it (`proto3 semantics may only depend on open enums`); see E14 in [differences.md](differences.md).
+   - *input: a built-in file cannot be named as an input* (the-protobuf-project/kiln#122). naming `google/protobuf/timestamp.proto` as an input gives `error[proto::input]: cannot read input: no such file or directory`; protoc accepts it. The CLI works round it in `crates/buffers/src/pipeline/builtin.rs` (C18 in [differences.md](differences.md)).
+   - Already open: kiln issue 113, no windows-arm64 release. The Windows arm64 archive is built but the plugin cannot run there until kiln has one; whether the amd64 kiln runs under emulation is not tested.
 6. **Version stamping.** Both binaries read `BUFFERS_VERSION` when they are built and say `dev` without it. `release-rust.yaml` sets it from the tag and checks both `--version` outputs. Nothing sets it for a Bazel build, and the Bazel source archive that `.bcr/source.template.json` names (`tpp_buffers-VERSION.tar.gz`) is not made by any workflow; `version` in `MODULE.bazel` is meant to be stamped from the tag and is not. The crates say 0.1.0 in `Cargo.toml` and are not published.
 7. **The first release.** `release-rust.yaml` has never run, and none of the other new workflows has run. The Homebrew cask (`scripts/release/cask.sh`, which depends on the kiln cask) was written from what GoReleaser wrote and has not been compared with it. `cargo-deny` is not pinned and the `actionlint` pin is unverified (see R4).
 8. **What the README claims about languages.** The language table and the notes under it are the v0.2.4 claims. A cell-by-cell check from real compilers, with TypeScript under `tsc --strict` (not installed on the build machine; the test installs it with npm), is not done.
+
+## Follow-ups
+
+Not part of the release; each is to be decided on its own.
+
+- An atomic, merged write of buffers.lock (temp file and rename; keep the entries of files the run was not given): a behaviour change, to be decided on its own. It would make strategy: all unnecessary under buf (L16 in [differences.md](differences.md)).
