@@ -40,7 +40,7 @@ Java and Kotlin generated from this schema will not share a package.\n    fix: s
                 g.dir,
                 q(&g.jvm_package),
                 q(&g.namespace),
-                q(&g.namespace)
+                q(&g.jvm_package)
             );
         }
     }

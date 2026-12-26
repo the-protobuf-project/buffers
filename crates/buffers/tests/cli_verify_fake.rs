@@ -155,9 +155,11 @@ fn an_irreconcilable_java_package_is_reported_for_java_and_kotlin() {
     warn_unreconcilable_jvm(&mut kotlin, &groups, &["kotlin-kmp".to_string()]);
     let kotlin = String::from_utf8_lossy(&kotlin).into_owned();
     assert!(kotlin.contains("but flatc has no Kotlin package option — the Java one does not apply — so the Kotlin output will declare \"sensors.v1\"."));
-    assert!(kotlin.ends_with(
-        "fix: set (buffers.v1.file).namespace to \"sensors.v1\" if the two must agree\n"
-    ));
+    assert!(
+        kotlin.ends_with(
+            "fix: set (buffers.v1.file).namespace to \"com.acme\" if the two must agree\n"
+        )
+    );
     let mut none = Vec::new();
     warn_unreconcilable_jvm(&mut none, &groups, &["go".to_string()]);
     assert!(none.is_empty());
