@@ -1,6 +1,8 @@
 name: Rust
 
-# Rust checks: format, clippy, tests with every toolchain installed, cargo deny.
+# Rust checks that need no kiln: format, clippy, tests with every toolchain installed, cargo deny.
+# Each job runs the line of the justfile recipe named in its comment, so a developer can run the same.
+# Windows is not tested: setup-kiln has no Windows branch (kiln runs the plugin).
 
 on:
   push:
@@ -11,13 +13,18 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
   fmt:
     name: Rust format
-    runs-on: ubuntu-latest
+    # just rust-fmt
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -31,7 +38,8 @@ jobs:
 
   clippy:
     name: Rust clippy
-    runs-on: ubuntu-latest
+    # just rust-clippy
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,78 +48,92 @@ jobs:
       - name: Install the pinned Rust toolchain
         run: rustup show active-toolchain || rustup toolchain install
 
+      - name: Cache cargo
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: cargo-${{ runner.os }}-clippy-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: cargo-${{ runner.os }}-clippy-
+
       - name: cargo clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
 
   test:
     name: Rust test (${{ matrix.os }})
+    # just rust-test-strict
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-24.04, macos-15]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # The e2e tests build and run generated Go (flatbuffers, thrift).
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
-          cache: true
+          cache: false
 
+      # The e2e TypeScript test installs tsc with npm into a temp directory by itself.
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
       # rust-toolchain.toml pins the channel; rustup installs it on first use.
       - name: Install the pinned Rust toolchain
         run: rustup show active-toolchain || rustup toolchain install
 
-      # The same toolchains test.yaml installs for the Go tests, so that no
-      # toolchain test is skipped. Ubuntu: apt for the compilers (libcapnp-dev
-      # carries /usr/include/capnp, which capnproto alone does not) and a flatc
-      # release, because apt's flatc is too old for --go-module-name. macOS:
-      # Homebrew ships current versions of all three.
-      - name: Install capnp, thrift and flatc (Linux)
-        if: runner.os == 'Linux'
-        env:
-          FLATC_VERSION: '25.2.10'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y capnproto libcapnp-dev thrift-compiler
-          curl -fsSL -o /tmp/flatc.zip \
-            "https://github.com/google/flatbuffers/releases/download/v${FLATC_VERSION}/Linux.flatc.binary.g++-13.zip"
-          unzip -q -o /tmp/flatc.zip -d /tmp/flatc
-          sudo install -m 0755 /tmp/flatc/flatc /usr/local/bin/flatc
-          test -f /usr/include/capnp/c++.capnp
+      - name: Cache cargo
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: cargo-${{ runner.os }}-test-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: cargo-${{ runner.os }}-test-
 
-      - name: Install capnp, thrift and flatc (macOS)
-        if: runner.os == 'macOS'
-        run: brew install capnp thrift flatbuffers
+      - name: Cache the pinned tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.buffers-tools
+          key: tools-toolchains-${{ runner.os }}-${{ hashFiles('scripts/release/ci-toolchains.sh', 'scripts/release/lib-fetch.sh') }}
 
-      - name: Install capnpc-go and capnpc-rust
-        run: |
-          go install capnproto.org/go/capnp/v3/capnpc-go@latest
-          cargo install capnpc --locked
-          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
-
-      # A missing compiler makes its tests skip and pass; fail here instead.
-      - name: Every toolchain is present
-        run: |
-          for t in flatc capnp thrift capnpc-go capnpc-rust; do
-            command -v "$t" || { echo "::error::$t is not on PATH"; exit 1; }
-          done
-          flatc --version
-          capnp --version
-          thrift --version
+      # flatc, capnp, thrift, capnpc-go, capnpc-rust at pinned versions; where each
+      # comes from is written at the top of the script.
+      - name: Install flatc, capnp, thrift, capnpc-go and capnpc-rust
+        run: sh scripts/release/ci-toolchains.sh
 
       # The plugin tests start kiln, so it is on PATH and in KILN.
+      # The one place that names the kiln version and its checksums.
       - name: Set up kiln
         uses: ./.github/actions/setup-kiln
 
+      # A missing compiler fails its test under BUFFERS_REQUIRE_TOOLCHAINS=1; this
+      # step names it first.
+      - name: Every toolchain is present
+        run: |
+          for t in flatc capnp thrift capnpc-go capnpc-rust go node npm; do
+            command -v "$t" || { echo "::error::$t is not on PATH"; exit 1; }
+          done
+
       - name: cargo test
-        run: cargo test --workspace
+        env:
+          BUFFERS_REQUIRE_TOOLCHAINS: '1'
+        run: cargo test --workspace --locked
 
   deny:
     name: cargo deny
-    runs-on: ubuntu-latest
+    # just rust-deny
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -120,10 +142,15 @@ jobs:
       - name: Install the pinned Rust toolchain
         run: rustup show active-toolchain || rustup toolchain install
 
-      # Not pinned to a version: the advisory database moves, and a stale
-      # cargo-deny cannot read newer database entries.
+      - name: Cache the pinned tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.buffers-tools
+          key: tools-lint-${{ runner.os }}-${{ hashFiles('scripts/release/ci-lint-tools.sh', 'scripts/release/lib-fetch.sh') }}
+
+      # cargo-deny is pinned in the script, with the sha256 of its release asset.
       - name: Install cargo-deny
-        run: cargo install cargo-deny --locked
+        run: sh scripts/release/ci-lint-tools.sh
 
       - name: cargo deny check
         run: cargo deny check

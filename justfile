@@ -119,34 +119,89 @@ regen: stubs golden examples
 #
 # These sit beside the Go recipes, which stay until the Go build is removed.
 # They need the toolchain pinned in rust-toolchain.toml and kiln 0.4.4 (set KILN
-# to its path for `rust-audit` and `rust-baseline`).
+# to its path for the recipes that run kiln). Each CI job of rust.yaml,
+# rust-checks.yaml and rust-baseline.yaml runs the same line as its recipe here.
 
 # Build both Rust binaries into target/debug.
 [doc("Build both Rust binaries into target/debug.")]
 rust-build:
-    cargo build --workspace
+    cargo build --workspace --locked
 
-# Run the Rust unit, golden and toolchain tests (needs flatc, capnp, thrift, capnpc-go, capnpc-rust).
-[doc("Run the Rust tests; the toolchain tests need flatc, capnp, thrift, capnpc-go and capnpc-rust.")]
-rust-test:
-    cargo test --workspace
-
-# Static checks for the Rust code: rustfmt, clippy with warnings as errors, cargo deny.
-[doc("Rust static checks: rustfmt, clippy -D warnings, cargo deny.")]
-rust-lint:
+# rustfmt over the whole workspace.
+[doc("cargo fmt --all --check")]
+rust-fmt:
     cargo fmt --all --check
-    cargo clippy --workspace --all-targets -- -D warnings
+
+# clippy over every target, warnings are errors.
+[doc("cargo clippy, warnings are errors.")]
+rust-clippy:
+    cargo clippy --workspace --all-targets --locked -- -D warnings
+
+# Run the Rust tests; a toolchain test skips when its compiler is missing.
+[doc("Run the Rust tests; a toolchain test skips when its compiler is missing.")]
+rust-test:
+    cargo test --workspace --locked
+
+# The same, as CI runs it: a missing compiler fails (flatc, capnp, thrift, capnpc-go, capnpc-rust, go, node/npm).
+[doc("Run the Rust tests; a missing compiler fails the test.")]
+rust-test-strict:
+    BUFFERS_REQUIRE_TOOLCHAINS=1 cargo test --workspace --locked
+
+# kiln's own test of the plugin (needs KILN, or kiln 0.4.4 on PATH).
+[doc("kiln plugin test of crates/protoc-gen-buffers (needs kiln 0.4.4).")]
+rust-plugin-test:
+    kiln plugin test crates/protoc-gen-buffers
+
+# kiln -D warnings over the protos, no rule turned off (needs KILN).
+[doc("AIP lint of the protos with kiln -D warnings (needs KILN).")]
+rust-aip:
+    sh scripts/aip.sh
+
+# The hand-written prost types equal the protos (needs KILN, jq).
+[doc("crates/buffers-core/src/pb equals protobuf/buffers/v1 (needs KILN, jq).")]
+rust-check-pb:
+    sh scripts/check-pb.sh
+
+# House rules and file length.
+[doc("House rules (doc comments, no unsafe, no unwrap) and the 200-line limit.")]
+rust-audit:
+    bash scripts/audit.sh
+    bash scripts/check-lines.sh
+
+# The Go option stubs equal those of v0.2.4 (needs go and the tag v0.2.4).
+[doc("The Go option stubs are as in v0.2.4.")]
+rust-go-stubs:
+    sh scripts/check-go-stubs.sh
+
+# Advisories, licenses, bans and sources (cargo-deny 0.22.3, see scripts/release/ci-lint-tools.sh).
+[doc("cargo deny check")]
+rust-deny:
     cargo deny check
 
+# Lint the workflows and every shell script.
+[doc("actionlint and shellcheck over the workflows and every .sh file.")]
+rust-actionlint:
+    actionlint
+    git ls-files '*.sh' | xargs shellcheck
+
+# Static checks for the Rust code: rustfmt, clippy, cargo deny.
+[doc("Rust static checks: rustfmt, clippy -D warnings, cargo deny.")]
+rust-lint: rust-fmt rust-clippy rust-deny
+
 # Compare the Rust binaries with the output v0.2.4 was recorded to produce. Needs
-# KILN (0.4.4), protoc and buf; a difference is never allowed.
+# KILN (0.4.4), protoc 37.0 and buf 1.76.0; the md- runs also need the recorded flatc,
+# capnp and thrift. A difference is never allowed: it fails until the maintainer decides
+# (docs/differences.md).
 [doc("Compare the Rust binaries with the recorded v0.2.4 baseline (needs KILN, protoc, buf).")]
 rust-baseline: rust-build
     sh scripts/diff-baseline.sh target/debug
 
-# House rules for the Rust, shell and workflow files, and the AIP lint of the protos.
-[doc("House rules (file length, doc comments) and AIP lint with kiln (needs KILN).")]
-rust-audit:
-    bash scripts/audit.sh
-    bash scripts/check-lines.sh
-    bash scripts/aip.sh
+# Build the v0.2.4 Go binaries as the baseline was built (needs go and the tag), into OUT.
+[doc("Build the v0.2.4 Go binaries into OUT.")]
+rust-build-old OUT="target/old-v0.2.4":
+    sh scripts/release/build-old.sh v0.2.4 {{OUT}}
+
+# Old and new binaries on the same protos, live (needs KILN, protoc, buf).
+[doc("scripts/same-output.sh with the v0.2.4 Go binaries and the Rust ones.")]
+rust-same-output: rust-build rust-build-old
+    sh scripts/same-output.sh target/old-v0.2.4 target/debug

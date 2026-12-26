@@ -24,6 +24,11 @@ on:
 permissions:
   contents: read
 
+# One release build at a time; a started build is never cancelled.
+concurrency:
+  group: release-rust
+  cancel-in-progress: false
+
 env:
   CARGO_TERM_COLOR: always
   VERSION: ${{ inputs.version }}
@@ -57,8 +62,33 @@ jobs:
         if: matrix.os == 'linux'
         run: sudo apt-get update && sudo apt-get install -y musl-tools
 
+      # Dispatched from a tag, the tag must be the version that names the archives.
+      - name: The version is the tag
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          [[ "$TAG" == "v$VERSION" ]] || { echo "::error::tag $TAG is not v$VERSION"; exit 1; }
+
+      # BUFFERS_VERSION is read at build time (option_env!) by both binaries; the
+      # version is the tag without its v, as GoReleaser's {{.Version}} was.
       - name: Build both binaries
+        env:
+          BUFFERS_VERSION: ${{ env.VERSION }}
         run: cargo build --release --locked --target ${{ matrix.target }} -p protoc-gen-buffers -p buffers
+
+      - name: Both binaries report the version
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+          OS: ${{ matrix.os }}
+        run: |
+          set -euo pipefail
+          ext=""
+          [[ "$OS" == windows ]] && ext=".exe"
+          "target/$TARGET/release/buffers$ext" --version | grep -F "buffers version $VERSION"
+          "target/$TARGET/release/protoc-gen-buffers$ext" --version | grep -F "$VERSION"
 
       - name: Archive
         shell: bash
