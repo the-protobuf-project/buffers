@@ -1,12 +1,11 @@
 //! The temporary copy flatcc runs in: it holds the declaration, the user's files
 //! stay as they were, and the copy is gone afterwards, however the run ended.
 
-use super::support::{TempDir, seed, strings};
+use super::support::{TempDir, script, seed, strings};
 use crate::Request;
 use crate::flatcc_decl::declare;
 use crate::run::run_with;
 use std::fs;
-use std::os::unix::fs::PermissionsExt;
 use std::path::PathBuf;
 
 const SHARED: &str =
@@ -20,8 +19,7 @@ fn fake(dir: &TempDir, record: &str, code: i32) -> PathBuf {
     let body = format!(
         "#!/bin/sh\npwd > '{record}.cwd'\nfor f in *.fbs; do cat \"$f\" > '{record}.'\"$f\"; done\nexit {code}\n"
     );
-    fs::write(&path, body).unwrap();
-    fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
+    script(&path, &body);
     path
 }
 

@@ -2,11 +2,10 @@
 //! construct and flatcc's own line; any other message ends as every compiler's
 //! failure does. The stand-in names the copy in its message, as flatcc does.
 
-use super::support::{TempDir, seed, strings};
+use super::support::{TempDir, script, seed, strings};
 use crate::Request;
 use crate::run::run_with;
-use std::fs;
-use std::os::unix::fs::PermissionsExt;
+use std::path::Path;
 
 /// Runs a stand-in flatcc that says `message` about a.fbs and fails with 255.
 /// `prefix` is put before the file name: the copy's directory, or nothing.
@@ -29,8 +28,7 @@ fn refused_at(rel: &str, message: &str, absolute: bool) -> (String, String) {
     let body = format!(
         "#!/bin/sh\necho \"{at}:2:11: error: {message}\" >&2\necho 'output failed' >&2\nexit 255\n"
     );
-    fs::write(&tool, body).unwrap();
-    fs::set_permissions(&tool, fs::Permissions::from_mode(0o755)).unwrap();
+    script(Path::new(&tool), &body);
     let request = Request {
         target: "flatbuffers".into(),
         language: "c".into(),

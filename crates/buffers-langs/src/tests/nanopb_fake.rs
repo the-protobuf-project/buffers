@@ -1,11 +1,10 @@
 //! The nanopb driver against a stand-in generator: its arguments, the descriptor
 //! sets it is given, a missing generator with its hint, and a failure handed on.
 
-use super::support::{TempDir, seed};
+use super::support::{TempDir, script, seed};
 use crate::nanopb::run_nanopb_with;
 use crate::{DescriptorSet, NANOPB, Request, extension, install_for, targets};
 use std::fs;
-use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 
 /// Writes a stand-in that records its working directory, its arguments and the
@@ -15,8 +14,7 @@ fn fake(dir: &TempDir, record: &str, code: i32) -> PathBuf {
     let body = format!(
         "#!/bin/sh\n{{ pwd; for a in \"$@\"; do echo \"$a\"; done; cat \"$6\"; }} > '{record}'\nexit {code}\n"
     );
-    fs::write(&path, body).unwrap();
-    fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
+    script(&path, &body);
     path
 }
 

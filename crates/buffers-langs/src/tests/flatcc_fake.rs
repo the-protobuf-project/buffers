@@ -1,11 +1,10 @@
 //! The flatcc driver against a stand-in compiler: its arguments, its working
 //! directory, a missing compiler with its hint, and a failure handed on.
 
-use super::support::{TempDir, seed, strings, tree};
+use super::support::{TempDir, script, seed, strings, tree};
 use crate::run::run_with;
 use crate::{Group, Request, plan};
 use std::fs;
-use std::os::unix::fs::PermissionsExt;
 use std::path::PathBuf;
 
 /// Writes a stand-in flatcc that records its working directory and arguments, one
@@ -15,8 +14,7 @@ fn fake(dir: &TempDir, record: &str, code: i32) -> PathBuf {
     let body = format!(
         "#!/bin/sh\n{{ pwd; for a in \"$@\"; do echo \"$a\"; done; }} > '{record}'\nexit {code}\n"
     );
-    fs::write(&path, body).unwrap();
-    fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
+    script(&path, &body);
     path
 }
 

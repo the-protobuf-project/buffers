@@ -1,7 +1,6 @@
 //! `buffers generate` with C: `--lang c` alone and `languages: [c]` alone both
 //! run flatcc, here a stand-in that records how it was called.
 
-use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::process::Command;
 
@@ -24,9 +23,14 @@ fn project(entry: &str) -> (tempfile::TempDir, std::path::PathBuf) {
     );
     let bin = dir.path().join("bin");
     let script = "#!/bin/sh\necho \"$@\" > \"$0.args\"\nexit 0\n";
-    w("bin/flatcc", script);
-    std::fs::set_permissions(bin.join("flatcc"), std::fs::Permissions::from_mode(0o755))
-        .unwrap_or_default();
+    w("bin/flatcc.txt", script);
+    // Made by another process: see script() in nanopb_support.rs.
+    let made = Command::new("install")
+        .args(["-m", "755"])
+        .arg(bin.join("flatcc.txt"))
+        .arg(bin.join("flatcc"))
+        .status();
+    assert!(made.is_ok_and(|s| s.success()));
     (dir, bin)
 }
 

@@ -4,6 +4,7 @@ use crate::fsx::look_path;
 use crate::gopath::{rel, walk};
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::process::Command;
 use std::sync::atomic::{AtomicU32, Ordering};
 
 /// A scratch directory removed when dropped.
@@ -38,6 +39,18 @@ pub fn write(path: &str, body: &str) {
         fs::create_dir_all(parent).unwrap();
     }
     fs::write(path, body).unwrap();
+}
+
+/// Writes a stand-in program. `install` makes the file, so this process never has it
+/// open for writing: a test that starts a program at that moment would hand the open
+/// file on to it, and Linux then refuses to run the stand-in ("text file busy").
+pub fn script(path: &Path, body: &str) {
+    let text = path.with_extension("txt");
+    fs::write(&text, body).unwrap();
+    let mut install = Command::new("install");
+    let made = install.args(["-m", "755"]).arg(&text).arg(path).status();
+    assert!(made.unwrap().success());
+    fs::remove_file(&text).unwrap();
 }
 
 /// Creates a directory holding the given files.
