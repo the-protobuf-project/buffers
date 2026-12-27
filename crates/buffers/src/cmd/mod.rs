@@ -16,6 +16,7 @@ pub mod gopath;
 pub mod init;
 /// The languages each target lists.
 pub mod langtable;
+mod optional;
 /// What a run writes: files, the ledger and diagnostics.
 pub mod output;
 /// Picks the config entries a `--target` names.

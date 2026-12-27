@@ -13,7 +13,7 @@ use std::collections::{HashMap, HashSet};
 /// The field of `CodeGeneratorRequest` that lists the files to generate.
 const FILE_TO_GENERATE: u64 = 1;
 /// The field that holds the descriptors of every file.
-const PROTO_FILE: u64 = 15;
+pub(super) const PROTO_FILE: u64 = 15;
 
 /// How the files come in the rewritten request.
 #[derive(Debug, Clone, Copy)]

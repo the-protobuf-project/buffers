@@ -126,6 +126,7 @@ integration_tests(
     names = ["cli_toolchains"],
     proc_macro_deps = _PROC_MACROS,
     rustc_env = manifest_env("crates/buffers"),
+    srcs = ["tests/nanopb_support.rs"],
     deps = _DEPS,
 )
 
@@ -156,5 +157,25 @@ integration_tests(
     env = KILN_ENV,
     names = ["cli_flatcc"],
     proc_macro_deps = _PROC_MACROS,
+    deps = _DEPS,
+)
+
+# The nanopb target. cli_nanopb has a stand-in nanopb_generator as the whole PATH;
+# cli_nanopb_real compiles the C of the plugin test case bounds-nanopb with the real
+# one, and skips itself without it. To run that one with the tools of the machine:
+#   bazel test --config=toolchains --strategy=TestRunner=local //crates/buffers:cli_nanopb_real_test
+integration_tests(
+    srcs = ["tests/nanopb_support.rs"],
+    data = KILN_DATA + MANIFEST_DATA + [
+        ":buffers",
+        "//crates/protoc-gen-buffers:nanopb_case",
+    ] + glob(["tests/nanopb/**"]),
+    env = KILN_ENV,
+    names = [
+        "cli_nanopb",
+        "cli_nanopb_real",
+    ],
+    proc_macro_deps = _PROC_MACROS,
+    rustc_env = manifest_env("crates/buffers"),
     deps = _DEPS,
 )

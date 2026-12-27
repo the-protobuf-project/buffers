@@ -1,6 +1,6 @@
 //! `buffers doctor`: what is missing on this machine, and what to type to fix it.
 
-use crate::config::{self, FILE_NAME};
+use super::optional::report_optional;
 use crate::tabs::{render, row};
 use buffers_langs as langs;
 use std::io::Write;
@@ -26,7 +26,7 @@ fn goarch() -> &'static str {
 
 /// Prints the report. With `strict`, anything missing is an error.
 pub fn run(strict: bool, out: &mut dyn Write) -> Result<(), String> {
-    let missing = report_tools(out) + report_flatcc(out, wants_c()) + report_capnp_plugins(out);
+    let missing = report_tools(out) + report_optional(out) + report_capnp_plugins(out);
     if missing == 0 {
         let _ = writeln!(out, "\nEverything buffers can drive is installed.");
         return Ok(());
@@ -81,51 +81,6 @@ fn report_tools(out: &mut dyn Write) -> usize {
         let _ = writeln!(out, "\n{target} ({binary}):\n{}", install.detail("  "));
     }
     missing.len()
-}
-
-/// Whether the `buffers.yaml` in effect (the one in the working directory, as no
-/// flag names another) asks for C on the flatbuffers target. No config, or one
-/// that does not load, asks for nothing: doctor must not fail a user for a
-/// compiler their project never uses.
-fn wants_c() -> bool {
-    config::load(FILE_NAME).is_ok_and(|cfg| {
-        cfg.generate
-            .iter()
-            .any(|e| e.target == "flatbuffers" && e.languages.iter().any(|l| l == "c"))
-    })
-}
-
-/// Prints the compiler that gives the flatbuffers target its C, and returns 1 when
-/// it is absent and `wanted`. It has a table of its own: flatc cannot produce C, so
-/// flatcc is a second compiler of the same target, needed only for that language.
-/// Absent and not wanted, it is shown as optional and not counted.
-fn report_flatcc(out: &mut dyn Write, wanted: bool) -> usize {
-    let (tool, _, installed) = langs::available(langs::FLATCC);
-    let status = match (installed, langs::version(langs::FLATCC)) {
-        (false, _) if wanted => "NOT INSTALLED".to_string(),
-        (false, _) => "NOT INSTALLED (optional)".to_string(),
-        (true, v) if v.is_empty() => "ok".to_string(),
-        (true, v) => format!("ok — {v}"),
-    };
-    let rows = vec![
-        row(&["FLATBUFFERS LANGUAGE", "COMPILER", "STATUS"]),
-        vec!["c".to_string(), tool.clone(), status],
-    ];
-    let _ = write!(out, "\n{}", render(&rows));
-    if installed {
-        return 0;
-    }
-    if let Some(install) = langs::install_for(langs::FLATCC) {
-        let _ = writeln!(out, "\nflatbuffers/c ({tool}):\n{}", install.detail("  "));
-    }
-    if wanted {
-        return 1;
-    }
-    let _ = writeln!(
-        out,
-        "\nflatcc is optional: only flatbuffers C needs it, and buffers.yaml asks for none."
-    );
-    0
 }
 
 /// Prints the per-language Cap'n Proto generators and returns how many are absent.

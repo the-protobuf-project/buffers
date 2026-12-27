@@ -25,6 +25,7 @@ pub fn extension(target: &str) -> &'static str {
         "flatbuffers" => ".fbs",
         "capnp" => ".capnp",
         "thrift" => ".thrift",
+        "nanopb" => ".options",
         _ => "",
     }
 }

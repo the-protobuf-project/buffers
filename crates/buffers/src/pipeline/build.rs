@@ -132,6 +132,16 @@ fn refuse(g: &Gen, plan: &Plan) -> Result<(), String> {
 /// message graph from them, reading the committed ledger as it goes. `kiln_at`
 /// is the kiln to run, or None to look for one.
 pub fn schema(input: &Input, opts: &Options, kiln_at: Option<&Path>) -> Result<Schema, String> {
+    built(input, opts, kiln_at).map(|(schema, _)| schema)
+}
+
+/// Does what [`schema`] does, and returns the encoded request beside the graph,
+/// for a target whose compiler reads the descriptors.
+pub fn built(
+    input: &Input,
+    opts: &Options,
+    kiln_at: Option<&Path>,
+) -> Result<(Schema, Vec<u8>), String> {
     let dir = tempfile::tempdir().map_err(|e| format!("create temporary directory: {e}"))?;
     let plan = plan(input, dir.path())?;
     let request = compile(&plan, kiln_at, dir.path())?;
@@ -154,7 +164,8 @@ pub fn schema(input: &Input, opts: &Options, kiln_at: Option<&Path>) -> Result<S
             Ok(())
         })
         .map_err(|e| format!("build plugin request: {e}"))?;
-    built
+    let made = built
         .take()
-        .unwrap_or_else(|| Err("the request was not read".to_string()))
+        .unwrap_or_else(|| Err("the request was not read".to_string()))?;
+    Ok((made, request))
 }

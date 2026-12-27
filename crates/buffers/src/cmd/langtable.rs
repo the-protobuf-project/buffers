@@ -38,7 +38,12 @@ const ROS: &[&str] = &["c", "cpp", "python"];
 /// What the Wire target renders build configuration for.
 const WIRE: &[&str] = &["kotlin", "java", "swift"];
 
-/// The targets this build knows, in the order `buffers targets` lists them.
+/// What nanopb_generator produces.
+const NANOPB: &[&str] = &["c"];
+
+/// The targets of the table of `buffers targets`, in its order, and of the error
+/// for an unknown one. Both are recorded text of v0.2.4, so nanopb is not among
+/// them: `buffers targets` gives it a line of its own.
 pub const TARGETS: [&str; 5] = ["flatbuffers", "capnp", "thrift", "ros", "wire"];
 
 /// The languages a target lists, without the schema-only entry every target has.
@@ -49,8 +54,14 @@ pub fn languages(target: &str) -> &'static [&'static str] {
         "thrift" => THRIFT,
         "ros" => ROS,
         "wire" => WIRE,
+        "nanopb" => NANOPB,
         _ => &[],
     }
+}
+
+/// Whether this build has a target of this name.
+pub fn known(target: &str) -> bool {
+    !languages(target).is_empty()
 }
 
 /// The target names as an error message lists them: sorted, comma separated.

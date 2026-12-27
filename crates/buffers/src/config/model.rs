@@ -62,7 +62,7 @@ pub struct Proto {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Entry {
-    /// The backend: flatbuffers, capnp, thrift, ros, wire.
+    /// The backend: flatbuffers, capnp, thrift, ros, wire, nanopb.
     #[serde(default, deserialize_with = "null_default")]
     pub target: String,
     /// This target's directory, relative to the config's out. Defaults to the target.
