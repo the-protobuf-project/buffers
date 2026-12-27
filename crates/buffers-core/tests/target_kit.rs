@@ -43,7 +43,7 @@ fn the_names_and_the_list_text_are_the_plugins() {
     for t in Target::ALL {
         assert_eq!(Target::from_name(t.name()), Some(t));
     }
-    assert_eq!(Target::ALL.len(), 5);
+    assert_eq!(Target::ALL.len(), 6); // nanopb too, which the recorded list leaves out
     for bad in ["", "Capnp", "capnp ", "nosuch"] {
         assert_eq!(Target::from_name(bad), None, "{bad:?}");
     }
