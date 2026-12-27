@@ -3,6 +3,7 @@
 mod cases;
 mod dupes;
 mod gopkg;
+mod header;
 mod lock;
 mod openenum;
 mod params;
