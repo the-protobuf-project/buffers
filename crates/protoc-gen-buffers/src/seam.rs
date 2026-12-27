@@ -14,9 +14,8 @@ use buffers_core::targets::{Request, Target};
 use kiln_abi::plugin::Gen;
 use std::collections::BTreeSet;
 
-/// The target names, in the order the plugin lists them. The list is the recorded
-/// text of v0.2.4 and leaves nanopb out (see `Target::names_text`).
-pub const TARGET_NAMES: [&str; 5] = ["capnp", "flatbuffers", "ros", "thrift", "wire"];
+/// The target names, in the order the plugin lists them.
+pub const TARGET_NAMES: [&str; 6] = ["capnp", "flatbuffers", "nanopb", "ros", "thrift", "wire"];
 
 /// One generated file.
 #[derive(Clone, Debug, PartialEq, Eq)]

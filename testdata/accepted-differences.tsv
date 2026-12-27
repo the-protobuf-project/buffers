@@ -7,14 +7,27 @@
 # in more than its KIND allows fails. The set of files, the exit code, every file
 # below its header, the other stream and lock.after must equal the recording.
 # KIND is one of:
-#   stdout        only stdout differs (help and completion layout, ROW C1, C11).
-#   stderr        only stderr differs (the YAML reader's sentences, ROW C8, E12).
+#   stdout        only stdout differs (help and completion layout, ROW C1, C11; the list
+#                 of targets in an error, ROW N4).
+#   stderr        only stderr differs (the YAML reader's sentences, ROW C8, E12; the list
+#                 of targets in an error, ROW N4).
 #   thrift-order  only .thrift files differ, each with the same header lines and the
 #                 same top-level declarations, byte for byte, in another order: a
 #                 struct or union comes after what it holds, because Thrift's C++
 #                 generator needs a type declared before a struct holds it by value.
 #   added-lines   only stdout differs, by added lines: the recorded stdout is a
 #                 subsequence of the new one (ROW N1: doctor and targets show flatcc).
+badparams/buf-no-target	stderr	N4
+badparams/buf-unknown-target	stderr	N4
+badparams/empty-target	stderr	N4
+badparams/kiln-no-target	stderr	N4
+badparams/kiln-unknown-target	stderr	N4
+badparams/no-target	stderr	N4
+badparams/plugin-bogus	stdout	N4
+badparams/plugin-help	stdout	N4
+badparams/plugin-no-stdin	stdout	N4
+badparams/unknown-target	stderr	N4
+badparams/upper-target	stderr	N4
 cli/completion-bash	stdout	C11
 cli/completion-unknown	stdout	C11
 cli/doctor	added-lines	N1
@@ -36,6 +49,7 @@ cli/md-doctor-strict	added-lines	N1
 cli/md-targets	added-lines	N1
 cli/targets	added-lines	N1
 cli/v-badyaml	stderr	C8
+cli/v-unknown-target	stderr	N4
 cli/v-unknownkey	stderr	C8
 cli/v-wrongtype	stderr	C8
 cli/verify-malformed	stderr	C8

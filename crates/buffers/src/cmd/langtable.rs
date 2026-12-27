@@ -41,9 +41,8 @@ const WIRE: &[&str] = &["kotlin", "java", "swift"];
 /// What nanopb_generator produces.
 const NANOPB: &[&str] = &["c"];
 
-/// The targets of the table of `buffers targets`, in its order, and of the error
-/// for an unknown one. Both are recorded text of v0.2.4, so nanopb is not among
-/// them: `buffers targets` gives it a line of its own.
+/// The targets of the table of `buffers targets`, in its order. nanopb is not among
+/// them: `buffers targets` gives it a line of its own below the table.
 pub const TARGETS: [&str; 5] = ["flatbuffers", "capnp", "thrift", "ros", "wire"];
 
 /// The languages a target lists, without the schema-only entry every target has.
@@ -67,6 +66,7 @@ pub fn known(target: &str) -> bool {
 /// The target names as an error message lists them: sorted, comma separated.
 pub fn valid_targets() -> String {
     let mut names = TARGETS.to_vec();
+    names.push("nanopb");
     names.sort_unstable();
     names.join(", ")
 }

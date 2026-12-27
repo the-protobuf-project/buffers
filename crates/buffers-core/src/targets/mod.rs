@@ -129,16 +129,8 @@ impl Target {
 
     /// The names the plugin offers for an unknown or missing target: sorted and
     /// joined with a comma and a space, as the Go registry's `TargetNames` does.
-    ///
-    /// It is the recorded text of v0.2.4, which testdata/_baseline holds, so it does
-    /// not name nanopb. Naming it changes twelve recorded runs, which is a decision
-    /// for a maintainer (docs/languages.md, "nanopb").
     pub fn names_text() -> String {
-        let mut names: Vec<&str> = Target::ALL
-            .iter()
-            .filter(|t| **t != Target::Nanopb)
-            .map(|t| t.name())
-            .collect();
+        let mut names: Vec<&str> = Target::ALL.iter().map(|t| t.name()).collect();
         names.sort_unstable();
         names.join(", ")
     }

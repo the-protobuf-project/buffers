@@ -527,8 +527,7 @@ with the same flags. No microcontroller compiler was used, and nothing ran on a 
 
 `buffers doctor` and `buffers targets` show the generator and say it is optional; `buffers
 doctor --strict` counts it only when the `buffers.yaml` in the working directory asks for `c`
-on the `nanopb` target. The list of valid targets in an error message is still the one of
-v0.2.4 and does not name nanopb.
+on the `nanopb` target.
 
 ## FlatBuffers Rust and Dart, fixed since v0.2.4
 
