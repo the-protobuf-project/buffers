@@ -6,6 +6,7 @@ use crate::generate::{Failure, generate};
 use kiln_abi::plugin::Options;
 use std::cell::RefCell;
 use std::io::{Read, Write};
+use std::sync::Once;
 
 /// The name that every message of the plugin starts with.
 const NAME: &str = "protoc-gen-buffers";
@@ -28,10 +29,15 @@ pub struct Outcome {
     pub stderr: Vec<u8>,
 }
 
-/// Sets up the header of the generated files, as the Go plugin does at start.
+/// Sets up the header of the generated files, as the Go plugin does at start. The
+/// header is one value for the process and takes two steps to set, so it is set once:
+/// a second run in another thread, as in the tests, never sees it between the two.
 pub fn setup() {
-    buffers_core::provenance::set_tool(NAME);
-    buffers_core::provenance::set_project("https://github.com/the-protobuf-project/buffers");
+    static HEADER: Once = Once::new();
+    HEADER.call_once(|| {
+        buffers_core::provenance::set_tool(NAME);
+        buffers_core::provenance::set_project("https://github.com/the-protobuf-project/buffers");
+    });
 }
 
 /// Reports whether the arguments are one version flag.
