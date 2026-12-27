@@ -160,8 +160,8 @@ from source reports `dev` unless `BUFFERS_VERSION` is set when it is built. Inst
 kiln the way [its README](https://github.com/the-protobuf-project/kiln) says and
 check `kiln --version`.
 
-kiln has no Windows arm64 release yet (kiln issue 113), so the Windows arm64
-archive is built but the plugin cannot run there until kiln has one.
+On Windows arm64 kiln 0.4.5 or newer is needed, the first with a build for it. The
+Windows archives are built and start, but no test runs on Windows.
 
 **Go.** `go install` cannot build a Rust program. The last release that
 `go install github.com/the-protobuf-project/buffers/plugin/cmd/protoc-gen-buffers`

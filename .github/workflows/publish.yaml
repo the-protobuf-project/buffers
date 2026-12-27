@@ -2,7 +2,7 @@ name: Publish (BSR)
 
 # Publishes the protobuf/ module to the Buf Schema Registry
 # (https://buf.build/the-protobuf-project/buffers) on version-tag releases (v*),
-# so BSR module versions line up with GitHub releases (see release-rust.yaml). Proto
+# so BSR module versions line up with GitHub releases (see release.yaml). Proto
 # lint and format checks live in lint.yaml, so this workflow only runs `buf push`.
 #
 # Requires a BUF_TOKEN secret: a BSR API token with write access to the
@@ -12,7 +12,8 @@ name: Publish (BSR)
 
 on:
   push:
-    tags: ['v*']
+    # Not for a release candidate: a push moves the module's newest schema.
+    tags: ['v*', '!v*-*']
 
 permissions:
   contents: read

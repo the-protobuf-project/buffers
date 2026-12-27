@@ -1,9 +1,7 @@
 name: Release (Rust)
 
-# This runs only by hand (workflow_dispatch), and nothing in the repository makes a
-# release: pushing a v* tag runs publish.yaml (the protos, to the BSR) and builds no
-# binaries. Up to v0.2.4 GoReleaser did. What is left to decide is in
-# docs/on-kiln.md, "Before releasing".
+# The build half of a release. release.yaml calls it for a v* tag and publishes what
+# it leaves; run by hand (workflow_dispatch) it is a dry run of that build.
 #
 # It builds both binaries for every platform GoReleaser covered, names the
 # archives as GoReleaser did (buffers_VERSION_OS_ARCH.tar.gz, .zip on Windows,
@@ -12,9 +10,14 @@ name: Release (Rust)
 # nothing to the tap and publishes nothing.
 #
 # Linux uses musl targets so that the binaries stay static, as the Go ones were.
-# Windows arm64 is built here, but kiln has no windows-arm64 release yet (kiln
-# issue 113), so the plugin cannot run there until it has one.
+# The Windows builds are only asked for their version here: no test runs on Windows.
 on:
+  workflow_call:
+    inputs:
+      version:
+        description: 'Version without the leading v (names the archives)'
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
       version:
@@ -148,8 +151,7 @@ jobs:
           sh scripts/release/cask.sh "$VERSION" dist/checksums.txt > dist/buffers.rb
           cat dist/buffers.rb
 
-      # Artifacts only. Nothing is released and nothing is pushed to the tap;
-      # committing dist/buffers.rb to Casks/ of homebrew-tap stays a later step.
+      # Artifacts only: release.yaml makes the release and commits the cask.
       - name: Upload checksums.txt and the cask
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

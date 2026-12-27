@@ -1,0 +1,154 @@
+name: Release
+
+# Publishes a release when a tag vX.Y.Z (or vX.Y.Z-rc.N) is pushed:
+#
+#   verify   the tag names a version, is on main, equals the version in
+#            MODULE.bazel (without -rc.N), and docs/releases/ has its notes
+#   build    release-rust.yaml: both binaries for six platforms, checksums.txt
+#            and the Homebrew cask, as workflow artifacts
+#   publish  the GitHub release with those files; vX.Y.Z-rc.N is a pre-release
+#   cask     Casks/buffers.rb in the-protobuf-project/homebrew-tap, committed by
+#            the walle GitHub App (WALLE_CLIENT_ID variable, WALLE_PRIVATE_KEY
+#            secret, both of the organisation) once the release is out, so that
+#            its URLs work. A pre-release leaves the cask alone.
+#
+# publish.yaml sends the protos to the BSR on the same tag.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify the tag
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      base: ${{ steps.v.outputs.base }}
+      prerelease: ${{ steps.v.outputs.prerelease }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The whole history, to see that the tag is on main.
+          fetch-depth: 0
+
+      - id: v
+        name: The tag is a version of main with notes
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]]; then
+            echo "::error::a release tag looks like v1.2.3 or v1.2.3-rc.1, not $GITHUB_REF_NAME"
+            exit 1
+          fi
+          base="${version%%-*}"
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main \
+            || { echo "::error::$GITHUB_REF_NAME is not on main"; exit 1; }
+          grep -qxF "    version = \"$base\"," MODULE.bazel \
+            || { echo "::error::MODULE.bazel does not say version $base"; exit 1; }
+          [[ -s "docs/releases/v$base.md" ]] \
+            || { echo "::error::docs/releases/v$base.md is missing"; exit 1; }
+          prerelease=false
+          if [[ "$version" == *-* ]]; then prerelease=true; fi
+          {
+            echo "version=$version"
+            echo "base=$base"
+            echo "prerelease=$prerelease"
+          } >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build
+    needs: verify
+    uses: ./.github/workflows/release-rust.yaml
+    with:
+      version: ${{ needs.verify.outputs.version }}
+
+  publish:
+    name: Publish the GitHub release
+    needs: [verify, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      BASE: ${{ needs.verify.outputs.base }}
+      PRERELEASE: ${{ needs.verify.outputs.prerelease }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Download the archives
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: archive-*
+          path: dist
+          merge-multiple: true
+
+      - name: Download checksums.txt and the cask
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: checksums-and-cask
+          path: meta
+
+      - name: Six archives, each with its checksum
+        run: |
+          set -euo pipefail
+          cp meta/checksums.txt dist/
+          cd dist
+          for platform in linux_amd64.tar.gz linux_arm64.tar.gz darwin_amd64.tar.gz \
+            darwin_arm64.tar.gz windows_amd64.zip windows_arm64.zip; do
+            grep -q "  buffers_${VERSION}_$platform$" checksums.txt \
+              || { echo "::error::no checksum for $platform"; exit 1; }
+          done
+          sha256sum --check --strict checksums.txt
+
+      # gh uploads the files to a draft and publishes it when all are there.
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          latest=true
+          if [[ "$PRERELEASE" == true ]]; then latest=false; fi
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes-file "docs/releases/v$BASE.md" \
+            --prerelease="$PRERELEASE" --latest="$latest"
+
+  cask:
+    name: Homebrew cask (walle)
+    needs: [verify, publish]
+    if: ${{ needs.verify.outputs.prerelease == 'false' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download the cask
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: checksums-and-cask
+
+      - id: walle
+        name: A token of the walle app, for the tap only
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.WALLE_CLIENT_ID }}
+          private-key: ${{ secrets.WALLE_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: homebrew-tap
+
+      - name: Commit Casks/buffers.rb
+        env:
+          GH_TOKEN: ${{ steps.walle.outputs.token }}
+        run: |
+          set -euo pipefail
+          path=Casks/buffers.rb
+          repo="${GITHUB_REPOSITORY_OWNER}/homebrew-tap"
+          sha="$(gh api "repos/$repo/contents/$path" --jq .sha 2>/dev/null || true)"
+          args=(-f message="buffers $GITHUB_REF_NAME" -f content="$(base64 -w0 buffers.rb)")
+          if [[ -n "$sha" ]]; then args+=(-f sha="$sha"); fi
+          gh api -X PUT "repos/$repo/contents/$path" "${args[@]}" --jq .commit.html_url

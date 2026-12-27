@@ -33,16 +33,20 @@ gh api repos/the-protobuf-project/buffers/branches/main/protection/required_stat
 
 ## Release
 
-Tagging `v*` triggers one workflow, and it publishes no binaries:
+Tagging `v*` triggers two workflows:
 
 | Workflow | Does |
 |---|---|
+| `release.yaml` | builds both binaries for 6 platforms (through `release-rust.yaml`), makes the GitHub release with `checksums.txt`, and commits the Homebrew cask to the org tap |
 | `publish.yaml` | `buf push`: the `buffers.v1` vocabulary to the BSR |
 
-`release-rust.yaml` is run by hand with a version. It builds both binaries for 6
-platforms, `checksums.txt` and the Homebrew cask, and keeps them as workflow
-artifacts. Making the GitHub release and committing the cask to the org tap are
-steps no workflow does yet (docs/on-kiln.md, "Before releasing").
+Before tagging, `version` in `MODULE.bazel` must be the version and
+`docs/releases/vX.Y.Z.md` must hold its notes; `release.yaml` stops otherwise. A tag
+`vX.Y.Z-rc.N` makes a pre-release and touches neither the tap nor the BSR.
+`release-rust.yaml` can be run by hand as a dry run of the build.
+
+The cask is committed by the walle GitHub App, with the organization's
+`WALLE_CLIENT_ID` variable and `WALLE_PRIVATE_KEY` secret.
 
 `publish.yaml` needs a repository secret, set under Settings → Secrets and variables → Actions:
 

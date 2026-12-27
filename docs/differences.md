@@ -23,7 +23,7 @@ Entries marked "kept" are not differences. They are listed so that the user can 
 | I3 | Go users | go install of the plugin path works. | go install of the plugin path at latest stops with Go's own message (module found, but does not contain the package), exit 1. The v0.2.4 version keeps working. Users install through the Homebrew cask or the release archive. | Both Go main packages are removed (plan D1). The exact message is not yet captured for this module. | ran for the message shape on another module; not run for this module | accepted by the maintainer, 2026-12-26 |
 | I4 | Go stubs | Module path and package path of the stubs are as they are today. | Meant to stay the same (no difference intended). go.mod shrinks to the protobuf runtime. A nested module would give an "ambiguous import" error, so it is not used. | Plan D2. | expected, not yet measured | accepted by the maintainer, 2026-12-26 |
 | I5 | version | v0.2.4 is the last Go release. | The port is planned as v0.3.0, with a release candidate first. | Output and lock do not change. The install requirement does. | read | accepted by the maintainer, 2026-12-26 |
-| I6 | Windows arm64 | Archive is shipped. | The archive is still built, but kiln 0.4.4 has no windows-arm64 build (kiln issue 113). Whether kiln for amd64 runs under emulation is not tested. The README says so. | kiln release assets. | ran (release assets); emulation not run | accepted by the maintainer, 2026-12-26 |
+| I6 | Windows arm64 | Archive is shipped. | The archive is still built. It needs kiln 0.4.5 or newer, the first with a windows-arm64 build (kiln issue 113). Nothing was run on Windows but `--version`. The README says so. | kiln release assets. | ran (release assets); emulation not run | accepted by the maintainer, 2026-12-26 |
 | I7 | kiln distribution | Not applicable. | Cargo and Bazel both take kiln-abi 0.4.4 from crates.io: Cargo through =0.4.4 in Cargo.toml, Bazel through crate_universe at the version Cargo.lock pins (R8). kiln itself, the program, is not in the Bazel Central Registry; the pinned release binaries are fetched. | Plan D10. | read | accepted by the maintainer, 2026-12-26 |
 | I8 | plugin reads buffers.lock | Go read it once per run. | The plugin reads it twice in one run (once in the shell, once when the graph is built). The content used is the same. | Two readers in the port. | read | accepted by the maintainer, 2026-12-26 |
 
@@ -186,7 +186,7 @@ Rows that change what a user sees or must do:
 
 - I1, C5: kiln 0.4.4 or newer must be installed, and the plugin and the command stop without it.
 - I3: go install of the plugin path ends at v0.2.4; later versions come from the Homebrew cask or the release archive.
-- I6: no kiln for Windows arm64 (kiln issue 113), so the plugin cannot run there.
+- I6: Windows arm64 needs kiln 0.4.5 or newer.
 - I2: kiln's AIP lint warnings appear on the user's protos when the plugin runs under kiln.
 - L13: integers 08, 1__0 and 1_ in a hand-edited buffers.lock are refused; yaml.v3 accepted them.
 - C19: the built-in descriptor, cpp_features and java_features files are newer, so buffers.lock gains 14 lines for a user who generates from them.
