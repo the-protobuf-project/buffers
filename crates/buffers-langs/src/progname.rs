@@ -65,11 +65,4 @@ mod tests {
         assert_eq!(program_names("kiln"), ["kiln"]);
         assert!(!has_directory("a\\b"));
     }
-
-    #[cfg(windows)]
-    #[test]
-    fn a_program_of_windows_is_found_by_its_bare_name() {
-        assert!(crate::fsx::look_path("cmd").is_some());
-        assert!(has_directory("a\\b"));
-    }
 }

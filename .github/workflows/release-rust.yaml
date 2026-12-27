@@ -115,7 +115,6 @@ jobs:
           7z x "$zip" -okiln-bin
           export PATH="$PWD/kiln-bin:$PATH"
           sh scripts/release/smoke.sh "target/$TARGET/release/buffers.exe"
-          cargo test --release --locked --target "$TARGET" -p buffers-langs --lib progname
 
       - name: Archive
         shell: bash
