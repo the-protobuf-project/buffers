@@ -4,6 +4,7 @@
 //! it writes holds the descriptors of every file and kiln's API graph, which is
 //! what the message graph is built from. The Go tool compiled in process.
 
+use buffers_langs::{has_directory, program_names};
 use std::ffi::OsStr;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -17,11 +18,12 @@ pub const NO_KILN: &str = "kiln is not installed: buffers runs kiln to compile p
 /// The program `name` as a path: itself when it has a directory part, else the
 /// first match in the directories of `path`.
 fn look_path(name: &str, path: Option<&OsStr>) -> Option<PathBuf> {
-    if name.contains('/') {
-        return Path::new(name).is_file().then(|| PathBuf::from(name));
+    let names = program_names(name);
+    if has_directory(name) {
+        return names.into_iter().map(PathBuf::from).find(|p| p.is_file());
     }
     std::env::split_paths(path?)
-        .map(|d| d.join(name))
+        .flat_map(|d| names.iter().map(move |n| d.join(n)).collect::<Vec<_>>())
         .find(|p| p.is_file())
 }
 

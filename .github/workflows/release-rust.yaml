@@ -1,9 +1,7 @@
 name: Release (Rust)
 
-# This runs only by hand (workflow_dispatch), and nothing in the repository makes a
-# release: pushing a v* tag runs publish.yaml (the protos, to the BSR) and builds no
-# binaries. Up to v0.2.4 GoReleaser did. What is left to decide is in
-# docs/on-kiln.md, "Before releasing".
+# The build half of a release. release.yaml calls it for a v* tag and publishes what
+# it leaves; run by hand (workflow_dispatch) it is a dry run of that build.
 #
 # It builds both binaries for every platform GoReleaser covered, names the
 # archives as GoReleaser did (buffers_VERSION_OS_ARCH.tar.gz, .zip on Windows,
@@ -12,9 +10,14 @@ name: Release (Rust)
 # nothing to the tap and publishes nothing.
 #
 # Linux uses musl targets so that the binaries stay static, as the Go ones were.
-# Windows arm64 is built here, but kiln has no windows-arm64 release yet (kiln
-# issue 113), so the plugin cannot run there until it has one.
+# The Windows builds also render the examples here; the test suite does not run there.
 on:
+  workflow_call:
+    inputs:
+      version:
+        description: 'Version without the leading v (names the archives)'
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
       version:
@@ -91,6 +94,28 @@ jobs:
           "target/$TARGET/release/buffers$ext" --version | grep -F "buffers version $VERSION"
           "target/$TARGET/release/protoc-gen-buffers$ext" --version | grep -F "$VERSION"
 
+      # The other platforms are tested by rust.yaml. kiln 0.4.5 is the first with a
+      # build for Windows arm64; the sha256 values are those of its SHA256SUMS.
+      - name: Run on Windows with kiln on PATH
+        if: matrix.os == 'windows'
+        shell: bash
+        env:
+          KILN_VERSION: v0.4.5
+          ARCH: ${{ matrix.arch }}
+          TARGET: ${{ matrix.target }}
+          SHA_AMD64: 58a03f9a989a557446be243fa850b96d4a809a506e719e23d62b29e6dfa7b443
+          SHA_ARM64: aff1e2203d776039b80f53091771cfc3fcdd7782ff2f660a7247e2db34bd82c0
+        run: |
+          set -euo pipefail
+          zip="kiln-$KILN_VERSION-windows-$ARCH.zip"
+          want=$SHA_AMD64
+          [[ "$ARCH" == arm64 ]] && want=$SHA_ARM64
+          curl -fsSLO "https://github.com/the-protobuf-project/kiln/releases/download/$KILN_VERSION/$zip"
+          echo "$want  $zip" | sha256sum --check --strict
+          7z x "$zip" -okiln-bin
+          export PATH="$PWD/kiln-bin:$PATH"
+          sh scripts/release/smoke.sh "target/$TARGET/release/buffers.exe"
+
       - name: Archive
         shell: bash
         env:
@@ -148,8 +173,7 @@ jobs:
           sh scripts/release/cask.sh "$VERSION" dist/checksums.txt > dist/buffers.rb
           cat dist/buffers.rb
 
-      # Artifacts only. Nothing is released and nothing is pushed to the tap;
-      # committing dist/buffers.rb to Casks/ of homebrew-tap stays a later step.
+      # Artifacts only: release.yaml makes the release and commits the cask.
       - name: Upload checksums.txt and the cask
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
