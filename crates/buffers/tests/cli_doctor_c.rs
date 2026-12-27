@@ -1,7 +1,6 @@
 //! `buffers doctor --strict` counts flatcc only when the config in effect asks for
 //! C on the flatbuffers target.
 
-use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::process::Command;
 
@@ -74,9 +73,15 @@ fn a_present_flatcc_is_never_missing() {
     let tools = ["flatc", "capnp", "thrift", "flatcc"].map(String::from);
     let plugins = ["csharp", "go", "java", "rust", "ts"].map(|l| format!("capnpc-{l}"));
     for name in tools.iter().chain(plugins.iter()) {
-        let path = bin.join(name);
-        std::fs::write(&path, "#!/bin/sh\necho v1\n").unwrap_or_default();
-        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap_or_default();
+        let text = dir.path().join("script.txt");
+        std::fs::write(&text, "#!/bin/sh\necho v1\n").unwrap_or_default();
+        // Made by another process: see script() in nanopb_support.rs.
+        let made = Command::new("install")
+            .args(["-m", "755"])
+            .arg(&text)
+            .arg(bin.join(name))
+            .status();
+        assert!(made.is_ok_and(|s| s.success()));
     }
     let (err, code) = strict(dir.path(), &bin);
     assert_eq!((err.as_str(), code), ("", 0));

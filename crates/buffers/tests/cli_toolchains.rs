@@ -137,12 +137,9 @@ fn installed_compilers_show_their_versions_and_the_capnp_generators() {
 
 #[test]
 fn an_installed_flatcc_shows_its_version_line_and_is_not_counted_missing() {
-    use std::os::unix::fs::PermissionsExt;
     let dir = empty_path();
-    let path = dir.path().join("flatcc");
     let banner = "#!/bin/sh\nprintf 'flatcc FlatBuffers schema compiler for C by dvide.com\\nversion: 0.6.4\\n'\n";
-    std::fs::write(&path, banner).unwrap_or_else(|e| panic!("write flatcc: {e}"));
-    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap_or_default();
+    script(dir.path(), "flatcc", banner);
     let (out, _, _) = run(dir.path(), &["doctor"]);
     assert!(
         out.contains("c                     flatcc    ok — version: 0.6.4\n"),

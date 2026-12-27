@@ -107,12 +107,17 @@ fn edition_2023_is_accepted_and_2024_is_refused() {
 
 /// A program that answers every call with `text`.
 fn script(dir: &Path, text: &str) -> std::path::PathBuf {
-    use std::os::unix::fs::PermissionsExt;
     let at = dir.join("kiln");
-    std::fs::write(&at, format!("#!/bin/sh\necho '{text}'\n"))
+    let body = dir.join("kiln.txt");
+    std::fs::write(&body, format!("#!/bin/sh\necho '{text}'\n"))
         .unwrap_or_else(|e| panic!("write: {e}"));
-    std::fs::set_permissions(&at, std::fs::Permissions::from_mode(0o755))
-        .unwrap_or_else(|e| panic!("chmod: {e}"));
+    // Made by another process: see script() in nanopb_support.rs.
+    let made = std::process::Command::new("install")
+        .args(["-m", "755"])
+        .arg(&body)
+        .arg(&at)
+        .status();
+    assert!(made.is_ok_and(|s| s.success()));
     at
 }
 

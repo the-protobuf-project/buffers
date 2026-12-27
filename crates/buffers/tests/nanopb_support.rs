@@ -3,7 +3,6 @@
 #![allow(dead_code)]
 
 use std::collections::BTreeMap;
-use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::process::Command;
 
@@ -31,11 +30,17 @@ pub fn write(path: &Path, body: &str) {
     std::fs::write(path, body).unwrap_or_else(|e| panic!("write {}: {e}", path.display()));
 }
 
-/// Writes an executable file below `dir`.
+/// Writes an executable file below `dir`. `install` makes it, so this process never has
+/// it open for writing: a test that starts a program at that moment would hand the open
+/// file on to it, and Linux then refuses to run the script ("text file busy").
 pub fn script(dir: &Path, name: &str, body: &str) {
     let path = dir.join(name);
-    write(&path, body);
-    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap_or_default();
+    let text = path.with_extension("txt");
+    write(&text, body);
+    let mut install = std::process::Command::new("install");
+    let made = install.args(["-m", "755"]).arg(&text).arg(&path).status();
+    assert!(made.is_ok_and(|s| s.success()), "install {name}");
+    std::fs::remove_file(&text).unwrap_or_default();
 }
 
 /// A project with `proto/p/v1/p.proto`, these entries and an empty `bin`.
