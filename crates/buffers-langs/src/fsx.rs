@@ -1,6 +1,7 @@
 //! File system helpers: PATH lookup, directories with Go's modes, staging.
 
 use crate::error::{io_text, path_err};
+use crate::progname::{has_directory, program_names};
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -28,8 +29,9 @@ fn executable(path: &Path) -> bool {
 /// Finds an executable on PATH, as `exec.LookPath` does; a hit in a relative
 /// PATH entry counts as a miss.
 pub(crate) fn look_path(file: &str) -> Option<PathBuf> {
-    if file.contains('/') {
-        return executable(Path::new(file)).then(|| PathBuf::from(file));
+    let names = program_names(file);
+    if has_directory(file) {
+        return names.into_iter().map(PathBuf::from).find(|p| executable(p));
     }
     let path = std::env::var_os("PATH").filter(|p| !p.is_empty())?;
     for dir in std::env::split_paths(&path) {
@@ -38,9 +40,9 @@ pub(crate) fn look_path(file: &str) -> Option<PathBuf> {
         } else {
             dir
         };
-        let candidate = dir.join(file);
-        if executable(&candidate) {
-            return candidate.is_absolute().then_some(candidate);
+        let candidates = names.iter().map(|n| dir.join(n));
+        if let Some(hit) = candidates.into_iter().find(|p| executable(p)) {
+            return hit.is_absolute().then_some(hit);
         }
     }
     None

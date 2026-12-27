@@ -10,7 +10,7 @@ name: Release (Rust)
 # nothing to the tap and publishes nothing.
 #
 # Linux uses musl targets so that the binaries stay static, as the Go ones were.
-# The Windows builds are only asked for their version here: no test runs on Windows.
+# The Windows builds also render the examples here; the test suite does not run there.
 on:
   workflow_call:
     inputs:
@@ -93,6 +93,29 @@ jobs:
           [[ "$OS" == windows ]] && ext=".exe"
           "target/$TARGET/release/buffers$ext" --version | grep -F "buffers version $VERSION"
           "target/$TARGET/release/protoc-gen-buffers$ext" --version | grep -F "$VERSION"
+
+      # The other platforms are tested by rust.yaml. kiln 0.4.5 is the first with a
+      # build for Windows arm64; the sha256 values are those of its SHA256SUMS.
+      - name: Run on Windows with kiln on PATH
+        if: matrix.os == 'windows'
+        shell: bash
+        env:
+          KILN_VERSION: v0.4.5
+          ARCH: ${{ matrix.arch }}
+          TARGET: ${{ matrix.target }}
+          SHA_AMD64: 58a03f9a989a557446be243fa850b96d4a809a506e719e23d62b29e6dfa7b443
+          SHA_ARM64: aff1e2203d776039b80f53091771cfc3fcdd7782ff2f660a7247e2db34bd82c0
+        run: |
+          set -euo pipefail
+          zip="kiln-$KILN_VERSION-windows-$ARCH.zip"
+          want=$SHA_AMD64
+          [[ "$ARCH" == arm64 ]] && want=$SHA_ARM64
+          curl -fsSLO "https://github.com/the-protobuf-project/kiln/releases/download/$KILN_VERSION/$zip"
+          echo "$want  $zip" | sha256sum --check --strict
+          7z x "$zip" -okiln-bin
+          export PATH="$PWD/kiln-bin:$PATH"
+          sh scripts/release/smoke.sh "target/$TARGET/release/buffers.exe"
+          cargo test --release --locked --target "$TARGET" -p buffers-langs --lib progname
 
       - name: Archive
         shell: bash

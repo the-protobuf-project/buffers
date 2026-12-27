@@ -144,11 +144,18 @@ jobs:
       - name: Commit Casks/buffers.rb
         env:
           GH_TOKEN: ${{ steps.walle.outputs.token }}
+          VERSION: ${{ needs.verify.outputs.version }}
         run: |
           set -euo pipefail
           path=Casks/buffers.rb
           repo="${GITHUB_REPOSITORY_OWNER}/homebrew-tap"
-          sha="$(gh api "repos/$repo/contents/$path" --jq .sha 2>/dev/null || true)"
-          args=(-f message="buffers $GITHUB_REF_NAME" -f content="$(base64 -w0 buffers.rb)")
-          if [[ -n "$sha" ]]; then args+=(-f sha="$sha"); fi
-          gh api -X PUT "repos/$repo/contents/$path" "${args[@]}" --jq .commit.html_url
+          # A late re-run of an older release must not put its cask over a newer one.
+          have="$(gh api "repos/$repo/contents/$path" --jq .content | base64 -d | sed -n 's/^  version "\(.*\)"$/\1/p')"
+          newest="$(printf '%s\n' "$have" "$VERSION" | sort -V | tail -1)"
+          if [[ "$newest" != "$VERSION" ]]; then
+            echo "::notice::the tap has buffers $have, newer than $VERSION: left alone"
+            exit 0
+          fi
+          sha="$(gh api "repos/$repo/contents/$path" --jq .sha)"
+          gh api -X PUT "repos/$repo/contents/$path" -f message="buffers $GITHUB_REF_NAME" \
+            -f content="$(base64 -w0 buffers.rb)" -f sha="$sha" --jq .commit.html_url
