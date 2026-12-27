@@ -30,6 +30,14 @@ filegroup(
     visibility = ["//crates/buffers-core:__pkg__"],
 )
 
+# The protos of the nanopb case of kiln plugin test, which a test of //crates/buffers
+# turns into C as well.
+filegroup(
+    name = "nanopb_case",
+    srcs = glob(["testdata/bounds-nanopb/**"]),
+    visibility = ["//crates/buffers:__pkg__"],
+)
+
 # The tests inside the binary (src/tests). They open "testdata" and "fixtures"
 # relative to the working directory, which is the crate under Cargo and the root
 # of the runfiles under Bazel: here() in src/tests.rs prefixes BUFFERS_CRATE_DIR

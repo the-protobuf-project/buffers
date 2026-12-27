@@ -10,6 +10,8 @@
 pub mod build;
 /// The files that are built into the compiler, and how kiln is made to read them.
 pub mod builtin;
+/// Cuts descriptor sets out of the plugin request.
+pub mod descriptors;
 /// The descriptor set input: reading it and picking the files to generate from.
 pub mod descset;
 /// Refuses the editions the old compiler refused.
@@ -34,6 +36,7 @@ pub use engine::KilnPipeline;
 use crate::config::{Config, Entry};
 use buffers_core::diag::Diagnostic;
 use buffers_core::ledger::Lock;
+use buffers_langs::DescriptorSet;
 
 /// Receives the files a render produces, by path relative to the entry's
 /// directory.
@@ -94,4 +97,15 @@ pub trait Pipeline {
 
     /// The proto files of the model, for the package names a compile passes on.
     fn files(&self, model: &Self::Model) -> Vec<FileMeta>;
+
+    /// The compiled form of the named protos, for a compiler that reads the protos
+    /// and not an emitted schema. A name the model lacks is left out; a pipeline
+    /// that keeps no descriptors has none.
+    fn descriptors(
+        &self,
+        _model: &Self::Model,
+        _names: &[String],
+    ) -> Result<Vec<DescriptorSet>, String> {
+        Ok(Vec::new())
+    }
 }

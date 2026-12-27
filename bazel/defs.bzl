@@ -2,7 +2,7 @@
 
 buffers_generate runs protoc-gen-buffers under kiln on a proto_library, as a
 build action, and writes the files of one target (flatbuffers, capnp, thrift,
-ros or wire) into a directory. Load it with:
+ros, wire or nanopb) into a directory. Load it with:
 
     load("@tpp_buffers//bazel:defs.bzl", "buffers_generate")
 
@@ -11,7 +11,7 @@ kiln is not in the registry: pass one with kiln = (see kiln_binary in kiln.bzl).
 
 load("@protobuf//bazel/common:proto_info.bzl", "ProtoInfo")
 
-TARGETS = ["flatbuffers", "capnp", "thrift", "ros", "wire"]
+TARGETS = ["flatbuffers", "capnp", "thrift", "ros", "wire", "nanopb"]
 
 # kiln runs protoc-gen-buffers from PATH, so the directory of the plugin goes
 # first. Both caches are temporary: an action may not write outside its outputs.
@@ -71,7 +71,7 @@ given their paths and the roots of the imports.""",
         "target": attr.string(
             mandatory = True,
             values = TARGETS,
-            doc = "The schema language: one of flatbuffers, capnp, thrift, ros, wire.",
+            doc = "The schema language: one of flatbuffers, capnp, thrift, ros, wire, nanopb.",
         ),
         "params": attr.string_list(
             doc = """More plugin parameters as KEY=VALUE, each passed as -C buffers.KEY=VALUE.

@@ -8,6 +8,7 @@ use buffers_core::diag::{go_quote, parse_strict};
 use buffers_core::gopkg::Scope;
 use buffers_core::ledger::{guard, load_lock};
 use buffers_core::openenum;
+use buffers_core::targets::Target;
 use kiln_abi::plugin::Gen;
 use std::io::Write;
 
@@ -29,7 +30,7 @@ fn target_names() -> String {
 
 /// Checks the target the parameters name.
 fn check_target(p: &Params) -> Result<(), Failure> {
-    if TARGET_NAMES.contains(&p.target.as_str()) {
+    if Target::from_name(&p.target).is_some() {
         return Ok(());
     }
     Err(Failure::Generation(if p.target.is_empty() {

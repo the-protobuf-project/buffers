@@ -105,6 +105,7 @@ kiln_integration_tests(
         "graph_strict",
         "model_baseline",
         "model_strict",
+        "nanopb_options",
         "thrift_collide",
         "thrift_langs",
     ],

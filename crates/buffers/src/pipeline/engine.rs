@@ -2,6 +2,7 @@
 //! and renders a target through [`buffers_core::targets`].
 
 use super::build;
+use super::descriptors::descriptor_sets;
 use super::inputs::Input;
 use super::{FileMeta, Pipeline, RenderRequest, Sink};
 use crate::cli::VERSION;
@@ -11,6 +12,7 @@ use buffers_core::graph::{Options, Schema};
 use buffers_core::ledger::Lock;
 use buffers_core::provenance::{self, Info};
 use buffers_core::targets::{Rendered, Request, Target};
+use buffers_langs::DescriptorSet;
 use std::cell::RefCell;
 use std::path::PathBuf;
 
@@ -24,6 +26,8 @@ pub struct Model {
     schema: Schema,
     /// The diagnostics the targets added, in the order they came.
     added: RefCell<Vec<Diagnostic>>,
+    /// The encoded plugin request the graph was built from.
+    request: Vec<u8>,
 }
 
 /// The pipeline of the `buffers` command.
@@ -54,10 +58,11 @@ impl Pipeline for KilnPipeline {
             strict: cfg.strict.clone(),
             lock_path: cfg.lock.clone(),
         };
-        let schema = build::schema(&Input::of(cfg), &opts, self.kiln.as_deref())?;
+        let (schema, request) = build::built(&Input::of(cfg), &opts, self.kiln.as_deref())?;
         Ok(Model {
             schema,
             added: RefCell::new(Vec::new()),
+            request,
         })
     }
 
@@ -116,5 +121,9 @@ impl Pipeline for KilnPipeline {
                 go_package: f.go_package.clone(),
             })
             .collect()
+    }
+
+    fn descriptors(&self, model: &Model, names: &[String]) -> Result<Vec<DescriptorSet>, String> {
+        descriptor_sets(&model.request, names)
     }
 }

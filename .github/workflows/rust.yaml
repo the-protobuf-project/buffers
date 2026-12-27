@@ -107,11 +107,12 @@ jobs:
           path: ~/.buffers-tools
           key: tools-toolchains-${{ runner.os }}-${{ hashFiles('scripts/release/ci-toolchains.sh', 'scripts/release/lib-fetch.sh') }}
 
-      # flatc, flatcc, capnp, thrift, capnpc-go, capnpc-rust at pinned versions; where
+      # flatc, flatcc, capnp, thrift, nanopb, capnpc-go, capnpc-rust at pinned versions; where
       # each comes from is written at the top of the script. flatcc is built from its
       # source archive; the script puts it on PATH and sets FLATCC_INCLUDE (GITHUB_ENV)
-      # for the tests that compile the C headers it generates.
-      - name: Install flatc, flatcc, capnp, thrift, capnpc-go and capnpc-rust
+      # for the tests that compile the C headers it generates, and NANOPB_INCLUDE for the
+      # test that compiles nanopb's C.
+      - name: Install flatc, flatcc, capnp, thrift, nanopb, capnpc-go and capnpc-rust
         run: sh scripts/release/ci-toolchains.sh
 
       # The plugin tests start kiln, so it is on PATH and in KILN.
@@ -123,10 +124,11 @@ jobs:
       # step names it first.
       - name: Every toolchain is present
         run: |
-          for t in flatc flatcc capnp thrift capnpc-go capnpc-rust go node npm; do
+          for t in flatc flatcc capnp thrift nanopb_generator capnpc-go capnpc-rust go node npm; do
             command -v "$t" || { echo "::error::$t is not on PATH"; exit 1; }
           done
           test -d "${FLATCC_INCLUDE:?FLATCC_INCLUDE is not set}/flatcc" || { echo "::error::FLATCC_INCLUDE has no flatcc headers"; exit 1; }
+          test -f "${NANOPB_INCLUDE:?NANOPB_INCLUDE is not set}/pb.h" || { echo "::error::NANOPB_INCLUDE has no pb.h"; exit 1; }
 
       # This job runs the tests of the toolchains that CI installs. The table of
       # languages that need downloaded runtimes (Kotlin, Dart, ...) is run by hand

@@ -15,7 +15,7 @@ use kiln_abi::plugin::Gen;
 use std::collections::BTreeSet;
 
 /// The target names, in the order the plugin lists them.
-pub const TARGET_NAMES: [&str; 5] = ["capnp", "flatbuffers", "ros", "thrift", "wire"];
+pub const TARGET_NAMES: [&str; 6] = ["capnp", "flatbuffers", "nanopb", "ros", "thrift", "wire"];
 
 /// One generated file.
 #[derive(Clone, Debug, PartialEq, Eq)]

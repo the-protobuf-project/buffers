@@ -1,0 +1,68 @@
+name: "abcdefghijklmnopqrstuvwxyz012345"
+code: "WXYZ"
+blob: "0123456789abcdef"
+digest: "abcdefghijklmnopqrstuvwxyz012345"
+samples: 1
+samples: 2
+samples: 3
+samples: 4
+samples: 5
+samples: 6
+samples: 7
+samples: 8
+samples: 9
+samples: -10
+axes: 0.5
+axes: 1.5
+axes: 2.5
+modes: MODE_FAST
+modes: MODE_FAST
+points {
+  x: 1
+}
+points {
+  x: 2
+}
+points {
+  x: 3
+}
+points {
+  x: 4
+}
+points {
+  x: 5
+  y: 9
+}
+by_id {
+  key: 1
+  value {
+    x: 2
+  }
+}
+by_id {
+  key: 3
+  value {
+    x: 4
+  }
+}
+note: "twenty bytes of text"
+mode: MODE_FAST
+origin {
+  x: -1
+  y: -2
+}
+seen_at {
+  seconds: 1700000000
+  nanos: 5
+}
+retries {
+  value: 7
+}
+unit {
+  symbol: "kilogram"
+  warmup {
+    seconds: 3
+  }
+}
+level: 1000
+text: "twelve bytes"

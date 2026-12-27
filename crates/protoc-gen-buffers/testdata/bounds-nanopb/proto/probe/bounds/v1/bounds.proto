@@ -1,0 +1,95 @@
+syntax = "proto3";
+
+package probe.bounds.v1;
+
+import "buffers/v1/annotations.proto";
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "probe/shared/v1/shared.proto";
+
+enum Mode {
+  MODE_UNSPECIFIED = 0;
+  MODE_FAST = 1;
+}
+
+// Bounded holds every kind of field that a bound gives a fixed size.
+message Bounded {
+  string name = 1 [(buffers.v1.field).max_len = 32];
+  string code = 2 [(buffers.v1.field).fixed_len = 4];
+  bytes blob = 3 [(buffers.v1.field).max_len = 16];
+  bytes digest = 4 [(buffers.v1.field).fixed_len = 32];
+  repeated int32 samples = 5 [(buffers.v1.field).max_len = 10];
+  repeated float axes = 6 [(buffers.v1.field).fixed_len = 3];
+  repeated Mode modes = 7 [(buffers.v1.field).max_len = 2];
+  repeated Point points = 8 [(buffers.v1.field).max_len = 5];
+  map<int32, Point> by_id = 9 [(buffers.v1.field).max_len = 6];
+  optional string note = 10 [(buffers.v1.field).max_len = 20];
+  Mode mode = 11;
+  Point origin = 12;
+  google.protobuf.Timestamp seen_at = 13;
+  google.protobuf.UInt32Value retries = 14;
+  probe.shared.v1.Unit unit = 15;
+  // A bound on a number means nothing to nanopb.
+  int32 level = 16 [(buffers.v1.field).max_len = 100];
+  oneof body {
+    string text = 17 [(buffers.v1.field).max_len = 12];
+    Point point = 18;
+    int32 number = 19;
+  }
+}
+
+// Point has a fixed size as it is.
+message Point {
+  int32 x = 1;
+  int32 y = 2;
+}
+
+// Loose holds every kind of field that stays a callback.
+message Loose {
+  string name = 1;
+  bytes blob = 2;
+  repeated int32 samples = 3;
+  repeated string tags = 4;
+  repeated string labels = 5 [(buffers.v1.field).max_len = 3];
+  repeated bytes keys = 6 [(buffers.v1.field).fixed_len = 2];
+  map<string, int32> counts = 7 [(buffers.v1.field).max_len = 4];
+  map<int32, string> names = 8 [(buffers.v1.field).max_len = 4];
+  map<int32, int32> totals = 9;
+  google.protobuf.FieldMask mask = 10;
+  oneof body {
+    string text = 11;
+    Inner inner = 12;
+  }
+
+  // Inner makes the arm that holds it lose its value.
+  message Inner {
+    string free = 1;
+  }
+}
+
+// Tree holds itself.
+message Tree {
+  int32 value = 1;
+  Tree left = 2;
+  repeated Tree rest = 3 [(buffers.v1.field).max_len = 2];
+}
+
+// Hidden is left out.
+message Hidden {
+  option (buffers.v1.message).skip = true;
+  string secret = 1;
+}
+
+// Parts leaves out some of its fields.
+message Parts {
+  int32 kept = 1;
+  string dropped = 2 [(buffers.v1.field).skip = true];
+  string elsewhere = 3 [(buffers.v1.field).targets = "flatbuffers"];
+  Hidden hidden = 4;
+}
+
+// Echo has no form in nanopb.
+service EchoService {
+  rpc Echo(Point) returns (Point);
+}

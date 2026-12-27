@@ -1,13 +1,15 @@
 #!/bin/sh
 # Installs the schema compilers the toolchain tests run (BUFFERS_REQUIRE_TOOLCHAINS=1
-# makes a missing one a failure): flatc, flatcc, capnp, thrift, capnpc-go and capnpc-rust.
+# makes a missing one a failure): flatc, flatcc, capnp, thrift, nanopb, capnpc-go and
+# capnpc-rust.
 # Into BUFFERS_TOOLS/bin (default ~/.buffers-tools/bin) except capnp and thrift.
 #
-#   sh scripts/release/ci-toolchains.sh [compilers | flatcc | plugins]
+#   sh scripts/release/ci-toolchains.sh [compilers | flatcc | nanopb | plugins]
 #
 # compilers: flatc, capnp, thrift.   flatcc: flatcc, built from source (needs cmake and make).
 # plugins: capnpc-go and capnpc-rust (need go and cargo).
-# Without an argument it does all three. Linux x86_64 and macOS arm64.
+# nanopb: nanopb_generator and nanopb's C library (needs python3 with venv).
+# Without an argument it does all four. Linux x86_64 and macOS arm64.
 #
 # Where each comes from:
 #   flatc       the flatbuffers release asset, pinned below with its sha256. Linux
@@ -22,6 +24,12 @@
 #               compiler goes to BUFFERS_TOOLS/bin/flatcc and its headers to
 #               BUFFERS_TOOLS/include; the tests that compile the generated C headers read
 #               that directory from FLATCC_INCLUDE, which this script adds to GITHUB_ENV.
+#   nanopb      0.4.9.3. The generator is the wheel of PyPI, installed without looking for
+#               anything else into a virtual environment, BUFFERS_TOOLS/nanopb, with the
+#               one wheel it needs, protobuf; both sha256 are those PyPI publishes. The C
+#               library (pb.h, pb_decode.c) is the source asset of the GitHub release, with
+#               the sha256 GitHub shows; it goes to BUFFERS_TOOLS/nanopb-include, named by
+#               NANOPB_INCLUDE for the test that compiles the generated C.
 #   capnp       Linux: apt capnproto and libcapnp-dev (the latter holds
 #               /usr/include/capnp/c++.capnp); the version is the runner image's.
 #               macOS: Homebrew, which must give the recorded version or this stops.
@@ -38,6 +46,12 @@ FLATC=26.12.11
 FLATC_SRC_SHA=e08a67d118193cde575ad720f8c153984cfa2309971343cf7196612e689cb301
 FLATCC=0.6.4
 FLATCC_SHA=463c1cbc95777a01e103a6c961325f28e8876cb44a195b5c0f8d1117ae019580
+NANOPB=0.4.9.3
+NANOPB_SRC_SHA=3dcfe9e47b7ae5f5e567ca8df7a5d1c8e43996898ad20c7ef9f61c4054b2d250
+NANOPB_WHL=ea/b5/6ab31589531239c3c7b5144beb571aa968189bcf87e3f592e5a2aff1f102/nanopb-0.4.9.3-py2.py3-none-any.whl
+NANOPB_WHL_SHA=90f3832cf8e8861c4ce769d787a2beab935867eb333aeebb7dade1379472ffb0
+PROTOBUF_WHL=f3/bc/b6e53029e29a62f5c1d0390027f4e05232454fa94a4dc888e99aaa7d78ae/protobuf-7.37.1-py3-none-any.whl
+PROTOBUF_WHL_SHA=4bd055200f6efc2ce1a7bdfc73c9849092b2c12b3a3f6be4d39cc1d1c4a7331d
 CAPNPC_GO=v3.1.0-alpha.2
 CAPNPC_RUST=0.28.5
 CAPNP_RECORDED=1.6.1
@@ -107,6 +121,31 @@ flatcc() {
   expect_version "$BIN/flatcc" "$FLATCC"
 }
 
+# nanopb: the generator in a virtual environment of its own, and the C library. The
+# environment belongs to one python3, so a cached one that does not run is made again.
+nanopb() {
+  if ! "$BIN/nanopb_generator" --version >/dev/null 2>&1; then
+    tmp=$(mktemp -d)
+    host=https://files.pythonhosted.org/packages
+    fetch "$host/$NANOPB_WHL" "$NANOPB_WHL_SHA" "$tmp/${NANOPB_WHL##*/}"
+    fetch "$host/$PROTOBUF_WHL" "$PROTOBUF_WHL_SHA" "$tmp/${PROTOBUF_WHL##*/}"
+    rm -rf "$TOOLS/nanopb"
+    python3 -m venv "$TOOLS/nanopb"
+    "$TOOLS/nanopb/bin/pip" install --quiet --no-index --no-deps "$tmp"/*.whl
+    ln -sf "$TOOLS/nanopb/bin/nanopb_generator" "$BIN/nanopb_generator"
+    rm -rf "$tmp"
+  fi
+  if [ ! -f "$TOOLS/nanopb-include/pb.h" ]; then
+    tmp=$(mktemp -d)
+    fetch "https://github.com/nanopb/nanopb/releases/download/nanopb-$NANOPB/nanopb-$NANOPB.tar.gz" "$NANOPB_SRC_SHA" "$tmp/src.tar.gz"
+    tar -xzf "$tmp/src.tar.gz" -C "$tmp"
+    mkdir -p "$TOOLS/nanopb-include"
+    cp "$tmp"/nanopb/pb*.[ch] "$TOOLS/nanopb-include/"
+    rm -rf "$tmp"
+  fi
+  expect_version "$BIN/nanopb_generator" "$NANOPB"
+}
+
 plugins() {
   [ -x "$BIN/capnpc-go" ] || GOBIN=$BIN go install "capnproto.org/go/capnp/v3/capnpc-go@$CAPNPC_GO"
   [ -x "$BIN/capnpc-rust" ] || cargo install capnpc --locked --version "$CAPNPC_RUST" --root "$TOOLS"
@@ -116,11 +155,13 @@ plugins() {
 case $what in
   compilers) compilers ;;
   flatcc) flatcc ;;
+  nanopb) nanopb ;;
   plugins) plugins ;;
-  all) compilers; flatcc; plugins ;;
-  *) echo "usage: ci-toolchains.sh [compilers | flatcc | plugins]" >&2; exit 2 ;;
+  all) compilers; flatcc; nanopb; plugins ;;
+  *) echo "usage: ci-toolchains.sh [compilers | flatcc | nanopb | plugins]" >&2; exit 2 ;;
 esac
 add_to_path
 # The include directories, for the later steps of a GitHub job.
 if [ -n "${GITHUB_ENV:-}" ] && [ -d "$TOOLS/flatbuffers-include" ]; then echo "FLATBUFFERS_INCLUDE=$TOOLS/flatbuffers-include" >> "$GITHUB_ENV"; fi
 if [ -n "${GITHUB_ENV:-}" ] && [ -d "$TOOLS/include/flatcc" ]; then echo "FLATCC_INCLUDE=$TOOLS/include" >> "$GITHUB_ENV"; fi
+if [ -n "${GITHUB_ENV:-}" ] && [ -d "$TOOLS/nanopb-include" ]; then echo "NANOPB_INCLUDE=$TOOLS/nanopb-include" >> "$GITHUB_ENV"; fi

@@ -1,7 +1,7 @@
 //! `buffers generate`: renders every configured target and writes the ledger.
 
 use super::compile::compile;
-use super::langtable::{TARGETS, valid_targets};
+use super::langtable::{known, valid_targets};
 use super::output::{DiskSink, report, write_lock};
 use super::select::select_entries;
 use crate::config::{self, Config, Entry};
@@ -70,7 +70,7 @@ fn generate<P: Pipeline>(
     for e in &entries {
         let dir = cfg.out_dir(e);
         let mut sink = DiskSink::new(&dir, args.dry_run, out);
-        if !TARGETS.contains(&e.target.as_str()) {
+        if !known(&e.target) {
             return Err(format!(
                 "unknown target \"{}\" — valid targets: {}",
                 e.target,
@@ -96,5 +96,7 @@ fn generate<P: Pipeline>(
         let _ = writeln!(out, "\ndry run: {written} files would be written");
         return Ok(());
     }
-    compile(out, err, cfg, &entries, &args.lang, &pipeline.files(&model))
+    let files = pipeline.files(&model);
+    let descriptors = |names: &[String]| pipeline.descriptors(&model, names);
+    compile(out, err, cfg, &entries, &args.lang, &files, &descriptors)
 }

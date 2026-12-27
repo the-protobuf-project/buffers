@@ -15,3 +15,7 @@ test:toolchains --test_env=PATH
 test:toolchains --test_env=HOME
 test:toolchains --test_env=BUFFERS_REQUIRE_TOOLCHAINS=1
 test:toolchains --test_env=FLATCC_INCLUDE
+# nanopb_generator (C for the nanopb target) must be on that PATH as well, and
+# NANOPB_INCLUDE is the directory of nanopb's C library (pb.h, pb_decode.c), which
+# //crates/buffers:cli_nanopb_real_test compiles with the generated C.
+test:toolchains --test_env=NANOPB_INCLUDE

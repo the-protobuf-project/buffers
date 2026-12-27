@@ -60,6 +60,15 @@ impl Schema {
     }
 }
 
+/// One import statement of a .proto file.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Dependency {
+    /// The path of the imported file.
+    pub path: String,
+    /// Whether it is an `import public`.
+    pub public: bool,
+}
+
 /// One .proto file and the per-target names it carries.
 #[derive(Clone, Debug, Default)]
 pub struct File {
@@ -93,6 +102,10 @@ pub struct File {
     /// The proto paths of the files whose types this file's own types reference,
     /// sorted. An import that contributes no type is left out.
     pub imports: Vec<String>,
+    /// Every import statement of the file, in the order written, the ones that
+    /// contribute no type included. A target that hands the .proto itself to
+    /// another generator needs them; `imports` is for the ones that emit a schema.
+    pub dependencies: Vec<Dependency>,
     /// The top-level messages, by full name; nested ones are reached through
     /// `Message::nested`.
     pub messages: Vec<String>,

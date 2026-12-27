@@ -48,6 +48,23 @@ fn c_note() -> String {
     )
 }
 
+/// The line about nanopb, which is a target the table does not have.
+fn nanopb_note() -> String {
+    let (tool, _, installed) = langs::available(langs::NANOPB);
+    let state = if installed {
+        "installed"
+    } else {
+        "NOT on PATH — run: buffers doctor"
+    };
+    let (ext, list) = (
+        langs::extension(langs::NANOPB),
+        languages(langs::NANOPB).join(", "),
+    );
+    format!(
+        "nanopb is a target too: it emits {ext}, for {list} on microcontrollers: {tool} ({state})"
+    )
+}
+
 /// Prints the target table and the Cap'n Proto generator table.
 pub fn run(out: &mut dyn Write) -> Result<(), String> {
     let mut rows = vec![row(&["TARGET", "SCHEMA", "TOOLCHAIN", "LANGUAGES"])];
@@ -67,6 +84,7 @@ pub fn run(out: &mut dyn Write) -> Result<(), String> {
     }
     let _ = write!(out, "{}", render(&rows));
     let _ = writeln!(out, "\n{}", c_note());
+    let _ = writeln!(out, "{}", nanopb_note());
     let _ = writeln!(out, "{NOTE}");
 
     let mut rows = vec![row(&["CAPNP GENERATOR", "STATUS", "INSTALL"])];

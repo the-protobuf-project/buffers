@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package probe.shared.v1;
+
+import "buffers/v1/annotations.proto";
+import "google/protobuf/duration.proto";
+
+// Unit is used by another package.
+message Unit {
+  string symbol = 1 [(buffers.v1.field).max_len = 8];
+  google.protobuf.Duration warmup = 2;
+}

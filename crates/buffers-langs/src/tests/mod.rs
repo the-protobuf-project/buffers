@@ -9,6 +9,7 @@ mod gostage;
 mod install;
 mod layout;
 mod manyfiles;
+mod nanopb_fake;
 mod runtimeloaded;
 mod support;
 mod toolchain;

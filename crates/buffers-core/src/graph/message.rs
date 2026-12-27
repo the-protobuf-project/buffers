@@ -91,6 +91,8 @@ pub struct Field {
     pub enum_name: String,
     /// The well-known type of a message field.
     pub well_known: WellKnown,
+    /// Whether the field is a proto2 group, which is a message with a wire format of its own.
+    pub group: bool,
     /// Whether the field is a list.
     pub repeated: bool,
     /// Explicit presence: the `optional` keyword.
@@ -141,6 +143,7 @@ impl Field {
             message: String::new(),
             enum_name: String::new(),
             well_known: WellKnown::None,
+            group: false,
             repeated: false,
             optional: false,
             map_key: None,

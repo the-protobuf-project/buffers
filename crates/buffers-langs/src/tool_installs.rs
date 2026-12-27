@@ -40,6 +40,17 @@ pub(crate) fn flatcc() -> Install {
     )
 }
 
+/// How to install the nanopb generator, a Python program. Homebrew and PyPI have the
+/// version this was tested with. Debian, Fedora and Alpine package older ones, which
+/// were not tried (Debian 12 has it only as `nanopb_generator.py`), so they get PyPI.
+pub(crate) fn nanopb() -> Install {
+    install(
+        &[("brew", "brew install nanopb")],
+        "https://jpa.kapsi.fi/nanopb/",
+        &["Without Homebrew, in a Python virtual environment: pip install nanopb."],
+    )
+}
+
 /// How to install capnp. Two packages on Debian and Ubuntu, and the second is the
 /// one people miss: `libcapnp-dev` holds the schema files every generated
 /// .capnp imports, and without it capnp reports "Import failed: /capnp/c++.capnp".

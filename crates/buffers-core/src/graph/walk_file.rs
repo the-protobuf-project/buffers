@@ -3,13 +3,21 @@
 
 use super::builder::{Builder, Cx, Res, opt};
 use super::helpers::{go_package, java_package};
-use super::{File, Service};
+use super::{Dependency, File, Service};
 use crate::capnpid::{derive_file_id, resolve_capnp_id};
 use crate::diag::{Diagnostic, Rule, go_quote};
 use crate::ledger::or_default;
 use crate::options::AnnotationReader;
 use kiln_abi::irv1;
 use std::collections::BTreeSet;
+
+/// An import statement as the graph keeps it.
+fn dependency(i: &irv1::FileImport) -> Dependency {
+    Dependency {
+        path: i.path.clone(),
+        public: i.public,
+    }
+}
 
 impl Builder<'_> {
     /// Walks one file of the graph, resolving the per-target names it carries.
@@ -34,6 +42,7 @@ impl Builder<'_> {
             includes: opts.includes.clone(),
             generate,
             imports: Vec::new(),
+            dependencies: f.imports.iter().map(dependency).collect(),
             messages: Vec::new(),
             enums: Vec::new(),
             services: Vec::new(),

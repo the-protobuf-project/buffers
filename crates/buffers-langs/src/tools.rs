@@ -62,6 +62,18 @@ pub(crate) fn tools() -> &'static BTreeMap<&'static str, Tool> {
                 version_line: 1,
             },
         );
+        // nanopb reads descriptor sets, not the emitted files, so it is started by
+        // `run_nanopb` and not by `run`. It is here for its name and its install.
+        m.insert(
+            NANOPB,
+            Tool {
+                binary: "nanopb_generator",
+                install: tool_installs::nanopb(),
+                args: crate::nanopb::args,
+                per_file: false,
+                version_line: 0,
+            },
+        );
         m
     })
 }
@@ -69,6 +81,9 @@ pub(crate) fn tools() -> &'static BTreeMap<&'static str, Tool> {
 /// The key of flatcc in the tool table. It is not a target: a run that asks the
 /// flatbuffers target for C is routed to it by `tool_key`.
 pub const FLATCC: &str = "flatbuffers-c";
+
+/// The nanopb target, and the key of its generator in the tool table.
+pub const NANOPB: &str = "nanopb";
 
 /// Names the tool that serves a target in a language.
 pub(crate) fn tool_key<'a>(target: &'a str, language: &str) -> &'a str {

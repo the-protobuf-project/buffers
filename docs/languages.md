@@ -348,6 +348,7 @@ The versions on the machine of this run; `TOOLS_DIR` holds the others (see
 |---|---|
 | flatc | 26.12.11 |
 | flatcc | 0.6.4 |
+| nanopb (its own section, below) | 0.4.9.3 |
 | capnp | 1.6.1 |
 | thrift | 0.25.0 |
 | go | go1.27.5 |
@@ -447,6 +448,86 @@ output of the recorded baseline), 108 are accepted and 25 refused:
 `buffers doctor` and `buffers targets` show flatcc and say it is optional.
 `buffers doctor --strict` counts it as missing only when the `buffers.yaml` in the
 working directory asks for language `c` on the `flatbuffers` target.
+
+## nanopb, new since v0.2.4
+
+v0.2.4 has no such target. nanopb (<https://jpa.kapsi.fi/nanopb/>) makes C for
+microcontrollers from a `.proto`. A struct member needs a size, which a `.proto` does not
+give, and nanopb takes it from a `.options` file. The `nanopb` target writes that file, for
+each `.proto` the C code needs: the ones to generate, and the ones that declare a type they
+use, those of `google.protobuf` too. Nobody writes one by hand.
+
+```yaml
+generate:
+  - target: nanopb
+    languages: [c]        # leave it out to get the .options files only
+```
+
+With `c`, `buffers` hands the compiled protos and the `.options` directory to
+`nanopb_generator` in one run, and the `.pb.c` and `.pb.h` files land in `nanopb-c`. It
+starts no protoc for this. Install the generator with `brew install nanopb` or, in a Python
+virtual environment, `pip install nanopb`. The C library (`pb.h`, `pb_encode.c`,
+`pb_decode.c`, `pb_common.c`) is part of your firmware and is not copied. The plugin
+`protoc-gen-buffers` writes the `.options` files and starts nothing.
+
+### What each field becomes
+
+N is `(buffers.v1.field).max_len` or `fixed_len`. If both are set, `fixed_len` counts.
+
+| Field | `max_len: N` | `fixed_len: N` | No bound |
+|---|---|---|---|
+| `string` | `max_length:N`: `char f[N+1]`, up to N bytes and the NUL | the same: a string has no fixed form | callback, warning |
+| `bytes` | `max_size:N`: a size and N bytes | `max_size:N fixed_length:true`: N bytes, no size | callback, warning |
+| repeated number, bool, enum or message | `max_count:N`: a count and N elements | `max_count:N fixed_count:true`: N elements, no count | callback, warning |
+| repeated `string` or `bytes` | `max_count:N`, still a callback, warning | `max_count:N fixed_count:true`, still a callback, warning | callback, warning |
+| `map` of numbers, enums or messages | `max_count:N`: a count and N entries | `max_count:N fixed_count:true` | callback, warning |
+| `map` with a `string` or `bytes` key or value | `max_count:N`; the key or value is a callback in each entry, warning | the same with `fixed_count:true` | callback, warning |
+| number, bool, enum | not used | not used | a plain member |
+| message | not used | not used | the struct, and `has_f` |
+| `optional` | as without it, and `has_f` | as without it, and `has_f` | as without it |
+| oneof arm | as the field alone, in a union | as the field alone, in a union | callback, and decoding loses the value: warning |
+| `Timestamp`, `Duration`, the number wrappers, `Empty` | not used | not used | the struct of the message |
+| `FieldMask`, `Any`, `Struct`, `Value`, `StringValue`, `BytesValue` | not used | not used | holds a callback: warning, and no schema can bound it |
+| a message that holds itself | `type:FT_CALLBACK` on the field that closes the circle, warning | the same | the same; a list without a bound is a callback anyway |
+| proto2 group | `type:FT_IGNORE`, warning: nanopb has none | the same | the same |
+| `skip`, or `targets` without nanopb | `type:FT_IGNORE`; a message: `skip_message:true` | the same | the same |
+| service | nothing: nanopb has no services | | |
+
+- **The number on a string is bytes, not characters.** One character can take four bytes in
+  UTF-8. nanopb's `max_size` would count the NUL and `max_length` does not, so the target
+  uses `max_length` for strings.
+- **A list of strings needs two numbers**, how many and how long, and `buffers.v1` has one.
+  It counts elements, as it does for ROS. nanopb needs both, so the field stays a callback
+  and the warning says so. In a new schema, repeat a message with one bounded string.
+- **A callback in a oneof loses its value.** With nanopb 0.4.9.3, `pb_decode` returns true and
+  never calls the callback, if the arm is a callback or its message holds one. Everywhere
+  else (alone, in a message, in a list, in a map entry) the callback runs. This was run.
+- **A fixed field is always sent.** nanopb writes N zero bytes, or N zero elements, for a
+  fixed `bytes` or list that the program did not set.
+- **A longer value is refused when decoded:** `pb_decode` returns false for one byte or element
+  more than the bound, and for any other number than the fixed one.
+- **Over 65535** elements or bytes, the C needs `PB_FIELD_32BIT`; without it nanopb's own
+  `#error` stops the compiler.
+- **`f` and `f_count` in one message do not compile** if `f` is a bounded list: nanopb adds a
+  member `f_count`. `buffers` does not look for this.
+
+nanopb keeps the proto field numbers. The target takes no slot, and `buffers.lock` and the
+output of every other target are the same bytes with and without it
+(`crates/buffers/tests/cli_nanopb.rs`).
+
+### How it was checked
+
+`crates/buffers/tests/cli_nanopb_real.rs` runs nanopb 0.4.9.3 over the protos of
+`crates/protoc-gen-buffers/testdata/bounds-nanopb`, compiles the C with
+`cc -std=c11 -Wall -Wextra -Werror`, decodes the bytes that protoc wrote from
+`crates/buffers/tests/nanopb/bounded.txtpb`, checks the members and their sizes, and encodes
+the same bytes again. It needs `nanopb_generator` and `cc` on `PATH`, and `NANOPB_INCLUDE`
+naming the directory of nanopb's C library. The C of `examples/proto` was compiled by hand
+with the same flags. No microcontroller compiler was used, and nothing ran on a device.
+
+`buffers doctor` and `buffers targets` show the generator and say it is optional; `buffers
+doctor --strict` counts it only when the `buffers.yaml` in the working directory asks for `c`
+on the `nanopb` target.
 
 ## FlatBuffers Rust and Dart, fixed since v0.2.4
 

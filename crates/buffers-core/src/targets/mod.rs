@@ -1,4 +1,4 @@
-//! The five targets: FlatBuffers, Cap'n Proto, Thrift, ROS 2 and Wire.
+//! The targets: FlatBuffers, Cap'n Proto, Thrift, ROS 2, Wire and nanopb.
 //!
 //! Each target is one module with one entry, `render`, from a [`Request`] to an
 //! [`Answer`] or an error. Every module starts as a single file that answers
@@ -28,6 +28,8 @@ use crate::provenance::Info;
 pub mod capnp;
 /// FlatBuffers.
 pub mod flatbuffers;
+/// Options for nanopb, the C library for microcontrollers.
+pub mod nanopb;
 /// ROS 2 interface definitions.
 pub mod ros;
 /// Thrift.
@@ -80,7 +82,7 @@ pub struct Answer {
 /// that failed the run.
 pub type Rendered = Result<Answer, String>;
 
-/// The five targets.
+/// The targets.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Target {
     /// FlatBuffers.
@@ -93,16 +95,19 @@ pub enum Target {
     Ros,
     /// Square Wire.
     Wire,
+    /// nanopb.
+    Nanopb,
 }
 
 impl Target {
     /// Every target, in the order of this enum.
-    pub const ALL: [Target; 5] = [
+    pub const ALL: [Target; 6] = [
         Target::Flatbuffers,
         Target::Capnp,
         Target::Thrift,
         Target::Ros,
         Target::Wire,
+        Target::Nanopb,
     ];
 
     /// The name of the target as the `target=` parameter spells it.
@@ -113,6 +118,7 @@ impl Target {
             Target::Thrift => "thrift",
             Target::Ros => "ros",
             Target::Wire => "wire",
+            Target::Nanopb => "nanopb",
         }
     }
 
@@ -137,6 +143,7 @@ impl Target {
             Target::Thrift => thrift::render(req),
             Target::Ros => ros::render(req),
             Target::Wire => wire::render(req),
+            Target::Nanopb => nanopb::render(req),
         }
     }
 }

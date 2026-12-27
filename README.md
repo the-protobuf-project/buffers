@@ -22,7 +22,7 @@
 > regenerated schema.
 
 <p align="center">
-  <img src="docs/assets/hero.svg" alt="One .proto goes into buffers, which pins every field to a slot that does not move, and five targets come out." width="900">
+  <img src="docs/assets/hero.svg" alt="One .proto goes into buffers, which pins every field to a slot that does not move, and six targets come out." width="900">
 </p>
 
 ## Contents
@@ -63,13 +63,13 @@ things again.
 
 Nothing here is domain-specific. It is a schema-to-schema compiler: whatever your
 `.proto` describes — orders, telemetry, ledger entries, documents — is what comes
-out the other side. ROS is one of five backends, not the point of the tool.
+out the other side. ROS is one of six backends, not the point of the tool.
 
 <p align="center">
-  <img src="docs/assets/pipeline.svg" alt="One .proto goes through the buffers graph, with buffers.lock holding every field's slot, into five outputs; flatc, capnp and thrift then turn the first three into code." width="900">
+  <img src="docs/assets/pipeline.svg" alt="One .proto goes through the buffers graph, with buffers.lock holding every field's slot, into six outputs; flatc, capnp and thrift then turn the first three into code, and nanopb turns the .options into C." width="900">
 </p>
 
-One `.proto` goes through the buffers graph, with `buffers.lock` holding every field's slot, into five outputs; `flatc`, `capnp` and `thrift` then turn the first three into code.
+One `.proto` goes through the buffers graph, with `buffers.lock` holding every field's slot, into six outputs; `flatc`, `capnp` and `thrift` then turn the first three into code, and nanopb turns the `.proto` and its `.options` into C.
 
 ## The problem it actually solves
 
@@ -157,7 +157,7 @@ imports: `github.com/the-protobuf-project/buffers/plugin/pb/bufferspbv1`. Its
 import path has not changed, and it is the one Go package left here.
 
 Emitting schema needs nothing else than kiln. Compiling that schema *into a
-language* additionally needs the format's own toolchain — flatc (flatcc for C), capnp or thrift —
+language* additionally needs the format's own toolchain — flatc (flatcc for C), capnp, thrift or nanopb —
 and `buffers doctor` reports which of them you have and gives one install line for
 the package manager you actually use.
 
@@ -172,7 +172,7 @@ plugins:
   - local: protoc-gen-buffers
     out: schema/capnp
     opt:
-      - target=capnp          # flatbuffers | capnp | ros | wire
+      - target=capnp          # flatbuffers | capnp | thrift | ros | wire | nanopb
       - lock=buffers.lock     # the ordinal ledger; commit it
       - strict=ordinal:error  # fail the build when a slot moves
 ```
@@ -233,6 +233,7 @@ buf build proto -o descriptors.binpb --as-file-descriptor-set
 | `thrift` | `.thrift` + services | `thrift` | **c_glib, cl, cpp, d, dart, delphi, erl, go, gv, haxe, html, java, javame, js, json, kotlin, lua, markdown, mmd, netstd, ocaml, perl, php, py, rb, rs, st, swift, xml, xsd** — see the version note below |
 | `ros` | `.msg`, `.srv`, `topics.yaml` | rosidl, via colcon | c, cpp, python |
 | `wire` | `wire.gradle.kts`, `Topics.kt` | Wire, via Gradle | kotlin, java, swift |
+| `nanopb` | `.options` for nanopb, beside the `.proto` | `nanopb_generator` | c |
 
 ### Picking a target for a language
 
@@ -316,6 +317,17 @@ C++, which did not either (the declaration order of the emitted `.thrift`). The 
   checked by hand, 108 are accepted. flatcc is optional in `buffers doctor`, which
   counts it for `--strict` only when `buffers.yaml` asks for `c`. The plugin never
   starts it. See [docs/languages.md](docs/languages.md).
+- **C for a microcontroller comes from the `nanopb` target**, which is not in the table
+  because it has one language. [nanopb](https://jpa.kapsi.fi/nanopb/) reads the `.proto`
+  itself and needs to know how large each string, bytes field and list may get.
+  `buffers` writes that `.options` file from `(buffers.v1.field).max_len` and
+  `fixed_len`, and with `languages: [c]` runs `nanopb_generator`. A field without a
+  bound becomes a callback in nanopb; `buffers` warns, names the field and never makes
+  up a bound. A list of strings always is one, because one number cannot give both
+  the count and the size. A test compiles the C, and decodes and encodes a message with
+  the same bytes as protoc. Install it with `brew install nanopb` or, in a Python
+  virtual environment, `pip install nanopb`. The mapping is in
+  [docs/languages.md](docs/languages.md#nanopb-new-since-v024).
 - **FlatBuffers Rust is one module tree.** `buffers` runs flatc once over all the
   schemas and gets a `mod.rs` and one file per type (`sensors/v_1/sensor_generated.rs`);
   add the directory to your crate as a module. v0.2.4 wrote one file per schema, which
@@ -411,6 +423,7 @@ How far one `.proto` reaches, by backend count:
 | `capnp` | 8 |
 | `ros` | 3 |
 | `wire` | 3 |
+| `nanopb` | 1 |
 
 The numbers are generator backends, as `buffers targets` counts them, not a quality
 ranking, and Thrift's is the superset across versions rather than any one build.
@@ -457,11 +470,21 @@ flatbuffers/c (flatcc):
            Without Homebrew, build it from source with CMake.
 
 flatcc is optional: only flatbuffers C needs it, and buffers.yaml asks for none.
+
+NANOPB LANGUAGE  COMPILER          STATUS
+c                nanopb_generator  NOT INSTALLED (optional)
+
+nanopb/c (nanopb_generator):
+  install: see https://jpa.kapsi.fi/nanopb/
+           Without Homebrew, in a Python virtual environment: pip install nanopb.
+
+nanopb is optional: only the nanopb target needs it, and buffers.yaml asks it for no C.
 ```
 
 `buffers doctor --strict` exits non-zero when anything is missing, for a CI
 preflight. flatcc counts as missing only when the `buffers.yaml` in the working
-directory asks for language `c` on the `flatbuffers` target.
+directory asks for language `c` on the `flatbuffers` target, and nanopb only when it
+asks for `c` on the `nanopb` target.
 
 > **Why the compilers are not bundled into the binary.** flatc, capnp and thrift
 > are all C++ programs — thrift's is a bison grammar over some fifty thousand
@@ -682,6 +705,12 @@ Wire needs and proto does not supply: **tree-shaking roots derived from AIP**.
 An API's reachable surface is exactly its services plus its resources, so the
 roots list writes itself, with the justification on every line.
 
+**nanopb.** Emits no schema either: nanopb reads the `.proto` and keeps its field
+numbers, so this target takes nothing from the ledger. What a `.proto` cannot say is
+how much memory a field needs, and a microcontroller has to know that before it
+starts. `max_len` and `fixed_len` say it, and the target writes them the way nanopb
+reads them.
+
 ## Annotations
 
 `buffers.v1` shapes how a proto lands in each target. It deliberately says nothing
@@ -813,7 +842,8 @@ buffers/
 │           ├── capnp/
 │           ├── thrift/
 │           ├── ros/
-│           └── wire/
+│           ├── wire/
+│           └── nanopb/
 └── plugin/
     └── pb/
         └── bufferspbv1/
@@ -826,12 +856,12 @@ generated Go stubs of the vocabulary, which Go users import. How a run moves
 through it:
 
 <p align="center">
-  <img src="docs/assets/architecture.svg" alt="The protoc plugin and the CLI both read the request through kiln; buffers-core turns that graph into the five targets, and only flatbuffers, capnp and thrift go on to buffers-langs." width="900">
+  <img src="docs/assets/architecture.svg" alt="The protoc plugin and the CLI both read the request through kiln; buffers-core turns that graph into the six targets, and only flatbuffers, capnp, thrift and nanopb go on to buffers-langs." width="900">
 </p>
 
-`protoc-gen-buffers` is the protoc plugin and `buffers` is the CLI; both read the request through kiln, and only `flatbuffers`, `capnp` and `thrift` go on to `buffers-langs` and a compiler.
+`protoc-gen-buffers` is the protoc plugin and `buffers` is the CLI; both read the request through kiln, and only `flatbuffers`, `capnp`, `thrift` and `nanopb` go on to `buffers-langs` and a compiler.
 
-`buffers-core::targets` is the one place that names the five targets: a `Target`
+`buffers-core::targets` is the one place that names the targets: a `Target`
 with one `render` from a request to the files and the diagnostics. The golden
 tests live in `crates/protoc-gen-buffers/tests/e2e`, and `kiln plugin test` runs
 the cases under `crates/protoc-gen-buffers/testdata`.
@@ -900,7 +930,7 @@ the same idea under two names.
 How long the plugin takes was measured against the Go plugin it replaces
 (v0.2.4), on two cases: the repository's `examples/proto` (4 files, 16 messages,
 451 lines) and a generated tree (24 files, 960 top-level messages, 30639 lines).
-Both plugins were run under `kiln`, `buf` and `protoc`, for all five targets, on
+Both plugins were run under `kiln`, `buf` and `protoc`, for the five targets of v0.2.4, on
 2026-12-26 on an Apple silicon laptop with 14 cores and 36 GB of memory, that was
 not idle. Each cell is the median of 11 runs in milliseconds, old and new
 alternating cell by cell, with the minimum and maximum of every cell in the raw

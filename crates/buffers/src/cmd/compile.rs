@@ -7,9 +7,12 @@ use super::gopath::dir as path_dir;
 use super::warnings::{warn_capnp_typescript, warn_old_flatc_for_go, warn_unreconcilable_jvm};
 use crate::config::{Config, Entry};
 use crate::pipeline::FileMeta;
-use buffers_langs::{self as langs, Group};
+use buffers_langs::{self as langs, DescriptorSet, Group};
 use std::collections::HashMap;
 use std::io::Write;
+
+/// Gives the compiled form of the protos it is asked for by path.
+pub type Descriptors<'a> = &'a dyn Fn(&[String]) -> Result<Vec<DescriptorSet>, String>;
 
 /// Drives the toolchains for every entry that asked for a language.
 pub fn compile(
@@ -19,6 +22,7 @@ pub fn compile(
     entries: &[Entry],
     override_lang: &str,
     files: &[FileMeta],
+    descriptors: Descriptors<'_>,
 ) -> Result<(), String> {
     for e in entries {
         let languages = if override_lang.is_empty() {
@@ -43,6 +47,10 @@ pub fn compile(
         if schema.is_empty() {
             continue;
         }
+        if e.target == langs::NANOPB {
+            compile_nanopb(out, cfg, e, &languages, &schema, descriptors)?;
+            continue;
+        }
         let groups = schema_groups(files, &schema, cfg.module_for(e));
         warn_unreconcilable_jvm(err, &groups, &languages);
         warn_old_flatc_for_go(err, e, &languages);
@@ -50,6 +58,33 @@ pub fn compile(
         for l in &languages {
             compile_language(out, cfg, e, l, &dir, &groups, &languages)?;
         }
+    }
+    Ok(())
+}
+
+/// Has nanopb generate C from the protos that have an `.options` file, in one run.
+/// An `.options` file of no proto in this model is an old one, and is left alone.
+fn compile_nanopb(
+    out: &mut dyn Write,
+    cfg: &Config,
+    e: &Entry,
+    languages: &[String],
+    options: &[String],
+    descriptors: Descriptors<'_>,
+) -> Result<(), String> {
+    let stems = options.iter().filter_map(|p| p.strip_suffix(".options"));
+    let sets = descriptors(&stems.map(|s| format!("{s}.proto")).collect::<Vec<_>>())?;
+    for l in languages {
+        let target_out = cfg.lang_dir(e, l);
+        let request = langs::Request {
+            target: e.target.clone(),
+            language: l.clone(),
+            schema_dir: cfg.out_dir(e),
+            out_dir: target_out.clone(),
+            ..langs::Request::default()
+        };
+        langs::run_nanopb(&request, &sets).map_err(|x| x.to_string())?;
+        let _ = writeln!(out, "{:<12} -> {target_out} ({l})", e.target);
     }
     Ok(())
 }
