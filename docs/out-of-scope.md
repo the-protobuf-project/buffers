@@ -1,7 +1,8 @@
 # Out of scope for the Rust port
 
 The port of buffers to Rust on kiln 0.4.4 reproduces v0.2.4 and adds nothing. Three
-pieces of work are NOT part of it. This file writes down what each would need.
+pieces of work were NOT part of it. This file writes down what each would need. The
+second one, nanopb, is done since.
 
 Every statement about current code names its file; a path under `plugin/factory` is in
 the Go tool, at the tag v0.2.4, and line numbers are from the day this was written. "Not checked" means nobody ran
@@ -58,8 +59,11 @@ What it would need:
 2. Graph (buffers-core): a bounds member on the field, filled from the fact, and a
    rule for when option and fact disagree. That rule is the user's decision.
 3. Plugin: the fact must arrive. kiln's request carries facts (kiln docs/plugins.md:33)
-   and kiln-abi has `Gen::facts_file` (kiln abi/rust/src/plugin/decode.rs:56). Not
-   checked: that 0.4.4 puts `aip.bounds` in the request for a `buf.validate` field.
+   and kiln-abi has `Gen::facts_file` (kiln abi/rust/src/plugin/decode.rs:56). Checked
+   on 2026-12-27: kiln 0.4.4 does put `aip.bounds` in the request for a `buf.validate`
+   field. `string.max_len = 32` arrives as `{"length":{"max":32}}`, `bytes.max_len = 64`
+   as `{"bytes":{"max":64}}`, `bytes.len = 32` as `{"bytes":{"min":32,"max":32}}`, and
+   the rules of a list as `items` and `each`. A field with no rule has `{}`.
 4. Targets: ROS and the layout rule, with a written mapping from the fact's members
    to `string<=N` and `T[<=N]`. Not checked: whether ROS counts characters or bytes.
 5. Ledger: no slot moves. Test that buffers.lock is byte-identical for every case.
@@ -80,38 +84,26 @@ Unknown:
 
 ## 2. A C target through nanopb options (proposal 0029)
 
-What it is: 0029, item 1. A C target without an encoder of its own: it writes the
-nanopb option data (`max_size`, `max_count`, `fixed_length`) from the bounds of part 1
-and drives nanopb to get the C code. Acceptance: no hand-written `.options` file.
-0029 depends on 0027 and 0028, so part 1 comes first.
+Done since the port: the `nanopb` target writes nanopb's `.options` files, and `buffers`
+drives `nanopb_generator` for the C. See [languages.md](languages.md#nanopb-new-since-v024)
+for the mapping and the checks, `crates/buffers-core/src/targets/nanopb/` for the target and
+`crates/buffers-langs/src/nanopb.rs` for the driver.
 
-What exists today:
-- No C target and no nanopb code: "nanopb" is not in README.md, plugin/, protobuf/
-  or scripts/.
-- The five targets are directories under plugin/factory/target (flatbuffers, capnp,
-  thrift, ros, wire), each with a `Target` and a `Languages` list.
-- The ROS target lists `c` among the languages rosidl can produce
-  (plugin/factory/target/ros/ros.go:63). That is ROS C code, not nanopb.
+How it differs from what this file expected:
+- It did not wait for part 1. The bounds are `max_len` and `fixed_len` of
+  `(buffers.v1.field)`; a `buf.validate` rule is not read.
+- The target is named `nanopb`, with the language `c`; no proto option was added.
+- A field with no bound is a warning and stays a callback, as nanopb makes it.
+- It takes no slot in buffers.lock, and changes no output of another target.
 
-Why it is not in this job: new target, and it depends on part 1.
-
-What it would need:
-1. Proto: `targets` is a list of strings (schema.proto:176), so naming `c` needs no
-   change. Options for a nanopb package or output name, if wanted, take new numbers.
-2. Graph: bounds from part 1. A field with no bound has no `max_size`; what the
-   target does then (error, warning, nanopb callback) is a decision.
-3. Target: a new directory in buffers-core with tests, and a driver for nanopb in
-   buffers-langs with an install hint.
-4. Ledger: nanopb uses proto field numbers, so probably no slots. 0029 item 2 says
-   the ledger and `LAYOUT_STRUCT` "apply as is" for packed layouts. Not checked what
-   that means in code.
-5. Tests: a golden for the option text; a build of a telemetry example with a C
-   compiler; a round trip against a Go or Rust encoder (0029, item 7).
-6. Baseline: new files only, with the user's yes.
-
-Unknown: the nanopb version and how the toolchain finds it; whether this is a
-target of buffers or a separate plugin. The rest of 0029 (heapless Rust, publish
-and subscribe over a wire layer, conformance vectors) is not this target.
+Still open:
+- **The size of one string in a list, and of a map's string key or value.** One number
+  cannot hold both the count and the size, so these stay callbacks. It takes a new option
+  in `FieldOptions`, with a number that is still free; the maintainer decides.
+- **`LAYOUT_STRUCT`** (0029, item 2, "apply as is" for packed layouts) has no meaning for
+  nanopb, and the target ignores it.
+- The rest of 0029 is not this target: heapless Rust, publish and subscribe over a wire
+  layer, conformance vectors.
 
 ## 3. A DDS IDL target
 
