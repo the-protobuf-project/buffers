@@ -65,24 +65,9 @@ Nothing here is domain-specific. It is a schema-to-schema compiler: whatever you
 `.proto` describes — orders, telemetry, ledger entries, documents — is what comes
 out the other side. ROS is one of five backends, not the point of the tool.
 
-```mermaid
-flowchart LR
-  classDef source stroke:#fcc005,stroke-width:2px
-  P[".proto + AIP"]:::source --> G
-  subgraph B["buffers"]
-    G["graph: kiln IR plus stable slots"]
-    L["buffers.lock"]
-  end
-  L <--> G
-  G --> FB[".fbs"]
-  G --> CP[".capnp + RPC"]
-  G --> TH[".thrift + services"]
-  G --> RS[".msg / .srv"]
-  G --> WR["wire.gradle.kts"]
-  FB --> FC["flatc: 15 backends"]
-  CP --> CC["capnp: 8 backends"]
-  TH --> TC["thrift: 30 backends"]
-```
+<p align="center">
+  <img src="docs/assets/pipeline.svg" alt="One .proto goes through the buffers graph, with buffers.lock holding every field's slot, into five outputs; flatc, capnp and thrift then turn the first three into code." width="900">
+</p>
 
 One `.proto` goes through the buffers graph, with `buffers.lock` holding every field's slot, into five outputs; `flatc`, `capnp` and `thrift` then turn the first three into code.
 
@@ -780,14 +765,9 @@ textually would let git pick a winner.
 
 Precedence when the three sources disagree:
 
-```mermaid
-flowchart TD
-  A["pinned ordinal?"]
-  A --> P["yes: use the pin, and report it if it contradicts the ledger"]
-  A --> B["no: recorded in buffers.lock?"]
-  B --> L["yes: use the ledger, because a consumer is already reading that slot"]
-  B --> D["no: derive from the proto field number"]
-```
+<p align="center">
+  <img src="docs/assets/slot-precedence.svg" alt="A field takes its pinned ordinal if it has one, else the slot recorded in buffers.lock, else a slot derived from its proto field number." width="526">
+</p>
 
 A pin, the explicit `(buffers.v1.field).ordinal` option, outranks the ledger — it is the escape hatch for adopting a `.capnp` that
 predates this plugin — but a pin that contradicts the ledger is *reported*,
@@ -845,30 +825,9 @@ libraries they share. `plugin/pb/bufferspbv1` is the one Go package left: the
 generated Go stubs of the vocabulary, which Go users import. How a run moves
 through it:
 
-```mermaid
-flowchart TB
-  subgraph entry["entry points"]
-    PL["protoc plugin: emits schema, runs no compiler"]
-    CL["buffers CLI: starts kiln, renders, drives toolchains"]
-  end
-  K["kiln IR: the API graph of the request"]
-  subgraph core["buffers-core"]
-    O["options: buffers.v1 to plain values"]
-    G["graph: the IR to the message graph, plus stable slots"]
-    LD["ledger: buffers.lock"]
-    TA["targets: flatbuffers, capnp, thrift"]
-    TB["targets: ros, wire"]
-  end
-  LG["buffers-langs: drives flatc, capnp, thrift, reports what is missing"]
-  PL --> K
-  CL --> K
-  K --> G
-  O -.-> G
-  LD <--> G
-  G --> TA
-  G --> TB
-  TA --> LG
-```
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="The protoc plugin and the CLI both read the request through kiln; buffers-core turns that graph into the five targets, and only flatbuffers, capnp and thrift go on to buffers-langs." width="900">
+</p>
 
 `protoc-gen-buffers` is the protoc plugin and `buffers` is the CLI; both read the request through kiln, and only `flatbuffers`, `capnp` and `thrift` go on to `buffers-langs` and a compiler.
 
