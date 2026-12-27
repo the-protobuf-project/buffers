@@ -38,7 +38,7 @@ pub use enums::{Enum, EnumValue};
 pub use helpers::{doc_of, format_of, go_package, java_package};
 pub use kind::Kind;
 pub use message::{Field, Message, Oneof};
-pub use model::{File, Schema};
+pub use model::{Dependency, File, Schema};
 pub use node::allows;
 pub use service::{Method, Service};
 pub use walk_map::entry_name;
