@@ -2,7 +2,7 @@
 # this module, and bazel test //... in e2e/ passes its one, with both.
 
 """tpp_buffers: protoc-gen-buffers, the kiln plugin that renders FlatBuffers,
-Cap'n Proto, Thrift, ROS, Wire and nanopb schemas from AIP protos, and the buffers
+Cap'n Proto, Thrift, ROS, Wire, nanopb and eRPC schemas from AIP protos, and the buffers
 command line, both in Rust, and the buffers.v1 options they read.
 
 Depend on it with bazel_dep(name = "tpp_buffers", version = "X.Y.Z"):
@@ -19,7 +19,7 @@ Its version is the release version of the whole repository.
 module(
     name = "tpp_buffers",
     # Stamped from the release tag by the release workflow.
-    version = "0.4.0",
+    version = "0.5.0",
     bazel_compatibility = [
         ">=8.0.0",
         "<10.0.0",

@@ -246,7 +246,7 @@ The Go tree is removed. The rows name the Go tests as they were at v0.2.4 (and p
 - `crates/buffers-core/src/targets/thrift/run/order/sort.rs` (its tests) and `crates/buffers-core/tests/thrift_baseline/`: declaration order of thrift (H16) and the accepted list.
 - `crates/buffers-core/tests/flatbuffers_langs.rs`, `crates/buffers-langs/src/tests/flatcc_{copy,fake,real,refused}.rs` and `crates/buffers/tests/{cli_flatcc,cli_doctor_c}.rs`: C for flatbuffers through flatcc (N1).
 - `crates/buffers-core/tests/nanopb_options.rs`, `crates/buffers-langs/src/tests/nanopb_fake.rs`, `crates/buffers/tests/{cli_nanopb,cli_nanopb_real}.rs` and the case `crates/protoc-gen-buffers/testdata/bounds-nanopb`: the nanopb target, its generator, and the C round trip against the bytes of protoc (N4).
-- `crates/buffers-core/tests/erpc_rules.rs`, `crates/buffers-langs/src/tests/erpc_fake.rs`, `crates/buffers/tests/{cli_erpc,cli_erpc_real}.rs` and the case `crates/protoc-gen-buffers/testdata/calls-erpc`: the erpc target, erpcgen, and calls between C, Python and Java over TCP (N5).
+- `crates/buffers-core/tests/erpc_rules.rs`, `crates/buffers-langs/src/tests/erpc_fake.rs`, `crates/buffers/tests/{cli_erpc,cli_erpc_example,cli_erpc_real}.rs` and the case `crates/protoc-gen-buffers/testdata/calls-erpc`: the erpc target, erpcgen, and calls between C, Python and Java over TCP (N5).
 - `scripts/baseline/accepted-selftest.sh`: the self-test of the accepted-differences check.
 
 ## What does not carry over

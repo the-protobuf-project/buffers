@@ -30,7 +30,10 @@ fn example_config_loads() -> Result<(), Box<dyn Error>> {
     assert!(cfg.lock.ends_with("/examples/generated/buffers.lock"));
     assert_eq!(cfg.strict, "ordinal:error");
     let targets: Vec<&str> = cfg.generate.iter().map(|e| e.target.as_str()).collect();
-    assert_eq!(targets, ["flatbuffers", "capnp", "thrift", "ros", "wire"]);
+    assert_eq!(
+        targets,
+        ["flatbuffers", "capnp", "thrift", "ros", "wire", "nanopb"]
+    );
     assert_eq!(cfg.generate[0].languages.len(), 9);
     assert_eq!(cfg.generate[1].languages, ["c++", "go", "rust"]);
     assert_eq!(cfg.generate[0].lang_out, "_lang/flatbuffers");

@@ -7,9 +7,9 @@
 # serialization schemas *from* AIP-shaped protos, and a vocabulary that does not
 # itself pass the linter would be telling its users to meet a bar it ducks.
 #
-# Two modules are linted: protobuf/, the vocabulary users import, and
-# examples/proto, which readers copy and so is held to the same bar. Both
-# runs happen even if the first fails, so one pass reports every finding.
+# Three modules are linted: protobuf/, the vocabulary users import, and
+# examples/proto and examples/erpc/proto, which readers copy and so are held to the
+# same bar. Every run happens even if one fails, so one pass reports every finding.
 #
 # kiln resolves imports itself, so unlike api-linter it needs no descriptor
 # set built first; each module is the file set, and protobuf/ is also an
@@ -76,6 +76,9 @@ status=0
 
 echo "==> examples/proto"
 "$kiln" -D warnings -I examples/proto -I protobuf examples/proto || status=$?
+
+echo "==> examples/erpc/proto"
+"$kiln" -D warnings -I examples/erpc/proto -I protobuf examples/erpc/proto || status=$?
 
 if [ "$status" -eq 0 ]; then
   echo "==> clean: no AIP findings"

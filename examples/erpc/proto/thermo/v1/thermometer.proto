@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package thermo.v1;
+
+import "buffers/v1/annotations.proto";
+import "google/api/annotations.proto";
+import "google/api/client.proto";
+import "google/api/field_behavior.proto";
+import "google/api/resource.proto";
+
+option java_multiple_files = true;
+option java_outer_classname = "ThermometerProto";
+option java_package = "com.thermo.v1";
+
+// ThermometerService runs on the chip that the thermometers are wired to.
+service ThermometerService {
+  option (google.api.default_host) = "thermo.example.com";
+  // The eRPC id, from 1 to 255. No other service on the link may have it.
+  option (buffers.v1.service).erpc_id = 7;
+
+  // GetThermometer returns one thermometer.
+  rpc GetThermometer(GetThermometerRequest) returns (Thermometer) {
+    option (google.api.http) = {get: "/v1/{name=thermometers/*}"};
+    option (google.api.method_signature) = "name";
+  }
+
+  // ListThermometers returns the thermometers.
+  rpc ListThermometers(ListThermometersRequest) returns (ListThermometersResponse) {
+    option (google.api.http) = {get: "/v1/thermometers"};
+    option (google.api.method_signature) = "";
+  }
+}
+
+// Thermometer is one thermometer and what it measured last.
+message Thermometer {
+  option (google.api.resource) = {
+    type: "thermo.example.com/Thermometer"
+    pattern: "thermometers/{thermometer}"
+    singular: "thermometer"
+    plural: "thermometers"
+  };
+
+  // name is the resource name, `thermometers/{thermometer}`.
+  string name = 1 [
+    (google.api.field_behavior) = IDENTIFIER,
+    (buffers.v1.field).max_len = 32
+  ];
+
+  // degrees_celsius is the last measurement.
+  float degrees_celsius = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // battery_percent is absent when the thermometer has no battery.
+  optional int32 battery_percent = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+// GetThermometerRequest is the request for ThermometerService.GetThermometer.
+message GetThermometerRequest {
+  // name is the thermometer to return.
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = {type: "thermo.example.com/Thermometer"},
+    (buffers.v1.field).max_len = 32
+  ];
+}
+
+// ListThermometersRequest is the request for ThermometerService.ListThermometers.
+message ListThermometersRequest {
+  // page_size is the maximum number of thermometers to return.
+  int32 page_size = 1 [(google.api.field_behavior) = OPTIONAL];
+
+  // page_token continues a previous call.
+  string page_token = 2 [(google.api.field_behavior) = OPTIONAL];
+}
+
+// ListThermometersResponse is the response for ThermometerService.ListThermometers.
+message ListThermometersResponse {
+  // thermometers are the thermometers.
+  repeated Thermometer thermometers = 1;
+
+  // next_page_token continues this call, or is empty at the end.
+  string next_page_token = 2;
+}

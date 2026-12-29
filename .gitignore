@@ -10,6 +10,7 @@ dist/*
 # their capnproto.org and apache/thrift dependencies, out of this module's
 # `go build ./...`. See examples/buffers.yaml.
 /examples/generated/_lang/
+/examples/erpc/generated/_lang/
 
 # Symlinks that Bazel makes to its output, in the root and in e2e.
 /bazel-*

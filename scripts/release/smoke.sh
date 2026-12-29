@@ -23,7 +23,7 @@ cp examples/descriptors.binpb "$tmp/"
 {
   printf 'version: v1\nproto:\n  descriptor_set: descriptors.binpb\n'
   printf 'out: generated\nlock: generated/buffers.lock\nstrict: ordinal:error\ngenerate:\n'
-  for t in flatbuffers capnp thrift ros wire; do printf '  - target: %s\n' "$t"; done
+  for t in flatbuffers capnp thrift ros wire nanopb; do printf '  - target: %s\n' "$t"; done
 } > "$tmp/buffers.yaml"
 
 "$bin" generate --config "$tmp/buffers.yaml"
