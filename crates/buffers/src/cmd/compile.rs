@@ -3,6 +3,7 @@
 //! One invocation per source directory rather than one for everything: the output
 //! path and the package flags both vary per directory.
 
+use super::compile_erpc::compile_erpc;
 use super::gopath::dir as path_dir;
 use super::warnings::{warn_capnp_typescript, warn_old_flatc_for_go, warn_unreconcilable_jvm};
 use crate::config::{Config, Entry};
@@ -49,6 +50,10 @@ pub fn compile(
         }
         if e.target == langs::NANOPB {
             compile_nanopb(out, cfg, e, &languages, &schema, descriptors)?;
+            continue;
+        }
+        if e.target == langs::ERPC {
+            compile_erpc(out, cfg, e, &languages, &schema, files)?;
             continue;
         }
         let groups = schema_groups(files, &schema, cfg.module_for(e));

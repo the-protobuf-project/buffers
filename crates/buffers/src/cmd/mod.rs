@@ -2,6 +2,7 @@
 
 /// Drives the compilers over what a run emitted.
 pub mod compile;
+mod compile_erpc;
 /// Describes what moved between two ledgers.
 pub mod difflock;
 /// `buffers doctor`.

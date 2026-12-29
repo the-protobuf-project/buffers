@@ -7,8 +7,9 @@
 #   1. ./plugin/pb/... builds and vets.
 #   2. the package depends only on the standard library and
 #      google.golang.org/protobuf (and, of course, on itself).
-#   3. "go doc -all" of the package equals that of the BASE_TAG release
-#      (default v0.2.4), so no exported name, field or comment drifted.
+#   3. "go doc -all" of the package has every line of the BASE_TAG release (default
+#      v0.2.4), in the same order, so no exported name, field or comment was lost or
+#      changed. An option added since, such as erpc_id, adds lines, which are printed.
 #
 # Step 3 reads the tag with git and runs Go with GOPROXY=off. The modules it needs
 # are downloaded before it, unless the module cache has them (a new CI machine
@@ -106,10 +107,13 @@ GOPROXY=off go doc -all "$PKG" >"$tmp/doc.new" 2>"$tmp/doc.new.err" ||
 	{ cat "$tmp/doc.new.err" >&2; fail "go doc failed on the working tree"; }
 
 [ -s "$tmp/doc.old" ] || fail "go doc printed nothing for $BASE_TAG"
-if ! diff -u "$tmp/doc.old" "$tmp/doc.new" >"$tmp/doc.diff"; then
+# gofmt aligns the fields of a struct again when one is added, so blanks do not count.
+diff -b "$tmp/doc.old" "$tmp/doc.new" >"$tmp/doc.diff" || true
+if grep -q '^<' "$tmp/doc.diff"; then
 	cat "$tmp/doc.diff" >&2
-	fail "the exported API of $PKG differs from $BASE_TAG"
+	fail "the exported API of $PKG lost or changed lines of $BASE_TAG"
 fi
-step "ok: go doc -all identical to $BASE_TAG ($(wc -l <"$tmp/doc.new" | tr -d ' ') lines)"
+sed -n 's/^> /check-go-stubs: added: /p' "$tmp/doc.diff"
+step "ok: go doc -all has every line of $BASE_TAG ($(wc -l <"$tmp/doc.new" | tr -d ' ') lines)"
 
 step "PASS"

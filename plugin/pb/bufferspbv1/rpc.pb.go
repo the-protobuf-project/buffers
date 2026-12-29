@@ -127,7 +127,15 @@ type ServiceOptions struct {
 	RosService *bool `protobuf:"varint,4,opt,name=ros_service,json=rosService,proto3,oneof" json:"ros_service,omitempty"`
 	// targets restricts the service to the named targets. See
 	// buffers.v1.MessageOptions.targets.
-	Targets       []string `protobuf:"bytes,5,rep,name=targets,proto3" json:"targets,omitempty"`
+	Targets []string `protobuf:"bytes,5,rep,name=targets,proto3" json:"targets,omitempty"`
+	// erpc_id is the service's eRPC id, from 1 to 255. The erpc target needs one
+	// for every service it is given.
+	//
+	// It cannot be derived. eRPC sends the id in one byte, so a hash of the name
+	// would sooner or later give two services the same one, and a call would reach
+	// the wrong service. No two services on one link may share it, and changing it
+	// breaks every device that already has the old one.
+	ErpcId        int32 `protobuf:"varint,6,opt,name=erpc_id,json=erpcId,proto3" json:"erpc_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -195,6 +203,13 @@ func (x *ServiceOptions) GetTargets() []string {
 		return x.Targets
 	}
 	return nil
+}
+
+func (x *ServiceOptions) GetErpcId() int32 {
+	if x != nil {
+		return x.ErpcId
+	}
+	return 0
 }
 
 // MethodOptions shapes how one method lands in each target.
@@ -302,14 +317,15 @@ var File_buffers_v1_rpc_proto protoreflect.FileDescriptor
 const file_buffers_v1_rpc_proto_rawDesc = "" +
 	"\n" +
 	"\x14buffers/v1/rpc.proto\x12\n" +
-	"buffers.v1\"\xd1\x01\n" +
+	"buffers.v1\"\xea\x01\n" +
 	"\x0eServiceOptions\x12\x12\n" +
 	"\x04skip\x18\x01 \x01(\bR\x04skip\x12,\n" +
 	"\x0fcapnp_interface\x18\x02 \x01(\bH\x00R\x0ecapnpInterface\x88\x01\x01\x12\x19\n" +
 	"\bcapnp_id\x18\x03 \x01(\x03R\acapnpId\x12$\n" +
 	"\vros_service\x18\x04 \x01(\bH\x01R\n" +
 	"rosService\x88\x01\x01\x12\x18\n" +
-	"\atargets\x18\x05 \x03(\tR\atargetsB\x12\n" +
+	"\atargets\x18\x05 \x03(\tR\atargets\x12\x17\n" +
+	"\aerpc_id\x18\x06 \x01(\x05R\x06erpcIdB\x12\n" +
 	"\x10_capnp_interfaceB\x0e\n" +
 	"\f_ros_service\"\xbd\x01\n" +
 	"\rMethodOptions\x12\x12\n" +

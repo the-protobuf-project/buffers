@@ -5,9 +5,9 @@
 //! equal, below their header, to the files that the Go plugin v0.2.4 wrote for
 //! the same case and target (`goldens_are_what_v0_2_4_wrote`). They are never
 //! updated to make a test pass: a difference is a bug of the port or a difference
-//! to report, not a new golden. `bounds-nanopb` is newer than v0.2.4 and has no
-//! recorded run: its golden is checked by turning it into C and running that
-//! (`crates/buffers/tests/cli_nanopb_real.rs`).
+//! to report, not a new golden. `bounds-nanopb` and `calls-erpc` are newer than v0.2.4
+//! and have no recorded run: their goldens are checked by turning them into code and
+//! running that (`crates/buffers/tests/cli_nanopb_real.rs`, `cli_erpc_real.rs`).
 
 use crate::generate::{Failure, generate};
 use crate::run::{options, setup};
@@ -116,7 +116,7 @@ fn goldens_are_what_v0_2_4_wrote() {
 #[test]
 fn every_target_has_a_case_with_protos_and_imports() {
     let cases = plugintest::cases(super::here("testdata"));
-    assert_eq!(cases.len(), RECORDED.len() + 1);
+    assert_eq!(cases.len(), RECORDED.len() + 2);
     let mut targets: Vec<&str> = cases
         .iter()
         .map(|c| c.param.split(',').next().unwrap_or(""))
@@ -126,6 +126,7 @@ fn every_target_has_a_case_with_protos_and_imports() {
         targets,
         [
             "target=capnp",
+            "target=erpc",
             "target=flatbuffers",
             "target=nanopb",
             "target=ros",

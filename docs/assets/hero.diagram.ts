@@ -1,4 +1,4 @@
-// buffers' hero: one .proto in, six targets out. Render it with:
+// buffers' hero: one .proto in, seven targets out. Render it with:
 //   node docs/assets/kit/render.ts docs/assets
 
 import { box, INK, line, SOURCE, svg, zone } from "./kit/diagram.ts";
@@ -10,19 +10,20 @@ const targets: Array<[name: string, note: string, y: number]> = [
   [".msg / .srv", "ROS 2", 270],
   ["wire.gradle.kts", "Square Wire", 350],
   [".options", "nanopb, for microcontrollers", 430],
+  [".erpc", "eRPC, calls between chips", 510],
 ];
 
 export default svg(
   1040,
-  516,
-  "One .proto goes into buffers, which pins every field to a slot that does not move, and six targets come out.",
-  box(20, 230, 200, SOURCE, ".proto", "the schema you author") +
-    zone(260, 170, 300, 240, "buffers") +
-    line(220, 258, 278, 258) +
-    box(280, 230, 260, INK, "graph", "kiln IR plus stable slots") +
-    box(280, 340, 260, INK, "buffers.lock", "every field's slot") +
-    line(410, 340, 410, 286, "slots", { dash: true, labelX: 440, labelY: 318 }) +
+  596,
+  "One .proto goes into buffers, which pins every field to a slot that does not move, and seven targets come out.",
+  box(20, 270, 200, SOURCE, ".proto", "the schema you author") +
+    zone(260, 210, 300, 240, "buffers") +
+    line(220, 298, 278, 298) +
+    box(280, 270, 260, INK, "graph", "kiln IR plus stable slots") +
+    box(280, 380, 260, INK, "buffers.lock", "every field's slot") +
+    line(410, 380, 410, 326, "slots", { dash: true, labelX: 440, labelY: 358 }) +
     targets
-      .map(([name, note, y]) => line(540, 258, 778, y + 28) + box(780, y, 240, INK, name, note))
+      .map(([name, note, y]) => line(540, 298, 778, y + 28) + box(780, y, 240, INK, name, note))
       .join(""),
 );

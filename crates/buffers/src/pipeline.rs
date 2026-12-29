@@ -56,6 +56,8 @@ pub struct FileMeta {
     pub jvm_package: String,
     /// Its Go package name.
     pub go_package: String,
+    /// Whether it declares a service with an eRPC id.
+    pub erpc: bool,
 }
 
 /// One render: a config entry and the languages it is rendered for.

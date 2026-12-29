@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package p.v1;
+
+import "buffers/v1/annotations.proto";
+
+option java_package = "com.example.mirror.v1";
+
+enum Color {
+  COLOR_UNSPECIFIED = 0;
+  COLOR_RED = 4;
+}
+
+message Part {
+  string name = 1;
+  int32 count = 2;
+}
+
+// Whole has every kind that Java can have.
+message Whole {
+  int64 long_one = 1;
+  uint32 unsigned_one = 2;
+  double real = 3;
+  bool yes = 4;
+  optional string maybe = 5;
+  optional string absent = 6;
+  bytes raw = 7;
+  Color color = 8;
+  Part part = 9;
+  repeated Part parts = 10;
+  repeated int32 three = 11 [(buffers.v1.field).fixed_len = 3];
+  map<string, int32> counts = 12;
+  optional int32 number = 13;
+  optional Part maybe_part = 14;
+  // Class is a word of Java.
+  int32 class = 15;
+}
+
+service MirrorService {
+  option (buffers.v1.service).erpc_id = 3;
+
+  // Mirror answers with what it is sent.
+  rpc Mirror(Whole) returns (Whole);
+}

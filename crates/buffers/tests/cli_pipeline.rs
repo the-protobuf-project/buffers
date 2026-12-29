@@ -170,7 +170,7 @@ fn an_entry_of_an_unknown_target_names_the_valid_ones() {
     assert!(out.ends_with("capnp        -> @/out/capnp (1 files)\n"));
     assert_eq!(
         err,
-        "Error: unknown target \"nosuch\" — valid targets: capnp, flatbuffers, nanopb, ros, thrift, wire\n"
+        "Error: unknown target \"nosuch\" — valid targets: capnp, erpc, flatbuffers, nanopb, ros, thrift, wire\n"
     );
     assert_eq!(code, 1);
 }

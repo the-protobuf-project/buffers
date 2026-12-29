@@ -153,6 +153,7 @@ Entries marked "kept" are not differences. They are listed so that the user can 
 | N2 | flatbuffers Rust | One file per schema (`sensors/v1/sensors_generated.rs`). It does not compile when one schema uses a type of another (E0425). | One module tree: `mod.rs` and one file per type (`sensors/v_1/sensor_generated.rs`). It compiles and round-trips on the examples. The old files are not deleted from the output directory. | Bug fix. `buffers-langs/src/flatcrust.rs`; what still fails is in docs/languages.md. | ran | done as decided on 2026-12-26 |
 | N3 | flatbuffers Dart | Imports between directories point at files that do not exist, so the output does not compile. | The import lines, and the enum names of other packages, are corrected after flatc has run. File names and places are the same. It compiles and round-trips on the examples. | Bug fix. `buffers-langs/src/dartimports.rs`; what still fails is in docs/languages.md. | ran | done as decided on 2026-12-26 |
 | N4 | the nanopb target; doctor and targets | No such target: `unknown target "nanopb"`. | `target: nanopb` writes nanopb's `.options` files from `(buffers.v1.field).max_len` and `fixed_len`, and with `languages: [c]` runs `nanopb_generator` (0.4.9.3 measured). It takes no ledger slot; buffers.lock and the output of the other targets are the same bytes with and without it. The two errors that list the targets, for a missing and for an unknown one, name nanopb too: 12 recorded runs change by that word. The six runs of N1 gain more stdout lines, and nothing else changes in them: a nanopb table with its install block in the doctor runs, and one line in the targets runs. `doctor --strict` counts the generator only when the buffers.yaml in the working directory asks for c on the nanopb target. | New behaviour, asked for after v0.2.4. | ran (`crates/buffers/tests/cli_nanopb.rs`, `cli_nanopb_real.rs`); scripts/diff-baseline.sh | accepted by the maintainer, 2026-12-27 |
+| N5 | the erpc target; doctor and targets; the option `erpc_id` | No such target: `unknown target "erpc"`. | `target: erpc` writes the services of the run into `services.erpc`, and with `languages: [c, python, java]` runs `erpcgen` (1.14.0 measured). `buffers.v1.ServiceOptions` has a new field, `erpc_id = 6`, and the Go stubs its getter. It takes no ledger slot; buffers.lock and the output of the other targets are the same bytes with and without it. The two errors that list the targets name erpc too, in the 12 recorded runs of N4. The six runs of N1 gain more stdout lines: an erpcgen table with its install block in the doctor runs, and one line in the targets runs. `doctor --strict` counts erpcgen only when the buffers.yaml in the working directory asks the erpc target for a language. | New behaviour, asked for after v0.2.4. | ran (`crates/buffers/tests/cli_erpc.rs`, `cli_erpc_real.rs`); scripts/diff-baseline.sh | accepted by the maintainer, 2026-12-29 |
 
 ## Accepted baseline runs
 
@@ -177,11 +178,11 @@ The 21 thrift-order runs are the ones of H16 (kind thrift-order), where a .thrif
 - proto3: cli-generate, kiln-thrift, protoc-thrift
 - recursion: kiln-thrift, protoc-thrift
 
-The 6 added-lines runs are the ones of N1 and N4 (flatcc and nanopb in doctor and targets). Only stdout differs, by added lines: the recorded stdout is a subsequence of the new one, and the exit code and stderr equal the recording:
+The 6 added-lines runs are the ones of N1, N4 and N5 (flatcc, nanopb and erpcgen in doctor and targets). Only stdout differs, by added lines: the recorded stdout is a subsequence of the new one, and the exit code and stderr equal the recording:
 
 - cli: doctor, doctor-strict, md-doctor, md-doctor-strict, targets, md-targets
 
-The 12 target-list runs are the ones of N4 where an error lists the targets. They differ from the recording by the word `nanopb` in that list and in nothing else:
+The 12 target-list runs are the ones of N4 and N5 where an error lists the targets. They differ from the recording by the words `erpc` and `nanopb` in that list and in nothing else:
 
 - badparams: buf-no-target, buf-unknown-target, empty-target, kiln-no-target, kiln-unknown-target, no-target, plugin-bogus, plugin-help, plugin-no-stdin, unknown-target, upper-target
 - cli: v-unknown-target
@@ -205,4 +206,5 @@ Rows that change what a user sees or must do:
 - N3: the Dart files of the flatbuffers target compile.
 - N1: C for flatbuffers needs flatcc on PATH; flatcc refuses five constructs the .fbs output can hold, and buffers then exits 1 with an error. doctor and targets print a few more lines. `doctor --strict` is unchanged unless buffers.yaml asks for c on the flatbuffers target.
 - N4: there is a nanopb target. doctor and targets print a few more lines for it, and `doctor --strict` is unchanged unless buffers.yaml asks for c on that target.
+- N5: there is an erpc target and an option for it, `(buffers.v1.service).erpc_id`. doctor and targets print a few more lines for it, and `doctor --strict` is unchanged unless buffers.yaml asks that target for a language.
 - S8: the new plugin is slower than the old one cold under buf and protoc, see [timing.md](timing.md).

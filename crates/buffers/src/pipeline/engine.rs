@@ -119,6 +119,7 @@ impl Pipeline for KilnPipeline {
                 namespace: f.namespace.clone(),
                 jvm_package: f.jvm_package.clone(),
                 go_package: f.go_package.clone(),
+                erpc: f.services.iter().any(|s| s.erpc_id != 0),
             })
             .collect()
     }

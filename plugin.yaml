@@ -53,12 +53,14 @@ annotations:
 #          generated Go's cross-package imports resolve at all.
 #   wire   5.0 is where the Gradle plugin's `kotlin { rpcRole }` block settled.
 #   nanopb 0.4.9 is the series the .options were tested with (0.4.9.3).
+#   erpc   1.14.0 is the one version the .erpc was tested with.
 runtime:
   flatc: '>=2.0'   # >=23.1.4 for compilable Go output
   capnp: '>=0.9'
   thrift: '>=0.13'
   wire: '>=5.0'
   nanopb: '>=0.4.9'
+  erpc: '>=1.14.0'
 
 facets:
   # What this plugin reads back out of the IR, per node.
@@ -95,4 +97,5 @@ outputs:
   - '**/*.gradle.kts'
   - '**/*.kt'
   - '**/*.options'
+  - 'services.erpc'
   - 'buffers.lock'

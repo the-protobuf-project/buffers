@@ -179,3 +179,20 @@ integration_tests(
     rustc_env = manifest_env("crates/buffers"),
     deps = _DEPS,
 )
+
+# The eRPC target, in the same two parts; cli_erpc_real calls between C, Python and Java.
+integration_tests(
+    srcs = glob(["tests/*_support.rs"]),
+    data = KILN_DATA + MANIFEST_DATA + [
+        ":buffers",
+        "//crates/protoc-gen-buffers:erpc_case",
+    ] + glob(["tests/erpc/**"]),
+    env = KILN_ENV,
+    names = [
+        "cli_erpc",
+        "cli_erpc_real",
+    ],
+    proc_macro_deps = _PROC_MACROS,
+    rustc_env = manifest_env("crates/buffers"),
+    deps = _DEPS,
+)

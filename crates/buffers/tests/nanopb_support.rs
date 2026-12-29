@@ -24,6 +24,22 @@ nanopb/c (nanopb_generator):
 nanopb is optional: only the nanopb target needs it, and buffers.yaml asks it for no C.
 ";
 
+/// The line `buffers targets` adds about eRPC when erpcgen is missing.
+pub const ERPC_LINE: &str = "erpc is a target too: it emits .erpc, for c, python, java that calls from one chip to another: erpcgen (NOT on PATH — run: buffers doctor)";
+
+/// What `buffers doctor` appends after that when erpcgen is missing.
+pub const ERPC_BLOCK: &str = "
+ERPC LANGUAGE    COMPILER  STATUS
+c, python, java  erpcgen   NOT INSTALLED (optional)
+
+erpc (erpcgen):
+  install: see https://github.com/EmbeddedRPC/erpc/releases
+           Take erpcgen from the zip for this system and put it on PATH.
+           The erpc of Homebrew is another program. PyPI's erpc is the Python runtime, without erpcgen.
+
+erpcgen is optional: only the erpc target needs it, and buffers.yaml asks it for no language.
+";
+
 /// Writes a file, making its directories.
 pub fn write(path: &Path, body: &str) {
     std::fs::create_dir_all(path.parent().unwrap_or(path)).unwrap_or_default();

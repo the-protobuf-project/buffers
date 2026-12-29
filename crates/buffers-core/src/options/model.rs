@@ -111,6 +111,8 @@ pub struct ServiceAnnotations {
     pub capnp_interface: Option<bool>,
     /// Forces a .srv on or off; `None` computes it.
     pub ros_service: Option<bool>,
+    /// The declared eRPC service id, or 0 for none.
+    pub erpc_id: i32,
 }
 
 /// The method-level vocabulary the walk reads.

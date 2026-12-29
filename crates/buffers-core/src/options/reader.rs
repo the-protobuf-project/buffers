@@ -154,6 +154,7 @@ impl AnnotationReader for Reader {
             skip: o.skip,
             capnp_interface: o.capnp_interface,
             ros_service: o.ros_service,
+            erpc_id: o.erpc_id,
         })
     }
 

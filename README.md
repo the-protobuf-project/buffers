@@ -22,7 +22,7 @@
 > regenerated schema.
 
 <p align="center">
-  <img src="docs/assets/hero.svg" alt="One .proto goes into buffers, which pins every field to a slot that does not move, and six targets come out." width="900">
+  <img src="docs/assets/hero.svg" alt="One .proto goes into buffers, which pins every field to a slot that does not move, and seven targets come out." width="900">
 </p>
 
 ## Contents
@@ -63,13 +63,13 @@ things again.
 
 Nothing here is domain-specific. It is a schema-to-schema compiler: whatever your
 `.proto` describes — orders, telemetry, ledger entries, documents — is what comes
-out the other side. ROS is one of six backends, not the point of the tool.
+out the other side. ROS is one of seven backends, not the point of the tool.
 
 <p align="center">
-  <img src="docs/assets/pipeline.svg" alt="One .proto goes through the buffers graph, with buffers.lock holding every field's slot, into six outputs; flatc, capnp and thrift then turn the first three into code, and nanopb turns the .options into C." width="900">
+  <img src="docs/assets/pipeline.svg" alt="One .proto goes through the buffers graph, with buffers.lock holding every field's slot, into seven outputs; flatc, capnp and thrift then turn the first three into code, nanopb turns the .options into C, and erpcgen turns the .erpc into clients and servers." width="900">
 </p>
 
-One `.proto` goes through the buffers graph, with `buffers.lock` holding every field's slot, into six outputs; `flatc`, `capnp` and `thrift` then turn the first three into code, and nanopb turns the `.proto` and its `.options` into C.
+One `.proto` goes through the buffers graph, with `buffers.lock` holding every field's slot, into seven outputs; `flatc`, `capnp` and `thrift` then turn the first three into code, nanopb turns the `.proto` and its `.options` into C, and `erpcgen` turns the `.erpc` into clients and servers.
 
 ## The problem it actually solves
 
@@ -157,7 +157,7 @@ imports: `github.com/the-protobuf-project/buffers/plugin/pb/bufferspbv1`. Its
 import path has not changed, and it is the one Go package left here.
 
 Emitting schema needs nothing else than kiln. Compiling that schema *into a
-language* additionally needs the format's own toolchain — flatc (flatcc for C), capnp, thrift or nanopb —
+language* additionally needs the format's own toolchain — flatc (flatcc for C), capnp, thrift, nanopb or erpcgen —
 and `buffers doctor` reports which of them you have and gives one install line for
 the package manager you actually use.
 
@@ -172,7 +172,7 @@ plugins:
   - local: protoc-gen-buffers
     out: schema/capnp
     opt:
-      - target=capnp          # flatbuffers | capnp | thrift | ros | wire | nanopb
+      - target=capnp          # flatbuffers | capnp | thrift | ros | wire | nanopb | erpc
       - lock=buffers.lock     # the ordinal ledger; commit it
       - strict=ordinal:error  # fail the build when a slot moves
 ```
@@ -234,6 +234,7 @@ buf build proto -o descriptors.binpb --as-file-descriptor-set
 | `ros` | `.msg`, `.srv`, `topics.yaml` | rosidl, via colcon | c, cpp, python |
 | `wire` | `wire.gradle.kts`, `Topics.kt` | Wire, via Gradle | kotlin, java, swift |
 | `nanopb` | `.options` for nanopb, beside the `.proto` | `nanopb_generator` | c |
+| `erpc` | `services.erpc`, every service of the run | `erpcgen` | c, python, java |
 
 ### Picking a target for a language
 
@@ -328,6 +329,14 @@ C++, which did not either (the declaration order of the emitted `.thrift`). The 
   the same bytes as protoc. Install it with `brew install nanopb` or, in a Python
   virtual environment, `pip install nanopb`. The mapping is in
   [docs/languages.md](docs/languages.md#nanopb-new-since-v024).
+- **Calls between chips come from the `erpc` target.**
+  [eRPC](https://github.com/EmbeddedRPC/erpc) carries a call over UART, SPI, shared
+  memory or TCP, without HTTP. The target writes your services in eRPC's own language,
+  and with `languages: [c, python, java]` runs `erpcgen`, which writes the client and
+  the server. Each service needs an id: `option (buffers.v1.service).erpc_id = 7;`.
+  eRPC sends fields without numbers, so build both ends from the same file. Tests call
+  between C and Python both ways, and from Java to Python, over TCP. The mapping and
+  the limits are in [docs/languages.md](docs/languages.md#erpc-new-since-v024).
 - **FlatBuffers Rust is one module tree.** `buffers` runs flatc once over all the
   schemas and gets a `mod.rs` and one file per type (`sensors/v_1/sensor_generated.rs`);
   add the directory to your crate as a module. v0.2.4 wrote one file per schema, which
@@ -423,6 +432,7 @@ How far one `.proto` reaches, by backend count:
 | `capnp` | 8 |
 | `ros` | 3 |
 | `wire` | 3 |
+| `erpc` | 3 |
 | `nanopb` | 1 |
 
 The numbers are generator backends, as `buffers targets` counts them, not a quality
@@ -479,12 +489,22 @@ nanopb/c (nanopb_generator):
            Without Homebrew, in a Python virtual environment: pip install nanopb.
 
 nanopb is optional: only the nanopb target needs it, and buffers.yaml asks it for no C.
+
+ERPC LANGUAGE    COMPILER  STATUS
+c, python, java  erpcgen   NOT INSTALLED (optional)
+
+erpc (erpcgen):
+  install: see https://github.com/EmbeddedRPC/erpc/releases
+           Take erpcgen from the zip for this system and put it on PATH.
+           The erpc of Homebrew is another program. PyPI's erpc is the Python runtime, without erpcgen.
+
+erpcgen is optional: only the erpc target needs it, and buffers.yaml asks it for no language.
 ```
 
 `buffers doctor --strict` exits non-zero when anything is missing, for a CI
 preflight. flatcc counts as missing only when the `buffers.yaml` in the working
-directory asks for language `c` on the `flatbuffers` target, and nanopb only when it
-asks for `c` on the `nanopb` target.
+directory asks for language `c` on the `flatbuffers` target, nanopb only when it asks for
+`c` on the `nanopb` target, and erpcgen only when it asks the `erpc` target for a language.
 
 > **Why the compilers are not bundled into the binary.** flatc, capnp and thrift
 > are all C++ programs — thrift's is a bison grammar over some fifty thousand
@@ -711,6 +731,12 @@ how much memory a field needs, and a microcontroller has to know that before it
 starts. `max_len` and `fixed_len` say it, and the target writes them the way nanopb
 reads them.
 
+**eRPC.** The other targets with services describe a call and leave the transport to a
+large library. eRPC is small enough for a microcontroller, and pays for it: no field
+numbers, no streams, one byte for the id of a service and one for that of a method. The
+id of a method is its slot in the ledger, plus one. The id of a service is yours to
+choose, because no hash fits one byte without two services meeting in it one day.
+
 ## Annotations
 
 `buffers.v1` shapes how a proto lands in each target. It deliberately says nothing
@@ -751,6 +777,7 @@ message Order {
 | `namespace`, `ros_package`, `jvm_package` | file | per-target package names |
 | `file_id`, `file_extension` | file | FlatBuffers `file_identifier` / `file_extension` |
 | `capnp_id` | file, message, service | pins a Cap'n Proto ID when adopting an existing schema |
+| `erpc_id` | service | the eRPC id, 1 to 255; the `erpc` target needs one for each service |
 | `layout` | message | `LAYOUT_STRUCT` for a packed, fixed-size record |
 | `fbs_root` | message | the FlatBuffers `root_type` |
 | `ordinal` | field, enum value, method | pins a slot — for adoption only |
@@ -843,7 +870,8 @@ buffers/
 │           ├── thrift/
 │           ├── ros/
 │           ├── wire/
-│           └── nanopb/
+│           ├── nanopb/
+│           └── erpc/
 └── plugin/
     └── pb/
         └── bufferspbv1/
@@ -856,10 +884,10 @@ generated Go stubs of the vocabulary, which Go users import. How a run moves
 through it:
 
 <p align="center">
-  <img src="docs/assets/architecture.svg" alt="The protoc plugin and the CLI both read the request through kiln; buffers-core turns that graph into the six targets, and only flatbuffers, capnp, thrift and nanopb go on to buffers-langs." width="900">
+  <img src="docs/assets/architecture.svg" alt="The protoc plugin and the CLI both read the request through kiln; buffers-core turns that graph into the seven targets, and only flatbuffers, capnp, thrift, nanopb and erpc go on to buffers-langs." width="900">
 </p>
 
-`protoc-gen-buffers` is the protoc plugin and `buffers` is the CLI; both read the request through kiln, and only `flatbuffers`, `capnp`, `thrift` and `nanopb` go on to `buffers-langs` and a compiler.
+`protoc-gen-buffers` is the protoc plugin and `buffers` is the CLI; both read the request through kiln, and only `flatbuffers`, `capnp`, `thrift`, `nanopb` and `erpc` go on to `buffers-langs` and a compiler.
 
 `buffers-core::targets` is the one place that names the targets: a `Target`
 with one `render` from a request to the files and the diagnostics. The golden
