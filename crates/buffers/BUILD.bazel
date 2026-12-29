@@ -182,14 +182,16 @@ integration_tests(
 
 # The eRPC target, in the same two parts; cli_erpc_real calls between C, Python and Java.
 integration_tests(
-    srcs = glob(["tests/*_support.rs"]),
+    srcs = ["tests/erpc_support.rs", "tests/nanopb_support.rs"],
     data = KILN_DATA + MANIFEST_DATA + [
         ":buffers",
+        "//:examples_data",
         "//crates/protoc-gen-buffers:erpc_case",
     ] + glob(["tests/erpc/**"]),
     env = KILN_ENV,
     names = [
         "cli_erpc",
+        "cli_erpc_example",
         "cli_erpc_real",
     ],
     proc_macro_deps = _PROC_MACROS,

@@ -4,9 +4,9 @@
   <strong>One AIP schema, every serialization surface.</strong> buffers is a
   <code>protoc</code> plugin and CLI that turns the AIP-annotated protobuf you
   already have into <strong>FlatBuffers</strong>, <strong>Cap'n Proto</strong>
-  (with RPC), <strong>Apache Thrift</strong>, <strong>ROS 2</strong> and
-  <strong>Square Wire</strong> — and pins every field to a target slot that does
-  not move.
+  (with RPC), <strong>Apache Thrift</strong>, <strong>ROS 2</strong>,
+  <strong>Square Wire</strong>, <strong>nanopb</strong> and <strong>eRPC</strong> —
+  and pins every field to a target slot that does not move.
 </p>
 
 <p align="center">
@@ -207,7 +207,7 @@ kiln -I proto --emit=buffers=schema/capnp \
 ### As a CLI
 
 The CLI does strictly more: it compiles the protos itself (by running kiln), renders
-every target in one pass, and drives flatc and capnp afterwards.
+every target in one pass, and runs the schema compilers afterwards.
 
 ```sh
 buffers init                    # write a starter buffers.yaml
@@ -235,6 +235,39 @@ buf build proto -o descriptors.binpb --as-file-descriptor-set
 | `wire` | `wire.gradle.kts`, `Topics.kt` | Wire, via Gradle | kotlin, java, swift |
 | `nanopb` | `.options` for nanopb, beside the `.proto` | `nanopb_generator` | c |
 | `erpc` | `services.erpc`, every service of the run | `erpcgen` | c, python, java |
+
+### Calls between chips: eRPC
+
+Give a service an id, from 1 to 255, that no other service on the link has:
+
+```proto
+import "buffers/v1/annotations.proto";
+
+service SensorService {
+  option (buffers.v1.service).erpc_id = 7;
+
+  rpc GetReading(GetReadingRequest) returns (Reading);
+}
+```
+
+Add the target to `buffers.yaml` and run `buffers generate`:
+
+```yaml
+generate:
+  - target: erpc
+    languages: [c, python, java]   # leave it out to get services.erpc only
+```
+
+`erpcgen` then writes a client and a server for each service. Take it from the
+[releases of eRPC](https://github.com/EmbeddedRPC/erpc/releases).
+
+> [!IMPORTANT]
+> eRPC sends fields without numbers. Build both ends from the same `services.erpc`, or
+> they misread each other without an error.
+
+[examples/erpc](examples/erpc/README.md) has a server and a client you can run. Streaming
+methods are left out with a warning, and Java has no `uint64` and no oneof. See
+[docs/languages.md](docs/languages.md#erpc-new-since-v024) for the mapping and every limit.
 
 ### Picking a target for a language
 
@@ -930,7 +963,7 @@ availability, exit codes and latency to everyone who only wanted a descriptor pa
 Everything needing a subprocess lives in the CLI. The one program the plugin may
 start is kiln, under protoc and buf, to read the API graph; it is a dependency of
 the plugin's input, not a tool that runs on its output, and `buffers-langs`, which
-drives flatc, capnp and thrift, is a crate the plugin does not depend on.
+drives flatc, capnp, thrift, nanopb and erpcgen, is a crate the plugin does not depend on.
 
 **`option go_package` is not required.** protogen — the library every Go protoc
 plugin builds on, and the one v0.2.4 was built with — refused a request whose
@@ -1010,7 +1043,9 @@ the pinned release binaries and `kiln_binary` picks the one of the platform
 
 ## Development
 
-The example protos under `examples/proto` model a sensor API. That is a fixture
+The example protos under `examples/proto` model a sensor API, and `examples/generated`
+has what each target writes for them, except `erpc`, which has an example of its own,
+with a server and a client: [examples/erpc](examples/erpc/README.md). That is a fixture
 choice, not a statement about scope: it exercises bounded arrays, a oneof, a map,
 a streaming method and a packed struct in one tree, which is most of the hard
 cases in one place. Nothing in the plugin knows what a sensor is.

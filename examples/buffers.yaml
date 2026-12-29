@@ -27,7 +27,7 @@ strict: ordinal:error
 
 generate:
   # Every language flatc can produce, all verified by running it. This is the
-  # broadest coverage of the four targets and the only one here that reaches
+  # broadest coverage of the targets and the only one here that reaches
   # Swift and Dart.
   - target: flatbuffers
     languages: [cpp, go, rust, python, java, kotlin, swift, dart, ts]
@@ -72,7 +72,14 @@ generate:
 
   - target: wire
 
-# Note the `_lang` prefix on both lang_out paths. Compiled language output is a
+  # The sizes nanopb needs on a microcontroller, from max_len in the protos, and its C.
+  - target: nanopb
+    languages: [c]
+    lang_out: _lang/nanopb
+
+# The erpc target has an example of its own, with a server and a client: examples/erpc.
+
+# Note the `_lang` prefix on every lang_out path. Compiled language output is a
 # build artifact, not part of this repository, and a directory whose name starts
 # with an underscore is skipped by the Go tool — which keeps the generated
 # capnp-go package, and its capnproto.org dependency, out of `go build ./...`

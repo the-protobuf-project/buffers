@@ -56,7 +56,10 @@ filegroup(
     testonly = True,
     srcs = glob(
         ["examples/**"],
-        exclude = ["examples/generated/_lang/**"],
+        exclude = [
+            "examples/erpc/generated/_lang/**",
+            "examples/generated/_lang/**",
+        ],
     ),
     visibility = ["//visibility:public"],
 )

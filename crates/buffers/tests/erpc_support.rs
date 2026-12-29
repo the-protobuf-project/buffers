@@ -64,8 +64,8 @@ impl Drop for Server {
 }
 
 /// Starts the server, then the client until it finds the server listening. The client
-/// must succeed; what both said is in the message when it does not.
-pub fn talk(server: &mut Command, client: &mut Command) {
+/// must succeed; what both said is in the message when it does not. Returns what the client printed.
+pub fn talk(server: &mut Command, client: &mut Command) -> String {
     let started = server.stdout(Stdio::null()).stderr(Stdio::piped()).spawn();
     let mut server = Server(started.unwrap_or_else(|e| panic!("run {server:?}: {e}")));
     for _ in 0..200 {
@@ -89,7 +89,7 @@ pub fn talk(server: &mut Command, client: &mut Command) {
             .wait_with_output()
             .unwrap_or_else(|e| panic!("wait: {e}"));
         if ended.is_some_and(|s| s.success()) {
-            return;
+            return String::from_utf8_lossy(&out.stdout).into_owned();
         }
         if out.status.code() != Some(REFUSED) {
             let _ = server.0.kill();
