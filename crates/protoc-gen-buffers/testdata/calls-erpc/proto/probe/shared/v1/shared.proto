@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package probe.shared.v1;
+
+option go_package = "example.test/probe/shared/v1;sharedv1";
+option java_package = "com.example.shared.v1";
+
+// Point is declared by one proto and used by two services.
+message Point {
+  sint32 x = 1;
+  sint32 y = 2;
+  // Label may be left out.
+  optional string label = 3;
+}

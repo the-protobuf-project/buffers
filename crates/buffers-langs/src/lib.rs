@@ -3,7 +3,7 @@
 //!
 //! This crate drives the external compilers that turn an emitted schema into
 //! language code: `flatc` for FlatBuffers, `capnp` for Cap'n Proto, `thrift` for
-//! Apache Thrift and `nanopb_generator` for nanopb. It plans one compiler call per language and directory,
+//! Apache Thrift, `nanopb_generator` for nanopb and `erpcgen` for eRPC. It plans one compiler call per language and directory,
 //! fixes the file layout afterwards (Go file renames, staging, TypeScript), knows
 //! which languages each target can produce and how to install a missing tool, and
 //! words every failure. It does not depend on the message graph.
@@ -16,6 +16,7 @@ mod capability;
 mod capnpschema;
 mod capnpts;
 mod dartimports;
+mod erpc;
 mod error;
 mod flatcc;
 mod flatcc_decl;
@@ -62,4 +63,4 @@ pub use run::run;
 pub use runtimeloaded::{runtime_loaded, runtime_loaded_for};
 pub use schemafiles::{extension, schema_files};
 pub use thriftgen::{thrift_generator_names, thrift_generators};
-pub use tools::{FLATCC, NANOPB};
+pub use tools::{ERPC, FLATCC, NANOPB};

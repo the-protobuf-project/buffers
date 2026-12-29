@@ -2,7 +2,7 @@
 
 import { flow } from "./layout.ts";
 
-export default flow("The protoc plugin and the CLI both read the request through kiln; buffers-core turns that graph into the six targets, and only flatbuffers, capnp, thrift and nanopb go on to buffers-langs.", {
+export default flow("The protoc plugin and the CLI both read the request through kiln; buffers-core turns that graph into the seven targets, and only flatbuffers, capnp, thrift, nanopb and erpc go on to buffers-langs.", {
   nodes: {
     pl: [0, 0, "protoc plugin", ["emits schema,", "runs no compiler"]],
     cl: [1, 0, "buffers CLI", ["starts kiln, renders,", "drives toolchains"]],
@@ -10,9 +10,9 @@ export default flow("The protoc plugin and the CLI both read the request through
     o: [0, 2, "options", ["buffers.v1 to", "plain values"]],
     g: [1, 2, "graph", ["the IR to the message", "graph, plus stable slots"]],
     ld: [1, 3, "ledger", "buffers.lock"],
-    ta: [2, 2, "targets", ["flatbuffers, capnp,", "thrift, nanopb"]],
+    ta: [2, 2, "targets", ["flatbuffers, capnp,", "thrift, nanopb, erpc"]],
     tb: [2, 3, "targets", "ros, wire"],
-    lg: [3, 2, "buffers-langs", ["drives flatc, capnp,", "thrift, nanopb, reports", "what is missing"]],
+    lg: [3, 2, "buffers-langs", ["drives flatc, capnp,", "thrift, nanopb, erpcgen,", "reports what is missing"]],
   },
   edges: [
     ["pl", "k"],

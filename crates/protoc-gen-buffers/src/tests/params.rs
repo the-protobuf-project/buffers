@@ -3,7 +3,7 @@
 
 use super::{assert_fatal, bare, error, reaches_target, run};
 
-const TARGETS: &str = "capnp, flatbuffers, nanopb, ros, thrift, wire";
+const TARGETS: &str = "capnp, erpc, flatbuffers, nanopb, ros, thrift, wire";
 
 /// The error of a run with this parameter and no file.
 fn err_of(param: &str) -> String {
@@ -34,7 +34,15 @@ fn unknown_target_is_quoted_and_case_matters() {
 
 #[test]
 fn every_target_reaches_the_seam() {
-    for t in ["capnp", "flatbuffers", "nanopb", "ros", "thrift", "wire"] {
+    for t in [
+        "capnp",
+        "erpc",
+        "flatbuffers",
+        "nanopb",
+        "ros",
+        "thrift",
+        "wire",
+    ] {
         assert!(reaches_target(&bare(&format!("target={t},lock="))), "{t}");
     }
 }

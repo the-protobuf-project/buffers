@@ -1,4 +1,4 @@
-//! The targets: FlatBuffers, Cap'n Proto, Thrift, ROS 2, Wire and nanopb.
+//! The targets: FlatBuffers, Cap'n Proto, Thrift, ROS 2, Wire, nanopb and eRPC.
 //!
 //! Each target is one module with one entry, `render`, from a [`Request`] to an
 //! [`Answer`] or an error. Every module starts as a single file that answers
@@ -26,6 +26,8 @@ use crate::provenance::Info;
 
 /// Cap'n Proto.
 pub mod capnp;
+/// Services for eRPC, the remote procedure calls for microcontrollers.
+pub mod erpc;
 /// FlatBuffers.
 pub mod flatbuffers;
 /// Options for nanopb, the C library for microcontrollers.
@@ -97,17 +99,20 @@ pub enum Target {
     Wire,
     /// nanopb.
     Nanopb,
+    /// eRPC.
+    Erpc,
 }
 
 impl Target {
     /// Every target, in the order of this enum.
-    pub const ALL: [Target; 6] = [
+    pub const ALL: [Target; 7] = [
         Target::Flatbuffers,
         Target::Capnp,
         Target::Thrift,
         Target::Ros,
         Target::Wire,
         Target::Nanopb,
+        Target::Erpc,
     ];
 
     /// The name of the target as the `target=` parameter spells it.
@@ -119,6 +124,7 @@ impl Target {
             Target::Ros => "ros",
             Target::Wire => "wire",
             Target::Nanopb => "nanopb",
+            Target::Erpc => "erpc",
         }
     }
 
@@ -144,6 +150,7 @@ impl Target {
             Target::Ros => ros::render(req),
             Target::Wire => wire::render(req),
             Target::Nanopb => nanopb::render(req),
+            Target::Erpc => erpc::render(req),
         }
     }
 }

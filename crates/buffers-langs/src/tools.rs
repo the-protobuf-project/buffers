@@ -74,6 +74,16 @@ pub(crate) fn tools() -> &'static BTreeMap<&'static str, Tool> {
                 version_line: 0,
             },
         );
+        m.insert(
+            ERPC,
+            Tool {
+                binary: "erpcgen",
+                install: tool_installs::erpc(),
+                args: crate::erpc::args,
+                per_file: true,
+                version_line: 0,
+            },
+        );
         m
     })
 }
@@ -84,6 +94,9 @@ pub const FLATCC: &str = "flatbuffers-c";
 
 /// The nanopb target, and the key of its generator in the tool table.
 pub const NANOPB: &str = "nanopb";
+
+/// The eRPC target, and the key of its generator in the tool table.
+pub const ERPC: &str = "erpc";
 
 /// Names the tool that serves a target in a language.
 pub(crate) fn tool_key<'a>(target: &'a str, language: &str) -> &'a str {

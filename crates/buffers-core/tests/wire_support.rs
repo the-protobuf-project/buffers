@@ -70,6 +70,7 @@ pub fn service(pkg: &str, name: &str, methods: Vec<Method>) -> Service {
         capnp_interface: false,
         capnp_id: 0,
         ros_service: false,
+        erpc_id: 0,
         targets: Vec::new(),
         skip: false,
         methods,

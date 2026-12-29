@@ -45,6 +45,15 @@ message ServiceOptions {
   // targets restricts the service to the named targets. See
   // buffers.v1.MessageOptions.targets.
   repeated string targets = 5;
+
+  // erpc_id is the service's eRPC id, from 1 to 255. The erpc target needs one
+  // for every service it is given.
+  //
+  // It cannot be derived. eRPC sends the id in one byte, so a hash of the name
+  // would sooner or later give two services the same one, and a call would reach
+  // the wrong service. No two services on one link may share it, and changing it
+  // breaks every device that already has the old one.
+  int32 erpc_id = 6;
 }
 
 // MethodOptions shapes how one method lands in each target.

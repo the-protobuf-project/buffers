@@ -349,6 +349,7 @@ The versions on the machine of this run; `TOOLS_DIR` holds the others (see
 | flatc | 26.12.11 |
 | flatcc | 0.6.4 |
 | nanopb (its own section, below) | 0.4.9.3 |
+| erpcgen (its own section, below) | 1.14.0 |
 | capnp | 1.6.1 |
 | thrift | 0.25.0 |
 | go | go1.27.5 |
@@ -528,6 +529,94 @@ with the same flags. No microcontroller compiler was used, and nothing ran on a 
 `buffers doctor` and `buffers targets` show the generator and say it is optional; `buffers
 doctor --strict` counts it only when the `buffers.yaml` in the working directory asks for `c`
 on the `nanopb` target.
+
+## eRPC, new since v0.2.4
+
+v0.2.4 has no such target. eRPC (<https://github.com/EmbeddedRPC/erpc>) calls a function on
+another chip, over UART, SPI, shared memory or TCP. The `erpc` target writes the services of
+a run, and the messages they use, into one file, `services.erpc`.
+
+```proto
+service SensorService {
+  option (buffers.v1.service).erpc_id = 7;
+
+  rpc GetReading(GetReadingRequest) returns (Reading);
+}
+```
+
+```yaml
+generate:
+  - target: erpc
+    languages: [c, python, java]   # leave it out to get services.erpc only
+```
+
+With a language, `buffers` runs `erpcgen`, which writes a client and a server for each
+service. No package manager that `buffers` knows has `erpcgen`: take it from the
+[releases of eRPC](https://github.com/EmbeddedRPC/erpc/releases). The libraries for C, Python
+and Java are eRPC's own and are not copied. The plugin `protoc-gen-buffers` writes
+`services.erpc` and starts nothing. Give it every service in one run: with buf that is
+`strategy: all`, because the default runs it once for each directory, and each run
+would write a `services.erpc`.
+
+### What each part becomes
+
+| In the `.proto` | In eRPC |
+|---|---|
+| service `p.v1.S` | `interface p_v1_S`, with `@id` from `erpc_id` and a `@group`, so its code is in files of its own |
+| method `Get` | `p_v1_S_Get(in Request req, out Response resp) -> int32`, with `@id` one more than its slot in `buffers.lock` |
+| a request or response with no field | no parameter |
+| streaming method | left out, warning |
+| message, enum | `struct`, `enum`, named with the package; an enum value has the name of its enum before it |
+| `int32` … `fixed64`, `bool`, `float`, `double` | `int32`, `int64`, `uint32`, `uint64`, `bool`, `float`, `double` |
+| `string`, `bytes` | `string`, `binary`, with `@max_length` from `max_len` or `fixed_len` |
+| repeated | `list<T>`, with `@max_length` from `max_len`; with `fixed_len: N`, the array `T[N]` |
+| `map` | `list` of a struct with `key` and `value` |
+| `optional` number, bool, enum, string or bytes | `bool has_f` and `f` |
+| `optional` message | `list<T>` with one element or none |
+| message without `optional` | the struct, always sent |
+| oneof `o` | an enum `o_case`, 0 when nothing is set, and a `union o` |
+| a message that holds itself | an error that names the circle |
+| `skip`, or `targets` without erpc | left out, and with a type also the fields and methods that use it, warning |
+
+- **Both ends must be built from the same `services.erpc`.** eRPC sends the fields one after
+  the other, without a number or a name. A client and a server from different versions read
+  each other's bytes wrongly, and nothing says so. The other targets allow a field to be
+  added; this one does not, unless both ends change together.
+- **A service needs an `erpc_id`**, from 1 to 255. A missing one, one used twice in a run and one
+  that does not fit are errors. A method past slot 254 is too.
+- **The `int32` that a method returns is yours**, for an error code. The C client returns -1
+  when the call itself fails.
+- **In C every string must be set**, the ones that are not `optional` and the ones that are:
+  eRPC takes the length of it. Use `""` and not `NULL`. eRPC frees what a server puts into the
+  response, so it must come from `erpc_malloc`.
+- **A message must fit eRPC's buffer**, 256 bytes unless you set `ERPC_DEFAULT_BUFFER_SIZE`.
+- **`@max_length` is not a check.** erpcgen 1.14.0 writes the same C and Python with it and
+  without it. A longer value is accepted.
+- **Java has no `uint64` and no oneof.** erpcgen refuses the first, and for the second writes Java
+  that sends nothing of it, without an error. `buffers` stops before it runs erpcgen for Java
+  and names the line. C and Python have both.
+- **Python modules go into a package `services`** in `erpc-python`, because they import each
+  other: `from services.services_p_v1_s import client`.
+- **eRPC's own `@nullable` is not used.** The Java library of 1.14.0 writes its flag in four
+  bytes and the others read one.
+
+`buffers.lock` and the output of every other target are the same bytes with and without this
+target (`crates/buffers/tests/cli_erpc.rs`).
+
+### How it was checked
+
+`crates/buffers/tests/cli_erpc_real.rs` runs erpcgen 1.14.0 over the protos of
+`crates/protoc-gen-buffers/testdata/calls-erpc`, a message with a field of each kind, and calls
+over TCP: a Python client to a C server, a C client to a Python server, and a Java client to a
+Python server. Each side compares what it gets with what was sent, with everything set and
+with nothing set. It needs `erpcgen`, `cc`, `c++`, `python3` and `javac` on `PATH`, and
+`ERPC_HOME` naming the source tree of eRPC. Java compiles with a stand-in for one class of
+another library that eRPC's `RequestContext` imports. Only TCP on one computer was used; no
+microcontroller compiler, and nothing ran on a device.
+
+`buffers doctor` and `buffers targets` show erpcgen and say it is optional; `buffers doctor
+--strict` counts it only when the `buffers.yaml` in the working directory asks the `erpc`
+target for a language.
 
 ## FlatBuffers Rust and Dart, fixed since v0.2.4
 

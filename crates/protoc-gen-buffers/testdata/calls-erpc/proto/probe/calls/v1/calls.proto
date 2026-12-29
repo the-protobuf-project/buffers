@@ -1,0 +1,119 @@
+syntax = "proto3";
+
+package probe.calls.v1;
+
+import "buffers/v1/annotations.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "probe/shared/v1/shared.proto";
+
+option go_package = "example.test/probe/calls/v1;callsv1";
+option java_package = "com.example.calls.v1";
+
+// Mode is how a device runs.
+enum Mode {
+  MODE_UNSPECIFIED = 0;
+  // Slow, and cheap on the battery.
+  MODE_SLOW = 1;
+  MODE_BROKEN = -3;
+}
+
+// Everything has one field of each kind.
+message Everything {
+  // Nested is a type of its own.
+  message Nested {
+    string name = 1 [(buffers.v1.field).max_len = 12];
+    int32 count = 2;
+  }
+
+  // Nothing has no field.
+  message Nothing {}
+
+  double a_double = 1;
+  float a_float = 2;
+  int32 an_int32 = 3;
+  sint64 a_sint64 = 4;
+  fixed32 a_fixed32 = 5;
+  bool a_bool = 6;
+  string a_string = 7 [(buffers.v1.field).max_len = 24];
+  bytes some_bytes = 8 [(buffers.v1.field).fixed_len = 4];
+  Mode mode = 9;
+  Nested nested = 10;
+  Nothing nothing = 11;
+
+  optional int32 maybe_int = 12;
+  optional string maybe_string = 13;
+  optional bytes maybe_bytes = 14;
+  optional Mode maybe_mode = 15;
+  optional Nested maybe_nested = 16;
+  optional Nothing maybe_nothing = 17;
+
+  repeated int32 ints = 18;
+  repeated string strings = 19 [(buffers.v1.field).max_len = 3];
+  repeated bytes blobs = 20;
+  repeated Mode modes = 21;
+  repeated Nested nesteds = 22;
+  repeated int32 three_ints = 23 [(buffers.v1.field).fixed_len = 3];
+  repeated Nested two_nesteds = 24 [(buffers.v1.field).fixed_len = 2];
+
+  map<string, int32> counts = 25;
+  map<int32, Nested> by_id = 26 [(buffers.v1.field).max_len = 8];
+
+  // Payload is one of these.
+  oneof payload {
+    // Text is the first arm.
+    string text = 27;
+    Nested item = 28;
+    Mode level = 29;
+    bytes raw = 30;
+    Nothing none = 31;
+  }
+
+  probe.shared.v1.Point point = 32;
+  google.protobuf.Timestamp time = 33;
+  // Class is a word that C++ and Java keep. A comment may hold */ and "quotes".
+  int32 class = 34;
+  int32 has_maybe_int = 35;
+  string secret = 36 [(buffers.v1.field).skip = true];
+  int32 last = 37;
+}
+
+// EchoRequest asks for one thing back.
+message EchoRequest {
+  Everything everything = 1;
+}
+
+// EchoResponse has it.
+message EchoResponse {
+  Everything everything = 1;
+}
+
+// EchoService answers with what it is sent.
+service EchoService {
+  option (buffers.v1.service) = {erpc_id: 7};
+
+  // Echo sends everything back.
+  //
+  // It keeps nothing.
+  rpc Echo(EchoRequest) returns (EchoResponse);
+  // Watch is a stream, which eRPC has not.
+  rpc Watch(EchoRequest) returns (stream EchoResponse);
+  // Reset has nothing to say.
+  rpc Reset(google.protobuf.Empty) returns (google.protobuf.Empty);
+  rpc Locate(google.protobuf.Empty) returns (probe.shared.v1.Point);
+}
+
+// MathService shares a type with EchoService, and has no uint64 and no oneof, so
+// that Java can have it.
+service MathService {
+  option (buffers.v1.service) = {erpc_id: 8};
+
+  rpc Mirror(probe.shared.v1.Point) returns (probe.shared.v1.Point);
+}
+
+// HiddenService is not for eRPC, and needs no id.
+service HiddenService {
+  option (buffers.v1.service) = {targets: "capnp"};
+
+  rpc Echo(EchoRequest) returns (EchoResponse);
+}

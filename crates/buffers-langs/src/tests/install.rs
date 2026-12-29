@@ -75,7 +75,8 @@ fn every_tool_has_a_recipe_for_every_manager_we_detect() {
         // flatcc is packaged by Homebrew alone among the managers detected here; on
         // the others the line is the project page, and no recipe is invented. nanopb
         // has a note about PyPI there, because the other packages were not tried.
-        let packaged_everywhere = ![crate::FLATCC, crate::NANOPB].contains(target);
+        // erpcgen is in none of them.
+        let packaged_everywhere = ![crate::ERPC, crate::FLATCC, crate::NANOPB].contains(target);
         for name in detectable.iter().filter(|_| packaged_everywhere) {
             assert!(
                 tool.install.by.contains_key(*name),

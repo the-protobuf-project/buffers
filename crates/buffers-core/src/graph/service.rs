@@ -22,6 +22,9 @@ pub struct Service {
     pub capnp_id: u64,
     /// Whether .srv files are emitted for the call methods.
     pub ros_service: bool,
+    /// The declared eRPC service id, or 0 for none. Nothing can derive one: it has
+    /// one byte, and two services on a link must not share it.
+    pub erpc_id: i32,
     /// Restricts the service to the named targets; empty means all.
     pub targets: Vec<String>,
     /// Excludes the service from every target.

@@ -38,6 +38,13 @@ filegroup(
     visibility = ["//crates/buffers:__pkg__"],
 )
 
+# The protos of the eRPC case, for the same reason.
+filegroup(
+    name = "erpc_case",
+    srcs = glob(["testdata/calls-erpc/**"]),
+    visibility = ["//crates/buffers:__pkg__"],
+)
+
 # The tests inside the binary (src/tests). They open "testdata" and "fixtures"
 # relative to the working directory, which is the crate under Cargo and the root
 # of the runfiles under Bazel: here() in src/tests.rs prefixes BUFFERS_CRATE_DIR

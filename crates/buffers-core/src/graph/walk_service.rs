@@ -68,6 +68,7 @@ impl Builder<'_> {
             },
             capnp_interface,
             ros_service: opts.ros_service.unwrap_or(calls),
+            erpc_id: opts.erpc_id,
             targets: opts.targets,
             skip: opts.skip,
             methods,

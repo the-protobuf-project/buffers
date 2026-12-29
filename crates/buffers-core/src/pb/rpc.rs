@@ -21,6 +21,9 @@ pub struct ServiceOptions {
     /// Restricts the service to the named targets.
     #[prost(string, repeated, tag = "5")]
     pub targets: Vec<String>,
+    /// The eRPC service id, from 1 to 255; 0 when none is declared.
+    #[prost(int32, tag = "6")]
+    pub erpc_id: i32,
 }
 
 /// Shapes how one method lands in each target.

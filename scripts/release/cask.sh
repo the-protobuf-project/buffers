@@ -53,7 +53,7 @@ out=$(
   cat <<'EOF'
 
   name "buffers"
-  desc "Turns protobuf into FlatBuffers, Cap'n Proto, Thrift, ROS, Wire and nanopb"
+  desc "Turns protobuf into FlatBuffers, Cap'n Proto, Thrift, ROS, Wire, nanopb and eRPC"
   homepage "https://github.com/the-protobuf-project/buffers"
 
   livecheck do

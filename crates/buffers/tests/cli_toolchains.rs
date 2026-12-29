@@ -4,7 +4,7 @@
 #[path = "nanopb_support.rs"]
 mod nanopb_support;
 
-use nanopb_support::{NANOPB_BLOCK, NANOPB_LINE, script};
+use nanopb_support::{ERPC_BLOCK, ERPC_LINE, NANOPB_BLOCK, NANOPB_LINE, script};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
@@ -54,7 +54,7 @@ fn after_platform(text: &str) -> &str {
 const C_LINE: &str = "flatbuffers C is compiled by flatcc, because flatc has no C generator: flatcc (NOT on PATH — run: buffers doctor)";
 
 /// What `buffers doctor` appends to the recording when flatcc is missing and no
-/// package manager is recognized; the nanopb block follows.
+/// package manager is recognized; the nanopb and erpc blocks follow.
 const C_BLOCK: &str = "
 FLATBUFFERS LANGUAGE  COMPILER  STATUS
 c                     flatcc    NOT INSTALLED (optional)
@@ -80,7 +80,7 @@ fn targets_with_no_toolchain_is_the_go_tool_plus_c_and_its_line() {
     assert_eq!((err.as_str(), code), ("", 0));
     let want = recorded("targets").replacen(
         "\nros and wire",
-        &format!("\n{C_LINE}\n{NANOPB_LINE}\n\nros and wire"),
+        &format!("\n{C_LINE}\n{NANOPB_LINE}\n{ERPC_LINE}\n\nros and wire"),
         1,
     );
     assert_eq!(out, want);
@@ -92,7 +92,7 @@ fn doctor_with_no_toolchain_is_the_go_tool_plus_the_flatcc_block() {
     let (out, err, code) = run(dir.path(), &["doctor"]);
     assert_eq!((err.as_str(), code), ("", 0));
     assert!(out.starts_with("platform: "));
-    let want = recorded_after_platform("doctor") + C_BLOCK + NANOPB_BLOCK;
+    let want = recorded_after_platform("doctor") + C_BLOCK + NANOPB_BLOCK + ERPC_BLOCK;
     assert_eq!(after_platform(&out), want);
 }
 
@@ -100,7 +100,7 @@ fn doctor_with_no_toolchain_is_the_go_tool_plus_the_flatcc_block() {
 fn doctor_strict_fails_when_something_is_missing() {
     let dir = empty_path();
     let (out, err, code) = run(dir.path(), &["doctor", "--strict"]);
-    let want = recorded_after_platform("doctor-strict") + C_BLOCK + NANOPB_BLOCK;
+    let want = recorded_after_platform("doctor-strict") + C_BLOCK + NANOPB_BLOCK + ERPC_BLOCK;
     assert_eq!(after_platform(&out), want);
     // The recording says 3, and so does this: no config asks for C, so flatcc is not counted.
     assert_eq!((err.as_str(), code), ("Error: 3 compiler(s) missing\n", 1));

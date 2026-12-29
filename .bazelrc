@@ -19,3 +19,6 @@ test:toolchains --test_env=FLATCC_INCLUDE
 # NANOPB_INCLUDE is the directory of nanopb's C library (pb.h, pb_decode.c), which
 # //crates/buffers:cli_nanopb_real_test compiles with the generated C.
 test:toolchains --test_env=NANOPB_INCLUDE
+# erpcgen must be on that PATH too, and ERPC_HOME is the source tree of the same eRPC
+# release, whose libraries //crates/buffers:cli_erpc_real_test builds with.
+test:toolchains --test_env=ERPC_HOME

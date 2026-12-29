@@ -37,13 +37,13 @@ fn the_runs_found_are_the_baselines() {
 fn the_names_and_the_list_text_are_the_plugins() {
     assert_eq!(
         Target::names_text(),
-        "capnp, flatbuffers, nanopb, ros, thrift, wire"
+        "capnp, erpc, flatbuffers, nanopb, ros, thrift, wire"
     );
     assert_eq!(Target::names_text(), seam::TARGET_NAMES.join(", "));
     for t in Target::ALL {
         assert_eq!(Target::from_name(t.name()), Some(t));
     }
-    assert_eq!(Target::ALL.len(), 6);
+    assert_eq!(Target::ALL.len(), 7);
     for bad in ["", "Capnp", "capnp ", "nosuch"] {
         assert_eq!(Target::from_name(bad), None, "{bad:?}");
     }

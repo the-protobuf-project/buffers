@@ -7,7 +7,7 @@
 //! given, not parsed. Nothing here compares versions; see `capability` for why
 //! asking a binary what it accepts is the check worth making.
 
-use crate::tools::{FLATCC, NANOPB, tools};
+use crate::tools::{ERPC, FLATCC, NANOPB, tools};
 use std::collections::HashMap;
 use std::process::Command;
 use std::sync::{Mutex, OnceLock};
@@ -44,12 +44,12 @@ pub fn version(target: &str) -> String {
 }
 
 /// Lists the targets that have a compiler this crate can drive, in the order they
-/// are presented everywhere else rather than alphabetically. flatcc and nanopb are
-/// left out: both are optional, and are asked for by their own keys.
+/// are presented everywhere else rather than alphabetically. flatcc, nanopb and
+/// erpcgen are left out: they are optional, and are asked for by their own keys.
 pub fn targets() -> Vec<String> {
     let mut out: Vec<String> = tools()
         .keys()
-        .filter(|k| ![FLATCC, NANOPB].contains(k))
+        .filter(|k| ![ERPC, FLATCC, NANOPB].contains(k))
         .map(|k| (*k).to_string())
         .collect();
     let rank = |name: &str| match name {

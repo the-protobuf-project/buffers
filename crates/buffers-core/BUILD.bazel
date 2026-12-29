@@ -98,6 +98,7 @@ _MODEL = glob(["tests/model/*.rs"])
 kiln_integration_tests(
     srcs = _MODEL,
     names = [
+        "erpc_rules",
         "flatbuffers_langs",
         "graph_diag",
         "graph_imported",

@@ -1,4 +1,4 @@
-//! The install recipes of the four compilers, one per package manager.
+//! The install recipes of the compilers, one per package manager.
 
 use crate::install::Install;
 
@@ -48,6 +48,19 @@ pub(crate) fn nanopb() -> Install {
         &[("brew", "brew install nanopb")],
         "https://jpa.kapsi.fi/nanopb/",
         &["Without Homebrew, in a Python virtual environment: pip install nanopb."],
+    )
+}
+
+/// How to install erpcgen. No manager detected here packages it, and Homebrew's `erpc`
+/// is another program, so there is no recipe: the releases have it as a binary.
+pub(crate) fn erpc() -> Install {
+    install(
+        &[],
+        "https://github.com/EmbeddedRPC/erpc/releases",
+        &[
+            "Take erpcgen from the zip for this system and put it on PATH.",
+            "The erpc of Homebrew is another program. PyPI's erpc is the Python runtime, without erpcgen.",
+        ],
     )
 }
 

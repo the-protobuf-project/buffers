@@ -1,15 +1,16 @@
 #!/bin/sh
 # Installs the schema compilers the toolchain tests run (BUFFERS_REQUIRE_TOOLCHAINS=1
-# makes a missing one a failure): flatc, flatcc, capnp, thrift, nanopb, capnpc-go and
-# capnpc-rust.
+# makes a missing one a failure): flatc, flatcc, capnp, thrift, nanopb, erpcgen,
+# capnpc-go and capnpc-rust.
 # Into BUFFERS_TOOLS/bin (default ~/.buffers-tools/bin) except capnp and thrift.
 #
-#   sh scripts/release/ci-toolchains.sh [compilers | flatcc | nanopb | plugins]
+#   sh scripts/release/ci-toolchains.sh [compilers | flatcc | nanopb | erpc | plugins]
 #
 # compilers: flatc, capnp, thrift.   flatcc: flatcc, built from source (needs cmake and make).
 # plugins: capnpc-go and capnpc-rust (need go and cargo).
 # nanopb: nanopb_generator and nanopb's C library (needs python3 with venv).
-# Without an argument it does all four. Linux x86_64 and macOS arm64.
+# erpc: erpcgen and the source tree of eRPC.
+# Without an argument it does all five. Linux x86_64 and macOS arm64.
 #
 # Where each comes from:
 #   flatc       the flatbuffers release asset, pinned below with its sha256. Linux
@@ -30,6 +31,11 @@
 #               library (pb.h, pb_decode.c) is the source asset of the GitHub release, with
 #               the sha256 GitHub shows; it goes to BUFFERS_TOOLS/nanopb-include, named by
 #               NANOPB_INCLUDE for the test that compiles the generated C.
+#   erpcgen     1.14.0, the binary of the GitHub release, with the sha256 GitHub shows. The
+#               one for macOS is x86_64, so an arm64 machine needs Rosetta. The libraries
+#               for C, Python and Java are the source archive of the tag (its sha256 was
+#               measured: none is published); it goes to BUFFERS_TOOLS/erpc, named by
+#               ERPC_HOME for the tests that call from one language to another.
 #   capnp       Linux: apt capnproto and libcapnp-dev (the latter holds
 #               /usr/include/capnp/c++.capnp); the version is the runner image's.
 #               macOS: Homebrew, which must give the recorded version or this stops.
@@ -52,6 +58,8 @@ NANOPB_WHL=ea/b5/6ab31589531239c3c7b5144beb571aa968189bcf87e3f592e5a2aff1f102/na
 NANOPB_WHL_SHA=90f3832cf8e8861c4ce769d787a2beab935867eb333aeebb7dade1379472ffb0
 PROTOBUF_WHL=f3/bc/b6e53029e29a62f5c1d0390027f4e05232454fa94a4dc888e99aaa7d78ae/protobuf-7.37.1-py3-none-any.whl
 PROTOBUF_WHL_SHA=4bd055200f6efc2ce1a7bdfc73c9849092b2c12b3a3f6be4d39cc1d1c4a7331d
+ERPC=1.14.0
+ERPC_SRC_SHA=119db152e961f1b3bec9dae8ce719517181b7ef58f18d976649cd9e627952a21
 CAPNPC_GO=v3.1.0-alpha.2
 CAPNPC_RUST=0.28.5
 CAPNP_RECORDED=1.6.1
@@ -146,6 +154,27 @@ nanopb() {
   expect_version "$BIN/nanopb_generator" "$NANOPB"
 }
 
+erpc() {
+  case $(platform) in
+    linux-x86_64) asset=Linux_x64.zip sha=9b4e12a5a204c5e19122a09f66dc36cc714a8048386bd0fdae7b147a7d4f4495 ;;
+    *) asset=Mac.zip sha=99f93ea651fbceffa915579e78a7e7d57972d1080ac4830119889e808f48bb11 ;;
+  esac
+  if [ ! -x "$BIN/erpcgen" ] || [ ! -d "$TOOLS/erpc/erpc_c" ]; then
+    tmp=$(mktemp -d)
+    fetch "https://github.com/EmbeddedRPC/erpc/releases/download/$ERPC/$asset" "$sha" "$tmp/erpcgen.zip"
+    unzip -q "$tmp/erpcgen.zip" -d "$tmp/bin"
+    found=$(find "$tmp/bin" -type f -name erpcgen)
+    [ -n "$found" ] || die "$asset has no erpcgen"
+    install -m 0755 "$found" "$BIN/erpcgen"
+    fetch "https://github.com/EmbeddedRPC/erpc/archive/refs/tags/$ERPC.tar.gz" "$ERPC_SRC_SHA" "$tmp/src.tar.gz"
+    tar -xzf "$tmp/src.tar.gz" -C "$tmp"
+    rm -rf "$TOOLS/erpc"
+    mv "$tmp/erpc-$ERPC" "$TOOLS/erpc"
+    rm -rf "$tmp"
+  fi
+  expect_version "$BIN/erpcgen" "$ERPC"
+}
+
 plugins() {
   [ -x "$BIN/capnpc-go" ] || GOBIN=$BIN go install "capnproto.org/go/capnp/v3/capnpc-go@$CAPNPC_GO"
   [ -x "$BIN/capnpc-rust" ] || cargo install capnpc --locked --version "$CAPNPC_RUST" --root "$TOOLS"
@@ -156,12 +185,14 @@ case $what in
   compilers) compilers ;;
   flatcc) flatcc ;;
   nanopb) nanopb ;;
+  erpc) erpc ;;
   plugins) plugins ;;
-  all) compilers; flatcc; nanopb; plugins ;;
-  *) echo "usage: ci-toolchains.sh [compilers | flatcc | nanopb | plugins]" >&2; exit 2 ;;
+  all) compilers; flatcc; nanopb; erpc; plugins ;;
+  *) echo "usage: ci-toolchains.sh [compilers | flatcc | nanopb | erpc | plugins]" >&2; exit 2 ;;
 esac
 add_to_path
 # The include directories, for the later steps of a GitHub job.
 if [ -n "${GITHUB_ENV:-}" ] && [ -d "$TOOLS/flatbuffers-include" ]; then echo "FLATBUFFERS_INCLUDE=$TOOLS/flatbuffers-include" >> "$GITHUB_ENV"; fi
 if [ -n "${GITHUB_ENV:-}" ] && [ -d "$TOOLS/include/flatcc" ]; then echo "FLATCC_INCLUDE=$TOOLS/include" >> "$GITHUB_ENV"; fi
 if [ -n "${GITHUB_ENV:-}" ] && [ -d "$TOOLS/nanopb-include" ]; then echo "NANOPB_INCLUDE=$TOOLS/nanopb-include" >> "$GITHUB_ENV"; fi
+if [ -n "${GITHUB_ENV:-}" ] && [ -d "$TOOLS/erpc" ]; then echo "ERPC_HOME=$TOOLS/erpc" >> "$GITHUB_ENV"; fi

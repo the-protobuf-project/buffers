@@ -35,7 +35,7 @@ message FieldInfo {
 );
 
 /// Builds the graph of the protos, which may import buffers.v1, the google.api
-/// protos of the baseline and the `imports`; every one of `protos` is generated.
+/// protos of the baseline and the `imports`, which come first; every one of `protos` is generated.
 pub fn build_of(
     protos: &[(&str, &str)],
     imports: &[(&str, &str)],
@@ -58,7 +58,7 @@ pub fn build_via(
     put(&root.join("proto"), protos);
     put(&root.join("imports"), imports);
     let include = baseline().join("include");
-    let mut req = plugintest::request_with(root.join("proto"), "", [include, root.join("imports")]);
+    let mut req = plugintest::request_with(root.join("proto"), "", [root.join("imports"), include]);
     if detached {
         req = plugintest::detach(&req);
     }
